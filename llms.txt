@@ -48,6 +48,7 @@
 ### Sport
 
 - [Thème Sport](https://ecleptic.health/articles/sport/): Séances par semaine, zone 2, VO₂max, répétitions, cardio ou musculation : des articles clairs et sourcés pour t'entraîner mieux, progresser et durer.
+- [Combien de répétitions pour prendre du muscle ?](https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html): Combien de répétitions pour prendre du muscle ? De 5 à 30 reps près de l'échec, tout fonctionne. Le mythe du 8-12, et le vrai moteur : le volume.
 - [Full body ou split : quel programme choisir ?](https://ecleptic.health/articles/full-body-ou-split-musculation.html): Full body ou split : le bon choix dépend de ta fréquence. 3 séances, vise le full body ; 4 et plus, un split. La règle qui prime sur tout le reste.
 - [Cardio ou musculation pour perdre du gras ?](https://ecleptic.health/articles/cardio-ou-muscu-pour-maigrir.html): Cardio ou muscu pour perdre du gras ? La perte vient du déficit calorique. Le rôle exact de chacun, et le plan qui garde le muscle en maigrissant.
 - [Combien de pas par jour faut-il vraiment faire ?](https://ecleptic.health/articles/combien-de-pas-par-jour.html): Combien de pas par jour faut-il vraiment faire ? Vise 7 000 à 8 000 pas : l'essentiel des bénéfices est là. Les 10 000 pas sont un mythe marketing.
@@ -185,6 +186,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Training
 
+- [How many reps should you do to build muscle?](https://ecleptic.health/en/journal/how-many-reps-to-build-muscle.html): How many reps to build muscle? Anything from 5 to 30 reps close to failure works. The truth about the 8-12 myth, and what really drives growth: total volume.
 - [Full body vs split: which workout should you choose?](https://ecleptic.health/en/journal/full-body-vs-split-workout.html): Full body or split? The right choice depends on how often you train: 3 sessions, go full body; 4 or more, pick a split. And the rule that beats all the rest.
 - [Is cardio or weight training better for fat loss?](https://ecleptic.health/en/journal/cardio-or-weights-for-fat-loss.html): Cardio or weights for fat loss? Losing fat comes down to a calorie deficit. What each one actually does, and the plan that keeps your muscle as you lean out.
 - [How many steps a day do you really need?](https://ecleptic.health/en/journal/how-many-steps-a-day.html): How many steps a day do you really need? Aim for 7,000 to 8,000: that's where most of the benefits are. The 10,000-step goal is a marketing myth.

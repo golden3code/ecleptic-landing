@@ -1282,6 +1282,82 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Combien de répétitions pour prendre du muscle ?
+
+URL : https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html
+Thème : Sport · Auteur : Auguste Phily-Priou · Publié le 2026-11-29
+
+Combien de répétitions pour prendre du muscle ? De 5 à 30 reps près de l'échec, tout fonctionne. Le mythe du 8-12, et le vrai moteur : le volume.
+
+La réponse courte : **tout le spectre de 5 à 30 répétitions fait prendre du muscle** — à une condition, aller près de l'échec, c'est-à-dire t'arrêter à 0 à 3 répétitions de la limite. Le fameux « 8 à 12 répétitions pour la masse » n'est pas faux, mais il est bien trop étroit : ce n'est pas le nombre de reps qui construit le muscle, c'est l'effort réel fourni sur chaque série.
+
+Autrement dit, tu peux prendre du muscle avec des séries lourdes de 6 reps comme avec des séries légères de 25 reps, du moment que ces séries sont dures. Le vrai moteur est ailleurs : c'est le **volume total** de travail difficile.
+
+## Le mythe du « 8-12 uniquement »
+
+Cette idée vient de la musculation classique, et elle contient une part de vrai : la zone 8-12 est pratique, un bon compromis entre charge et fatigue. Mais la recherche des quinze dernières années est claire : **l'hypertrophie fonctionne sur une plage bien plus large**. Des séries de 5 reps lourdes et des séries de 30 reps légères produisent une croissance musculaire comparable, si l'intensité d'effort est équivalente. Une méta-analyse de 2017 (21 études, séries menées à l'échec) trouve une prise de muscle similaire avec des charges légères (60 % du max ou moins) et lourdes ; une méta-analyse en réseau de 2021 (28 études, 747 adultes) le confirme, la force progressant davantage avec le lourd.
+
+La conséquence est libératrice : tu n'es pas obligé de rester coincé dans une seule fourchette. Tu peux varier les charges selon les exercices, ton matériel et tes articulations, sans sacrifier tes gains.
+
+## Ce que change vraiment le nombre de reps
+
+Le nombre de répétitions n'est pas neutre pour autant : il oriente *l'adaptation dominante*. C'est le curseur charge/répétitions qui décide.
+
+- **Lourd, peu de reps (~3-6) :** développe surtout la **force** maximale et l'efficacité nerveuse. Du muscle aussi, mais la force domine.
+
+- **Charge modérée (~6-15) :** le compromis confortable pour l'hypertrophie — assez de charge, volume gérable, fatigue raisonnable.
+
+- **Léger, beaucoup de reps (~15-30) :** construit du muscle et développe l'**endurance de force** — à condition d'aller vraiment près de l'échec, ce qui pique.
+
+Pour la plupart des gens, la zone 6-15 est le point d'ancrage pratique, avec des incursions plus lourdes ou plus légères selon les exercices.
+
+En pratique, choisis la fourchette selon l'exercice, pas l'inverse. Les gros mouvements composés — squat, développé couché, soulevé de terre — se prêtent bien aux charges lourdes et aux séries de 5 à 8 répétitions. Les mouvements d'isolation — biceps, mollets, élévations d'épaules — supportent mal le très lourd sur les articulations : garde-les plutôt dans 10 à 20 répétitions, où tu peux forcer sans risque inutile. Tu couvres ainsi tout le spectre dans une même séance, tout en respectant ton corps.
+
+## La proximité de l'échec : le vrai déclencheur
+
+Voilà le paramètre qui rend le nombre de reps secondaire. Une série ne stimule vraiment le muscle que si elle se termine **proche de l'échec** — dans les 0 à 3 répétitions restantes en réserve. Une méta-régression de 2024 montre que la prise de muscle augmente à mesure qu'on termine ses séries plus près de l'échec. Pas besoin d'aller jusqu'à l'échec total pour autant : selon la prise de position 2026 de l'American College of Sports Medicine (ACSM), s'entraîner jusqu'à l'échec n'améliore pas les résultats de façon constante. Une série arrêtée trop tôt, « bien avant de forcer », laisse en revanche une bonne partie du stimulus sur la table.
+
+C'est justement pour ça que le nombre de reps importe peu : 6 reps à fond ou 20 reps à fond envoient un signal comparable. Ce qui ne marche pas, c'est 12 reps confortables loin de tes limites.
+
+## Le vrai moteur : le volume total
+
+Si un seul chiffre devait résumer la prise de muscle, ce serait le **nombre de séries dures par muscle et par semaine**. C'est le volume, plus que la fourchette de reps, qui pilote la croissance sur le long terme. Un repère raisonnable : environ **10 à 20 séries par muscle et par semaine**, réparties sur [tes séances de la semaine](https://ecleptic.health/articles/full-body-ou-split-musculation.html). L'ACSM associe les volumes d'au moins 10 séries hebdomadaires à plus d'hypertrophie, et une méta-analyse de 2017 (15 études) décrit un effet dose : chaque série ajoutée rapporte un peu plus.
+
+Et pour que ce volume produise des résultats mois après mois, il faut qu'il augmente : c'est la [surcharge progressive](https://ecleptic.health/articles/surcharge-progressive-comment-progresser.html). Un dernier détail de logistique aide à tenir ces séries dures : des [temps de repos suffisants](https://ecleptic.health/articles/temps-de-repos-entre-les-series.html) entre les séries — souvent 2 à 3 minutes sur les gros mouvements — pour ne pas saboter la série suivante. Dans un essai de 2016, 3 minutes de repos ont donné plus de force et de muscle qu'1 minute chez des pratiquants entraînés.
+
+## Ce qu'il faut retenir
+
+- De 5 à 30 répétitions font prendre du muscle, à condition d'aller près de l'échec (0-3 reps en réserve).
+
+- Le « 8-12 uniquement » est un mythe : lourd développe la force, léger l'endurance, le muscle vient sur tout le spectre.
+
+- Le vrai moteur est le volume total — environ 10 à 20 séries dures par muscle et par semaine, qu'on augmente au fil du temps.
+
+## Questions fréquentes
+
+### Combien de répétitions pour prendre du muscle ?
+
+Tout le spectre de 5 à 30 répétitions fonctionne, à condition d'aller près de l'échec (0 à 3 reps en réserve). Le nombre de reps compte moins que l'effort réel et le volume total de séries dures.
+
+### Faut-il faire 8 à 12 répétitions pour la masse ?
+
+Pas obligatoirement. C'est une zone pratique, mais l'hypertrophie fonctionne aussi bien de 5 à 30 reps si l'effort est proche de l'échec. Le mythe du 8-12 uniquement est faux.
+
+### Combien de séries par muscle et par semaine ?
+
+Un repère raisonnable : environ 10 à 20 séries dures par muscle et par semaine. C'est le volume total, plus que la fourchette de répétitions, qui pilote la prise de muscle sur la durée.
+
+## Sources
+
+- Schoenfeld BJ, Grgic J, Ogborn D, et al. Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis. *J Strength Cond Res*. 2017. — https://doi.org/10.1519/JSC.0000000000002200
+- Lopez P, Radaelli R, Taaffe DR, et al. Resistance training load effects on muscle hypertrophy and strength gain: systematic review and network meta-analysis. *Med Sci Sports Exerc*. 2021. — https://doi.org/10.1249/MSS.0000000000002585
+- Robinson ZP, Pelland JC, Remmert JF, et al. Exploring the dose-response relationship between estimated resistance training proximity to failure, strength gain, and muscle hypertrophy: a series of meta-regressions. *Sports Med*. 2024. — https://doi.org/10.1007/s40279-024-02069-2
+- Currier BS, D'Souza AC, Singh MAF, et al. American College of Sports Medicine position stand. Resistance training prescription for muscle function, hypertrophy, and physical performance in healthy adults: an overview of reviews. *Med Sci Sports Exerc*. 2026. — https://doi.org/10.1249/MSS.0000000000003897
+- Schoenfeld BJ, Ogborn D, Krieger JW. Dose-response relationship between weekly resistance training volume and increases in muscle mass: a systematic review and meta-analysis. *J Sports Sci*. 2017. — https://doi.org/10.1080/02640414.2016.1210197
+- Schoenfeld BJ, Pope ZK, Benik FM, et al. Longer interset rest periods enhance muscle strength and hypertrophy in resistance-trained men. *J Strength Cond Res*. 2016. — https://doi.org/10.1519/JSC.0000000000001272
+
+---
+
 # Que manger après le sport pour bien récupérer ?
 
 URL : https://ecleptic.health/articles/que-manger-apres-le-sport.html
@@ -1422,7 +1498,7 @@ Le choix full body / split fait beaucoup moins de différence qu'on ne le croit 
 
 ## Alors, lequel choisir ?
 
-Décide en fonction de ta réalité, pas d'un idéal théorique : **2-3 jours par semaine → full body ; 4 jours → half body ; 5-6 jours → push/pull/legs.** Pour la fréquence elle-même, l'American College of Sports Medicine conseille 2 à 3 séances par semaine au débutant, 3 à 4 à l'intermédiaire, 4 à 5 au confirmé. Choisis le découpage qui te fait venir régulièrement et sur lequel tu peux ajouter de la charge. Le nombre de répétitions par série, lui, se règle à l'intérieur du programme, quel qu'il soit.
+Décide en fonction de ta réalité, pas d'un idéal théorique : **2-3 jours par semaine → full body ; 4 jours → half body ; 5-6 jours → push/pull/legs.** Pour la fréquence elle-même, l'American College of Sports Medicine conseille 2 à 3 séances par semaine au débutant, 3 à 4 à l'intermédiaire, 4 à 5 au confirmé. Choisis le découpage qui te fait venir régulièrement et sur lequel tu peux ajouter de la charge. Le nombre de [répétitions par série](https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html), lui, se règle à l'intérieur du programme, quel qu'il soit.
 
 ## Ce qu'il faut retenir
 
@@ -1902,7 +1978,7 @@ Sources : American College of Sports Medicine (2009) ; Schoenfeld et al. (2016) 
 
 | Endurance musculaire, circuit | moins de 90 s |
 
-Sur les charges très lourdes, le système nerveux a besoin de plus de temps ; l'isolation récupère plus vite ; en circuit, on cherche justement à travailler sous fatigue, d'où 30 à 60 secondes. Le nombre de répétitions que tu vises se règle à part — le détail est ici.
+Sur les charges très lourdes, le système nerveux a besoin de plus de temps ; l'isolation récupère plus vite ; en circuit, on cherche justement à travailler sous fatigue, d'où 30 à 60 secondes. Le nombre de répétitions que tu vises se règle à part — [le détail est ici](https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html).
 
 ## Comment gérer ce temps sans le perdre
 
@@ -2748,7 +2824,7 @@ Le piège du débutant, c'est de vouloir ajouter du poids à chaque séance. Ça
 
 - Puis tu recommences à grimper en répétitions. Et ainsi de suite.
 
-C'est la règle de l'American College of Sports Medicine (2009) : augmenter la charge de 2 à 10 % dès que tu réussis une à deux répétitions de plus que ta cible. C'est lent, c'est peu spectaculaire, et c'est précisément pour ça que ça fonctionne : tu progresses sans te cramer. Le choix de la fourchette dépend de ton objectif — combien de répétitions pour prendre du muscle t'aide à la caler.
+C'est la règle de l'American College of Sports Medicine (2009) : augmenter la charge de 2 à 10 % dès que tu réussis une à deux répétitions de plus que ta cible. C'est lent, c'est peu spectaculaire, et c'est précisément pour ça que ça fonctionne : tu progresses sans te cramer. Le choix de la fourchette dépend de ton objectif — [combien de répétitions pour prendre du muscle](https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html) t'aide à la caler.
 
 ## Tiens un journal, ou tu tournes en rond
 
