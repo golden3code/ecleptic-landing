@@ -56,6 +56,8 @@ Technical account identifier, sign-in timestamps and server-side technical logs 
 
 **A coach's origin**: when a user signs up as a coach, Ecleptic keeps the code of the link through which they arrived (for example that of a partner school or trainer), the name of that link's campaign and their optional answer to "Who sent you?". This information is used to know which channels bring coaches and, where applicable, to pay the partner who recommended them. It can no longer be changed two days after the application is sent.
 
+**Coach space devices**: for a coach or a team assistant, Ecleptic keeps the device that holds their coach space on a computer and the one that holds it on a phone: the sign-in session, the type of device and the browser or model (for example "MacBook · Chrome" or "iPhone 17 Pro"), the country it connects from and the last activity, updated at most every 5 minutes. Ecleptic also keeps a log of take-ups, takeovers, codes sent or entered and sign-outs. The country is derived from the connection at the time of the request; **the IP address is not kept**. No device fingerprint is computed. The takeover code is only kept in an irreversibly encrypted form, for 10 minutes. This information is used to apply the rule "one account, one computer and one phone at a time" of the coaches' terms of sale, to display "My devices" and to protect the account; it is used neither for advertising nor for profiling.
+
 ### 2.5. Mandatory or optional data
 
 The data needed to create the account and provide the service is marked as mandatory; without it, the service concerned cannot be provided. Other data (in particular most health data) is **optional**: the user chooses which tracking features to turn on.
@@ -474,6 +476,7 @@ Ratings and answers are not used for any automated decision, are sent neither to
 | Security, fraud prevention, logs | Technical data | Legitimate interest (6.1.f — securing the service) |
 | Audience measurement and product improvement | Usage events (2.4), attached to a random installation identifier, with no health data or content | Legitimate interest (6.1.f — knowing which features are used and where people drop off, to improve the Application); objection at any time in Settings › Privacy (article 7) |
 | Counting active accounts, following coaches' activity | Last day opened, platform, version (2.4) | Legitimate interest (6.1.f — knowing the real use of the service and coaches' activity); objection at any time (article 7) |
+| Coach space devices: one computer and one phone at a time, "My devices" page, takeover code, preventing the sharing of a subscription | Device, browser or model, country, last activity, log of take-ups and takeovers (2.4) | Performance of the contract (6.1.b — coaches' terms of sale, clause 3a); legitimate interest (6.1.f — account security and fraud prevention) |
 | Knowing through which channel a coach arrived, paying the partner who recommended them | Arrival link code, campaign, answer to "Who sent you?" (2.4) | Legitimate interest (6.1.f — measuring the channels that bring coaches and paying partners); objection at any time (article 7) |
 | Service communications (transactional emails, alerts) | Email, account | Performance of the contract (6.1.b) |
 | Marketing / newsletter | Email | Consent (6.1.a), withdrawable at any time |
@@ -659,6 +662,8 @@ Some processors listed in article 4 (Google, Anthropic, RevenueCat, Apple, Sentr
 | Usage events (2.4) and installation identifier | 13 months | Deleted automatically |
 | Last day opened (2.4) | Lifetime of the account, a single line replaced at most once a day | Deleted with the account |
 | A coach's origin (2.4) | Lifetime of the account | Deleted with the account |
+| Coach space devices (2.4) | As long as the session holds the space; a device silent for 30 days is released | Deleted with the account |
+| Log of take-ups, takeovers and codes of the coach space (2.4) | **90 days** | Deleted automatically every night; deleted with the account |
 | Aggregated statistics (daily counts, without identifier) | 25 months | Deleted automatically |
 | Error and response-time logs | 90 days | Deleted automatically |
 | Marketing data | 3 years after the last contact | Deleted |
