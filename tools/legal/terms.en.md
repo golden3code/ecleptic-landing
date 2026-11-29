@@ -269,6 +269,12 @@ After a meal made from one of the App's recipes, the user may give it a rating f
 
 A user linked to a coach may, if they wish, tick the "Diet and tolerances" box: their coach then sees their declared diet, ratings and digestion answers, in order to suggest recipes that suit them. This box is separate, for adults only, and can be unticked at any time. Recipes left out and ingredients flagged "worth watching" are nutrition guidance; they are not medical advice or a diagnosis of allergy or intolerance, and do not replace a consultation (Article 11).
 
+### 9 bis.26. Sessions recorded by the coach and live follow
+
+**Sessions recorded by the coach.** With the user's consent, their coach can record in the user's log the sessions the coach takes them through. They are marked "declared" and count as a session entered by hand, including in the Society. The user remains responsible for them as for everything in their log: they can correct or delete them. Ecleptic does not check what the coach enters.
+
+**Live follow.** With the user's consent, their coach sees the user's strength session as it goes and can send a word while the user trains. These words are encouragement and training cues: they are not medical advice, and the user remains the sole judge of what they do. This feature is reserved for people aged 18 or over.
+
 ## Article 10 — Intellectual property
 
 10.1. The Application, its structure, code, interfaces, texts, graphics, logos, databases and any other component are the exclusive property of the Publisher or are licensed to the Publisher. They are protected by intellectual property law.
