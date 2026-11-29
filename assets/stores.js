@@ -20,7 +20,7 @@
   var S = (window.EclepticStores = {
     APP_STORE_URL: "",
     TESTFLIGHT_URL: "https://testflight.apple.com/join/H5CQgDa7",
-    PLAY_STORE_URL: "",
+    PLAY_STORE_URL: "https://play.google.com/store/apps/details?id=com.ecleptic.app",
     PLAY_TESTING_URL: ""
   });
   S.androidLive = !!(S.PLAY_STORE_URL || S.PLAY_TESTING_URL);
