@@ -69,7 +69,8 @@
   var T = {
     fr: {
       kicker: 'Régularité du mois', days: function (n) { return n + (n > 1 ? ' jours' : ' jour'); },
-      founders: 'Fondateurs du lieu', join: 'Rejoins le tableau', joinSub: 'Scanne avec ton téléphone : la séance pointée ici compte.',
+      founders: 'Fondateurs du lieu', join: 'Rejoins le tableau de la salle', joinSub: 'Scanne avec ton téléphone : la séance pointée ici compte, et tu retrouves la salle sur la Sport Map d’Ecleptic.',
+      members: function (n) { return n + ' membres s’entraînent ici'; },
       empty: 'Personne ne s’affiche encore. Chaque membre choisit, dans l’app, d’apparaître sur cet écran.',
       foot: 'Ecleptic · pseudos des membres qui ont accepté l’écran, jamais d’heure ni de tracé · mis à jour toutes les 15 minutes',
       invalid: 'Ce lien d’écran n’est pas valide. Le gérant du lieu en trouve un nouveau dans l’app Ecleptic.',
@@ -77,7 +78,8 @@
     },
     en: {
       kicker: 'This month’s consistency', days: function (n) { return n + (n > 1 ? ' days' : ' day'); },
-      founders: 'Founding members', join: 'Join the board', joinSub: 'Scan with your phone: sessions checked in here count.',
+      founders: 'Founding members', join: 'Join this gym’s board', joinSub: 'Scan with your phone: sessions checked in here count, and you’ll find the gym on the Ecleptic Sport Map.',
+      members: function (n) { return n + ' members train here'; },
       empty: 'Nobody shows up here yet. Each member chooses, in the app, to appear on this screen.',
       foot: 'Ecleptic · usernames of members who opted in, never a time or a route · updated every 15 minutes',
       invalid: 'This screen link isn’t valid. The place manager can find a new one in the Ecleptic app.',
@@ -107,7 +109,9 @@
     var left = el('section');
     left.appendChild(el('div', 'kicker', T.kicker + ' · ' + monthLabel(data.month)));
     left.appendChild(el('h1', null, data.name));
-    if (data.city) left.appendChild(el('div', 'sub', data.city));
+    // Compteur de la Sport Map (lot T) : membres qui ont rejoint le tableau, à partir de 3.
+    var sub = [data.city, typeof data.members === 'number' && data.members >= 3 ? T.members(data.members) : null].filter(Boolean).join(' · ');
+    if (sub) left.appendChild(el('div', 'sub', sub));
     var rows = Array.isArray(data.regularity) ? data.regularity : [];
     if (rows.length === 0) {
       left.appendChild(el('p', 'empty', T.empty));
