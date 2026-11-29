@@ -18,7 +18,7 @@
 //   data-android-only      élément caché tant qu'Android n'est pas ouvert.
 (function () {
   var S = (window.EclepticStores = {
-    APP_STORE_URL: "",
+    APP_STORE_URL: "https://apps.apple.com/app/id6791049105",
     TESTFLIGHT_URL: "https://testflight.apple.com/join/H5CQgDa7",
     PLAY_STORE_URL: "",
     PLAY_TESTING_URL: ""
