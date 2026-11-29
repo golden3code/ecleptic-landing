@@ -2,17 +2,41 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["PFT2HWU28B.com.golden3.app"],
+        "appIDs": [
+          "PFT2HWU28B.com.golden3.app"
+        ],
         "components": [
-          { "/": "/d/*", "comment": "défi" },
-          { "/": "/p/*", "comment": "profil" },
-          { "/": "/l/*", "comment": "lieu (QR)" },
-          { "/": "/c/*", "comment": "invitation d'un coach" }
+          {
+            "/": "/d/*",
+            "comment": "défi"
+          },
+          {
+            "/": "/p/*",
+            "comment": "profil"
+          },
+          {
+            "/": "/l/*",
+            "comment": "lieu (QR)"
+          },
+          {
+            "/": "/c/*",
+            "comment": "invitation d'un coach"
+          },
+          {
+            "/": "/s/*",
+            "comment": "partage d'une séance (lien de retour, plan UGC et Sport Map, lot 6)"
+          }
         ]
       },
       {
         "appID": "PFT2HWU28B.com.golden3.app",
-        "paths": ["/d/*", "/p/*", "/l/*", "/c/*"]
+        "paths": [
+          "/d/*",
+          "/p/*",
+          "/l/*",
+          "/c/*",
+          "/s/*"
+        ]
       }
     ]
   }
