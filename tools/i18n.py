@@ -35,7 +35,7 @@ if os.environ.get("ECLEPTIC_EN") in ("0", "1"):
 # PLAY_TESTING_URL dans assets/stores.js (liste complète de la bascule :
 # Auros/reports/play-store/site-lancement-android.md). ECLEPTIC_ANDROID=1 / 0 force
 # l'une ou l'autre valeur (tests dans une copie du dépôt).
-ANDROID_LIVE = False
+ANDROID_LIVE = True
 if os.environ.get("ECLEPTIC_ANDROID") in ("0", "1"):
     ANDROID_LIVE = os.environ["ECLEPTIC_ANDROID"] == "1"
 
