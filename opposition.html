@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://avbmycfngmxhkjesdiyq.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex, follow">
+<title>Ne plus recevoir de messages — Ecleptic</title>
+<meta name="description" content="Ne plus être contacté par Ecleptic : un clic depuis un lien reçu, ou une réponse « stop » à n'importe quel message.">
+<link rel="canonical" href="https://ecleptic.health/opposition">
+<meta property="og:title" content="Ne plus recevoir de messages — Ecleptic">
+<meta property="og:description" content="Ne plus être contacté par Ecleptic : un clic depuis un lien reçu, ou une réponse « stop » à n'importe quel message.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ecleptic.health/opposition">
+<meta property="og:image" content="https://ecleptic.health/assets/og/accueil.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecleptic.health/assets/og/accueil.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://ecleptic.health/opposition", "name": "Ne plus recevoir de messages", "inLanguage": "fr"}</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<nav class="site">
+  <a class="logo" href="/">Ecleptic</a>
+  <div class="links">
+    <a href="/" data-mega="app" >Accueil</a>
+    <span class="navjournal">
+    <a href="/articles/" data-mega="journal" >Journal</a>
+    </span>
+    <a href="/science.html" data-mega="science" >Science-Based</a>
+  </div>
+</nav>
+<main class="wrap">
+<article class="prose">
+  <header>
+    <span class="label">Prospection des coachs</span>
+    <h1>Ne plus recevoir de messages d'Ecleptic</h1>
+  </header>
+  <div id="demande">
+    <p>Un clic suffit : Ecleptic ne t'écrira plus et ne t'appellera plus, sur aucun canal (e-mail, Instagram, LinkedIn, téléphone).</p>
+    <p>Ta fiche de prospection est effacée. Seule une empreinte de ton adresse est gardée, pour qu'elle ne revienne jamais dans un fichier de prospection ; elle ne permet pas de retrouver l'adresse.</p>
+    <p class="actions"><button class="btn gold" id="confirmer" type="button">Confirmer : ne plus me contacter</button></p>
+  </div>
+  <p id="etat" role="status" aria-live="polite"></p>
+  <noscript><p>Cette page a besoin de JavaScript pour confirmer. Sans lui, réponds « stop » à n'importe quel message d'Ecleptic, ou écris à <a href="mailto:contact@ecleptic.app">contact@ecleptic.app</a> : c'est noté le jour même.</p></noscript>
+  <h2>Autres façons</h2>
+  <p>Tu peux aussi répondre « stop » à n'importe quel message, ou écrire à <a href="mailto:contact@ecleptic.app">contact@ecleptic.app</a> : c'est noté le jour même. Qui t'écrit, d'où vient ton adresse et ce qui est gardé : <a href="/prospection">la notice de prospection</a>.</p>
+</article>
+</main>
+<script>
+(function () {
+  // Lien signé du pied des e-mails : https://ecleptic.health/opposition#t=<jeton>. Le jeton est dans
+  // le fragment (jamais envoyé au serveur du site) ; rien ne se passe sans le bouton de confirmation.
+  var FONCTION = 'https://avbmycfngmxhkjesdiyq.supabase.co/functions/v1/prospection-opposition';
+  var JETON = /^o1\.[0-9]{1,12}\.[eitsl]\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{22}$/;
+  var STOP = 'réponds « stop » à n’importe quel message d’Ecleptic, ou écris à contact@ecleptic.app : c’est noté le jour même.';
+  var lu = (location.hash.match(/[#&]t=([^&]+)/) || location.search.match(/[?&]t=([^&]+)/) || [])[1] || '';
+  var jeton = '';
+  try { jeton = decodeURIComponent(lu).trim(); } catch (e) { jeton = ''; }
+  // Le jeton quitte l'adresse affichée (capture d'écran, partage) ; il reste en mémoire.
+  if (lu && window.history && history.replaceState) history.replaceState(null, '', location.pathname);
+  var bouton = document.getElementById('confirmer');
+  var etat = document.getElementById('etat');
+  var demande = document.getElementById('demande');
+  function dire(texte, ok) { etat.textContent = texte; etat.className = ok ? 'ok' : ''; }
+  if (!JETON.test(jeton)) {
+    // Sans lien signé (arrivée directe sur la page) : la façon la plus simple, sans formulaire.
+    demande.hidden = true;
+    dire(lu ? 'Ce lien est incomplet : ta messagerie l’a peut-être coupé. Pour ne plus rien recevoir, ' + STOP
+            : 'Pour ne plus rien recevoir d’Ecleptic, ' + STOP);
+    return;
+  }
+  bouton.addEventListener('click', function () {
+    bouton.disabled = true;
+    dire('Un instant…');
+    fetch(FONCTION, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jeton: jeton, confirme: true }),
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'no-referrer'
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (c) { return { statut: r.status, corps: c || {} }; });
+      })
+      .then(function (x) {
+        if (x.statut === 200 && x.corps.ok === true) {
+          demande.hidden = true;
+          dire('C’est noté : Ecleptic ne te contactera plus. Si un message était déjà parti, c’était le dernier.', true);
+          return;
+        }
+        if (x.corps.raison === 'jeton') {
+          demande.hidden = true;
+          dire('Ce lien n’est pas reconnu. Pour ne plus rien recevoir, ' + STOP);
+          return;
+        }
+        bouton.disabled = false;
+        if (x.statut === 429) dire('Trop d’essais depuis cette connexion. Réessaie dans une heure, ou ' + STOP);
+        else dire('Le service ne répond pas. Réessaie dans un moment, ou ' + STOP);
+      })
+      .catch(function () {
+        bouton.disabled = false;
+        dire('Le service ne répond pas. Réessaie dans un moment, ou ' + STOP);
+      });
+  });
+})();
+</script>
+<footer class="site">
+  <div class="wrap">
+    <p class="flinks"><a href="/a-propos.html">&Agrave; propos</a> &nbsp;&middot;&nbsp; <a href="/mentions-legales.html">Mentions l&eacute;gales</a> &nbsp;&middot;&nbsp; <a href="/confidentialite.html">Confidentialit&eacute;</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@ecleptic.app">Contact</a></p>
+    <p class="disclaimer">Ecleptic est une application de bien-&ecirc;tre. Ses contenus ne remplacent pas un avis m&eacute;dical et ne constituent pas un dispositif m&eacute;dical.</p>
+  </div>
+</footer>
+<script src="/assets/nav-data.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>
