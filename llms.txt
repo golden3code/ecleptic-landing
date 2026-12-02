@@ -68,6 +68,7 @@
 ### Alimentation
 
 - [Thème Alimentation](https://ecleptic.health/articles/alimentation/): Calories, protéines, déficit calorique, créatine, hydratation, repas autour du sport : des repères chiffrés et sourcés pour bien manger selon ton objectif.
+- [Combien d'eau faut-il boire par jour ?](https://ecleptic.health/articles/combien-d-eau-boire-par-jour.html): Combien d'eau boire par jour ? Selon l'EFSA, 2 L au total pour une femme et 2,5 L pour un homme, aliments compris. Le mythe des 8 verres, la soif, le sport.
 - [Que manger après le sport pour bien récupérer ?](https://ecleptic.health/articles/que-manger-apres-le-sport.html): Que manger après le sport : 20 à 40 g de protéines et des glucides. Pourquoi la fenêtre anabolique de 30 minutes est un mythe, et des exemples concrets.
 - [Que manger avant le sport pour performer ?](https://ecleptic.health/articles/que-manger-avant-le-sport.html): Que manger avant le sport ? Des glucides, surtout. Un vrai repas 2-3 h avant ou une collation légère 30-60 min avant, exemples concrets et hydratation.
 - [Créatine : bienfaits et comment la prendre](https://ecleptic.health/articles/creatine-bienfaits-comment-la-prendre.html): Créatine monohydrate, 3 à 5 g par jour, tous les jours : bienfaits réels, comment la prendre, phase de charge inutile et mythes. Le complément le plus étudié.
@@ -140,6 +141,9 @@
 ## Pour les coachs sportifs
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
+- [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Coach sportif auto-entrepreneur : le guide pour bien démarrer](https://ecleptic.health/coachs/coach-sportif-auto-entrepreneur.html): Coach sportif auto-entrepreneur : qualification, déclaration, cotisations 2026, plafonds, TVA. Les étapes pour démarrer en micro-entreprise dans les règles.
+- [Fiche client de coach sportif : ce qu'elle doit contenir](https://ecleptic.health/coachs/fiche-client-coach-sportif.html): Fiche client de coach sportif : les rubriques à prévoir, ce qui relève des données de santé, ce qu'il faut éviter d'écrire et combien de temps la garder.
 
 ## À propos
 
@@ -204,6 +208,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Nutrition
 
+- [How much water should you drink a day?](https://ecleptic.health/en/journal/how-much-water-should-you-drink-a-day.html): How much water should you drink a day? EFSA says 2 L in total for women and 2.5 L for men, food included. The 8-glasses myth, thirst, and exercise.
 - [What to eat after a workout for better recovery](https://ecleptic.health/en/journal/what-to-eat-after-a-workout.html): What to eat after a workout: 20 to 40 g of protein plus carbs. Why the 30-minute anabolic window is a myth, with concrete post-workout meal examples.
 - [What to eat before a workout to perform your best](https://ecleptic.health/en/journal/what-to-eat-before-a-workout.html): What to eat before a workout? Carbs, mainly. A real meal 2-3 hours before or a light snack 30-60 minutes before, with concrete examples and hydration tips.
 - [Creatine: benefits and how to take it](https://ecleptic.health/en/journal/creatine-benefits-how-to-take-it.html): Creatine monohydrate, 3 to 5 g a day, every day: the real benefits, how to take it, why loading is unnecessary, and the myths. The most studied supplement.
@@ -266,6 +271,31 @@ The whole site is also available in English (visitors outside French-speaking co
 - [Recovery score: how Whoop, Oura, Garmin, Apple Watch and Ecleptic calculate it](https://ecleptic.health/en/compare/recovery-score-whoop-oura-garmin-apple.html): Whoop, Oura, Garmin, Apple Watch and Ecleptic: each recovery score's name, scale, signals, personal baseline, hardware and subscription, with linked sources.
 - [Which app connects sleep, nutrition and training on iPhone?](https://ecleptic.health/en/compare/app-sleep-nutrition-training-iphone.html): Whoop, Oura, Athlytic, Apple Health, MyFitnessPal, Yazio and Ecleptic: what each app connects across sleep, food and training, based on official pages.
 - [Biological age, heart age, fitness age: how apps calculate it](https://ecleptic.health/en/compare/biological-age-app-whoop-garmin-oura.html): Garmin Fitness Age, WHOOP Age, Oura Cardiovascular Age, Apple cardio fitness and Ecleptic's biological age: what each app estimates and from which data.
+
+## Español · Para entrenadores personales
+
+- [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Ficha de cliente para entrenador personal: qué debe incluir](https://ecleptic.health/es/entrenadores/ficha-cliente-entrenador-personal.html): Ficha de cliente para entrenador personal: qué apartados incluir, qué datos son de salud según el RGPD, qué no escribir y cuánto tiempo guardar cada dato.
+
+## Deutsch · Für Personal Trainer
+
+- [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Kundenakte für Personal Trainer: Was gehört hinein?](https://ecleptic.health/de/personal-trainer/kundenakte-personal-trainer.html): Kundenakte für Personal Trainer: welche Bereiche hineingehören, was als Gesundheitsdaten zählt, was du besser nicht notierst und wie lange du sie aufbewahrst.
+
+## Italiano · Per i personal trainer
+
+- [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Scheda cliente per personal trainer: cosa deve contenere](https://ecleptic.health/it/personal-trainer/scheda-cliente-personal-trainer.html): Scheda cliente per personal trainer: le sezioni da prevedere, cosa conta come dato sulla salute, cosa evitare di scrivere e per quanto tempo conservarla.
+
+## Nederlands · Voor personal trainers
+
+- [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Klantdossier als personal trainer: wat zet je erin?](https://ecleptic.health/nl/personal-trainer/klantdossier-personal-trainer.html): Klantdossier als personal trainer: welke onderdelen erin horen, wat telt als gezondheidsgegeven, wat je beter niet noteert en hoelang je gegevens bewaart.
+
+## Português · Para personal trainers
+
+- [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Ficha do aluno para personal trainer: o que incluir](https://ecleptic.health/pt/personal-trainer/ficha-do-aluno-personal-trainer.html): Ficha do aluno para personal trainer: as seções que incluir, o que conta como dado de saúde pela LGPD e pelo RGPD, o que não anotar e por quanto tempo guardar.
 
 ## Optional
 

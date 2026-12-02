@@ -283,7 +283,7 @@ Tes repas ne servent pas qu'à tenir un journal. Ils nourrissent le pilier nutri
 
 - **Les micronutriments — 20 %.** La couverture de tes besoins, calculée à partir des valeurs des fiches officielles.
 
-- **L'hydratation — 15 %.** Ton hydratation de la journée, face à ce qui est recommandé pour toi (combien d'eau boire par jour).
+- **L'hydratation — 15 %.** Ton hydratation de la journée, face à ce qui est recommandé pour toi ([combien d'eau boire par jour](https://ecleptic.health/articles/combien-d-eau-boire-par-jour.html)).
 
 Une règle à part : **si tu as bu de l'alcool la veille, le pilier est plafonné à 80 sur 100**, même avec des repas irréprochables. L'alcool pèse sur la récupération, et aucune assiette ne l'efface.
 
@@ -1282,6 +1282,97 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Combien d'eau faut-il boire par jour ?
+
+URL : https://ecleptic.health/articles/combien-d-eau-boire-par-jour.html
+Thème : Alimentation · Auteur : Auguste Phily-Priou · Publié le 2026-12-01
+
+Combien d'eau boire par jour ? Selon l'EFSA, 2 L au total pour une femme et 2,5 L pour un homme, aliments compris. Le mythe des 8 verres, la soif, le sport.
+
+La réponse courte : environ **30 à 35 ml par kilo de poids de corps**, soit à peu près **1,5 à 2,5 L par jour** pour la plupart des adultes — *plus* ce que tu perds à l'effort et à la chaleur. Pour 70 kg, ça fait grosso modo 2 à 2,5 L, boissons comprises.
+
+Mais le chiffre exact importe moins qu'on ne le croit, parce que ton corps possède un système de régulation très fin : la soif. Le rituel des « 8 verres par jour » est un repère commode, pas une loi physiologique — et il ne colle ni à ton poids, ni à ton climat, ni à ton activité.
+
+## D'où vient le chiffre
+
+La règle des 30-35 ml/kg est une estimation raisonnable des besoins totaux en eau d'un adulte. Elle recoupe les repères de l'Autorité européenne de sécurité des aliments (EFSA) :
+
+Source : EFSA (2010), apports adéquats en eau totale (boissons et aliments), climat tempéré, activité modérée.
+| Profil | Eau totale par jour |
+
+| Femme adulte | 2,0 L |
+
+| Homme adulte | 2,5 L |
+
+| Femme enceinte | 2,3 L |
+
+| Femme qui allaite | 2,7 L |
+
+| Adolescent dès 14 ans, senior | comme l'adulte |
+
+Deux précisions qui changent tout :
+
+- Ce total inclut **toutes les boissons**, pas seulement l'eau plate : thé, café, tisanes, soupes comptent. La caféine à doses habituelles n'a pas l'effet « déshydratant » qu'on lui prête : dans un essai de 2014 sur 50 buveurs réguliers, quatre tasses par jour hydrataient aussi bien que de l'eau.
+
+- Il inclut aussi **l'eau contenue dans les aliments** — fruits, légumes, yaourts, plats en sauce en apportent une bonne part. C'est pour ça qu'on n'a pas besoin de boire l'intégralité de ses besoins au robinet.
+
+## Le mythe des 8 verres
+
+« Huit verres d'eau par jour » est une formule facile à retenir, mais quand le physiologiste Heinz Valtin a cherché son origine en 2002, il n'a trouvé aucune étude scientifique pour en faire une cible universelle chez l'adulte en bonne santé. Tes besoins montent avec la chaleur, l'altitude, l'exercice, l'allaitement ou une journée très active — et descendent quand tu es sédentaire au frais. Vouloir avaler un nombre fixe de litres coûte que coûte n'a pas de sens : ça pousse soit à te forcer, soit à culpabiliser pour rien.
+
+## Tes deux meilleurs indicateurs
+
+Oublie le décompte, écoute deux signaux :
+
+- **La soif.** Chez l'adulte en bonne santé, c'est un guide fiable : bois quand tu as soif, c'est le plus souvent suffisant. Deux nuances — les personnes âgées ressentent moins bien la soif, et à l'effort intense il vaut mieux anticiper sans attendre d'avoir la gorge sèche.
+
+- **La couleur des urines.** L'indicateur le plus simple qui soit, fiable sur le terrain selon une étude de 1994 : **jaune pâle**, tout va bien ; foncé et peu abondant, bois davantage ; presque transparent en permanence, tu bois probablement plus que nécessaire.
+
+## Sport et chaleur : le vrai supplément
+
+C'est là que les besoins grimpent pour de bon. Une heure de transpiration, c'est facilement **0,5 à 1 L de pertes**, parfois plus par forte chaleur : chez 1 303 athlètes, la transpiration moyenne allait de 0,8 à 1,5 L par heure selon le sport. Bois avant de commencer, régulièrement pendant l'effort long, et refais le plein après — [l'hydratation fait partie de la préparation d'une séance](https://ecleptic.health/articles/que-manger-avant-le-sport.html). Sur les efforts très longs ou en pleine chaleur, l'eau seule ne suffit plus : les pertes en sel comptent aussi.
+
+## Faut-il des électrolytes ?
+
+Pour une journée normale, non : de l'eau et une alimentation équilibrée suffisent, le sel de tes repas fait le reste. Les **électrolytes** (le sodium surtout) deviennent utiles dans un cas précis — les efforts **longs, intenses ou en pleine chaleur**, où tu perds beaucoup de sel dans la sueur. Là, une boisson d'effort ou une simple pincée de sel a du sens. En dehors de ça, les poudres d'électrolytes du quotidien relèvent surtout du marketing. Retiens aussi qu'une déshydratation même modérée dégrade mesurablement la performance et la concentration — l'American College of Sports Medicine conseille de ne pas perdre plus de 2 % de ton poids pendant l'effort. Ne commence pas une grosse séance déjà en manque d'eau.
+
+## Peut-on boire trop ?
+
+Oui, mais c'est rare. Forcer sur de très grands volumes d'eau plate en peu de temps — typiquement lors d'épreuves d'endurance — peut trop diluer le sodium du sang (*hyponatrémie*), ce qui est dangereux : tes reins n'éliminent pas plus de 0,7 à 1 L par heure, selon l'EFSA. La leçon pratique : ne te force pas à engloutir des litres « par principe ». À l'inverse, une déshydratation même légère se paie en énergie et en concentration : si tu es [souvent fatigué sans raison claire](https://ecleptic.health/articles/toujours-fatigue-causes.html), un apport d'eau insuffisant fait partie des causes bêtes à écarter en premier.
+
+## Ce qu'il faut retenir
+
+- Environ 30-35 ml/kg, soit ~1,5-2,5 L par jour, boissons et eau des aliments comprises.
+
+- Les « 8 verres » sont un repère, pas une règle : fie-toi à la soif et à des urines jaune pâle.
+
+- Ajoute 0,5-1 L par heure de transpiration ; ne te force pas à boire au-delà — l'excès existe.
+
+## Questions fréquentes
+
+### Faut-il vraiment boire 8 verres d'eau par jour ?
+
+Non, c'est un repère commode, pas une règle. Tes besoins tournent autour de 30-35 ml par kilo (soit ~1,5-2,5 L), varient selon la chaleur et l'activité, et incluent toutes les boissons plus l'eau des aliments.
+
+### Comment savoir si je bois assez ?
+
+Deux indicateurs : la soif, fiable chez l'adulte en bonne santé, et la couleur des urines. Jaune pâle signifie que tu es bien hydraté ; foncé et peu abondant, il faut boire davantage.
+
+### Combien d'eau boire quand on fait du sport ?
+
+Ajoute environ 0,5 à 1 L par heure de transpiration à tes besoins de base, davantage par forte chaleur. Bois avant, pendant les efforts longs et après. Sur les efforts très longs, pense aussi aux pertes en sel.
+
+## Sources
+
+- EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. *EFSA J*. 2010. — https://doi.org/10.2903/j.efsa.2010.1459
+- Valtin H. "Drink at least eight glasses of water a day." Really? Is there scientific evidence for "8 x 8"? *Am J Physiol Regul Integr Comp Physiol*. 2002. — https://doi.org/10.1152/ajpregu.00365.2002
+- Killer SC, Blannin AK, Jeukendrup AE. No evidence of dehydration with moderate daily coffee intake: a counterbalanced cross-over study in a free-living population. *PLoS One*. 2014. — https://doi.org/10.1371/journal.pone.0084154
+- Armstrong LE, Maresh CM, Castellani JW, et al. Urinary indices of hydration status. *Int J Sport Nutr*. 1994. — https://doi.org/10.1123/ijsn.4.3.265
+- Barnes KA, Anderson ML, Stofan JR, et al. Normative data for sweating rate, sweat sodium concentration, and sweat sodium loss in athletes: an update and analysis by sport. *J Sports Sci*. 2019. — https://doi.org/10.1080/02640414.2019.1633159
+- American College of Sports Medicine, Sawka MN, Burke LM, et al. American College of Sports Medicine position stand. Exercise and fluid replacement. *Med Sci Sports Exerc*. 2007. — https://doi.org/10.1249/mss.0b013e31802ca597
+
+---
+
 # Combien de répétitions pour prendre du muscle ?
 
 URL : https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html
@@ -1407,7 +1498,7 @@ Le repas d'après-séance n'est qu'une pièce de la récupération. Le reste se 
 
 ## Pense à te réhydrater
 
-La réhydratation fait partie de la récupération, surtout après avoir beaucoup transpiré. Bois à ta soif dans les heures qui suivent, un peu plus s'il faisait chaud — de quelle quantité tu as besoin, c'est ici. Inutile d'engloutir des litres d'un coup : refais le plein progressivement.
+La réhydratation fait partie de la récupération, surtout après avoir beaucoup transpiré. Bois à ta soif dans les heures qui suivent, un peu plus s'il faisait chaud — [de quelle quantité tu as besoin, c'est ici](https://ecleptic.health/articles/combien-d-eau-boire-par-jour.html). Inutile d'engloutir des litres d'un coup : refais le plein progressivement.
 
 ## Ce qu'il faut retenir
 
@@ -1653,7 +1744,7 @@ La caféine est l'un des rares « boosters » dont l'effet sur la performance es
 
 ## N'oublie pas de boire
 
-Arriver déshydraté plombe la performance autant qu'un réservoir vide : l'American College of Sports Medicine conseille de commencer l'effort bien hydraté, en buvant dès quelques heures avant. Bois normalement dans les heures qui précèdent, un verre ou deux avant de commencer, et ajuste selon la chaleur et la transpiration. Et pense à l'après tout de suite : [ce que tu manges après la séance](https://ecleptic.health/articles/que-manger-apres-le-sport.html) compte autant pour ta récupération.
+Arriver déshydraté plombe la performance autant qu'un réservoir vide : l'American College of Sports Medicine conseille de commencer l'effort bien hydraté, en buvant dès quelques heures avant. Bois normalement dans les heures qui précèdent, un verre ou deux avant de commencer, et [ajuste selon la chaleur et la transpiration](https://ecleptic.health/articles/combien-d-eau-boire-par-jour.html). Et pense à l'après tout de suite : [ce que tu manges après la séance](https://ecleptic.health/articles/que-manger-apres-le-sport.html) compte autant pour ta récupération.
 
 ## Ce qu'il faut retenir
 
