@@ -40,6 +40,7 @@
 ### Readiness
 
 - [Thème Readiness](https://ecleptic.health/articles/readiness/): Score de préparation, fréquence cardiaque au repos, HRV basse, jours de repos : comment lire les signaux de ton corps chaque matin et décider si tu pousses.
+- [Comment améliorer sa HRV durablement ?](https://ecleptic.health/articles/comment-ameliorer-sa-hrv.html): Comment améliorer sa HRV durablement : sommeil régulier, endurance fondamentale, moins d'alcool, respiration lente, charge maîtrisée. Et des délais réalistes.
 - [Comment savoir si tu es bien récupéré ?](https://ecleptic.health/articles/comment-savoir-si-on-est-bien-recupere.html): Comment savoir si tu es bien récupéré : les signaux du matin (cœur de repos, HRV, sommeil) et le test de la performance pour t'entraîner au bon moment.
 - [Récupération active ou passive : laquelle choisir ?](https://ecleptic.health/articles/recuperation-active-ou-passive.html): Récupération active ou passive : l'active relance la circulation après une séance, la passive repose vraiment. Comment choisir selon ton état du jour.
 - [Fréquence cardiaque au repos : quelle est la normale ?](https://ecleptic.health/articles/frequence-cardiaque-repos-normale.html): La fréquence cardiaque au repos normale est de 60 à 100 bpm, et de 40 à 60 chez les sportifs d'endurance. Comment la mesurer au réveil et la lire en tendance.
@@ -142,6 +143,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Comment trouver des clients quand on est coach sportif](https://ecleptic.health/coachs/trouver-des-clients-coach-sportif.html): Comment trouver des clients coach sportif : entourage, recommandations, fiche Google, partenaires. Une méthode concrète et les règles de prospection à suivre.
+- [Quel tarif fixer quand on est coach sportif ?](https://ecleptic.health/coachs/tarif-coach-sportif-independant.html): Tarif coach sportif auto-entrepreneur : aucun barème officiel n'existe. La méthode pour calculer ton tarif horaire : séances, frais, cotisations de 2026.
 - [Coach sportif auto-entrepreneur : le guide pour bien démarrer](https://ecleptic.health/coachs/coach-sportif-auto-entrepreneur.html): Coach sportif auto-entrepreneur : qualification, déclaration, cotisations 2026, plafonds, TVA. Les étapes pour démarrer en micro-entreprise dans les règles.
 - [Fiche client de coach sportif : ce qu'elle doit contenir](https://ecleptic.health/coachs/fiche-client-coach-sportif.html): Fiche client de coach sportif : les rubriques à prévoir, ce qui relève des données de santé, ce qu'il faut éviter d'écrire et combien de temps la garder.
 
@@ -183,6 +186,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Readiness
 
+- [How to improve your HRV for the long term](https://ecleptic.health/en/journal/how-to-improve-hrv.html): How to improve your HRV for good: consistent sleep, easy endurance training, less alcohol, slow breathing, a managed training load and realistic timelines.
 - [How do you know if you're fully recovered?](https://ecleptic.health/en/journal/how-to-know-if-you-are-recovered.html): How to know if you are fully recovered: your morning signals (resting heart rate, HRV, sleep) and the performance test, so you train at the right time.
 - [Active vs. passive recovery: which one should you choose?](https://ecleptic.health/en/journal/active-vs-passive-recovery.html): Active or passive recovery? Active recovery gets your blood flowing after a workout; passive recovery is true rest. How to choose based on how you feel today.
 - [Resting heart rate: what is a normal resting heart rate?](https://ecleptic.health/en/journal/normal-resting-heart-rate.html): A normal resting heart rate is 60 to 100 bpm, and 40 to 60 bpm in endurance athletes. How to measure it when you wake up, and how to read it as a trend.
@@ -275,26 +279,36 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Cómo conseguir clientes como entrenador personal](https://ecleptic.health/es/entrenadores/conseguir-clientes-entrenador-personal.html): Cómo conseguir clientes como entrenador personal: tu red, recomendaciones, tu Perfil de Empresa de Google y colaboradores locales, y cómo medir qué funciona.
+- [¿Cuánto cobrar como entrenador personal?](https://ecleptic.health/es/entrenadores/cuanto-cobrar-entrenador-personal.html): Cuánto cobrar como entrenador personal: no hay tarifa oficial. El método para fijar tu precio según tus sesiones facturables, gastos, cotizaciones e IVA.
 - [Ficha de cliente para entrenador personal: qué debe incluir](https://ecleptic.health/es/entrenadores/ficha-cliente-entrenador-personal.html): Ficha de cliente para entrenador personal: qué apartados incluir, qué datos son de salud según el RGPD, qué no escribir y cuánto tiempo guardar cada dato.
 
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Als Personal Trainer Kunden gewinnen: So gehst du vor](https://ecleptic.health/de/personal-trainer/kunden-gewinnen-personal-trainer.html): Als Personal Trainer Kunden gewinnen: Netzwerk, Empfehlungen, Google-Unternehmensprofil, lokale Partner. Eine praktische Methode und wie du misst, was wirkt.
+- [Wie viel solltest du als Personal Trainer verlangen?](https://ecleptic.health/de/personal-trainer/stundensatz-personal-trainer-berechnen.html): Stundensatz als Personal Trainer: Es gibt keinen offiziellen Tarif. So berechnest du deinen Preis aus Einheiten, Kosten, Steuern, Abgaben und Wunscheinkommen.
 - [Kundenakte für Personal Trainer: Was gehört hinein?](https://ecleptic.health/de/personal-trainer/kundenakte-personal-trainer.html): Kundenakte für Personal Trainer: welche Bereiche hineingehören, was als Gesundheitsdaten zählt, was du besser nicht notierst und wie lange du sie aufbewahrst.
 
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Come trovare clienti da personal trainer](https://ecleptic.health/it/personal-trainer/come-trovare-clienti-personal-trainer.html): Come trovare clienti da personal trainer: rete di contatti, passaparola, profilo Google, partner locali. Un metodo pratico e come misurare cosa funziona.
+- [Quanto far pagare come personal trainer?](https://ecleptic.health/it/personal-trainer/quanto-far-pagare-personal-trainer.html): Quanto far pagare come personal trainer: non c'è una tariffa ufficiale. Come fissare il prezzo da sedute fatturabili, spese, imposte e reddito obiettivo.
 - [Scheda cliente per personal trainer: cosa deve contenere](https://ecleptic.health/it/personal-trainer/scheda-cliente-personal-trainer.html): Scheda cliente per personal trainer: le sezioni da prevedere, cosa conta come dato sulla salute, cosa evitare di scrivere e per quanto tempo conservarla.
 
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Hoe krijg je klanten als personal trainer?](https://ecleptic.health/nl/personal-trainer/klanten-werven-als-personal-trainer.html): Klanten werven als personal trainer: je netwerk, aanbevelingen, je Google Bedrijfsprofiel en lokale partners. Een praktische methode en een manier om te meten.
+- [Welk uurtarief vraag je als zelfstandig personal trainer?](https://ecleptic.health/nl/personal-trainer/uurtarief-personal-trainer-berekenen.html): Je uurtarief als personal trainer: er bestaat geen officieel tarief. Zo bereken je je prijs uit je gefactureerde sessies, kosten, belasting en beoogd inkomen.
 - [Klantdossier als personal trainer: wat zet je erin?](https://ecleptic.health/nl/personal-trainer/klantdossier-personal-trainer.html): Klantdossier als personal trainer: welke onderdelen erin horen, wat telt als gezondheidsgegeven, wat je beter niet noteert en hoelang je gegevens bewaart.
 
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Como conseguir alunos sendo personal trainer](https://ecleptic.health/pt/personal-trainer/como-conseguir-alunos-personal-trainer.html): Como conseguir alunos sendo personal trainer: sua rede, indicações, Perfil da Empresa no Google e parceiros locais. Um método prático para medir o que funciona.
+- [Quanto cobrar como personal trainer?](https://ecleptic.health/pt/personal-trainer/quanto-cobrar-personal-trainer.html): Quanto cobrar como personal trainer: não existe tabela oficial. O método para definir o preço da aula pelas aulas cobradas, custos, impostos e renda desejada.
 - [Ficha do aluno para personal trainer: o que incluir](https://ecleptic.health/pt/personal-trainer/ficha-do-aluno-personal-trainer.html): Ficha do aluno para personal trainer: as seções que incluir, o que conta como dado de saúde pela LGPD e pelo RGPD, o que não anotar e por quanto tempo guardar.
 
 ## Optional
