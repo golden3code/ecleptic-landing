@@ -1,5 +1,5 @@
 <!-- version-fr: 2026-12-07 -->
-<!-- empreinte-fr: 23363a1cb654 -->
+<!-- empreinte-fr: 2ba53342f50c -->
 <!-- English translation of ~/Desktop/Auros/legal/politique-de-confidentialite.md. Update it, and the date above, every time the French policy changes; tools/build_privacy.py refuses to build otherwise. -->
 # Privacy policy — Ecleptic
 
@@ -406,6 +406,18 @@ For each rated recipe, Ecleptic keeps the rating and its date; for each meal, th
 
 Ratings and answers are not used for any automated decision, are sent neither to Éos nor to any AI provider, are not used for advertising and are included in the data export. Audience measurement only receives where the action came from (Home card or recipe page), the kind of recipe (Ecleptic or coach) and the number of stars, never the recipe or the digestion answer.
 
+### 2.19. The publisher's assistant ("Hermes")
+
+The publisher is helped by a software assistant, Hermes, which runs on a rented server in France (OVHcloud, Strasbourg) and talks to him through a private messaging app (Telegram). No other person has access to it. The assistant reads **no health data**: it only has access to the management data of Ecleptic's internal tool, through a closed list of reads.
+
+- **Emails written to Ecleptic.** An email received at contact@ecleptic.app (or at another address of the publisher) is read by an artificial intelligence model with no tool at all (Claude, by Anthropic), which draws a record from it: category, urgency, a summary of 300 characters at most, and what is asked or promised with its date. The assistant does not keep the text of the email; the record is deleted after 90 days, a promise 90 days after it was kept.
+- **Replies.** The assistant may draft a reply (GPT model, by OpenAI), checked by a second model (Claude); it is sent from contact@ecleptic.app only after the publisher has read it and agreed.
+- **Registered coaches.** To help a coach get started and avoid a departure, the assistant reads their name, their code, their registration date, the number of their linked students (a number, never their names), when they last opened the coach space, the end of their trial and the status of their subscription. It may suggest to the publisher a help email or a request for referrals; the account's email address is read only when an email accepted by the publisher is sent, and is never passed to the model. The coach can object by simply replying.
+- **Store reviews.** A review of 2 stars or fewer published on the App Store or Google Play (rating, title, text, without its author's name) is sent to the GPT model to suggest a public reply to the publisher, who publishes it himself.
+- **Reported defects.** A defect reported by a coach or in a review may become a reworded technical ticket, with no name or address, that the publisher has fixed.
+
+This processing is based on Ecleptic's legitimate interest in answering and following up its customers (art. 6.1.f). OpenAI and Anthropic do not use this data to train their models.
+
 ## Article 3 — Purposes and legal bases
 
 | Purpose | Data concerned | Legal basis (art. 6 GDPR) |
@@ -504,6 +516,9 @@ The data is accessible to the data controller and, within the limits of their ta
 | Supabase, Inc. | Database hosting, authentication, photo storage, server-side processing | European Union (Ireland) |
 | Google LLC (Gemini models) | AI processing, after the "AI analysis" consent: meal analysis (photo, food recognition), nutrition label reading, Eos (AI assistant) conversations; where applicable, writing the weekly review requested by a coach, after the user's separate agreement (2.14) | United States |
 | Anthropic, PBC (Claude models) | AI processing: meal photo analysis and Eos reports, with their long-term memory, after the "AI analysis" consent; body composition, after its own consent. Body scan photos are sent to it only for the duration of the analysis. Anthropic erases them within 30 days and does not use them to train its models. Writing the weekly review requested by a coach, after the user's separate agreement (2.14) | United States |
+| OVHcloud (OVH SAS) | Hosting of the publisher's assistant server (2.19) | France (Strasbourg) |
+| Telegram (Telegram Messenger Inc.) | Private messaging between the publisher and his assistant (2.19): email records, suggested replies, names of coaches to help | Netherlands for an account opened in Europe |
+| OpenAI Ireland Ltd. (GPT model) | Publisher's assistant (2.19): drafting the replies and emails suggested to the publisher, morning report, suggested replies to reviews; no training, kept 30 days at most for abuse detection | United States |
 | RevenueCat, Inc. | Subscription status management (no card data) | United States |
 | Stripe (Stripe Payments Europe, Ltd.) | Payment of a coach's subscription taken out on the website, of a manager's Team plan (2.16), discounts and service fees (2.3); for a coach's sales to their students, Stripe acts under its own contract with the coach, not as Ecleptic's provider | European Union (Ireland), with transfers to the United States |
 | Sendinblue SAS (Brevo) | Sending emails: service emails, emails from coaches to their students and to their prospects, appointment requests, trial sessions, classes, purchases, activation codes, the Monday summary, automatic emails from the coach's messaging; no health data | European Union (France) |
@@ -546,7 +561,7 @@ Each processor is bound by a contract compliant with article 28 GDPR. The data i
 
 ## Article 5 — Transfers outside the European Union
 
-Some processors listed in article 4 (Google, Anthropic, RevenueCat, Apple, Sentry, Cloudflare, and Stripe for part of its processing) process data in the **United States**, including Apple and Google for delivering push notifications; Supabase, a US company, hosts the Application's data in the European Union (Ireland). For Anthropic, these are the Commission's standard contractual clauses (annexed to its data processing agreement). Any transfer to a tool connected by a coach or by a team's manager (2.14, 2.16) is made by that coach or manager, not by Ecleptic. Windsor.ai is established in **Switzerland**, a country recognised by the European Commission as providing an adequate level of protection, and only receives counts without identifiers. When data is transferred to a country outside the EU/EEA that does not provide an adequate level of protection, the transfer is governed by appropriate safeguards: an adequacy decision of the European Commission (including, for the United States, the EU–US Data Privacy Framework for certified providers) or the Commission's **standard contractual clauses**, supplemented where necessary by additional measures. The user can obtain a copy of the applicable safeguards through the privacy contact. For the tools a coach connects to their space, Ecleptic transfers nothing itself: any transfer is made by the tool the coach has chosen.
+Some processors listed in article 4 (Google, Anthropic, OpenAI, RevenueCat, Apple, Sentry, Cloudflare, and Stripe for part of its processing) process data in the **United States**, including Apple and Google for delivering push notifications; Supabase, a US company, hosts the Application's data in the European Union (Ireland). For Anthropic, these are the Commission's standard contractual clauses (annexed to its data processing agreement). Any transfer to a tool connected by a coach or by a team's manager (2.14, 2.16) is made by that coach or manager, not by Ecleptic. Windsor.ai is established in **Switzerland**, a country recognised by the European Commission as providing an adequate level of protection, and only receives counts without identifiers. When data is transferred to a country outside the EU/EEA that does not provide an adequate level of protection, the transfer is governed by appropriate safeguards: an adequacy decision of the European Commission (including, for the United States, the EU–US Data Privacy Framework for certified providers) or the Commission's **standard contractual clauses**, supplemented where necessary by additional measures. The user can obtain a copy of the applicable safeguards through the privacy contact. For the tools a coach connects to their space, Ecleptic transfers nothing itself: any transfer is made by the tool the coach has chosen.
 
 ## Article 6 — Retention periods
 
@@ -682,6 +697,9 @@ Some processors listed in article 4 (Google, Anthropic, RevenueCat, Apple, Sentr
 | Aggregated statistics (daily counts, without identifier) | 25 months | Deleted automatically |
 | Error and response-time logs | 90 days | Deleted automatically |
 | Marketing data | 3 years after the last contact | Deleted |
+| Record of an email received by the assistant (2.19) | 90 days | Deleted automatically |
+| Promises and deadlines noted by the assistant (2.19) | 90 days after being kept | Deleted automatically |
+| Follow-up of a registered coach by the assistant (2.19) | Lifetime of the coach account | Deleted with the account |
 | Cookies / trackers | See article 9 | — |
 
 ## Article 7 — Rights of individuals
@@ -727,3 +745,5 @@ If the user considers that their rights are not respected, they may lodge a comp
 ## Article 12 — Updates to this policy
 
 This policy may be updated, in particular when the Services or the regulations change. Any substantial change (new purpose, new recipient, change of legal basis) will be brought to users' attention by an appropriate means (notification in the Application and/or email) before it takes effect and, where the law requires it, will lead to new consent being collected. A card in the Application announces each new version of this policy and of the Terms of Use; "Got it" is recorded with its date as proof that the notice was seen, which is not a consent.
+
+**Update log.** 03/12/2026 (in force on publication): the publisher's assistant (2.19) is described: reading of received emails, replies checked and sent by the publisher, help to registered coaches, replies to reviews; OVHcloud, Telegram and OpenAI are added to the recipients (article 4).
