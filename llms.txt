@@ -143,6 +143,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Coach sportif sans diplôme : ce que dit la loi et ce que tu risques](https://ecleptic.health/coachs/coach-sportif-sans-diplome.html): Coach sportif sans diplôme : ce que dit le code du sport, les peines prévues, le cas du coaching en ligne, les vraies exceptions et comment te mettre en règle.
+- [Bilan forme : comment mener le premier rendez-vous avec un client](https://ecleptic.health/coachs/bilan-forme-premier-rendez-vous.html): Bilan forme de coach sportif : comment préparer le premier rendez-vous, quelles questions poser, que faire d'un signal de santé et comment conclure.
 - [Comment trouver des clients quand on est coach sportif](https://ecleptic.health/coachs/trouver-des-clients-coach-sportif.html): Comment trouver des clients coach sportif : entourage, recommandations, fiche Google, partenaires. Une méthode concrète et les règles de prospection à suivre.
 - [Quel tarif fixer quand on est coach sportif ?](https://ecleptic.health/coachs/tarif-coach-sportif-independant.html): Tarif coach sportif auto-entrepreneur : aucun barème officiel n'existe. La méthode pour calculer ton tarif horaire : séances, frais, cotisations de 2026.
 - [Coach sportif auto-entrepreneur : le guide pour bien démarrer](https://ecleptic.health/coachs/coach-sportif-auto-entrepreneur.html): Coach sportif auto-entrepreneur : qualification, déclaration, cotisations 2026, plafonds, TVA. Les étapes pour démarrer en micro-entreprise dans les règles.
@@ -279,6 +281,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Valoración inicial: cómo hacer la primera sesión con un cliente nuevo](https://ecleptic.health/es/entrenadores/valoracion-inicial-primera-sesion.html): Valoración inicial con un cliente nuevo: cómo prepararla, qué preguntar en la primera sesión, qué hacer ante una señal de salud y cómo cerrar la reunión.
 - [Cómo conseguir clientes como entrenador personal](https://ecleptic.health/es/entrenadores/conseguir-clientes-entrenador-personal.html): Cómo conseguir clientes como entrenador personal: tu red, recomendaciones, tu Perfil de Empresa de Google y colaboradores locales, y cómo medir qué funciona.
 - [¿Cuánto cobrar como entrenador personal?](https://ecleptic.health/es/entrenadores/cuanto-cobrar-entrenador-personal.html): Cuánto cobrar como entrenador personal: no hay tarifa oficial. El método para fijar tu precio según tus sesiones facturables, gastos, cotizaciones e IVA.
 - [Ficha de cliente para entrenador personal: qué debe incluir](https://ecleptic.health/es/entrenadores/ficha-cliente-entrenador-personal.html): Ficha de cliente para entrenador personal: qué apartados incluir, qué datos son de salud según el RGPD, qué no escribir y cuánto tiempo guardar cada dato.
@@ -286,6 +289,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Eingangscheck im Personal Training: So läuft das Erstgespräch ab](https://ecleptic.health/de/personal-trainer/eingangscheck-erstgespraech-personal-training.html): Eingangscheck im Personal Training: wie du das Erstgespräch vorbereitest, welche Fragen du stellst, was bei Warnzeichen gilt und wie du den Termin abschließt.
 - [Als Personal Trainer Kunden gewinnen: So gehst du vor](https://ecleptic.health/de/personal-trainer/kunden-gewinnen-personal-trainer.html): Als Personal Trainer Kunden gewinnen: Netzwerk, Empfehlungen, Google-Unternehmensprofil, lokale Partner. Eine praktische Methode und wie du misst, was wirkt.
 - [Wie viel solltest du als Personal Trainer verlangen?](https://ecleptic.health/de/personal-trainer/stundensatz-personal-trainer-berechnen.html): Stundensatz als Personal Trainer: Es gibt keinen offiziellen Tarif. So berechnest du deinen Preis aus Einheiten, Kosten, Steuern, Abgaben und Wunscheinkommen.
 - [Kundenakte für Personal Trainer: Was gehört hinein?](https://ecleptic.health/de/personal-trainer/kundenakte-personal-trainer.html): Kundenakte für Personal Trainer: welche Bereiche hineingehören, was als Gesundheitsdaten zählt, was du besser nicht notierst und wie lange du sie aufbewahrst.
@@ -293,6 +297,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Valutazione iniziale: come condurre il primo incontro con un cliente](https://ecleptic.health/it/personal-trainer/valutazione-iniziale-primo-incontro-cliente.html): Valutazione iniziale per personal trainer: come prepararla, quali domande fare, cosa fare se emerge un problema di salute e come chiudere il primo incontro.
 - [Come trovare clienti da personal trainer](https://ecleptic.health/it/personal-trainer/come-trovare-clienti-personal-trainer.html): Come trovare clienti da personal trainer: rete di contatti, passaparola, profilo Google, partner locali. Un metodo pratico e come misurare cosa funziona.
 - [Quanto far pagare come personal trainer?](https://ecleptic.health/it/personal-trainer/quanto-far-pagare-personal-trainer.html): Quanto far pagare come personal trainer: non c'è una tariffa ufficiale. Come fissare il prezzo da sedute fatturabili, spese, imposte e reddito obiettivo.
 - [Scheda cliente per personal trainer: cosa deve contenere](https://ecleptic.health/it/personal-trainer/scheda-cliente-personal-trainer.html): Scheda cliente per personal trainer: le sezioni da prevedere, cosa conta come dato sulla salute, cosa evitare di scrivere e per quanto tempo conservarla.
@@ -300,6 +305,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Intake met een nieuwe klant: zo pak je het eerste gesprek aan](https://ecleptic.health/nl/personal-trainer/intake-nieuwe-klant-personal-trainer.html): Intake met een nieuwe klant: hoe je je als personal trainer voorbereidt, welke vragen je stelt, wat je doet bij een gezondheidssignaal en hoe je afsluit.
 - [Hoe krijg je klanten als personal trainer?](https://ecleptic.health/nl/personal-trainer/klanten-werven-als-personal-trainer.html): Klanten werven als personal trainer: je netwerk, aanbevelingen, je Google Bedrijfsprofiel en lokale partners. Een praktische methode en een manier om te meten.
 - [Welk uurtarief vraag je als zelfstandig personal trainer?](https://ecleptic.health/nl/personal-trainer/uurtarief-personal-trainer-berekenen.html): Je uurtarief als personal trainer: er bestaat geen officieel tarief. Zo bereken je je prijs uit je gefactureerde sessies, kosten, belasting en beoogd inkomen.
 - [Klantdossier als personal trainer: wat zet je erin?](https://ecleptic.health/nl/personal-trainer/klantdossier-personal-trainer.html): Klantdossier als personal trainer: welke onderdelen erin horen, wat telt als gezondheidsgegeven, wat je beter niet noteert en hoelang je gegevens bewaart.
@@ -307,6 +313,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Primeira avaliação física: como conduzir com um aluno novo](https://ecleptic.health/pt/personal-trainer/primeira-avaliacao-fisica-aluno-novo.html): Primeira avaliação física com um aluno novo: como se preparar, o que perguntar, o que fazer diante de um sinal de alerta de saúde e como encerrar o encontro.
 - [Como conseguir alunos sendo personal trainer](https://ecleptic.health/pt/personal-trainer/como-conseguir-alunos-personal-trainer.html): Como conseguir alunos sendo personal trainer: sua rede, indicações, Perfil da Empresa no Google e parceiros locais. Um método prático para medir o que funciona.
 - [Quanto cobrar como personal trainer?](https://ecleptic.health/pt/personal-trainer/quanto-cobrar-personal-trainer.html): Quanto cobrar como personal trainer: não existe tabela oficial. O método para definir o preço da aula pelas aulas cobradas, custos, impostos e renda desejada.
 - [Ficha do aluno para personal trainer: o que incluir](https://ecleptic.health/pt/personal-trainer/ficha-do-aluno-personal-trainer.html): Ficha do aluno para personal trainer: as seções que incluir, o que conta como dado de saúde pela LGPD e pelo RGPD, o que não anotar e por quanto tempo guardar.
