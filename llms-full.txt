@@ -1282,6 +1282,101 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# RPE : utiliser l'échelle d'effort perçu pour doser tes séances
+
+URL : https://ecleptic.health/articles/rpe-echelle-effort-percu.html
+Thème : Charge · Auteur : Auguste Phily-Priou · Publié le 2026-12-05
+
+RPE, l'échelle d'effort perçu de 1 à 10 : les équivalences avec le souffle et la parole, le RIR en musculation, et comment doser tes séances au quotidien.
+
+La réponse courte : le **RPE** (*rating of perceived exertion*) est une note de **1 à 10** que tu donnes à ton effort : 1, c'est presque le repos ; 10, ton maximum absolu. Repère simple : si tu peux **tenir une conversation**, tu es vers 3-4 ; si tu ne sors plus que **quelques mots**, tu es vers 7-8. En musculation, il se traduit en **répétitions en réserve** : un RPE 8, c'est une série arrêtée à 2 répétitions de l'échec.
+
+Ça paraît trop simple pour être sérieux. C'est pourtant un des outils préférés des entraîneurs, parce qu'il mesure ce qu'aucun capteur ne capte entièrement : ce que l'effort te coûte *aujourd'hui*, avec ton sommeil, ton stress et ta fatigue du moment.
+
+## Comment lire l'échelle d'effort perçu de 1 à 10 ?
+
+Il en existe plusieurs versions — la plus ancienne, l'échelle de Borg, va de 6 à 20 —, mais la graduation de 1 à 10 est devenue la plus pratique. Les équivalences :
+
+- **1-2 :** très facile. Marche tranquille, récupération active. Tu pourrais chanter.
+
+- **3-4 :** facile. Tu respires un peu plus fort mais tu tiens une conversation complète : le terrain de l'endurance fondamentale et de la [zone 2](https://ecleptic.health/articles/zone-2-cardio-cest-quoi.html).
+
+- **5-6 :** modéré. Tu parles par phrases courtes, ta respiration devient audible. Tenable longtemps, mais avec de la concentration.
+
+- **7-8 :** difficile. Quelques mots à la fois, souffle marqué. Allure seuil, fractionné long, séries lourdes.
+
+- **9 :** très difficile. Parler devient impossible, l'effort ne se tient que peu de temps.
+
+- **10 :** maximal. Tu ne peux rien donner de plus.
+
+Les lignes directrices 2020 de l'Organisation mondiale de la santé retiennent les mêmes repères : une activité modérée correspond en général à 5 ou 6 sur 10, une activité soutenue à 7 ou 8.
+
+## C'est quoi le RIR en musculation ?
+
+Le **RIR** (*reps in reserve*), ce sont les répétitions que tu aurais encore pu faire en fin de série, avec une technique propre. Il donne au RPE un repère concret sous la barre. Cette correspondance a été proposée et testée en 2016 sur 29 pratiquants de squat, débutants et confirmés :
+
+Source : Zourdos et al. (2016).
+| RPE | Répétitions en réserve (RIR) |
+
+| RPE 10 : impossible d'en faire une de plus | 0 |
+
+| RPE 9 | 1 |
+
+| RPE 8 | 2 |
+
+| RPE 7 | 3 |
+
+C'est justement la zone utile pour prendre du muscle : des séries terminées entre 0 et 3 répétitions de l'échec, quelle que soit ta fourchette (le détail est dans [combien de répétitions pour prendre du muscle](https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html)). Des méta-régressions publiées en 2024 montrent que la prise de muscle augmente à mesure que tu termines tes séries près de l'échec, alors que les gains de force, eux, varient peu.
+
+Un piège à connaître : presque tout le monde se trompe dans le même sens, débutant ou confirmé. Selon une méta-analyse de 2022 (12 études, 414 participants), on sous-estime en moyenne d'environ une répétition ce qu'il reste avant l'échec, et l'erreur grandit sur les séries longues, au-delà de 12 répétitions. Pour te calibrer, pousse de temps en temps une dernière série jusqu'au bout sur un exercice sans risque — presse, machine guidée, curl — et compare avec ton estimation. Évite ce test sur le squat ou le développé couché sans pareur.
+
+## RPE ou fréquence cardiaque : lequel croire ?
+
+Les deux, pour des raisons différentes. La fréquence cardiaque est objective, mais lente à réagir, influencée par la chaleur, la caféine ou la déshydratation, et quasi muette sur une série de squats. Le RPE intègre tout : fatigue musculaire, souffle, état nerveux. C'est sa force et sa faiblesse, car il bouge aussi avec l'humeur ou la musique dans tes écouteurs.
+
+Le signal le plus précieux naît de leur **désaccord** : une allure habituelle qui te semble à 7 au lieu de 5, avec un cœur plus haut que d'habitude, signale une récupération inachevée. Tu retrouveras ces indices dans [comment savoir si tu es bien récupéré](https://ecleptic.health/articles/comment-savoir-si-on-est-bien-recupere.html).
+
+## Comment utiliser le RPE au quotidien ?
+
+- **Programme en RPE, pas seulement en kilos :** « 3 séries de 5 à RPE 8 » plutôt que « 3 × 5 à 100 kg ». Un jour de grande forme, la charge monte d'elle-même ; un jour de fatigue, tu allèges sans rater ta séance. C'est l'autorégulation.
+
+- **Garde les séances faciles vraiment faciles :** selon une synthèse de 2010 du physiologiste Stephen Seiler, les athlètes d'endurance de haut niveau font environ 80 % de leurs séances à basse intensité (3-4), les 20 % restantes étant dominées par du travail intense (7 et au-delà). Le piège classique, c'est de tout faire à 5-6 : trop dur pour récupérer, pas assez pour progresser.
+
+- **Note le RPE de chaque séance** environ 30 minutes après, pour la séance entière. Multiplié par la durée, il donne ta charge d'entraînement, à suivre de semaine en semaine.
+
+## Ce qu'il faut retenir
+
+- Le RPE note ton effort de 1 à 10 : conversation possible vers 3-4, quelques mots vers 7-8, plus un mot à 9-10.
+
+- En musculation, RPE 8 = 2 répétitions en réserve ; la zone utile pour le muscle va de 0 à 3 répétitions en réserve.
+
+- Programme en RPE pour t'adapter à ta forme du jour, et garde tes séances faciles vraiment faciles.
+
+## Questions fréquentes
+
+### Que veut dire RPE en musculation ?
+
+RPE signifie rating of perceived exertion, l'effort perçu noté de 1 à 10. En musculation, il se lit en répétitions en réserve : RPE 10 correspond à l'échec, RPE 8 à deux répétitions encore possibles. Il permet d'ajuster la charge à ta forme du jour.
+
+### RPE 7, ça correspond à quoi ?
+
+À un effort difficile mais contrôlé. En endurance, tu ne dis plus que quelques mots à la fois ; en musculation, tu termines la série avec environ 3 répétitions en réserve. C'est un niveau courant pour les séries de travail et les allures proches du seuil.
+
+### Quelle différence entre RPE et RIR ?
+
+Le RPE note l'effort sur 10, le RIR compte les répétitions qu'il te restait en fin de série. En musculation, les deux se correspondent : RPE 9 = 1 RIR, RPE 8 = 2 RIR, RPE 7 = 3 RIR. Le RIR est souvent plus simple à estimer sous la barre.
+
+## Sources
+
+- Borg GA. Psychophysical bases of perceived exertion. *Med Sci Sports Exerc*. 1982. — https://doi.org/10.1249/00005768-198205000-00012
+- Bull FC, Al-Ansari SS, Biddle S, et al. World Health Organization 2020 guidelines on physical activity and sedentary behaviour. *Br J Sports Med*. 2020. — https://doi.org/10.1136/bjsports-2020-102955
+- Zourdos MC, Klemp A, Dolan C, et al. Novel resistance training-specific rating of perceived exertion scale measuring repetitions in reserve. *J Strength Cond Res*. 2016. — https://doi.org/10.1519/JSC.0000000000001049
+- Halperin I, Malleron T, Har-Nir I, et al. Accuracy in predicting repetitions to task failure in resistance exercise: a scoping review and exploratory meta-analysis. *Sports Med*. 2022. — https://doi.org/10.1007/s40279-021-01559-x
+- Robinson ZP, Pelland JC, Remmert JF, et al. Exploring the dose-response relationship between estimated resistance training proximity to failure, strength gain, and muscle hypertrophy: a series of meta-regressions. *Sports Med*. 2024. — https://doi.org/10.1007/s40279-024-02069-2
+- Seiler S. What is best practice for training intensity and duration distribution in endurance athletes? *Int J Sports Physiol Perform*. 2010. — https://doi.org/10.1123/ijspp.5.3.276
+
+---
+
 # Comment améliorer sa HRV durablement ?
 
 URL : https://ecleptic.health/articles/comment-ameliorer-sa-hrv.html
