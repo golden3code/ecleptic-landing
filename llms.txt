@@ -142,6 +142,7 @@
 - [Calcul des cycles de sommeil : à quelle heure te coucher ?](https://ecleptic.health/outils/calcul-cycles-sommeil.html): Calcule l'heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.
 - [Calcul des zones cardio : ta FC max et tes 5 zones](https://ecleptic.health/outils/calcul-zones-cardio.html): Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d'entraînement en battements par minute, dont la zone 2. Gratuit.
 - [Calcul de la VO₂max : estime-la et compare-la à ton âge](https://ecleptic.health/outils/calcul-vo2max.html): Estime ta VO₂max avec le test de Cooper ou tes fréquences cardiaques, puis compare-la aux valeurs de référence de ton âge et de ton sexe (registre FRIEND).
+- [Calcul de l'âge biologique : quel est ton âge de forme ?](https://ecleptic.health/outils/calcul-age-biologique.html): Calcule ton âge biologique de forme à partir de ta VO₂max : l'âge auquel la moitié des adultes en bonne santé ont au moins ta capacité cardio.
 - [Calcul du besoin en eau : combien boire par jour ?](https://ecleptic.health/outils/calcul-besoin-eau.html): Calcule combien d'eau boire par jour selon ton poids, ton âge, la chaleur et ton sport, avec la règle de l'app Ecleptic et les repères officiels de l'EFSA.
 
 ## Comparatifs (informations publiques de chaque marque, sources liées)
@@ -299,6 +300,7 @@ The whole site is also available in English (visitors outside French-speaking co
 - [Sleep cycle calculator: what time should you go to bed?](https://ecleptic.health/en/tools/sleep-cycle-calculator.html): Find the best time to go to bed or wake up based on 90-minute sleep cycles and the sleep you need for your age, so you wake at the end of a cycle.
 - [Heart rate zone calculator: your max heart rate and 5 zones](https://ecleptic.health/en/tools/heart-rate-zone-calculator.html): Work out your maximum heart rate with the Tanaka formula and your 5 training zones in beats per minute, including zone 2. Free, no sign-up, runs on your device.
 - [VO₂max calculator: estimate it and compare it with your age](https://ecleptic.health/en/tools/vo2max-calculator.html): Estimate your VO₂max with the Cooper test or your heart rates, then compare it with reference values for your age and sex from the FRIEND registry. Free.
+- [Biological age calculator: what is your fitness age?](https://ecleptic.health/en/tools/biological-age-calculator.html): Work out your biological fitness age from your VO₂max: the age at which half of healthy adults have at least your cardio fitness. Free.
 - [Water intake calculator: how much water should you drink a day?](https://ecleptic.health/en/tools/water-intake-calculator.html): Work out how much water to drink a day based on your weight, age, heat and exercise, with the Ecleptic app's rule and the official EFSA benchmarks.
 
 ### Comparisons

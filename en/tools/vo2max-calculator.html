@@ -61,12 +61,10 @@
 </nav>
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/tools/">Tools</a><span aria-hidden="true">/</span><span>VO₂max</span></nav>
-    <span class="label"><span class="gold">Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent</span></span>
-    <h1>VO₂max calculator: estimate it and compare it with your age</h1>
-    <p class="standfirst">A 12-minute run, or your resting and maximum heart rates: the calculator estimates your VO₂max and shows how you compare with people your age. Everything runs on your device, nothing is sent.</p>
-    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
+    <h1>VO₂max calculator</h1>
+    <p class="standfirst">Estimate your VO₂max and see how you compare with people your age.</p>
   </header>
   <section class="calc" data-tool="vo2max" data-lang="en" aria-label="VO₂max">
     <form class="fields" novalidate>
@@ -80,6 +78,11 @@
     </form>
     <div class="calc-out" aria-live="polite"></div>
   </section>
+  <p class="tooldl"><span class="pitch">Ecleptic tracks your VO₂max and turns it into your biological age.</span> <a class="dl" data-dl data-soon="Coming soon to the App Store and Google Play" href="/en/" onclick="track('tool_cta_click',{tool:'vo2max',lang:'en'})">Download the app&nbsp;→</a></p>
+  <p class="toolnote">Runs on your device, nothing is sent.</p>
+  <details class="toolmore">
+    <summary>How it works, questions and sources</summary>
+    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
 <h2>Two field methods</h2>
 <p><strong>The Cooper test</strong>: run as far as you can in 12 minutes, on a track or with GPS. In 1968, Kenneth Cooper linked that distance to VO₂max measured in the lab: VO₂max = (distance in metres − 504.9) ÷ 44.73. Warm up for 10 minutes first and keep a pace you can hold to the end. If you haven't run in a long time, or have a heart condition, ask your doctor first.</p>
 <p><strong>The heart rate ratio</strong>: no effort needed, from your resting and maximum heart rates. Uth and colleagues proposed in 2004: VO₂max = 15.3 × max HR ÷ resting HR. It was built on trained men: for other profiles it is less accurate. Without a measured max, the calculator estimates it with the Tanaka formula.</p>
@@ -121,22 +124,8 @@
       <li>Mandsager K, Harb S, Cremer P, et al. Association of Cardiorespiratory Fitness With Long-term Mortality Among Adults Undergoing Exercise Treadmill Testing. <em>JAMA Netw Open</em>. 2018. <a href="https://doi.org/10.1001/jamanetworkopen.2018.3605" rel="noopener" target="_blank">doi:10.1001/jamanetworkopen.2018.3605</a></li>
     </ol>
   </section>
-  <div class="reward">
-    <span class="label">Go further</span>
-    <h2>The app redoes this calculation<br>every day with your data.</h2>
-    <p>Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.</p>
-    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'vo2max',lang:'en',store:'ios'})"><small data-live="Download the app">Coming soon</small><b>App Store</b></a>
-    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'vo2max',lang:'en',store:'android'})"><small data-live="Download the app">Coming soon</small><b>Google Play</b></a></div>
-  </div>
-  <div class="next">
-    <span class="label">Other calculators</span>
-<a href="/en/tools/calorie-calculator.html">Calorie calculator: how many calories do you burn a day?</a>
-<a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit calculator: how much to eat to lose weight?</a>
-<a href="/en/tools/protein-calculator.html">Protein calculator: how much protein do you need a day?</a>
-<a href="/en/tools/sleep-cycle-calculator.html">Sleep cycle calculator: what time should you go to bed?</a>
-<a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zone calculator: your max heart rate and 5 zones</a>
-<a href="/en/tools/water-intake-calculator.html">Water intake calculator: how much water should you drink a day?</a>
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">Other calculators</span><br><a href="/en/tools/calorie-calculator.html">Calories per day</a> &nbsp;&middot;&nbsp; <a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit</a> &nbsp;&middot;&nbsp; <a href="/en/tools/protein-calculator.html">Protein</a> &nbsp;&middot;&nbsp; <a href="/en/tools/sleep-cycle-calculator.html">Sleep cycles</a> &nbsp;&middot;&nbsp; <a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zones</a> &nbsp;&middot;&nbsp; <a href="/en/tools/biological-age-calculator.html">Biological age</a> &nbsp;&middot;&nbsp; <a href="/en/tools/water-intake-calculator.html">Water</a></p>
 </article>
 </main>
 <footer class="site">
@@ -152,9 +141,9 @@
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
 </script>
 <script>track('tool_view',{tool:'vo2max',lang:'en'});</script>
-<script src="/assets/outils.js" defer></script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data-en.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>

@@ -67,6 +67,8 @@ S = {
     "kodama": {"t": "Kodama S, Saito K, Tanaka S, et al. Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events in healthy men and women: a meta-analysis. <em>JAMA</em>. 2009.", "u": "https://doi.org/10.1001/jama.2009.681"},
     "mandsager": {"t": "Mandsager K, Harb S, Cremer P, et al. Association of Cardiorespiratory Fitness With Long-term Mortality Among Adults Undergoing Exercise Treadmill Testing. <em>JAMA Netw Open</em>. 2018.", "u": "https://doi.org/10.1001/jamanetworkopen.2018.3605"},
     "devries": {"t": "Devries MC, Sithamparapillai A, Brimble KS, et al. Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis. <em>J Nutr</em>. 2018.", "u": "https://doi.org/10.1093/jn/nxy197"},
+    "loe": {"t": "Loe H, Rognmo Ø, Saltin B, Wisløff U. Aerobic capacity reference data in 3816 healthy men and women 20-90 years. <em>PLoS One</em>. 2013.", "u": "https://doi.org/10.1371/journal.pone.0064319"},
+    "nes2014": {"t": "Nes BM, Vatten LJ, Nauman J, Janszky I, Wisløff U. A simple nonexercise model of cardiorespiratory fitness predicts long-term mortality. <em>Med Sci Sports Exerc</em>. 2014.", "u": "https://doi.org/10.1249/MSS.0000000000000219"},
     "efsa_water": {"t": "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. <em>EFSA J</em>. 2010.", "u": "https://doi.org/10.2903/j.efsa.2010.1459"},
     "sawka": {"t": "American College of Sports Medicine, Sawka MN, Burke LM, et al. American College of Sports Medicine position stand. Exercise and fluid replacement. <em>Med Sci Sports Exerc</em>. 2007.", "u": "https://doi.org/10.1249/mss.0b013e31802ca597"},
     "killer": {"t": "Killer SC, Blannin AK, Jeukendrup AE. No evidence of dehydration with moderate daily coffee intake: a counterbalanced cross-over study in a free-living population. <em>PLoS One</em>. 2014.", "u": "https://doi.org/10.1371/journal.pone.0084154"},
@@ -94,6 +96,7 @@ TOOLS = [
         "sources": ["mifflin", "frankenfield", "hall2011"],
         "fr": {
             "name": "Calories par jour", "cta": "Calculer mes calories par jour",
+            "h1": "Calcul des calories par jour", "intro": "Ta dépense par jour et tes cibles, selon ton objectif.", "pitch": "Ecleptic recale ces cibles chaque jour sur tes repas et tes pesées.",
             "title": "Calcul des calories par jour : combien en dépenses-tu ?",
             "seo_title": "Calcul des calories par jour : ta dépense réelle",
             "description": "Calcule tes calories par jour : métabolisme de repos (Mifflin-St Jeor), dépense selon ton activité et cibles pour maigrir, te maintenir ou prendre du muscle.",
@@ -124,6 +127,7 @@ TOOLS = [
         },
         "en": {
             "name": "Calories per day", "cta": "Calculate my daily calories",
+            "h1": "Calorie calculator", "intro": "Your daily expenditure and targets, for your goal.", "pitch": "Ecleptic recalibrates these targets every day from your meals and weigh-ins.",
             "title": "Calorie calculator: how many calories do you burn a day?",
             "seo_title": "Calorie calculator: how many calories you burn a day",
             "description": "Work out your daily calories: resting metabolism (Mifflin-St Jeor), expenditure based on your activity, and targets to lose weight, maintain or build muscle.",
@@ -164,6 +168,7 @@ TOOLS = [
         "sources": ["mifflin", "helms_prep", "hall2008", "hall2011", "nedeltcheva", "jager"],
         "fr": {
             "name": "Déficit calorique", "cta": "Calculer mon déficit calorique",
+            "h1": "Calcul du déficit calorique", "intro": "Combien manger pour maigrir, sans perdre ton muscle.", "pitch": "Ecleptic recalcule ta dépense réelle à chaque pesée.",
             "title": "Calcul du déficit calorique : combien manger pour maigrir ?",
             "seo_title": "Calcul du déficit calorique : combien manger pour maigrir",
             "description": "Calcule ton déficit calorique : calories pour perdre du poids sans perdre de muscle, perte par semaine, protéines et délai jusqu'à ton objectif. Gratuit.",
@@ -193,6 +198,7 @@ TOOLS = [
         },
         "en": {
             "name": "Calorie deficit", "cta": "Calculate my calorie deficit",
+            "h1": "Calorie deficit calculator", "intro": "How much to eat to lose weight, without losing muscle.", "pitch": "Ecleptic recalculates your real expenditure at every weigh-in.",
             "title": "Calorie deficit calculator: how much to eat to lose weight?",
             "seo_title": "Calorie deficit calculator: how much to eat to lose weight",
             "description": "Work out your calorie deficit: calories to lose weight without losing muscle, weekly loss, protein and the time to reach your goal. Free, no sign-up.",
@@ -236,6 +242,7 @@ TOOLS = [
         "sources": ["jager", "efsa_prot", "schoenfeld", "devries"],
         "fr": {
             "name": "Protéines", "cta": "Calculer mon besoin en protéines",
+            "h1": "Calcul du besoin en protéines", "intro": "Combien de protéines par jour, selon ton poids et ton objectif.", "pitch": "Ecleptic suit tes protéines repas après repas.",
             "title": "Calcul du besoin en protéines : combien en manger par jour ?",
             "seo_title": "Calcul du besoin en protéines par jour",
             "description": "Calcule ton besoin en protéines par jour selon ton poids et ton objectif : perte de poids, prise de muscle ou endurance, avec les repères ISSN et EFSA.",
@@ -263,6 +270,7 @@ TOOLS = [
         },
         "en": {
             "name": "Protein", "cta": "Calculate my protein needs",
+            "h1": "Protein calculator", "intro": "How much protein a day, for your weight and goal.", "pitch": "Ecleptic tracks your protein meal after meal.",
             "title": "Protein calculator: how much protein do you need a day?",
             "seo_title": "Protein calculator: how much protein you need a day",
             "description": "Work out how much protein you need a day based on your weight and goal: weight loss, muscle gain or endurance, with ISSN and EFSA benchmarks, split by meal.",
@@ -308,6 +316,7 @@ TOOLS = [
         "sources": ["hirshkowitz", "windred"],
         "fr": {
             "name": "Cycles de sommeil", "cta": "Calculer mon heure de coucher",
+            "h1": "Calcul des cycles de sommeil", "intro": "À quelle heure te coucher pour te réveiller en fin de cycle.", "pitch": "Ecleptic apprend la longueur de tes propres cycles, nuit après nuit.",
             "title": "Calcul des cycles de sommeil : à quelle heure te coucher ?",
             "seo_title": "Calcul des cycles de sommeil : à quelle heure te coucher",
             "description": "Calcule l'heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.",
@@ -332,6 +341,7 @@ TOOLS = [
         },
         "en": {
             "name": "Sleep cycles", "cta": "Find my best bedtime",
+            "h1": "Sleep cycle calculator", "intro": "What time to go to bed to wake up at the end of a cycle.", "pitch": "Ecleptic learns the length of your own cycles, night after night.",
             "title": "Sleep cycle calculator: what time should you go to bed?",
             "seo_title": "Sleep cycle calculator: what time to go to bed",
             "description": "Find the best time to go to bed or wake up based on 90-minute sleep cycles and the sleep you need for your age, so you wake at the end of a cycle.",
@@ -365,6 +375,7 @@ TOOLS = [
         "sources": ["tanaka", "seiler", "talk"],
         "fr": {
             "name": "Zones cardio", "cta": "Calculer mes zones cardio",
+            "h1": "Calcul des zones cardio", "intro": "Ta fréquence cardiaque maximale et tes 5 zones d'entraînement.", "pitch": "Ecleptic lit tes zones à chaque séance, avec ta montre.",
             "title": "Calcul des zones cardio : ta FC max et tes 5 zones",
             "seo_title": "Calcul des zones cardio et de la FC max",
             "description": "Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d'entraînement en battements par minute, dont la zone 2. Gratuit.",
@@ -395,6 +406,7 @@ TOOLS = [
         },
         "en": {
             "name": "Heart rate zones", "cta": "Calculate my heart rate zones",
+            "h1": "Heart rate zone calculator", "intro": "Your maximum heart rate and your 5 training zones.", "pitch": "Ecleptic reads your zones at every session, from your watch.",
             "title": "Heart rate zone calculator: your max heart rate and 5 zones",
             "seo_title": "Heart rate zone calculator and max heart rate",
             "description": "Work out your maximum heart rate with the Tanaka formula and your 5 training zones in beats per minute, including zone 2. Free, no sign-up, runs on your device.",
@@ -440,6 +452,7 @@ TOOLS = [
         "sources": ["cooper", "uth", "kaminsky", "kodama", "mandsager"],
         "fr": {
             "name": "VO₂max", "cta": "Estimer ma VO₂max",
+            "h1": "Calcul de la VO₂max", "intro": "Estime ta VO₂max et situe-toi face aux gens de ton âge.", "pitch": "Ecleptic suit ta VO₂max et en tire ton âge biologique.",
             "title": "Calcul de la VO₂max : estime-la et compare-la à ton âge",
             "seo_title": "Calcul de la VO2max : test de Cooper et valeurs par âge",
             "description": "Estime ta VO₂max avec le test de Cooper ou tes fréquences cardiaques, puis compare-la aux valeurs de référence de ton âge et de ton sexe (registre FRIEND).",
@@ -465,6 +478,7 @@ TOOLS = [
         },
         "en": {
             "name": "VO₂max", "cta": "Estimate my VO₂max",
+            "h1": "VO₂max calculator", "intro": "Estimate your VO₂max and see how you compare with people your age.", "pitch": "Ecleptic tracks your VO₂max and turns it into your biological age.",
             "title": "VO₂max calculator: estimate it and compare it with your age",
             "seo_title": "VO2max calculator: Cooper test and values by age",
             "description": "Estimate your VO₂max with the Cooper test or your heart rates, then compare it with reference values for your age and sex from the FRIEND registry. Free.",
@@ -501,6 +515,7 @@ TOOLS = [
         "sources": ["efsa_water", "sawka", "killer", "armstrong"],
         "fr": {
             "name": "Eau", "cta": "Calculer combien d'eau boire",
+            "h1": "Calcul du besoin en eau", "intro": "Combien boire par jour, selon ton poids, la chaleur et ton sport.", "pitch": "Ecleptic ajuste ton objectif à la météo du jour.",
             "title": "Calcul du besoin en eau : combien boire par jour ?",
             "seo_title": "Calcul du besoin en eau : combien boire par jour",
             "description": "Calcule combien d'eau boire par jour selon ton poids, ton âge, la chaleur et ton sport, avec la règle de l'app Ecleptic et les repères officiels de l'EFSA.",
@@ -530,6 +545,7 @@ TOOLS = [
         },
         "en": {
             "name": "Water", "cta": "Calculate how much water to drink",
+            "h1": "Water intake calculator", "intro": "How much to drink a day, for your weight, the heat and your exercise.", "pitch": "Ecleptic adjusts your target to the day's weather.",
             "title": "Water intake calculator: how much water should you drink a day?",
             "seo_title": "Water intake calculator: how much water to drink a day",
             "description": "Work out how much water to drink a day based on your weight, age, heat and exercise, with the Ecleptic app's rule and the official EFSA benchmarks.",
@@ -560,6 +576,97 @@ TOOLS = [
     },
 ]
 
+# Cohorte HUNT (Loe et al. 2013, tableau 1, lu sur PMC3654926 le 06/12/2026) : VO2max moyenne
+# (ml/kg/min) des adultes en bonne santé par tranche d'âge (20-29 … 60-69, puis 70 ans et plus).
+# Aussi recopié dans assets/outils.js (HUNT). Modèle public : ce ne sont PAS les références de l'app.
+HUNT = {"male": [54.4, 49.1, 47.2, 42.6, 39.2, 35.3], "female": [43.0, 40.0, 38.4, 34.4, 31.1, 28.3]}
+
+
+def _hunt_table(lang):
+    fr = lang == "fr"
+    f = (lambda x: ("%.1f" % x).replace(".", ",")) if fr else (lambda x: "%.1f" % x)
+    ages = (["20 à 29 ans", "30 à 39 ans", "40 à 49 ans", "50 à 59 ans", "60 à 69 ans", "70 ans et plus"] if fr
+            else ["20 to 29", "30 to 39", "40 to 49", "50 to 59", "60 to 69", "70 and over"])
+    rows = "\n".join('<tr><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (a, f(HUNT["male"][i]), f(HUNT["female"][i]))
+                     for i, a in enumerate(ages))
+    head = ("Âge", "Hommes", "Femmes") if fr else ("Age", "Men", "Women")
+    cap = ("VO₂max moyenne en ml/kg/min, mesurée sur tapis chez 3 816 adultes en bonne santé : cohorte HUNT (Norvège), Loe et al. 2013."
+           if fr else "Mean VO₂max in ml/kg/min, measured on a treadmill in 3,816 healthy adults: HUNT cohort (Norway), Loe et al. 2013.")
+    return ('<div class="tablewrap"><table>\n<caption>%s</caption>\n<thead><tr><th>%s</th><th class="n">%s</th><th class="n">%s</th></tr></thead>\n<tbody>\n%s\n</tbody>\n</table></div>'
+            % (cap, head[0], head[1], head[2], rows))
+
+
+AGE_TOOL = {
+    "key": "age", "slug_fr": "calcul-age-biologique", "slug_en": "biological-age-calculator", "date": DATE,
+    "articles": [], "methode": ["age-biologique"],
+    "fields": [
+        {"k": "select", "name": "method", "fr": "Ta VO₂max", "en": "Your VO₂max", "options": [
+            ("known", "Je la connais (montre, test)", "I know it (watch, test)"),
+            ("cooper", "Je l'estime : test de Cooper (12 min)", "Estimate it: Cooper test (12 min)"),
+            ("hr", "Je l'estime : fréquences cardiaques", "Estimate it: heart rates")], "default": 0},
+        {"k": "number", "name": "vo2", "fr": "VO₂max (ml/kg/min)", "en": "VO₂max (ml/kg/min)", "min": 10, "max": 90, "step": 0.1, "placeholder": "ml/kg/min", "show": "method:known"},
+        {"k": "distance", "show": "method:cooper"},
+        {"k": "number", "name": "hrrest", "fr": "FC au repos", "en": "Resting HR", "min": 30, "max": 110, "step": 1, "placeholder": "bpm", "show": "method:hr"},
+        {"k": "number", "name": "hrmax", "fr": "FC max (facultatif)", "en": "Max HR (optional)", "min": 120, "max": 230, "step": 1, "placeholder": "bpm", "show": "method:hr"},
+        SEX, AGE],
+    "sources": ["nes2014", "kaminsky", "loe", "kodama", "cooper", "uth"],
+    "fr": {
+        "name": "Âge biologique", "cta": "Calculer mon âge biologique",
+        "h1": "Calcul de l'âge biologique", "intro": "Ton âge de forme, d'après ta VO₂max.",
+        "pitch": "Ecleptic affine ton âge biologique chaque jour avec tes habitudes.",
+        "title": "Calcul de l'âge biologique : quel est ton âge de forme ?",
+        "seo_title": "Calcul de l'âge biologique : ton âge de forme",
+        "description": "Calcule ton âge biologique de forme à partir de ta VO₂max : l'âge auquel la moitié des adultes en bonne santé ont au moins ta capacité cardio.",
+        "lead": "Ton âge de forme, d'après ta VO₂max.",
+        "body": """
+<h2>Ce que mesure ce calculateur</h2>
+<p>Ton <strong>âge de forme</strong> : l'âge dont la VO₂max médiane, celle de l'adulte « du milieu », égale la tienne. Une équipe de l'université norvégienne NTNU a proposé cette notion à partir de la cohorte HUNT : une VO₂max haute pour ton âge te rajeunit, une VO₂max basse te vieillit. C'est le cœur de ce qu'on appelle souvent âge biologique, parce que la capacité cardiorespiratoire est l'un des plus puissants prédicteurs de la mortalité.</p>
+<h2>Comment le calcul est fait</h2>
+<p>D'abord ta VO₂max : saisis celle de ta montre, ou estime-la par le test de Cooper ou par tes fréquences cardiaques, comme dans le <a href="/outils/calcul-vo2max.html">calcul de la VO₂max</a>. Ensuite, le calculateur cherche l'âge auquel la VO₂max médiane du registre américain FRIEND, 7 783 tests sur tapis chez des adultes en bonne santé, égale la tienne, en interpolant entre les tranches d'âge :</p>
+%(hunt)s
+<p>Nous avons préféré ces références à celles de la cohorte HUNT, des adultes norvégiens nettement plus en forme que la moyenne, avec lesquelles le résultat serait beaucoup plus sévère.</p>
+<h2>Ce que l'app ajoute</h2>
+<p>Dans l'app, la VO₂max reste l'ancre de ton âge biologique, puis sept facteurs issus de tes habitudes l'ajustent, chacun borné. La logique est décrite sur la page <a href="/methode/age-biologique.html">l'âge biologique</a>. Les deux résultats peuvent donc différer.</p>
+<h2>Le faire reculer</h2>
+<p>La VO₂max s'entraîne à tout âge : de l'endurance facile pour la base, une à deux séances d'intervalles par semaine pour pousser le plafond. Le plan complet est dans <a href="/articles/vo2max-comment-l-ameliorer.html">comment améliorer sa VO₂max</a>.</p>
+""",
+        "faq": [
+            ("Comment calculer son âge biologique ?", "La méthode la plus simple part de ta VO₂max : ton âge de forme est l'âge dont la VO₂max médiane égale la tienne. Saisis la VO₂max de ta montre, ou estime-la par un test de 12 minutes."),
+            ("Quelle différence entre âge biologique et âge de forme ?", "L'âge de forme ne regarde que ta capacité cardiorespiratoire. Un âge biologique plus complet l'ajuste avec tes habitudes, comme le sommeil ou le tabac ; les tests sanguins ou épigénétiques mesurent encore autre chose."),
+            ("Peut-on rajeunir son âge biologique ?", "Ton âge de forme, oui : la VO₂max progresse à tout âge avec de l'endurance facile et des intervalles. Gagner quelques ml/kg/min suffit à le faire reculer de plusieurs années."),
+        ],
+    },
+    "en": {
+        "name": "Biological age", "cta": "Calculate my biological age",
+        "h1": "Biological age calculator", "intro": "Your fitness age, from your VO₂max.",
+        "pitch": "Ecleptic refines your biological age every day with your habits.",
+        "title": "Biological age calculator: what is your fitness age?",
+        "seo_title": "Biological age calculator: your fitness age",
+        "description": "Work out your biological fitness age from your VO₂max: the age at which half of healthy adults have at least your cardio fitness. Free.",
+        "lead": "Your fitness age, from your VO₂max.",
+        "body": """
+<h2>What this calculator measures</h2>
+<p>Your <strong>fitness age</strong>: the age whose median VO₂max, that of the adult "in the middle", equals yours. A team at the Norwegian University of Science and Technology (NTNU) proposed this idea from the HUNT cohort: a high VO₂max for your age makes you younger, a low one makes you older. It is the core of what is often called biological age, because cardiorespiratory fitness is one of the strongest predictors of mortality.</p>
+<h2>How the calculation works</h2>
+<p>First your VO₂max: enter your watch's value, or estimate it with the Cooper test or your heart rates, as in the <a href="/outils/calcul-vo2max.html">VO₂max calculator</a>. Then the calculator finds the age at which the median VO₂max of the US FRIEND registry, 7,783 treadmill tests in healthy adults, equals yours, interpolating between age groups:</p>
+%(hunt)s
+<p>We chose these references over the HUNT cohort, Norwegian adults much fitter than average, which would make the result far more severe.</p>
+<h2>What the app adds</h2>
+<p>In the app, VO₂max remains the anchor of your biological age, then seven factors from your habits adjust it, each within limits. The logic is described on the <a href="/methode/age-biologique.html">biological age</a> page. The two results can therefore differ.</p>
+<h2>Bringing it down</h2>
+<p>VO₂max can be trained at any age: easy endurance for the base, one or two interval sessions a week to push the ceiling. The full plan is in <a href="/articles/vo2max-comment-l-ameliorer.html">how to improve your VO₂max</a>.</p>
+""",
+        "faq": [
+            ("How do you calculate your biological age?", "The simplest method starts from your VO₂max: your fitness age is the age whose median VO₂max equals yours. Enter your watch's VO₂max, or estimate it with a 12-minute test."),
+            ("What is the difference between biological age and fitness age?", "Fitness age only looks at your cardiorespiratory fitness. A fuller biological age adjusts it with your habits, such as sleep or smoking; blood or epigenetic tests measure something else again."),
+            ("Can you lower your biological age?", "Your fitness age, yes: VO₂max improves at any age with easy endurance and intervals. Gaining a few ml/kg/min is enough to take several years off."),
+        ],
+    },
+}
+for _l in ("fr", "en"):
+    AGE_TOOL[_l]["body"] = AGE_TOOL[_l]["body"] % {"hunt": _friend_table(_l)}
+TOOLS.insert([t["key"] for t in TOOLS].index("vo2max") + 1, AGE_TOOL)
+
 for _t in TOOLS:
     for _l in ("fr", "en"):
         if "%(friend)s" in _t[_l]["body"]:
@@ -567,23 +674,25 @@ for _t in TOOLS:
 
 HUB = {
     "fr": {"crumb": "Outils", "label": "Outils gratuits",
-           "seo": "Outils gratuits : calories, sommeil, cardio, VO2max",
-           "desc": "Sept calculateurs gratuits avec les règles de l'app Ecleptic : calories par jour, déficit, protéines, cycles de sommeil, zones cardio, VO₂max et eau.",
+           "seo": "Outils gratuits : calories, sommeil, VO2max, âge bio",
+           "desc": "Huit calculateurs gratuits avec les règles de l'app Ecleptic : calories, déficit, protéines, sommeil, zones cardio, VO₂max, âge biologique et eau.",
            "h1": "Calculer,<br><span class=\"gold\">sans t'inscrire</span>.",
-           "p": "Sept calculateurs qui appliquent les règles publiées de l'app, sources à l'appui. Le calcul se fait sur ton appareil : rien de ce que tu saisis n'est envoyé.",
+           "p": "Huit calculateurs qui appliquent les règles publiées de l'app, sources à l'appui. Le calcul se fait sur ton appareil : rien de ce que tu saisis n'est envoyé.",
            "item_label": "Calculateur", "open": "Ouvrir le calculateur →", "others": "Les autres calculateurs",
            "tag": "Outil gratuit &nbsp;&middot;&nbsp; Calcul sur ton appareil, rien n'est envoyé",
            "reward_h2": "Ce calcul, l'app le refait<br>chaque jour avec tes données.",
            "reward_p": "Ecleptic recalibre tes cibles sur tes pesées, tes repas, tes nuits et tes séances, et croise le tout en un seul score, chaque matin.",
-           "callout": "Outil gratuit"},
+           "callout": "Outil gratuit", "dl": "Télécharger l'application", "soon": "Bientôt sur l'App Store et Google Play",
+           "note": "Calcul sur ton appareil, rien n'est envoyé.", "more": "Comment c'est calculé, questions et sources"},
     "en": {"crumb": "Tools", "label": "Free tools",
-           "seo": "Free tools: calories, sleep, heart rate, VO2max",
-           "desc": "Seven free calculators using the Ecleptic app's rules: daily calories, deficit, protein, sleep cycles, heart rate zones, VO₂max and water intake.",
+           "seo": "Free tools: calories, sleep, VO2max, biological age",
+           "desc": "Eight free calculators using the Ecleptic app's rules: calories, deficit, protein, sleep, heart rate zones, VO₂max, biological age and water.",
            "h1": "Calculate,<br><span class=\"gold\">no sign-up</span>.",
-           "p": "Seven calculators that apply the app's published rules, with sources. Everything runs on your device: nothing you enter is sent.",
+           "p": "Eight calculators that apply the app's published rules, with sources. Everything runs on your device: nothing you enter is sent.",
            "item_label": "Calculator", "open": "Open the calculator →", "others": "Other calculators",
            "tag": "Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent",
            "reward_h2": "The app redoes this calculation<br>every day with your data.",
            "reward_p": "Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.",
-           "callout": "Free tool"},
+           "callout": "Free tool", "dl": "Download the app", "soon": "Coming soon to the App Store and Google Play",
+           "note": "Runs on your device, nothing is sent.", "more": "How it works, questions and sources"},
 }

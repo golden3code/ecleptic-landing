@@ -61,12 +61,10 @@
 </nav>
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/tools/">Tools</a><span aria-hidden="true">/</span><span>Heart rate zones</span></nav>
-    <span class="label"><span class="gold">Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent</span></span>
-    <h1>Heart rate zone calculator: your max heart rate and 5 zones</h1>
-    <p class="standfirst">Your age is enough, or your maximum heart rate if you have already measured it: the calculator gives your 5 training zones in beats per minute. Everything runs on your device, nothing is sent.</p>
-    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
+    <h1>Heart rate zone calculator</h1>
+    <p class="standfirst">Your maximum heart rate and your 5 training zones.</p>
   </header>
   <section class="calc" data-tool="zones" data-lang="en" aria-label="Heart rate zones">
     <form class="fields" novalidate>
@@ -75,6 +73,11 @@
     </form>
     <div class="calc-out" aria-live="polite"></div>
   </section>
+  <p class="tooldl"><span class="pitch">Ecleptic reads your zones at every session, from your watch.</span> <a class="dl" data-dl data-soon="Coming soon to the App Store and Google Play" href="/en/" onclick="track('tool_cta_click',{tool:'zones',lang:'en'})">Download the app&nbsp;→</a></p>
+  <p class="toolnote">Runs on your device, nothing is sent.</p>
+  <details class="toolmore">
+    <summary>How it works, questions and sources</summary>
+    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
 <h2>Your maximum heart rate</h2>
 <p>Your zones are percentages of your <strong>maximum heart rate</strong>, or max HR. Measuring it takes an all-out effort; otherwise it's estimated from age. The best-known formula, 220 minus age, was never validated by a study. The calculator uses the Tanaka formula, drawn in 2001 from a meta-analysis of 351 studies plus a lab study: <strong>208 − 0.7 × age</strong>.</p>
 <p>The two formulas agree around 40, at 180 bpm. Then they drift apart: at 20, 200 bpm for one, 194 for Tanaka; at 60, 160 versus 166. For one person, a formula can be off by more than 10 beats: if your watch has already recorded your max during an all-out effort, enter it.</p>
@@ -108,22 +111,8 @@
       <li>Reed JL, Pipe AL. The talk test: a useful tool for prescribing and monitoring exercise intensity. <em>Curr Opin Cardiol</em>. 2014. <a href="https://doi.org/10.1097/HCO.0000000000000097" rel="noopener" target="_blank">doi:10.1097/HCO.0000000000000097</a></li>
     </ol>
   </section>
-  <div class="reward">
-    <span class="label">Go further</span>
-    <h2>The app redoes this calculation<br>every day with your data.</h2>
-    <p>Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.</p>
-    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'zones',lang:'en',store:'ios'})"><small data-live="Download the app">Coming soon</small><b>App Store</b></a>
-    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'zones',lang:'en',store:'android'})"><small data-live="Download the app">Coming soon</small><b>Google Play</b></a></div>
-  </div>
-  <div class="next">
-    <span class="label">Other calculators</span>
-<a href="/en/tools/calorie-calculator.html">Calorie calculator: how many calories do you burn a day?</a>
-<a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit calculator: how much to eat to lose weight?</a>
-<a href="/en/tools/protein-calculator.html">Protein calculator: how much protein do you need a day?</a>
-<a href="/en/tools/sleep-cycle-calculator.html">Sleep cycle calculator: what time should you go to bed?</a>
-<a href="/en/tools/vo2max-calculator.html">VO₂max calculator: estimate it and compare it with your age</a>
-<a href="/en/tools/water-intake-calculator.html">Water intake calculator: how much water should you drink a day?</a>
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">Other calculators</span><br><a href="/en/tools/calorie-calculator.html">Calories per day</a> &nbsp;&middot;&nbsp; <a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit</a> &nbsp;&middot;&nbsp; <a href="/en/tools/protein-calculator.html">Protein</a> &nbsp;&middot;&nbsp; <a href="/en/tools/sleep-cycle-calculator.html">Sleep cycles</a> &nbsp;&middot;&nbsp; <a href="/en/tools/vo2max-calculator.html">VO₂max</a> &nbsp;&middot;&nbsp; <a href="/en/tools/biological-age-calculator.html">Biological age</a> &nbsp;&middot;&nbsp; <a href="/en/tools/water-intake-calculator.html">Water</a></p>
 </article>
 </main>
 <footer class="site">
@@ -139,9 +128,9 @@
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
 </script>
 <script>track('tool_view',{tool:'zones',lang:'en'});</script>
-<script src="/assets/outils.js" defer></script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data-en.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>

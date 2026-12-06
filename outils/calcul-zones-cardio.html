@@ -61,12 +61,10 @@
 </nav>
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/outils/">Outils</a><span aria-hidden="true">/</span><span>Zones cardio</span></nav>
-    <span class="label"><span class="gold">Outil gratuit &nbsp;&middot;&nbsp; Calcul sur ton appareil, rien n'est envoyé</span></span>
-    <h1>Calcul des zones cardio : ta FC max et tes 5 zones</h1>
-    <p class="standfirst">Ton âge suffit, ou ta fréquence cardiaque maximale si tu l&#x27;as déjà mesurée : le calculateur donne tes 5 zones d&#x27;entraînement en battements par minute. Le calcul se fait sur ton appareil, rien n&#x27;est envoyé.</p>
-    <p class="byline">Par <a href="/a-propos.html" rel="author">Auguste Phily-Priou</a>, fondateur d'Ecleptic</p>
+    <h1>Calcul des zones cardio</h1>
+    <p class="standfirst">Ta fréquence cardiaque maximale et tes 5 zones d&#x27;entraînement.</p>
   </header>
   <section class="calc" data-tool="zones" data-lang="fr" aria-label="Zones cardio">
     <form class="fields" novalidate>
@@ -75,6 +73,11 @@
     </form>
     <div class="calc-out" aria-live="polite"></div>
   </section>
+  <p class="tooldl"><span class="pitch">Ecleptic lit tes zones à chaque séance, avec ta montre.</span> <a class="dl" data-dl data-soon="Bientôt sur l&#x27;App Store et Google Play" href="/" onclick="track('tool_cta_click',{tool:'zones',lang:'fr'})">Télécharger l'application&nbsp;→</a></p>
+  <p class="toolnote">Calcul sur ton appareil, rien n'est envoyé.</p>
+  <details class="toolmore">
+    <summary>Comment c'est calculé, questions et sources</summary>
+    <p class="byline">Par <a href="/a-propos.html" rel="author">Auguste Phily-Priou</a>, fondateur d'Ecleptic</p>
 <h2>Ta fréquence cardiaque maximale</h2>
 <p>Tes zones se calculent en pourcentage de ta <strong>fréquence cardiaque maximale</strong>, ou FC max. La mesurer demande un effort maximal ; sinon, on l'estime d'après l'âge. La formule la plus connue, 220 moins l'âge, n'a jamais été validée par une étude. Le calculateur utilise celle de Tanaka, tirée en 2001 d'une méta-analyse de 351 études et d'une étude en laboratoire : <strong>208 − 0,7 × âge</strong>.</p>
 <p>Les deux formules coïncident vers 40 ans, à 180 bpm. Elles s'écartent ensuite : à 20 ans, 200 bpm pour l'une, 194 pour Tanaka ; à 60 ans, 160 contre 166. Pour une personne donnée, l'erreur d'une formule peut dépasser 10 battements : si ta montre a déjà relevé ta FC max sur un effort à fond, saisis-la.</p>
@@ -108,22 +111,8 @@
       <li>Reed JL, Pipe AL. The talk test: a useful tool for prescribing and monitoring exercise intensity. <em>Curr Opin Cardiol</em>. 2014. <a href="https://doi.org/10.1097/HCO.0000000000000097" rel="noopener" target="_blank">doi:10.1097/HCO.0000000000000097</a></li>
     </ol>
   </section>
-  <div class="reward">
-    <span class="label">Pour aller plus loin</span>
-    <h2>Ce calcul, l'app le refait<br>chaque jour avec tes données.</h2>
-    <p>Ecleptic recalibre tes cibles sur tes pesées, tes repas, tes nuits et tes séances, et croise le tout en un seul score, chaque matin.</p>
-    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'zones',lang:'fr',store:'ios'})"><small data-live="Télécharger l&#x27;application">Bientôt disponible</small><b>App Store</b></a>
-    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'zones',lang:'fr',store:'android'})"><small data-live="Télécharger l&#x27;application">Bientôt disponible</small><b>Google Play</b></a></div>
-  </div>
-  <div class="next">
-    <span class="label">Les autres calculateurs</span>
-<a href="/outils/calcul-calories-journalieres.html">Calcul des calories par jour : combien en dépenses-tu ?</a>
-<a href="/outils/calcul-deficit-calorique.html">Calcul du déficit calorique : combien manger pour maigrir ?</a>
-<a href="/outils/calcul-besoin-proteines.html">Calcul du besoin en protéines : combien en manger par jour ?</a>
-<a href="/outils/calcul-cycles-sommeil.html">Calcul des cycles de sommeil : à quelle heure te coucher ?</a>
-<a href="/outils/calcul-vo2max.html">Calcul de la VO₂max : estime-la et compare-la à ton âge</a>
-<a href="/outils/calcul-besoin-eau.html">Calcul du besoin en eau : combien boire par jour ?</a>
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">Les autres calculateurs</span><br><a href="/outils/calcul-calories-journalieres.html">Calories par jour</a> &nbsp;&middot;&nbsp; <a href="/outils/calcul-deficit-calorique.html">Déficit calorique</a> &nbsp;&middot;&nbsp; <a href="/outils/calcul-besoin-proteines.html">Protéines</a> &nbsp;&middot;&nbsp; <a href="/outils/calcul-cycles-sommeil.html">Cycles de sommeil</a> &nbsp;&middot;&nbsp; <a href="/outils/calcul-vo2max.html">VO₂max</a> &nbsp;&middot;&nbsp; <a href="/outils/calcul-age-biologique.html">Âge biologique</a> &nbsp;&middot;&nbsp; <a href="/outils/calcul-besoin-eau.html">Eau</a></p>
 </article>
 </main>
 <footer class="site">
@@ -139,9 +128,9 @@
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
 </script>
 <script>track('tool_view',{tool:'zones',lang:'fr'});</script>
-<script src="/assets/outils.js" defer></script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>

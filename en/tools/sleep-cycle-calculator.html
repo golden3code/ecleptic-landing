@@ -61,12 +61,10 @@
 </nav>
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/tools/">Tools</a><span aria-hidden="true">/</span><span>Sleep cycles</span></nav>
-    <span class="label"><span class="gold">Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent</span></span>
-    <h1>Sleep cycle calculator: what time should you go to bed?</h1>
-    <p class="standfirst">Pick the time you need to get up, or tell it when you go to bed: the calculator counts sleep cycles and the time to fall asleep so you wake at the end of a cycle. Everything runs on your device, nothing is sent.</p>
-    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
+    <h1>Sleep cycle calculator</h1>
+    <p class="standfirst">What time to go to bed to wake up at the end of a cycle.</p>
   </header>
   <section class="calc" data-tool="sommeil" data-lang="en" aria-label="Sleep cycles">
     <form class="fields" novalidate>
@@ -78,6 +76,11 @@
     </form>
     <div class="calc-out" aria-live="polite"></div>
   </section>
+  <p class="tooldl"><span class="pitch">Ecleptic learns the length of your own cycles, night after night.</span> <a class="dl" data-dl data-soon="Coming soon to the App Store and Google Play" href="/en/" onclick="track('tool_cta_click',{tool:'sommeil',lang:'en'})">Download the app&nbsp;→</a></p>
+  <p class="toolnote">Runs on your device, nothing is sent.</p>
+  <details class="toolmore">
+    <summary>How it works, questions and sources</summary>
+    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
 <h2>How the calculation works</h2>
 <p>A night is made of <strong>cycles of about 90 minutes</strong>, moving through light sleep, deep sleep and REM sleep. Waking up in deep sleep leaves you groggier than waking at the end of a cycle, when sleep is lighter.</p>
 <p>The calculator starts from your wake-up time, subtracts a whole number of cycles, then the time it takes you to fall asleep, 15 minutes by default. The other way round, it adds the time to fall asleep and the cycles to your bedtime. If you know your own cycle length, from your watch for example, change it: it varies between people.</p>
@@ -104,22 +107,8 @@
       <li>Windred DP, Burns AC, Lane JM, et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: a prospective cohort study. <em>Sleep</em>. 2024. <a href="https://doi.org/10.1093/sleep/zsad253" rel="noopener" target="_blank">doi:10.1093/sleep/zsad253</a></li>
     </ol>
   </section>
-  <div class="reward">
-    <span class="label">Go further</span>
-    <h2>The app redoes this calculation<br>every day with your data.</h2>
-    <p>Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.</p>
-    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'sommeil',lang:'en',store:'ios'})"><small data-live="Download the app">Coming soon</small><b>App Store</b></a>
-    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'sommeil',lang:'en',store:'android'})"><small data-live="Download the app">Coming soon</small><b>Google Play</b></a></div>
-  </div>
-  <div class="next">
-    <span class="label">Other calculators</span>
-<a href="/en/tools/calorie-calculator.html">Calorie calculator: how many calories do you burn a day?</a>
-<a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit calculator: how much to eat to lose weight?</a>
-<a href="/en/tools/protein-calculator.html">Protein calculator: how much protein do you need a day?</a>
-<a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zone calculator: your max heart rate and 5 zones</a>
-<a href="/en/tools/vo2max-calculator.html">VO₂max calculator: estimate it and compare it with your age</a>
-<a href="/en/tools/water-intake-calculator.html">Water intake calculator: how much water should you drink a day?</a>
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">Other calculators</span><br><a href="/en/tools/calorie-calculator.html">Calories per day</a> &nbsp;&middot;&nbsp; <a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit</a> &nbsp;&middot;&nbsp; <a href="/en/tools/protein-calculator.html">Protein</a> &nbsp;&middot;&nbsp; <a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zones</a> &nbsp;&middot;&nbsp; <a href="/en/tools/vo2max-calculator.html">VO₂max</a> &nbsp;&middot;&nbsp; <a href="/en/tools/biological-age-calculator.html">Biological age</a> &nbsp;&middot;&nbsp; <a href="/en/tools/water-intake-calculator.html">Water</a></p>
 </article>
 </main>
 <footer class="site">
@@ -135,9 +124,9 @@
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
 </script>
 <script>track('tool_view',{tool:'sommeil',lang:'en'});</script>
-<script src="/assets/outils.js" defer></script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data-en.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>

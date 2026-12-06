@@ -653,6 +653,45 @@ article .calc-out p.warn{font-size:15px;color:var(--ink);border-left:1px solid v
 article .calc-out p.wait{font-size:14px;color:var(--muted);margin:0}
 .calc-out tr.on td{color:var(--gold)}
 .calc-out .tag{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,164,65,.5);padding:2px 6px;white-space:nowrap}
+/* Page d'outil épurée (règle du user, 06/12) : l'outil au centre, un seul lien, le détail replié */
+.tool .toolhead{margin-bottom:6px}
+.tool .toolhead h1{font-size:clamp(28px,5.4vw,40px)}
+.tool .toolhead .standfirst{margin-bottom:0}
+.tool .calc{margin:30px 0 26px;padding:30px 0 6px}
+.calc-out .rl,.lines .k,.ticks .k{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.calc-out .rl{display:block;margin-bottom:10px}
+.calc-out .rv{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.calc-out .bigu{margin-left:0}
+.lines{margin:22px 0 4px}
+.lines .ln{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--line)}
+.lines .ln:first-child{border-top:1px solid var(--line)}
+.lines .v{font-size:17px;font-weight:300;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lines .ln.on .k,.lines .ln.on .v{color:var(--gold)}
+.lines .lsub{font-size:13px;color:var(--muted);padding:0 0 12px;margin-top:-6px;border-bottom:1px solid var(--line)}
+.lines .ln:has(+ .lsub){border-bottom:0}
+.ticks{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:22px 0 4px}
+.ticks .k{flex:none}
+.ticks .tk{display:flex;gap:5px;flex:1;max-width:180px}
+.ticks .tk i{display:block;flex:1;height:16px;border-left:1px solid rgba(242,235,221,.22)}
+.ticks .tk i.on{border-left-color:var(--gold)}
+.ticks .v{font-size:15px;font-weight:300;color:var(--ink);white-space:nowrap}
+.tooldl{margin:30px 0 6px;font-size:16px;line-height:1.6;color:var(--muted)}
+.tooldl .pitch{margin-right:6px}
+.tooldl a.dl{color:var(--gold);text-decoration:none;white-space:nowrap}
+.tooldl a.dl:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.tooldl .dl.soon{color:var(--ink);white-space:normal}
+.toolnote{font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin:0 0 40px}
+details.toolmore{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 34px}
+details.toolmore summary{cursor:pointer;list-style:none;padding:18px 0;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+details.toolmore summary::-webkit-details-marker{display:none}
+details.toolmore summary::after{content:"+";float:right;color:var(--gold);font-size:15px;letter-spacing:0;line-height:1}
+details.toolmore[open] summary::after{content:"−"}
+details.toolmore summary:hover{color:var(--ink)}
+details.toolmore[open]{padding-bottom:18px}
+.toolothers{font-size:13.5px;line-height:2;color:var(--muted);margin:0 0 20px}
+.toolothers .label{display:inline-block;margin-bottom:4px}
+.methode .toolothers a,.toolothers a{color:var(--muted);text-decoration:none}
+.methode .toolothers a:hover,.toolothers a:hover{color:var(--gold)}
 .toolcall{margin:40px 0 8px;padding:22px 0;position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
 .toolcall::before,.toolcall::after{content:"";position:absolute;left:6%;right:6%;border-top:1px solid var(--line)}
 .toolcall::before{top:0}
@@ -3064,7 +3103,7 @@ def tool_page(t, lang="fr"):
     path, alt_fr, alt_en = tool_path(t, lang), tool_path(t, "fr"), tool_path(t, "en")
     url = SITE + path
     faqblock, faqjsonld = faq_parts(c["faq"], lang)
-    others = "\n".join('<a href="%s">%s</a>' % (tool_path(o, lang), html.escape(o[lang]["title"])) for o in TOOLS if o is not t)
+    others = " &nbsp;&middot;&nbsp; ".join('<a href="%s">%s</a>' % (tool_path(o, lang), html.escape(o[lang]["name"])) for o in TOOLS if o is not t)
     jsonld = _json.dumps([
         {"@context": "https://schema.org", "@type": "WebApplication", "name": c["title"], "description": c["description"],
          "url": url, "applicationCategory": "HealthApplication", "operatingSystem": "Any",
@@ -3101,32 +3140,27 @@ def tool_page(t, lang="fr"):
 %(nav)s
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="%(crumbs_aria)s"><a href="%(hub)s">%(crumb)s</a><span aria-hidden="true">/</span><span>%(short)s</span></nav>
-    <span class="label"><span class="gold">%(tag)s</span></span>
-    <h1>%(title)s</h1>
-    <p class="standfirst">%(lead)s</p>
-    %(byline)s
+    <h1>%(h1)s</h1>
+    <p class="standfirst">%(intro)s</p>
   </header>
   %(calc)s
+  <p class="tooldl"><span class="pitch">%(pitch)s</span> <a class="dl" data-dl data-soon="%(soon)s" href="%(home)s" onclick="track('tool_cta_click',{tool:'%(key)s',lang:'%(lang)s'})">%(dl)s&nbsp;→</a></p>
+  <p class="toolnote">%(note)s</p>
+  <details class="toolmore">
+    <summary>%(more)s</summary>
+    %(byline)s
 %(body)s%(faqblock)s%(sources)s
-  <div class="reward">
-    <span class="label">%(u_rl)s</span>
-    <h2>%(rh)s</h2>
-    <p>%(rp)s</p>
-    %(stores)s
-  </div>
-  <div class="next">
-    <span class="label">%(u_others)s</span>
-%(others)s
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">%(u_others)s</span><br>%(others)s</p>
 </article>
 </main>
 %(footer)s
 %(posthog)s
 <script>track('tool_view',{tool:'%(key)s',lang:'%(lang)s'});</script>
-<script src="/assets/outils.js" defer></script>
 %(navscripts)s
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>
 """ % {"lang": lang, "csp": CSP, "icons": HEAD_ICONS, "metarobots": META_ROBOTS,
@@ -3134,10 +3168,11 @@ def tool_page(t, lang="fr"):
        "url": url, "title": html.escape(c["title"]), "ogimg": og_image_tags("/assets/og/journal.jpg"), "jsonld": jsonld,
        "faqjsonld": faqjsonld, "i18n": head_i18n(alt_fr, alt_en), "nav": nav("tools", lang, alt_fr, alt_en),
        "crumbs_aria": U(lang, "crumbs_aria"), "hub": tools_hub_path(lang), "crumb": H["crumb"], "short": html.escape(c["name"]),
-       "tag": H["tag"], "lead": html.escape(c["lead"]), "byline": author_line(lang, t["date"], t.get("updated")),
+       "h1": html.escape(c.get("h1") or c["title"]), "intro": html.escape(c.get("intro") or c["lead"]),
+       "byline": author_line(lang, t["date"], t.get("updated")),
        "calc": tool_form(t, lang), "body": localize_links(c["body"].strip(), lang), "faqblock": faqblock,
-       "sources": sources_block(t["src"], lang), "u_rl": U(lang, "reward_label"), "rh": H["reward_h2"], "rp": H["reward_p"],
-       "stores": store_buttons(lang, "tool_cta_click", "tool:'%s',lang:'%s'" % (t["key"], lang)),
+       "sources": sources_block(t["src"], lang), "pitch": html.escape(c.get("pitch", "")), "dl": H["dl"],
+       "soon": html.escape(H["soon"], quote=True), "home": home_path(lang), "note": H["note"], "more": H["more"],
        "key": t["key"], "u_others": H["others"], "others": others,
        "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
 

@@ -61,12 +61,10 @@
 </nav>
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/tools/">Tools</a><span aria-hidden="true">/</span><span>Calorie deficit</span></nav>
-    <span class="label"><span class="gold">Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent</span></span>
-    <h1>Calorie deficit calculator: how much to eat to lose weight?</h1>
-    <p class="standfirst">The calculator starts from your estimated expenditure, applies a reasonable deficit with its guardrails, then gives you your target, your likely weekly loss and your protein. Everything runs on your device, nothing is sent.</p>
-    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
+    <h1>Calorie deficit calculator</h1>
+    <p class="standfirst">How much to eat to lose weight, without losing muscle.</p>
   </header>
   <section class="calc" data-tool="deficit" data-lang="en" aria-label="Calorie deficit">
     <form class="fields" novalidate>
@@ -81,6 +79,11 @@
     </form>
     <div class="calc-out" aria-live="polite"></div>
   </section>
+  <p class="tooldl"><span class="pitch">Ecleptic recalculates your real expenditure at every weigh-in.</span> <a class="dl" data-dl data-soon="Coming soon to the App Store and Google Play" href="/en/" onclick="track('tool_cta_click',{tool:'deficit',lang:'en'})">Download the app&nbsp;→</a></p>
+  <p class="toolnote">Runs on your device, nothing is sent.</p>
+  <details class="toolmore">
+    <summary>How it works, questions and sources</summary>
+    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
 <h2>The rule applied</h2>
 <p>Your starting expenditure is estimated as in the <a href="/en/tools/calorie-calculator.html">calorie calculator</a>: Mifflin-St Jeor resting metabolism, multiplied by your activity level. The deficit is then <strong>18% of that expenditure</strong>, with three limits:</p>
 <ul>
@@ -116,22 +119,8 @@
       <li>Jäger R, Kerksick CM, Campbell BI, et al. International Society of Sports Nutrition Position Stand: protein and exercise. <em>J Int Soc Sports Nutr</em>. 2017. <a href="https://doi.org/10.1186/s12970-017-0177-8" rel="noopener" target="_blank">doi:10.1186/s12970-017-0177-8</a></li>
     </ol>
   </section>
-  <div class="reward">
-    <span class="label">Go further</span>
-    <h2>The app redoes this calculation<br>every day with your data.</h2>
-    <p>Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.</p>
-    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'deficit',lang:'en',store:'ios'})"><small data-live="Download the app">Coming soon</small><b>App Store</b></a>
-    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'deficit',lang:'en',store:'android'})"><small data-live="Download the app">Coming soon</small><b>Google Play</b></a></div>
-  </div>
-  <div class="next">
-    <span class="label">Other calculators</span>
-<a href="/en/tools/calorie-calculator.html">Calorie calculator: how many calories do you burn a day?</a>
-<a href="/en/tools/protein-calculator.html">Protein calculator: how much protein do you need a day?</a>
-<a href="/en/tools/sleep-cycle-calculator.html">Sleep cycle calculator: what time should you go to bed?</a>
-<a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zone calculator: your max heart rate and 5 zones</a>
-<a href="/en/tools/vo2max-calculator.html">VO₂max calculator: estimate it and compare it with your age</a>
-<a href="/en/tools/water-intake-calculator.html">Water intake calculator: how much water should you drink a day?</a>
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">Other calculators</span><br><a href="/en/tools/calorie-calculator.html">Calories per day</a> &nbsp;&middot;&nbsp; <a href="/en/tools/protein-calculator.html">Protein</a> &nbsp;&middot;&nbsp; <a href="/en/tools/sleep-cycle-calculator.html">Sleep cycles</a> &nbsp;&middot;&nbsp; <a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zones</a> &nbsp;&middot;&nbsp; <a href="/en/tools/vo2max-calculator.html">VO₂max</a> &nbsp;&middot;&nbsp; <a href="/en/tools/biological-age-calculator.html">Biological age</a> &nbsp;&middot;&nbsp; <a href="/en/tools/water-intake-calculator.html">Water</a></p>
 </article>
 </main>
 <footer class="site">
@@ -147,9 +136,9 @@
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
 </script>
 <script>track('tool_view',{tool:'deficit',lang:'en'});</script>
-<script src="/assets/outils.js" defer></script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data-en.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>

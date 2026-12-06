@@ -61,12 +61,10 @@
 </nav>
 <main class="wrap">
 <article class="methode tool">
-  <header>
+  <header class="toolhead">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/tools/">Tools</a><span aria-hidden="true">/</span><span>Calories per day</span></nav>
-    <span class="label"><span class="gold">Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent</span></span>
-    <h1>Calorie calculator: how many calories do you burn a day?</h1>
-    <p class="standfirst">Your age, weight, height and training level are enough: the calculator estimates your resting metabolism, your daily expenditure and your targets for your goal. Everything runs on your device, nothing is sent.</p>
-    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
+    <h1>Calorie calculator</h1>
+    <p class="standfirst">Your daily expenditure and targets, for your goal.</p>
   </header>
   <section class="calc" data-tool="calories" data-lang="en" aria-label="Calories per day">
     <form class="fields" novalidate>
@@ -79,6 +77,11 @@
     </form>
     <div class="calc-out" aria-live="polite"></div>
   </section>
+  <p class="tooldl"><span class="pitch">Ecleptic recalibrates these targets every day from your meals and weigh-ins.</span> <a class="dl" data-dl data-soon="Coming soon to the App Store and Google Play" href="/en/" onclick="track('tool_cta_click',{tool:'calories',lang:'en'})">Download the app&nbsp;→</a></p>
+  <p class="toolnote">Runs on your device, nothing is sent.</p>
+  <details class="toolmore">
+    <summary>How it works, questions and sources</summary>
+    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
 <h2>How the calculation works</h2>
 <p>The starting point is your <strong>resting metabolism</strong>: what your body burns without moving. It is estimated with the Mifflin-St Jeor equation, published in 1990 and rated the most accurate of the common formulas by a 2005 systematic review: 10 × weight (kg) + 6.25 × height (cm) − 5 × age, then + 5 for a man, − 161 for a woman, or − 78, the average of both, if you don't say.</p>
 <p>That figure is then multiplied by an activity factor: × 1.3 for a beginner, × 1.4 for occasional training, × 1.55 for regular training, × 1.7 for intensive training. The result is your <strong>starting expenditure</strong>, or TDEE. These are exactly the app's rules, detailed on the <a href="/en/method/targets.html">targets</a> page.</p>
@@ -112,22 +115,8 @@
       <li>Hall KD, Sacks G, Chandramohan D, et al. Quantification of the effect of energy imbalance on bodyweight. <em>Lancet</em>. 2011. <a href="https://doi.org/10.1016/S0140-6736(11)60812-X" rel="noopener" target="_blank">doi:10.1016/S0140-6736(11)60812-X</a></li>
     </ol>
   </section>
-  <div class="reward">
-    <span class="label">Go further</span>
-    <h2>The app redoes this calculation<br>every day with your data.</h2>
-    <p>Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.</p>
-    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'calories',lang:'en',store:'ios'})"><small data-live="Download the app">Coming soon</small><b>App Store</b></a>
-    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'calories',lang:'en',store:'android'})"><small data-live="Download the app">Coming soon</small><b>Google Play</b></a></div>
-  </div>
-  <div class="next">
-    <span class="label">Other calculators</span>
-<a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit calculator: how much to eat to lose weight?</a>
-<a href="/en/tools/protein-calculator.html">Protein calculator: how much protein do you need a day?</a>
-<a href="/en/tools/sleep-cycle-calculator.html">Sleep cycle calculator: what time should you go to bed?</a>
-<a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zone calculator: your max heart rate and 5 zones</a>
-<a href="/en/tools/vo2max-calculator.html">VO₂max calculator: estimate it and compare it with your age</a>
-<a href="/en/tools/water-intake-calculator.html">Water intake calculator: how much water should you drink a day?</a>
-  </div>
+  </details>
+  <p class="toolothers"><span class="label">Other calculators</span><br><a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit</a> &nbsp;&middot;&nbsp; <a href="/en/tools/protein-calculator.html">Protein</a> &nbsp;&middot;&nbsp; <a href="/en/tools/sleep-cycle-calculator.html">Sleep cycles</a> &nbsp;&middot;&nbsp; <a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zones</a> &nbsp;&middot;&nbsp; <a href="/en/tools/vo2max-calculator.html">VO₂max</a> &nbsp;&middot;&nbsp; <a href="/en/tools/biological-age-calculator.html">Biological age</a> &nbsp;&middot;&nbsp; <a href="/en/tools/water-intake-calculator.html">Water</a></p>
 </article>
 </main>
 <footer class="site">
@@ -143,9 +132,9 @@
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
 </script>
 <script>track('tool_view',{tool:'calories',lang:'en'});</script>
-<script src="/assets/outils.js" defer></script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data-en.js" defer></script>
 <script src="/assets/nav.js" defer></script>
+<script src="/assets/outils.js" defer></script>
 </body>
 </html>
