@@ -153,6 +153,7 @@
 - [Alternative à Whoop : Oura, Athlytic, Bevel ou Ecleptic ?](https://ecleptic.health/comparatifs/alternative-a-whoop.html): Whoop demande son capteur et un abonnement. Oura, Athlytic, Bevel et Ecleptic : matériel, abonnement, score et alimentation, d'après leurs pages officielles.
 - [Alternative à Oura : Whoop, Athlytic, Bevel ou Ecleptic ?](https://ecleptic.health/comparatifs/alternative-a-oura.html): Oura demande sa bague, et sans abonnement tu ne vois que tes 3 scores du jour. Whoop, Athlytic, Bevel et Ecleptic comparés d'après leurs pages officielles.
 - [Alternative à Athlytic : Bevel, Apple Watch ou Ecleptic ?](https://ecleptic.health/comparatifs/alternative-a-athlytic.html): Athlytic demande une Apple Watch et un abonnement pour l'app complète. Bevel, le score de l'Apple Watch, Ecleptic, Whoop et Oura comparés, sources officielles.
+- [Application de sommeil sur iPhone : Sleep Cycle, AutoSleep, Pillow, Apple ou Ecleptic ?](https://ecleptic.health/comparatifs/application-sommeil-iphone.html): Sleep Cycle, AutoSleep, Pillow, l'app Sommeil d'Apple et Ecleptic comparés : matériel, abonnement, score du sommeil et mesures, d'après leurs pages officielles.
 
 ## Pour les coachs sportifs
 
@@ -311,6 +312,7 @@ The whole site is also available in English (visitors outside French-speaking co
 - [Whoop alternative: Oura, Athlytic, Bevel or Ecleptic?](https://ecleptic.health/en/compare/whoop-alternative.html): Whoop needs its sensor and a membership. Oura, Athlytic, Bevel and Ecleptic compared: hardware, subscription, daily score and nutrition, from official pages.
 - [Oura Ring alternative: Whoop, Athlytic, Bevel or Ecleptic?](https://ecleptic.health/en/compare/oura-ring-alternative.html): Oura needs its ring, and without a membership you only see your 3 daily scores. Whoop, Athlytic, Bevel and Ecleptic compared from their official pages.
 - [Athlytic alternative: Bevel, Apple Watch or Ecleptic?](https://ecleptic.health/en/compare/athlytic-alternative.html): Athlytic needs an Apple Watch and a subscription for the full app. Bevel, Apple Watch's own score, Ecleptic, Whoop and Oura compared from official sources.
+- [Sleep tracking app for iPhone: Sleep Cycle, AutoSleep, Pillow, Apple or Ecleptic?](https://ecleptic.health/en/compare/sleep-tracking-app-iphone.html): Sleep Cycle, AutoSleep, Pillow, Apple's Sleep app and Ecleptic compared: hardware, subscription, sleep score and measures, from their official pages.
 
 ## Español · Para entrenadores personales
 

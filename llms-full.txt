@@ -5854,6 +5854,87 @@ Oura demande sa bague. Sans abonnement actif, l'app n'affiche que tes trois scor
 
 ---
 
+# Application de sommeil sur iPhone : Sleep Cycle, AutoSleep, Pillow, Apple ou Ecleptic ?
+
+URL : https://ecleptic.health/comparatifs/application-sommeil-iphone.html
+Auteur : Auguste Phily-Priou · Vérifié le 2026-12-06
+
+Sans montre, Sleep Cycle et Pillow suivent ta nuit depuis l'iPhone, par le son ou le mouvement. Avec une Apple Watch, AutoSleep et l'app Sommeil d'Apple lisent ton cœur et tes phases. Ecleptic fait peser ta nuit dans un score du matin qui croise aussi tes repas et ton entraînement.
+
+*Ecleptic est notre application ; ce comparatif s'en tient aux informations publiques de chaque marque, liées en source, vérifiées le 6 décembre 2026.*
+
+## Le tableau
+
+Informations publiées par chaque éditeur, vérifiées le 6 décembre 2026. Sources en bas de page.
+| App | Matériel | Abonnement | Score du sommeil | Mesures publiées | Lien avec le reste de ta journée |
+
+| Sleep Cycle | iPhone seul (son ou mouvement) ; Apple Watch en Premium | Version gratuite après un essai ; Premium pour le ronflement, la FC, la respiration | Sleep Score : routine, qualité, durée | Phases (d'après la respiration), bruits de la nuit | Notes (caféine, stress, sport) |
+
+| AutoSleep | Apple Watch obligatoire | Aucun : app payante, sans achat intégré | Sleep Rating, 1 à 100 | Phases d'Apple, FC, VFC, SpO₂, respiration, température | Score de forme (VFC et pouls au réveil) |
+
+| Pillow | iPhone sur le matelas, ou Apple Watch | Version gratuite après un essai ; Premium pour les phases détaillées, l'audio, le réveil intelligent | Qualité du sommeil, en % | Phases, sons (ronflement, paroles), FC lue dans Santé | Comparaisons avec des données de Santé (Premium) |
+
+| Apple (Santé et Apple Watch) | Apple Watch pour les données | Aucun dans les pages consultées | Sleep Score, 0 à 100 | Phases (paradoxal, léger, profond), signes vitaux, apnée | Score de préparation 0 à 10 (Series 12, Ultra 4) |
+
+| Ecleptic | iPhone ; montre facultative, saisie à la main possible | Sortie à venir | Pilier sommeil : durée, phases, efficacité, régularité | Nuits lues dans Apple Santé ; phases seulement si mesurées | Readiness Score sur 100 : vitaux, nutrition, charge d'entraînement |
+
+## Sans montre : Sleep Cycle et Pillow
+
+**Sleep Cycle** suit ta nuit avec l'iPhone seul, par le son ou par l'accéléromètre, sans objet connecté d'après sa fiche App Store. Il estime tes phases surtout à partir de ta respiration, repère les bruits de la nuit (ronflement, toux, paroles) et compose un Sleep Score à trois piliers : la routine, la qualité et la durée. Son réveil intelligent, dans une fenêtre de 10 à 30 minutes, fait partie de la version gratuite, à laquelle on accède après avoir démarré un essai. Le Premium ajoute notamment la détection du ronflement, la fréquence cardiaque, la respiration et l'Apple Watch ; avec la montre, l'analyse passe par les mouvements et le ronflement n'est plus détecté.
+
+**Pillow** fonctionne posé sur le matelas, avec les mouvements et le son capté par le micro, ou automatiquement avec une Apple Watch portée la nuit. Sa propre aide juge le mode iPhone seul moins précis que la montre. Sa qualité de sommeil s'exprime en pourcentage, d'environ 25 % pour une nuit très mauvaise à environ 90 % pour une excellente. Là aussi, un essai précède la version gratuite ; le Premium ajoute les phases détaillées, les enregistrements audio et le réveil intelligent, sur 15 ou 30 minutes.
+
+## Avec une Apple Watch : AutoSleep et l'app Sommeil d'Apple
+
+**AutoSleep** demande une Apple Watch ; sans la porter la nuit, il ne note que la durée. C'est une app payante, sans abonnement ni achat intégré. Son Sleep Rating, de 1 à 100, analyse la durée, la qualité, le sommeil profond et la fréquence cardiaque moyenne ; il peut reprendre les phases estimées par l'app Sommeil d'Apple, et sa fiche cite aussi la SpO₂, la respiration et la température du poignet. Il propose un score de forme fondé sur la VFC et le pouls au réveil, et un réveil intelligent sur la montre. Le ronflement passe par une app séparée, AutoSnore.
+
+**L'app Sommeil d'Apple** a besoin de l'Apple Watch pour recueillir des données ; l'iPhone seul gère les horaires et le réveil, ou des données ajoutées à la main. Le Sleep Score, de 0 à 100, se compose de la durée (50 points), de la régularité de l'heure du coucher (30 points) et des interruptions (20 points). La montre estime les phases paradoxal, léger et profond, et l'app Signes vitaux suit la nuit la fréquence cardiaque, la respiration, la température du poignet et l'oxygène sanguin. Le réveil décrit est une alarme à heure fixe. Sur Apple Watch Series 12 et Ultra 4, un score de préparation de 0 à 10 croise sommeil, signes vitaux et charge d'entraînement : le détail est dans notre [comparatif des scores de récupération](https://ecleptic.health/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html).
+
+## Relier ta nuit au reste de ta journée : Ecleptic
+
+Ecleptic part de l'iPhone et lit tes nuits dans Apple Santé ; la montre est facultative, et une nuit peut aussi se saisir à la main. Ton sommeil est jugé face à ton [besoin](https://ecleptic.health/methode/besoin-de-sommeil.html) : le milieu de la fourchette de la National Sleep Foundation pour ton âge, ajusté à la longueur de tes cycles quand elle est connue. La nuit est notée sur quatre critères : la durée face à ce besoin (40 %), les phases profond et paradoxal (25 %, seulement quand ta montre les a mesurées : l'app n'invente jamais de phases), l'efficacité (20 %) et la régularité (15 %).
+
+La différence tient à ce qui suit : ce sommeil pèse 21 points sur 100 dans ton [Readiness Score](https://ecleptic.health/methode/readiness-score.html) du matin, à côté de tes vitaux de la nuit jugés face à ta ligne de base de 42 jours, de ta nutrition et de ta charge d'entraînement.
+
+## Comment choisir
+
+- **Tu n'as pas de montre :** Sleep Cycle ou Pillow, avec l'iPhone près de toi, en gardant en tête qu'une mesure par le son et le mouvement reste moins précise.
+
+- **Tu as une Apple Watch :** l'app Sommeil d'Apple, sans abonnement dans les pages consultées, ou AutoSleep pour plus de détail, sans abonnement non plus.
+
+- **Le ronflement t'intéresse :** Sleep Cycle ou Pillow en Premium, ou AutoSnore à côté d'AutoSleep.
+
+- **Tu veux que ta nuit compte dans un score du matin, avec tes repas et ton entraînement :** c'est le principe d'Ecleptic.
+
+Quelle que soit l'app, l'heure du coucher se cale sur tes cycles : le [calcul des cycles de sommeil](https://ecleptic.health/outils/calcul-cycles-sommeil.html) te donne l'heure idéale, et les repères par âge sont dans [combien d'heures de sommeil par nuit](https://ecleptic.health/articles/combien-heures-sommeil-par-nuit.html).
+
+## Sources
+
+- Sleep Cycle. Fiche App Store (États-Unis). Consultée le 6 décembre 2026. — https://apps.apple.com/us/app/sleep-cycle-tracker-sounds/id320606217
+- Sleep Cycle. Sleep Score (sleepcycle.com). Consulté le 6 décembre 2026. — https://sleepcycle.com/the-app/sleep-score
+- Sleep Cycle. Smart alarm (sleepcycle.com). Consulté le 6 décembre 2026. — https://sleepcycle.com/the-app/smart-alarm
+- Sleep Cycle. Free et Premium (centre d'aide). Consulté le 6 décembre 2026. — https://support.sleepcycle.com/hc/en-us/articles/206704909
+- Sleep Cycle. Phases du sommeil (centre d'aide). Consulté le 6 décembre 2026. — https://support.sleepcycle.com/hc/en-us/articles/19516387357980
+- Sleep Cycle. Apple Watch et ronflement (centre d'aide). Consulté le 6 décembre 2026. — https://support.sleepcycle.com/hc/en-us/articles/206704349
+- Sleep Cycle. Essai et version gratuite (centre d'aide). Consulté le 6 décembre 2026. — https://support.sleepcycle.com/hc/en-us/articles/9189679674514
+- Tantsissa. AutoSleep, fiche App Store (États-Unis). Consultée le 6 décembre 2026. — https://apps.apple.com/us/app/autosleep-watch-sleep-tracker/id1164801111
+- Tantsissa. AutoSleep, FAQ. Consulté le 6 décembre 2026. — https://autosleepapp.tantsissa.com/faq
+- Tantsissa. AutoSleep, Sleep Rating. Consulté le 6 décembre 2026. — https://autosleepapp.tantsissa.com/today/sleep-rating
+- Tantsissa. AutoSleep, Readiness. Consulté le 6 décembre 2026. — https://autosleepapp.tantsissa.com/today/readiness
+- Tantsissa. AutoSleep, Smart Alarm. Consulté le 6 décembre 2026. — https://autosleepapp.tantsissa.com/watch-use/smart-alarm
+- Neybox. Pillow, fiche App Store (États-Unis). Consultée le 6 décembre 2026. — https://apps.apple.com/us/app/pillow-sleep-tracker/id878691772
+- Neybox. Pillow, modes de suivi et qualité du sommeil (aide). Consulté le 6 décembre 2026. — https://intercom.help/pillow_app/en/articles/3733514
+- Neybox. Pillow, version gratuite (aide). Consulté le 6 décembre 2026. — https://intercom.help/pillow_app/en/articles/4818299
+- Neybox. Pillow, Premium (aide). Consulté le 6 décembre 2026. — https://intercom.help/pillow_app/en/articles/7945541
+- Apple. Suivre son sommeil avec l'Apple Watch (support 108906). Consulté le 6 décembre 2026. — https://support.apple.com/en-us/108906
+- Apple. View your Sleep Score (guide de l'Apple Watch). Consulté le 6 décembre 2026. — https://support.apple.com/guide/watch/view-your-sleep-score-apded441a669/watchos
+- Apple. Track your sleep (guide de l'Apple Watch). Consulté le 6 décembre 2026. — https://support.apple.com/guide/watch/track-your-sleep-crpxel1lvun9/watchos
+- Apple. Vitals (guide de l'Apple Watch). Consulté le 6 décembre 2026. — https://support.apple.com/guide/watch/vitals-apd15aa7ed96/watchos
+- Apple. Readiness (guide de l'Apple Watch). Consulté le 6 décembre 2026. — https://support.apple.com/guide/watch/readiness-flx4gnzby346/watchos
+- Apple. View your sleep history (guide de l'iPhone). Consulté le 6 décembre 2026. — https://support.apple.com/guide/iphone/view-your-sleep-history-iph72b370881/ios
+
+---
+
 # Aliments riches en protéines : le classement de la table Ciqual
 
 URL : https://ecleptic.health/donnees/aliments-riches-en-proteines.html
