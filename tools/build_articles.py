@@ -302,6 +302,7 @@ AUTHOR = {
 AUTHOR_LD = {"@type": "Person", "@id": SITE + "/a-propos.html#auguste", "name": AUTHOR["name"],
              "jobTitle": "Fondateur d'Ecleptic", "url": AUTHOR["url"], "sameAs": [AUTHOR["instagram"]]}
 PUBLISHER_LD = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Ecleptic", "url": SITE + "/",
+                "alternateName": ["Ecleptic app", "Ecleptic Health", "ecleptic.health"],
                 "logo": {"@type": "ImageObject", "url": SITE + "/assets/icons/icon-512.png", "width": 512, "height": 512}}
 ABOUT_UPDATED = "2026-09-30"   # date affichée et lastmod de /a-propos.html
 LEGAL_UPDATED = "2026-11-21"   # date affichée de /mentions-legales.html et /en/legal-notice.html (SIREN, TVA intracommunautaire, CM2C)
@@ -623,7 +624,41 @@ article th{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-we
 article td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
 article td.n,article th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .compare .tablewrap th:first-child,.compare .tablewrap td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;padding-left:2px}
-@media(max-width:640px){article .grp{display:none}article.data th,article.data td{font-size:14px}article.data th{white-space:normal;letter-spacing:.12em}}
+@media(max-width:640px){article .grp{display:none}article.data th,article.data td{font-size:14px}article.data th{white-space:normal;letter-spacing:.12em}}/* OUTILS (calculateurs /outils/, /en/tools/) : formulaire à filets, résultat en or */
+.calc{margin:36px 0 44px;padding:32px 0 34px;position:relative}
+.calc::before{content:"";position:absolute;top:0;left:6%;right:6%;border-top:1px solid var(--line)}
+.calc [hidden]{display:none!important}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 22px;margin:0}
+.calc .fx{display:contents}
+.calc label{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.calc label.wide{grid-column:1/-1}
+.calc label.chk{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;grid-column:1/-1;letter-spacing:.04em;text-transform:none;font-size:14.5px;color:var(--ink);cursor:pointer}
+.calc input,.calc select{font:inherit;font-size:17px;font-weight:300;letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid rgba(242,235,221,.3);border-radius:0;padding:8px 0;width:100%;min-width:0;-webkit-appearance:none;appearance:none}
+.calc select{padding-right:22px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6' fill='none' stroke='%23D9A441'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;background-size:10px 6px}
+.calc option{background:#12100C;color:var(--ink)}
+.calc input[type=checkbox]{width:18px;height:18px;flex:none;border:1px solid rgba(242,235,221,.45);padding:0;cursor:pointer}
+.calc input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold)}
+.calc input:focus,.calc select:focus{outline:none;border-bottom-color:var(--gold)}
+.calc input[type=checkbox]:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.calc input::placeholder{color:rgba(154,142,119,.6)}
+.calc input[type=time]{color-scheme:dark}
+.calc .two{display:flex;gap:14px}
+.calc-out{margin-top:36px}
+.calc-out .res{margin-bottom:24px}
+.calc-out .big{font-size:clamp(44px,9vw,64px);font-weight:200;line-height:1;color:var(--gold);letter-spacing:-.02em}
+.calc-out .bigu{display:inline-block;margin-left:12px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+article .calc-out p.cap{margin:14px 0 0;color:var(--muted);font-size:14.5px;line-height:1.6}
+article .calc-out p.note{font-size:14px;color:var(--muted);margin:12px 0 0;line-height:1.6}
+article .calc-out p.warn{font-size:15px;color:var(--ink);border-left:1px solid var(--gold);padding-left:14px;margin:12px 0 0;line-height:1.6}
+article .calc-out p.wait{font-size:14px;color:var(--muted);margin:0}
+.calc-out tr.on td{color:var(--gold)}
+.calc-out .tag{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(217,164,65,.5);padding:2px 6px;white-space:nowrap}
+.toolcall{margin:40px 0 8px;padding:22px 0;position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px}
+.toolcall::before,.toolcall::after{content:"";position:absolute;left:6%;right:6%;border-top:1px solid var(--line)}
+.toolcall::before{top:0}
+.toolcall::after{bottom:0}
+.toolcall a{color:var(--gold);text-decoration:none;font-size:17px;font-weight:300}
+.toolcall a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 """
 
 # Visites venant d'un assistant IA (ChatGPT, Perplexity, Claude, Gemini, Copilot…) :
@@ -783,7 +818,7 @@ def localize_href(href, lang):
         if m:
             p = article_path(ARTICLE_IDX.get(m.group(1)), lang) if ARTICLE_IDX.get(m.group(1)) else None
             return (p + (m.group(2) or "")) if p else None
-        if re.match(r"^/(?:articles|methode|donnees|comparatifs)/", href):
+        if re.match(r"^/(?:articles|methode|donnees|comparatifs|outils)/", href):
             return None
         base, _, frag = href.partition("#")
         return (I.STATIC[base] + ("#" + frag if frag else "")) if base in I.STATIC else href
@@ -803,6 +838,10 @@ def localize_href(href, lang):
     if m:
         d = THEME_BY_SLUG.get(m.group(1))
         return theme_path(d, lang) if d else None
+    m = re.match(r"^/outils/([a-z0-9-]+)\.html(#.*)?$", href)
+    if m:
+        t = TOOL_BY_SLUG.get(m.group(1))
+        return (tool_path(t, lang) + (m.group(2) or "")) if t else None
     m = re.match(r"^/donnees/([a-z0-9-]+)\.html$", href)
     if m:
         return data_path(m.group(1)[len("aliments-riches-en-"):], lang) if m.group(1).startswith("aliments-riches-en-") else None
@@ -959,9 +998,11 @@ def store_buttons(lang, event, props):
 def footer(lang="fr"):
     p = {"fr": ("/a-propos.html", "/mentions-legales.html", "/confidentialite.html")}.get(
         lang, ("/en/about.html", "/en/legal-notice.html", "/en/privacy.html"))
+    tools = ('<a href="%s">%s</a> &nbsp;&middot;&nbsp; ' % (tools_hub_path(lang), TOOLS_HUB[lang]["label"])
+             if globals().get("TOOLS") and lang in ("fr", "en") else "")
     return """<footer class="site">
   <div class="wrap">
-    <p class="flinks"><a href="%s">%s</a> &nbsp;&middot;&nbsp; <a href="%s">%s</a> &nbsp;&middot;&nbsp; <a href="%s">%s</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@ecleptic.app">%s</a></p>
+    <p class="flinks">""" + tools + """<a href="%s">%s</a> &nbsp;&middot;&nbsp; <a href="%s">%s</a> &nbsp;&middot;&nbsp; <a href="%s">%s</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@ecleptic.app">%s</a></p>
     <p class="disclaimer">%s</p>
   </div>
 </footer>""" % (p[0], U(lang, "f_about"), p[1], U(lang, "f_legal"), p[2], U(lang, "f_privacy"),
@@ -1048,8 +1089,10 @@ def nav_panels(idx, lang="fr"):
                 {"t": T("Tes cibles, recalibrées en continu", "Your targets, recalibrated continuously"), "u": mp("cibles", "cibles")}]},
             {"label": T("Commencer", "Get started"), "items": [
                 {"t": T("Lire le Journal", "Read the Journal"), "u": journal_path(lang)},
-                {"t": T("La méthode scientifique", "The scientific method"), "u": science},
-                contact]}]},
+                {"t": T("La méthode scientifique", "The scientific method"), "u": science}]
+                + ([{"t": T("Outils gratuits : calories, sommeil, VO₂max…", "Free tools: calories, sleep, VO₂max…"),
+                     "u": tools_hub_path(lang), "gold": True}] if TOOLS else [])
+                + [contact]}]},
         "science": {"cols": science_cols},
     }
 
@@ -1275,7 +1318,7 @@ def article_page(a, others, lang="fr"):
         "og_image": og_image, "hero": hero, "reveal": reveal, "i18n": head_i18n_alts(alts),
         "nav": nav("coachs" if coach else "articles", lang, alt_fr, alt_en, alts), "date": I.date_label(v["date"], lang),
         "mins": read_min(v), "min": U(lang, "min"),
-        "body": coach_notice(a, lang) + v["body"], "slug": a["slug"], "more": more,
+        "body": coach_notice(a, lang) + v["body"] + tool_callout(a["slug"], lang), "slug": a["slug"], "more": more,
         "u_rl": CU["reward_label"] if coach else U(lang, "reward_label"),
         "u_rh": CU["reward_h2"] if coach else U(lang, "reward_h2"),
         "u_rp": (CU["reward_p_live"] if coach_open(lang) else CU["reward_p_wait"]) if coach else U(lang, "reward_p"),
@@ -1299,7 +1342,7 @@ def methode_page(p, lang="fr"):
     for target in re.findall(r'href="/methode/([a-z0-9-]+)\.html"', p["body"] + p.get("lead", "")):
         if target not in METHODE_IDX:
             raise ValueError("lien méthode inconnu dans %s : %s" % (p["slug"], target))
-    body = localize_links(v["body"].strip(), lang)
+    body = localize_links(v["body"].strip(), lang) + tool_callout(p["slug"], lang)
     lead = localize_links(v["lead"].strip(), lang)
     kicker = (U(lang, "m_kicker_engine") % p["num"]) if p["kind"] == "moteur" else U(lang, "m_kicker_fiche")
     refs = v.get("refs") or []
@@ -2878,6 +2921,282 @@ def compare_hub(lang="fr"):
        "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
 
 
+# ============================================================================
+# Outils gratuits (calculateurs) : /outils/ et /en/tools/. Contenus dans
+# tools/outils/pages.py ; calcul dans assets/outils.js (écrit à la main, dans le
+# navigateur, rien n'est envoyé). Chaque outil sort à sa date (clé "date").
+# ============================================================================
+def _load_tools():
+    import importlib.util as _ilu
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outils", "pages.py")
+    if not os.path.exists(p):
+        return [], {}
+    spec = _ilu.spec_from_file_location("outils_pages", p)
+    mod = _ilu.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    out = []
+    for t in mod.TOOLS:
+        if date.fromisoformat(t["date"]) > TODAY:
+            continue
+        t = dict(t)
+        t["src"] = [mod.S[k] for k in t["sources"]]
+        for lang in ("fr", "en"):
+            t[lang] = dict(t[lang], faq=[{"q": q, "a": a} for q, a in t[lang]["faq"]])
+        out.append(t)
+    return out, mod.HUB
+
+
+TOOLS, TOOLS_HUB = _load_tools()
+TOOL_BY_SLUG = {t["slug_fr"]: t for t in TOOLS}
+TOOL_FOR_PAGE = {}
+for _t in TOOLS:
+    for _s in _t["articles"] + _t["methode"]:
+        TOOL_FOR_PAGE.setdefault(_s, _t)
+
+
+def tool_path(t, lang="fr"):
+    return ("/outils/%s.html" % t["slug_fr"]) if lang == "fr" else ("/en/tools/%s.html" % t["slug_en"])
+
+
+def tools_hub_path(lang="fr"):
+    return "/outils/" if lang == "fr" else "/en/tools/"
+
+
+def tool_callout(slug, lang):
+    """Encadré « Outil gratuit » en bas d'un article ou d'une page méthode liés à un calculateur."""
+    t = TOOL_FOR_PAGE.get(slug)
+    if not t or lang not in ("fr", "en"):
+        return ""
+    return ('\n  <aside class="toolcall"><span class="label">%s</span><a href="%s" '
+            'onclick="track(\'tool_callout_click\',{tool:\'%s\',page:\'%s\',lang:\'%s\'})">%s →</a></aside>'
+            % (TOOLS_HUB[lang]["callout"], tool_path(t, lang), t["key"], slug, lang, html.escape(t[lang]["cta"])))
+
+
+_TF = {
+    "fr": {"sex": "Sexe", "male": "Homme", "female": "Femme", "unspecified": "Non précisé", "age": "Âge", "years": "ans",
+           "weight": "Poids", "height": "Taille", "level": "Niveau sportif",
+           "levels": [("1.3", "Débutant"), ("1.4", "Occasionnel"), ("1.55", "Régulier"), ("1.7", "Intensif")],
+           "goal": "Poids visé (facultatif)", "temp": "Température ressentie (°C, facultatif)", "distance": "Distance en 12 min (m)"},
+    "en": {"sex": "Sex", "male": "Man", "female": "Woman", "unspecified": "Prefer not to say", "age": "Age", "years": "years",
+           "weight": "Weight", "height": "Height", "level": "Training level",
+           "levels": [("1.3", "Beginner"), ("1.4", "Occasional"), ("1.55", "Regular"), ("1.7", "Intensive")],
+           "goal": "Goal weight (optional)", "temp": "Feels-like temperature (optional)", "distance": "Distance in 12 min"},
+}
+
+
+def _inp(name, ph="", mn=None, mx=None, step=None, value=None, kind="number"):
+    a = ['type="%s"' % kind, 'name="%s"' % name]
+    if kind == "number":
+        a.append('inputmode="decimal"')
+    for k, v in (("min", mn), ("max", mx), ("step", step)):
+        if v is not None:
+            a.append('%s="%s"' % (k, v))
+    if ph:
+        a.append('placeholder="%s"' % html.escape(ph, quote=True))
+    if value is not None:
+        a.append('value="%s"' % html.escape(str(value), quote=True))
+    return "<input %s>" % " ".join(a)
+
+
+def _lab(text, inner, cls=""):
+    return '<label%s><span>%s</span>%s</label>' % (' class="%s"' % cls if cls else "", text, inner)
+
+
+def _sel(name, options, default=0):
+    return '<select name="%s">%s</select>' % (name, "".join(
+        '<option value="%s"%s>%s</option>' % (v, " selected" if i == default else "", html.escape(lbl))
+        for i, (v, lbl) in enumerate(options)))
+
+
+def tool_form(t, lang):
+    L, en = _TF[lang], lang == "en"
+    units = en and any(f["k"] in ("weight", "height", "goalweight", "temp", "distance") for f in t["fields"])
+    out = []
+    if units:
+        out.append(_lab("Units", _sel("units", [("metric", "Metric (kg, cm, °C)"), ("imperial", "US (lb, ft, °F)")])))
+
+    def mi(metric, imperial):  # paire métrique / impériale (impériale masquée par défaut)
+        return [metric.replace("<label", '<label class="u-metric"', 1), imperial.replace("<label", '<label class="u-imperial" hidden', 1)] if en else [metric]
+    for f in t["fields"]:
+        k, part = f["k"], []
+        if k == "sex":
+            part = [_lab(L["sex"], _sel("sex", [("female", L["female"]), ("male", L["male"]), ("unspecified", L["unspecified"])], 2))]
+        elif k == "age":
+            part = [_lab(L["age"], _inp("age", L["years"], 10, 100, 1))]
+        elif k == "weight":
+            part = mi(_lab(L["weight"], _inp("weight", "kg", 30, 300, 0.1)), _lab(L["weight"], _inp("weight_lb", "lb", 66, 660, 0.1)))
+        elif k == "goalweight":
+            part = mi(_lab(L["goal"], _inp("goal", "kg", 30, 300, 0.1)), _lab(L["goal"], _inp("goal_lb", "lb", 66, 660, 0.1)))
+        elif k == "height":
+            part = mi(_lab(L["height"], _inp("height", "cm", 120, 230, 1)),
+                      _lab(L["height"], '<span class="two">%s%s</span>' % (_inp("height_ft", "ft", 3, 7, 1), _inp("height_in", "in", 0, 11, 1))))
+        elif k == "level":
+            part = [_lab(L["level"], _sel("level", L["levels"], 1))]
+        elif k == "temp":
+            part = mi(_lab(L["temp"], _inp("temp", "°C", -20, 50, 1)), _lab(L["temp"], _inp("temp_f", "°F", 0, 120, 1)))
+        elif k == "distance":
+            part = mi(_lab(L["distance"], _inp("distance", "m", 800, 5000, 10)), _lab(L["distance"], _inp("distance_mi", "mi", 0.5, 3.1, 0.01)))
+        elif k == "select":
+            part = [_lab(f[lang], _sel(f["name"], [(v, fr if lang == "fr" else e) for v, fr, e in f["options"]], f.get("default", 0)),
+                         "wide" if f["name"] in ("mode", "method") else "")]
+        elif k == "number":
+            part = [_lab(f[lang], _inp(f["name"], f.get("placeholder", ""), f.get("min"), f.get("max"), f.get("step"), f.get("default")))]
+        elif k == "time":
+            part = [_lab(f[lang], _inp(f["name"], value=f.get("default"), kind="time"))]
+        elif k == "check":
+            part = ['<label class="chk"><input type="checkbox" name="%s"><span>%s</span></label>' % (f["name"], html.escape(f[lang]))]
+        else:
+            raise ValueError("champ d'outil inconnu : %s" % k)
+        show = f.get("show")
+        out.append(('<div class="fx" data-show="%s">%s</div>' % (show, "".join(part))) if show else "".join(part))
+    return ('<section class="calc" data-tool="%s" data-lang="%s" aria-label="%s">\n    <form class="fields" novalidate>\n      %s\n    </form>\n'
+            '    <div class="calc-out" aria-live="polite"></div>\n  </section>'
+            % (t["key"], lang, html.escape(t[lang]["name"], quote=True), "\n      ".join(out)))
+
+
+def tool_page(t, lang="fr"):
+    import json as _json
+    c, H = t[lang], TOOLS_HUB[lang]
+    path, alt_fr, alt_en = tool_path(t, lang), tool_path(t, "fr"), tool_path(t, "en")
+    url = SITE + path
+    faqblock, faqjsonld = faq_parts(c["faq"], lang)
+    others = "\n".join('<a href="%s">%s</a>' % (tool_path(o, lang), html.escape(o[lang]["title"])) for o in TOOLS if o is not t)
+    jsonld = _json.dumps([
+        {"@context": "https://schema.org", "@type": "WebApplication", "name": c["title"], "description": c["description"],
+         "url": url, "applicationCategory": "HealthApplication", "operatingSystem": "Any",
+         "browserRequirements": "Requires JavaScript", "isAccessibleForFree": True,
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": lang,
+         "datePublished": t["date"], "dateModified": t.get("updated", t["date"]),
+         "author": AUTHOR_LD, "publisher": PUBLISHER_LD, "citation": citation_ld(t["src"])},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": H["crumb"], "item": SITE + tools_hub_path(lang)},
+            {"@type": "ListItem", "position": 2, "name": c["name"], "item": url}]},
+    ], ensure_ascii=False)
+    return """<!doctype html>
+<html lang="%(lang)s">
+<head>
+<meta charset="utf-8">
+%(csp)s
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+%(icons)s
+%(metarobots)s
+<title>%(seo)s</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="%(url)s">
+<meta property="og:title" content="%(title)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%(url)s">
+%(ogimg)s
+<script type="application/ld+json">%(jsonld)s</script>%(faqjsonld)s
+%(i18n)s
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+%(nav)s
+<main class="wrap">
+<article class="methode tool">
+  <header>
+    <nav class="crumbs" aria-label="%(crumbs_aria)s"><a href="%(hub)s">%(crumb)s</a><span aria-hidden="true">/</span><span>%(short)s</span></nav>
+    <span class="label"><span class="gold">%(tag)s</span></span>
+    <h1>%(title)s</h1>
+    <p class="standfirst">%(lead)s</p>
+    %(byline)s
+  </header>
+  %(calc)s
+%(body)s%(faqblock)s%(sources)s
+  <div class="reward">
+    <span class="label">%(u_rl)s</span>
+    <h2>%(rh)s</h2>
+    <p>%(rp)s</p>
+    %(stores)s
+  </div>
+  <div class="next">
+    <span class="label">%(u_others)s</span>
+%(others)s
+  </div>
+</article>
+</main>
+%(footer)s
+%(posthog)s
+<script>track('tool_view',{tool:'%(key)s',lang:'%(lang)s'});</script>
+<script src="/assets/outils.js" defer></script>
+%(navscripts)s
+</body>
+</html>
+""" % {"lang": lang, "csp": CSP, "icons": HEAD_ICONS, "metarobots": META_ROBOTS,
+       "seo": html.escape(title_tag(c.get("seo_title") or c["title"])), "desc": html.escape(c["description"], quote=True),
+       "url": url, "title": html.escape(c["title"]), "ogimg": og_image_tags("/assets/og/journal.jpg"), "jsonld": jsonld,
+       "faqjsonld": faqjsonld, "i18n": head_i18n(alt_fr, alt_en), "nav": nav("tools", lang, alt_fr, alt_en),
+       "crumbs_aria": U(lang, "crumbs_aria"), "hub": tools_hub_path(lang), "crumb": H["crumb"], "short": html.escape(c["name"]),
+       "tag": H["tag"], "lead": html.escape(c["lead"]), "byline": author_line(lang, t["date"], t.get("updated")),
+       "calc": tool_form(t, lang), "body": localize_links(c["body"].strip(), lang), "faqblock": faqblock,
+       "sources": sources_block(t["src"], lang), "u_rl": U(lang, "reward_label"), "rh": H["reward_h2"], "rp": H["reward_p"],
+       "stores": store_buttons(lang, "tool_cta_click", "tool:'%s',lang:'%s'" % (t["key"], lang)),
+       "key": t["key"], "u_others": H["others"], "others": others,
+       "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
+
+
+def tools_hub(lang="fr"):
+    H = TOOLS_HUB[lang]
+    path = tools_hub_path(lang)
+    items = "\n".join('<a class="entry" href="%s"><span class="etext"><span class="label meta"><span class="gold">%s</span></span>'
+                      '<h2>%s</h2><p class="desc">%s</p><span class="readmore">%s</span></span></a>'
+                      % (tool_path(t, lang), H["item_label"], html.escape(t[lang]["title"]),
+                         html.escape(t[lang]["description"]), H["open"]) for t in TOOLS)
+    jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": H["label"], "url": SITE + path,
+              "inLanguage": lang, "description": H["desc"], "publisher": PUBLISHER_LD,
+              "mainEntity": {"@type": "ItemList", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "url": SITE + tool_path(t, lang)} for i, t in enumerate(TOOLS)]}}
+    return """<!doctype html>
+<html lang="%(lang)s">
+<head>
+<meta charset="utf-8">
+%(csp)s
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+%(icons)s
+%(metarobots)s
+<title>%(seo)s</title>
+<meta name="description" content="%(desc)s">
+<link rel="canonical" href="%(url)s">
+<meta property="og:title" content="%(seo)s">
+<meta property="og:description" content="%(desc)s">
+<meta property="og:type" content="website">
+<meta property="og:url" content="%(url)s">
+%(ogimg)s
+%(jsonld)s
+%(i18n)s
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+%(nav)s
+<main class="wrap">
+  <div class="pagehead">
+    <span class="label">%(label)s</span>
+    <h1 class="display" style="margin-top:22px">%(h1)s</h1>
+    <p>%(p)s</p>
+  </div>
+  <div class="journal">
+%(items)s
+  </div>
+</main>
+%(footer)s
+%(posthog)s
+<script>track('tools_hub_view',{lang:'%(lang)s'});</script>
+%(navscripts)s
+</body>
+</html>
+""" % {"lang": lang, "csp": CSP, "icons": HEAD_ICONS, "metarobots": META_ROBOTS,
+       "seo": html.escape(title_tag(H["seo"])), "desc": html.escape(H["desc"], quote=True),
+       "url": SITE + path, "ogimg": og_image_tags("/assets/og/journal.jpg"), "jsonld": ld(jsonld),
+       "i18n": head_i18n(tools_hub_path("fr"), tools_hub_path("en")),
+       "nav": nav("tools", lang, tools_hub_path("fr"), tools_hub_path("en")),
+       "label": H["label"], "h1": H["h1"], "p": H["p"], "items": items,
+       "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
+
+
 def html_to_md(h):
     """HTML maison des articles → Markdown lisible (llms-full.txt)."""
     h = neutralize_links(h)
@@ -2925,6 +3244,9 @@ def llms_txt():
         out.append("\n## Données nutritionnelles (table Ciqual 2025 de l'ANSES)\n")
         out.append("- [Toutes les données](%s%s): classements d'aliments par nutriment, pour 100 g, avec méthode et source." % (SITE, data_hub_path("fr")))
         out += ["- [%s](%s%s): %s" % (DATA_TEXTES[k]["fr"]["title"], SITE, data_path(k, "fr"), DATA_TEXTES[k]["fr"]["description"]) for k in DATA_PAGES]
+    if TOOLS:
+        out.append("\n## Outils gratuits (calculateurs, règles de l'app, calcul sur l'appareil)\n")
+        out += ["- [%s](%s%s): %s" % (t["fr"]["title"], SITE, tool_path(t, "fr"), t["fr"]["description"]) for t in TOOLS]
     if COMPARE:
         out.append("\n## Comparatifs (informations publiques de chaque marque, sources liées)\n")
         out += ["- [%s](%s%s): %s" % (c["fr"]["title"], SITE, compare_path(c, "fr"), c["fr"]["description"]) for c in COMPARE]
@@ -2954,6 +3276,9 @@ def llms_txt():
         if DATA_PAGES:
             out.append("\n### Nutrition data (2025 Ciqual table, ANSES)\n")
             out += ["- [%s](%s%s): %s" % (DATA_TEXTES[k]["en"]["title"], SITE, data_path(k, "en"), DATA_TEXTES[k]["en"]["description"]) for k in DATA_PAGES]
+        if TOOLS:
+            out.append("\n### Free tools (calculators)\n")
+            out += ["- [%s](%s%s): %s" % (t["en"]["title"], SITE, tool_path(t, "en"), t["en"]["description"]) for t in TOOLS]
         if COMPARE:
             out.append("\n### Comparisons\n")
             out += ["- [%s](%s%s): %s" % (c["en"]["title"], SITE, compare_path(c, "en"), c["en"]["description"]) for c in COMPARE]
@@ -3046,6 +3371,9 @@ def sitemap():
         if DATA_PAGES:
             entries.append((SITE + data_hub_path(lang), DATA_DATE))
             entries += [(SITE + data_path(k, lang), DATA_DATE) for k in DATA_PAGES]
+        if TOOLS:
+            entries.append((SITE + tools_hub_path(lang), max(t.get("updated", t["date"]) for t in TOOLS)))
+            entries += [(SITE + tool_path(t, lang), t.get("updated", t["date"])) for t in TOOLS]
         if COMPARE:
             entries.append((SITE + compare_hub_path(lang), max(c.get("updated", c["date"]) for c in COMPARE)))
             entries += [(SITE + compare_path(c, lang), c.get("updated", c["date"])) for c in COMPARE]
@@ -3140,6 +3468,12 @@ def main():
             _write(root, compare_hub_path(lang).lstrip("/") + "index.html", compare_hub(lang))
             for c in COMPARE:
                 _write(root, compare_path(c, lang).lstrip("/"), compare_page(c, lang))
+        if TOOLS:
+            _purge(os.path.join(root, tools_hub_path(lang).strip("/")),
+                   {os.path.basename(tool_path(t, lang)) for t in TOOLS} | {"index.html"})
+            _write(root, tools_hub_path(lang).lstrip("/") + "index.html", tools_hub(lang))
+            for t in TOOLS:
+                _write(root, tool_path(t, lang).lstrip("/"), tool_page(t, lang))
         _write(root, "assets/" + ("nav-data.js" if lang == "fr" else "nav-data-en.js"), nav_data(lang))
     for lang in I.INTL_LANGS:  # 5 langues : rubrique coachs seulement
         cs = coach_live(lang)

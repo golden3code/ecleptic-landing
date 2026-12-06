@@ -196,7 +196,7 @@ STATIC = {
     "/": "/en/", "/science.html": "/en/science.html", "/articles/": "/en/journal/",
     "/a-propos.html": "/en/about.html", "/mentions-legales.html": "/en/legal-notice.html",
     "/confidentialite.html": "/en/privacy.html", "/guide": "/en/guide", "/guide.html": "/en/guide",
-    "/donnees/": "/en/data/", "/comparatifs/": "/en/compare/",
+    "/donnees/": "/en/data/", "/comparatifs/": "/en/compare/", "/outils/": "/en/tools/",
 }
 
 

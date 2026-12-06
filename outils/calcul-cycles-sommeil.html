@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu.i.posthog.com https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com https://avbmycfngmxhkjesdiyq.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<title>Calcul des cycles de sommeil : à quelle heure te coucher</title>
+<meta name="description" content="Calcule l&#x27;heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.">
+<link rel="canonical" href="https://ecleptic.health/outils/calcul-cycles-sommeil.html">
+<meta property="og:title" content="Calcul des cycles de sommeil : à quelle heure te coucher ?">
+<meta property="og:description" content="Calcule l&#x27;heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ecleptic.health/outils/calcul-cycles-sommeil.html">
+<meta property="og:image" content="https://ecleptic.health/assets/og/journal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecleptic.health/assets/og/journal.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calcul des cycles de sommeil : à quelle heure te coucher ?", "description": "Calcule l'heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.", "url": "https://ecleptic.health/outils/calcul-cycles-sommeil.html", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "fr", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "@id": "https://ecleptic.health/a-propos.html#auguste", "name": "Auguste Phily-Priou", "jobTitle": "Fondateur d'Ecleptic", "url": "https://ecleptic.health/a-propos.html", "sameAs": ["https://www.instagram.com/_optimisateur/"]}, "publisher": {"@type": "Organization", "@id": "https://ecleptic.health/#organization", "name": "Ecleptic", "url": "https://ecleptic.health/", "alternateName": ["Ecleptic app", "Ecleptic Health", "ecleptic.health"], "logo": {"@type": "ImageObject", "url": "https://ecleptic.health/assets/icons/icon-512.png", "width": 512, "height": 512}}, "citation": [{"@type": "CreativeWork", "name": "Hirshkowitz M, Whiton K, Albert SM, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. Sleep Health. 2015.", "url": "https://doi.org/10.1016/j.sleh.2014.12.010"}, {"@type": "CreativeWork", "name": "Windred DP, Burns AC, Lane JM, et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: a prospective cohort study. Sleep. 2024.", "url": "https://doi.org/10.1093/sleep/zsad253"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Outils", "item": "https://ecleptic.health/outils/"}, {"@type": "ListItem", "position": 2, "name": "Cycles de sommeil", "item": "https://ecleptic.health/outils/calcul-cycles-sommeil.html"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien de cycles de sommeil par nuit ?", "acceptedAnswer": {"@type": "Answer", "text": "En général 4 à 6 cycles d'environ 90 minutes. Pour un adulte, 5 cycles font 7 h 30 de sommeil, le plus proche du besoin moyen de 8 heures retenu par l'app."}}, {"@type": "Question", "name": "Combien de temps dure un cycle de sommeil ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 90 minutes en moyenne, mais la durée varie d'une personne à l'autre et au fil de la nuit. Si ta montre mesure tes cycles, tu peux saisir ta propre durée dans le calculateur."}}, {"@type": "Question", "name": "Si je me couche maintenant, à quelle heure me réveiller ?", "acceptedAnswer": {"@type": "Answer", "text": "Choisis « me coucher maintenant » : le calculateur part de l'heure actuelle, ajoute 15 minutes d'endormissement et te propose des réveils en fin de cycle."}}]}</script>
+<link rel="alternate" hreflang="fr" href="https://ecleptic.health/outils/calcul-cycles-sommeil.html">
+<link rel="alternate" hreflang="en" href="https://ecleptic.health/en/tools/sleep-cycle-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://ecleptic.health/en/tools/sleep-cycle-calculator.html">
+<script>
+(function(){try{
+  var d=document.documentElement,page=d.lang,ls=window.localStorage,ua=navigator.userAgent||'';
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-setlang]');if(a){try{ls.setItem('ecleptic.lang',a.getAttribute('data-setlang'))}catch(_){}}});
+  if(/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebook|whatsapp|telegram|twitter|linkedin|slack|discord|embed|preview|lighthouse|headless|pagespeed|gtmetrix|semrush|ahrefs|gpt|openai|oai-|perplexity|claude|anthropic|ccbot|applebot|amazonbot|bytespider|petal|mistral|cohere/i.test(ua))return;
+  var m=location.search.match(/[?&]lang=(fr|en)\b/),want=m?m[1]:null;
+  if(want){try{ls.setItem('ecleptic.lang',want)}catch(_){}}
+  if(!want){try{want=ls.getItem('ecleptic.lang')}catch(_){}}
+  if(!want){
+    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+    want=(/^fr\b/i.test(langs[0]||'')||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en';
+  }
+  if(want===page)return;
+  var alt=document.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
+  if(!alt)return;
+  var q=location.search.replace(/([?&])lang=(fr|en)\b&?/,'$1').replace(/[?&]$/,'');
+  location.replace(alt.href+q+location.hash);
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<nav class="site">
+  <a class="logo" href="/">Ecleptic</a>
+  <div class="links">
+    <a href="/" data-mega="app" >Accueil</a>
+    <span class="navjournal">
+    <a href="/articles/" data-mega="journal" >Journal</a>
+    </span>
+    <a href="/science.html" data-mega="science" >Science-Based</a>
+    <a href="/coachs.html">Coachs</a>
+    <span class="langsw"><a href="/outils/calcul-cycles-sommeil.html" hreflang="fr" lang="fr" data-setlang="fr" class="on" aria-current="true">FR</a><a href="/en/tools/sleep-cycle-calculator.html" hreflang="en" lang="en" data-setlang="en">EN</a></span>
+  </div>
+</nav>
+<main class="wrap">
+<article class="methode tool">
+  <header>
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/outils/">Outils</a><span aria-hidden="true">/</span><span>Cycles de sommeil</span></nav>
+    <span class="label"><span class="gold">Outil gratuit &nbsp;&middot;&nbsp; Calcul sur ton appareil, rien n'est envoyé</span></span>
+    <h1>Calcul des cycles de sommeil : à quelle heure te coucher ?</h1>
+    <p class="standfirst">Choisis ton heure de lever, ou dis quand tu te couches : le calculateur compte les cycles de sommeil et l&#x27;endormissement pour que ton réveil tombe en fin de cycle. Le calcul se fait sur ton appareil, rien n&#x27;est envoyé.</p>
+    <p class="byline">Par <a href="/a-propos.html" rel="author">Auguste Phily-Priou</a>, fondateur d'Ecleptic</p>
+  </header>
+  <section class="calc" data-tool="sommeil" data-lang="fr" aria-label="Cycles de sommeil">
+    <form class="fields" novalidate>
+      <label class="wide"><span>Je veux</span><select name="mode"><option value="wake" selected>me lever à une heure précise</option><option value="bed">savoir quand me réveiller si je me couche à…</option><option value="now">me coucher maintenant</option></select></label>
+      <div class="fx" data-show="mode:wake bed"><label><span>Heure</span><input type="time" name="time" value="07:00"></label></div>
+      <label><span>Mon âge</span><select name="agegroup"><option value="teen">14 à 17 ans</option><option value="adult" selected>18 à 64 ans</option><option value="senior">65 ans et plus</option></select></label>
+      <label><span>Durée d'un cycle (min)</span><input type="number" name="cycle" inputmode="decimal" min="60" max="120" step="5" value="90"></label>
+      <label><span>Temps pour m'endormir (min)</span><input type="number" name="latency" inputmode="decimal" min="0" max="90" step="5" value="15"></label>
+    </form>
+    <div class="calc-out" aria-live="polite"></div>
+  </section>
+<h2>Comment marche le calcul</h2>
+<p>Une nuit s'organise en <strong>cycles d'environ 90 minutes</strong>, qui enchaînent sommeil léger, sommeil profond et sommeil paradoxal. Se réveiller en plein sommeil profond laisse plus groggy qu'un réveil en fin de cycle, quand le sommeil est plus léger.</p>
+<p>Le calculateur part de ton heure de lever, retire un nombre entier de cycles, puis le temps qu'il te faut pour t'endormir, 15 minutes par défaut. En sens inverse, il ajoute l'endormissement et les cycles à ton heure de coucher. Si tu connais la longueur de tes cycles, par exemple grâce à ta montre, change-la : elle varie d'une personne à l'autre.</p>
+<h2>Combien de cycles viser</h2>
+<p>Le nombre de cycles surligné est le plus proche de ton <strong>besoin de sommeil</strong>, tel que l'app le calcule : le milieu de la fourchette de la National Sleep Foundation pour ton âge, soit 9 h de 14 à 17 ans, 8 h de 18 à 64 ans et 7 h 30 dès 65 ans. Avec des cycles de 90 minutes, un adulte tombe ainsi sur 5 cycles, 7 h 30 de sommeil. La méthode complète est sur la fiche <a href="/methode/besoin-de-sommeil.html">besoin de sommeil</a>.</p>
+<p>Ces fourchettes restent larges : à âge égal, certains ont vraiment besoin de 7 heures, d'autres de 9. Si tu te réveilles fatigué malgré des nuits « dans les clous », teste un cycle de plus. Les repères par âge sont détaillés dans <a href="/articles/combien-heures-sommeil-par-nuit.html">combien d'heures de sommeil par nuit</a>.</p>
+<h2>Les limites</h2>
+<p>Les cycles ne sont pas des horloges : leur durée change au fil de la nuit et d'une nuit à l'autre, et ton endormissement aussi. Le calculateur donne un bon repère, pas une heure garantie. Un réveil qui sonne en plein cycle de temps en temps n'a rien de grave.</p>
+<h2>Ce qui compte plus que l'heure exacte</h2>
+<p>La régularité. Une étude publiée en 2024 a trouvé que la régularité du sommeil prédisait mieux le risque de mortalité que sa durée. Garder les mêmes heures de coucher et de lever, week-end compris, vaut plus que de viser la minute parfaite. Pour t'endormir plus facilement : <a href="/articles/routine-du-soir-pour-bien-dormir.html">la routine du soir pour bien dormir</a>.</p>
+  <section class="faq">
+    <h2>Questions fréquentes</h2>
+    <h3>Combien de cycles de sommeil par nuit ?</h3>
+    <p>En général 4 à 6 cycles d&#x27;environ 90 minutes. Pour un adulte, 5 cycles font 7 h 30 de sommeil, le plus proche du besoin moyen de 8 heures retenu par l&#x27;app.</p>
+    <h3>Combien de temps dure un cycle de sommeil ?</h3>
+    <p>Environ 90 minutes en moyenne, mais la durée varie d&#x27;une personne à l&#x27;autre et au fil de la nuit. Si ta montre mesure tes cycles, tu peux saisir ta propre durée dans le calculateur.</p>
+    <h3>Si je me couche maintenant, à quelle heure me réveiller ?</h3>
+    <p>Choisis « me coucher maintenant » : le calculateur part de l&#x27;heure actuelle, ajoute 15 minutes d&#x27;endormissement et te propose des réveils en fin de cycle.</p>
+  </section>
+  <section class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Hirshkowitz M, Whiton K, Albert SM, et al. National Sleep Foundation's sleep time duration recommendations: methodology and results summary. <em>Sleep Health</em>. 2015. <a href="https://doi.org/10.1016/j.sleh.2014.12.010" rel="noopener" target="_blank">doi:10.1016/j.sleh.2014.12.010</a></li>
+      <li>Windred DP, Burns AC, Lane JM, et al. Sleep regularity is a stronger predictor of mortality risk than sleep duration: a prospective cohort study. <em>Sleep</em>. 2024. <a href="https://doi.org/10.1093/sleep/zsad253" rel="noopener" target="_blank">doi:10.1093/sleep/zsad253</a></li>
+    </ol>
+  </section>
+  <div class="reward">
+    <span class="label">Pour aller plus loin</span>
+    <h2>Ce calcul, l'app le refait<br>chaque jour avec tes données.</h2>
+    <p>Ecleptic recalibre tes cibles sur tes pesées, tes repas, tes nuits et tes séances, et croise le tout en un seul score, chaque matin.</p>
+    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'sommeil',lang:'fr',store:'ios'})"><small data-live="Télécharger l&#x27;application">Bientôt disponible</small><b>App Store</b></a>
+    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'sommeil',lang:'fr',store:'android'})"><small data-live="Télécharger l&#x27;application">Bientôt disponible</small><b>Google Play</b></a></div>
+  </div>
+  <div class="next">
+    <span class="label">Les autres calculateurs</span>
+<a href="/outils/calcul-calories-journalieres.html">Calcul des calories par jour : combien en dépenses-tu ?</a>
+<a href="/outils/calcul-deficit-calorique.html">Calcul du déficit calorique : combien manger pour maigrir ?</a>
+<a href="/outils/calcul-besoin-proteines.html">Calcul du besoin en protéines : combien en manger par jour ?</a>
+<a href="/outils/calcul-zones-cardio.html">Calcul des zones cardio : ta FC max et tes 5 zones</a>
+<a href="/outils/calcul-vo2max.html">Calcul de la VO₂max : estime-la et compare-la à ton âge</a>
+<a href="/outils/calcul-besoin-eau.html">Calcul du besoin en eau : combien boire par jour ?</a>
+  </div>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="flinks"><a href="/outils/">Outils gratuits</a> &nbsp;&middot;&nbsp; <a href="/a-propos.html">&Agrave; propos</a> &nbsp;&middot;&nbsp; <a href="/mentions-legales.html">Mentions l&eacute;gales</a> &nbsp;&middot;&nbsp; <a href="/confidentialite.html">Confidentialit&eacute;</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@ecleptic.app">Contact</a></p>
+    <p class="disclaimer">Ecleptic est une application de bien-&ecirc;tre. Ses contenus ne remplacent pas un avis m&eacute;dical et ne constituent pas un dispositif m&eacute;dical.</p>
+  </div>
+</footer>
+<script>
+  var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
+  if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
+  function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
+  (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+</script>
+<script>track('tool_view',{tool:'sommeil',lang:'fr'});</script>
+<script src="/assets/outils.js" defer></script>
+<script src="/assets/stores.js" defer></script>
+<script src="/assets/nav-data.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

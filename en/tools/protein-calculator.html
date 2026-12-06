@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu.i.posthog.com https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com https://avbmycfngmxhkjesdiyq.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<title>Protein calculator: how much protein you need a day</title>
+<meta name="description" content="Work out how much protein you need a day based on your weight and goal: weight loss, muscle gain or endurance, with ISSN and EFSA benchmarks, split by meal.">
+<link rel="canonical" href="https://ecleptic.health/en/tools/protein-calculator.html">
+<meta property="og:title" content="Protein calculator: how much protein do you need a day?">
+<meta property="og:description" content="Work out how much protein you need a day based on your weight and goal: weight loss, muscle gain or endurance, with ISSN and EFSA benchmarks, split by meal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ecleptic.health/en/tools/protein-calculator.html">
+<meta property="og:image" content="https://ecleptic.health/assets/og/journal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecleptic.health/assets/og/journal.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Protein calculator: how much protein do you need a day?", "description": "Work out how much protein you need a day based on your weight and goal: weight loss, muscle gain or endurance, with ISSN and EFSA benchmarks, split by meal.", "url": "https://ecleptic.health/en/tools/protein-calculator.html", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "en", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "@id": "https://ecleptic.health/a-propos.html#auguste", "name": "Auguste Phily-Priou", "jobTitle": "Fondateur d'Ecleptic", "url": "https://ecleptic.health/a-propos.html", "sameAs": ["https://www.instagram.com/_optimisateur/"]}, "publisher": {"@type": "Organization", "@id": "https://ecleptic.health/#organization", "name": "Ecleptic", "url": "https://ecleptic.health/", "alternateName": ["Ecleptic app", "Ecleptic Health", "ecleptic.health"], "logo": {"@type": "ImageObject", "url": "https://ecleptic.health/assets/icons/icon-512.png", "width": 512, "height": 512}}, "citation": [{"@type": "CreativeWork", "name": "Jäger R, Kerksick CM, Campbell BI, et al. International Society of Sports Nutrition Position Stand: protein and exercise. J Int Soc Sports Nutr. 2017.", "url": "https://doi.org/10.1186/s12970-017-0177-8"}, {"@type": "CreativeWork", "name": "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on Dietary Reference Values for protein. EFSA J. 2012.", "url": "https://doi.org/10.2903/j.efsa.2012.2557"}, {"@type": "CreativeWork", "name": "Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. J Int Soc Sports Nutr. 2018.", "url": "https://doi.org/10.1186/s12970-018-0215-1"}, {"@type": "CreativeWork", "name": "Devries MC, Sithamparapillai A, Brimble KS, et al. Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis. J Nutr. 2018.", "url": "https://doi.org/10.1093/jn/nxy197"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Tools", "item": "https://ecleptic.health/en/tools/"}, {"@type": "ListItem", "position": 2, "name": "Protein", "item": "https://ecleptic.health/en/tools/protein-calculator.html"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much protein a day to build muscle?", "acceptedAnswer": {"@type": "Answer", "text": "Most studies put the sweet spot around 1.6 g per kilo, and the ISSN recommends 1.4 to 2.0 g per kilo for people who train. The app aims for 2.2 g per kilo when gaining muscle, to keep some margin."}}, {"@type": "Question", "name": "Is too much protein dangerous?", "acceptedAnswer": {"@type": "Answer", "text": "In healthy adults, high intakes have not shown harmful effects on the kidneys in the available studies. With kidney disease it's different: ask your doctor."}}, {"@type": "Question", "name": "Should I calculate from my current weight or my ideal weight?", "acceptedAnswer": {"@type": "Answer", "text": "The app uses your current weight. With a lot of weight to lose, that overestimates your needs: a health professional may then start from a lower weight."}}]}</script>
+<link rel="alternate" hreflang="fr" href="https://ecleptic.health/outils/calcul-besoin-proteines.html">
+<link rel="alternate" hreflang="en" href="https://ecleptic.health/en/tools/protein-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://ecleptic.health/en/tools/protein-calculator.html">
+<script>
+(function(){try{
+  var d=document.documentElement,page=d.lang,ls=window.localStorage,ua=navigator.userAgent||'';
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-setlang]');if(a){try{ls.setItem('ecleptic.lang',a.getAttribute('data-setlang'))}catch(_){}}});
+  if(/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebook|whatsapp|telegram|twitter|linkedin|slack|discord|embed|preview|lighthouse|headless|pagespeed|gtmetrix|semrush|ahrefs|gpt|openai|oai-|perplexity|claude|anthropic|ccbot|applebot|amazonbot|bytespider|petal|mistral|cohere/i.test(ua))return;
+  var m=location.search.match(/[?&]lang=(fr|en)\b/),want=m?m[1]:null;
+  if(want){try{ls.setItem('ecleptic.lang',want)}catch(_){}}
+  if(!want){try{want=ls.getItem('ecleptic.lang')}catch(_){}}
+  if(!want){
+    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+    want=(/^fr\b/i.test(langs[0]||'')||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en';
+  }
+  if(want===page)return;
+  var alt=document.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
+  if(!alt)return;
+  var q=location.search.replace(/([?&])lang=(fr|en)\b&?/,'$1').replace(/[?&]$/,'');
+  location.replace(alt.href+q+location.hash);
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<nav class="site">
+  <a class="logo" href="/en/">Ecleptic</a>
+  <div class="links">
+    <a href="/en/" data-mega="app" >Home</a>
+    <span class="navjournal">
+    <a href="/en/journal/" data-mega="journal" >Journal</a>
+    </span>
+    <a href="/en/science.html" data-mega="science" >Science-Based</a>
+    <a href="/en/coaches.html">Coaches</a>
+    <span class="langsw"><a href="/outils/calcul-besoin-proteines.html" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/tools/protein-calculator.html" hreflang="en" lang="en" data-setlang="en" class="on" aria-current="true">EN</a></span>
+  </div>
+</nav>
+<main class="wrap">
+<article class="methode tool">
+  <header>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/tools/">Tools</a><span aria-hidden="true">/</span><span>Protein</span></nav>
+    <span class="label"><span class="gold">Free tool &nbsp;&middot;&nbsp; Runs on your device, nothing is sent</span></span>
+    <h1>Protein calculator: how much protein do you need a day?</h1>
+    <p class="standfirst">Enter your weight and your goal: the calculator gives your daily protein, how to split it across meals, and compares it with official benchmarks. Everything runs on your device, nothing is sent.</p>
+    <p class="byline">By <a href="/en/about.html" rel="author">Auguste Phily-Priou</a>, founder of Ecleptic</p>
+  </header>
+  <section class="calc" data-tool="proteines" data-lang="en" aria-label="Protein">
+    <form class="fields" novalidate>
+      <label><span>Units</span><select name="units"><option value="metric" selected>Metric (kg, cm, °C)</option><option value="imperial">US (lb, ft, °F)</option></select></label>
+      <label class="u-metric"><span>Weight</span><input type="number" name="weight" inputmode="decimal" min="30" max="300" step="0.1" placeholder="kg"></label><label class="u-imperial" hidden><span>Weight</span><input type="number" name="weight_lb" inputmode="decimal" min="66" max="660" step="0.1" placeholder="lb"></label>
+      <label><span>Goal</span><select name="goal"><option value="2.2">Weight loss</option><option value="2.2">Muscle gain</option><option value="2.2">Strength</option><option value="1.6" selected>Maintenance</option><option value="1.6">Cardio</option><option value="1.6">Endurance</option></select></label>
+      <label><span>Meals a day</span><select name="meals"><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+    </form>
+    <div class="calc-out" aria-live="polite"></div>
+  </section>
+<h2>The benchmarks used</h2>
+<p>The calculator applies the app's rules: <strong>2.2 g per kilo</strong> (1 g per pound) for weight loss, muscle gain or strength work, and <strong>1.6 g per kilo</strong> (0.73 g per pound) for maintenance, cardio and endurance. It compares them with two benchmarks:</p>
+<ul>
+<li><strong>1.4 to 2.0 g per kilo</strong>: the International Society of Sports Nutrition (ISSN) range for most people who train.</li>
+<li><strong>0.83 g per kilo</strong>: the European Food Safety Authority (EFSA) population reference intake for adults. It's a minimum to cover needs, not a target for someone who trains.</li>
+</ul>
+<h2>Why more when you lose or build</h2>
+<p>In a deficit, your body can draw on muscle to make up for missing energy: higher protein discourages that. When gaining muscle, it supplies the building blocks. For maintenance or endurance, 1.6 g per kilo comfortably covers needs. The studies behind these numbers are summed up in <a href="/en/journal/how-much-protein-per-day-to-build-muscle.html">how much protein per day to build muscle</a>.</p>
+<h2>Spreading it over the day</h2>
+<p>Your body doesn't use one huge portion at dinner better than several portions through the day. A 2018 review suggests spreading intake over at least four meals of about 0.4 g per kilo. The calculator divides your total by the number of meals you pick: a guide, not a strict rule.</p>
+<p>To find the best sources, the official table of <a href="/en/data/foods-high-in-protein.html">high-protein foods</a> ranks foods from the ANSES Ciqual database.</p>
+<h2>Precautions</h2>
+<p>The calculation uses your current weight, as in the app. If you have a lot of weight to lose, a professional may suggest using a lower weight. With kidney disease, always ask your doctor before raising your protein. To adjust your calories at the same time: the <a href="/en/tools/calorie-calculator.html">calorie calculator</a>.</p>
+  <section class="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>How much protein a day to build muscle?</h3>
+    <p>Most studies put the sweet spot around 1.6 g per kilo, and the ISSN recommends 1.4 to 2.0 g per kilo for people who train. The app aims for 2.2 g per kilo when gaining muscle, to keep some margin.</p>
+    <h3>Is too much protein dangerous?</h3>
+    <p>In healthy adults, high intakes have not shown harmful effects on the kidneys in the available studies. With kidney disease it&#x27;s different: ask your doctor.</p>
+    <h3>Should I calculate from my current weight or my ideal weight?</h3>
+    <p>The app uses your current weight. With a lot of weight to lose, that overestimates your needs: a health professional may then start from a lower weight.</p>
+  </section>
+  <section class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Jäger R, Kerksick CM, Campbell BI, et al. International Society of Sports Nutrition Position Stand: protein and exercise. <em>J Int Soc Sports Nutr</em>. 2017. <a href="https://doi.org/10.1186/s12970-017-0177-8" rel="noopener" target="_blank">doi:10.1186/s12970-017-0177-8</a></li>
+      <li>EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on Dietary Reference Values for protein. <em>EFSA J</em>. 2012. <a href="https://doi.org/10.2903/j.efsa.2012.2557" rel="noopener" target="_blank">doi:10.2903/j.efsa.2012.2557</a></li>
+      <li>Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. <em>J Int Soc Sports Nutr</em>. 2018. <a href="https://doi.org/10.1186/s12970-018-0215-1" rel="noopener" target="_blank">doi:10.1186/s12970-018-0215-1</a></li>
+      <li>Devries MC, Sithamparapillai A, Brimble KS, et al. Changes in Kidney Function Do Not Differ between Healthy Adults Consuming Higher- Compared with Lower- or Normal-Protein Diets: A Systematic Review and Meta-Analysis. <em>J Nutr</em>. 2018. <a href="https://doi.org/10.1093/jn/nxy197" rel="noopener" target="_blank">doi:10.1093/jn/nxy197</a></li>
+    </ol>
+  </section>
+  <div class="reward">
+    <span class="label">Go further</span>
+    <h2>The app redoes this calculation<br>every day with your data.</h2>
+    <p>Ecleptic recalibrates your targets from your weigh-ins, meals, nights and sessions, and brings it all together in one score, every morning.</p>
+    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'proteines',lang:'en',store:'ios'})"><small data-live="Download the app">Coming soon</small><b>App Store</b></a>
+    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'proteines',lang:'en',store:'android'})"><small data-live="Download the app">Coming soon</small><b>Google Play</b></a></div>
+  </div>
+  <div class="next">
+    <span class="label">Other calculators</span>
+<a href="/en/tools/calorie-calculator.html">Calorie calculator: how many calories do you burn a day?</a>
+<a href="/en/tools/calorie-deficit-calculator.html">Calorie deficit calculator: how much to eat to lose weight?</a>
+<a href="/en/tools/sleep-cycle-calculator.html">Sleep cycle calculator: what time should you go to bed?</a>
+<a href="/en/tools/heart-rate-zone-calculator.html">Heart rate zone calculator: your max heart rate and 5 zones</a>
+<a href="/en/tools/vo2max-calculator.html">VO₂max calculator: estimate it and compare it with your age</a>
+<a href="/en/tools/water-intake-calculator.html">Water intake calculator: how much water should you drink a day?</a>
+  </div>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="flinks"><a href="/en/tools/">Free tools</a> &nbsp;&middot;&nbsp; <a href="/en/about.html">About</a> &nbsp;&middot;&nbsp; <a href="/en/legal-notice.html">Legal notice</a> &nbsp;&middot;&nbsp; <a href="/en/privacy.html">Privacy</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@ecleptic.app">Contact</a></p>
+    <p class="disclaimer">Ecleptic is a wellness app. Its content does not replace medical advice, and it is not a medical device.</p>
+  </div>
+</footer>
+<script>
+  var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
+  if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
+  function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
+  (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+</script>
+<script>track('tool_view',{tool:'proteines',lang:'en'});</script>
+<script src="/assets/outils.js" defer></script>
+<script src="/assets/stores.js" defer></script>
+<script src="/assets/nav-data-en.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

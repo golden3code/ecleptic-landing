@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu.i.posthog.com https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com https://avbmycfngmxhkjesdiyq.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<title>Calcul des zones cardio et de la FC max — Ecleptic</title>
+<meta name="description" content="Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d&#x27;entraînement en battements par minute, dont la zone 2. Gratuit.">
+<link rel="canonical" href="https://ecleptic.health/outils/calcul-zones-cardio.html">
+<meta property="og:title" content="Calcul des zones cardio : ta FC max et tes 5 zones">
+<meta property="og:description" content="Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d&#x27;entraînement en battements par minute, dont la zone 2. Gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ecleptic.health/outils/calcul-zones-cardio.html">
+<meta property="og:image" content="https://ecleptic.health/assets/og/journal.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ecleptic.health/assets/og/journal.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calcul des zones cardio : ta FC max et tes 5 zones", "description": "Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d'entraînement en battements par minute, dont la zone 2. Gratuit.", "url": "https://ecleptic.health/outils/calcul-zones-cardio.html", "applicationCategory": "HealthApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "inLanguage": "fr", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "author": {"@type": "Person", "@id": "https://ecleptic.health/a-propos.html#auguste", "name": "Auguste Phily-Priou", "jobTitle": "Fondateur d'Ecleptic", "url": "https://ecleptic.health/a-propos.html", "sameAs": ["https://www.instagram.com/_optimisateur/"]}, "publisher": {"@type": "Organization", "@id": "https://ecleptic.health/#organization", "name": "Ecleptic", "url": "https://ecleptic.health/", "alternateName": ["Ecleptic app", "Ecleptic Health", "ecleptic.health"], "logo": {"@type": "ImageObject", "url": "https://ecleptic.health/assets/icons/icon-512.png", "width": 512, "height": 512}}, "citation": [{"@type": "CreativeWork", "name": "Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. J Am Coll Cardiol. 2001.", "url": "https://doi.org/10.1016/s0735-1097(00)01054-8"}, {"@type": "CreativeWork", "name": "Seiler S. What is best practice for training intensity and duration distribution in endurance athletes? Int J Sports Physiol Perform. 2010.", "url": "https://doi.org/10.1123/ijspp.5.3.276"}, {"@type": "CreativeWork", "name": "Reed JL, Pipe AL. The talk test: a useful tool for prescribing and monitoring exercise intensity. Curr Opin Cardiol. 2014.", "url": "https://doi.org/10.1097/HCO.0000000000000097"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Outils", "item": "https://ecleptic.health/outils/"}, {"@type": "ListItem", "position": 2, "name": "Zones cardio", "item": "https://ecleptic.health/outils/calcul-zones-cardio.html"}]}]</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment calculer sa zone 2 ?", "acceptedAnswer": {"@type": "Answer", "text": "Prends 60 à 70 % de ta fréquence cardiaque maximale. À 40 ans, avec une FC max estimée à 180 bpm, la zone 2 va de 108 à 126 bpm. Vérifie avec le test de la parole : tu dois pouvoir parler en phrases complètes."}}, {"@type": "Question", "name": "Quelle est la fréquence cardiaque maximale à 40 ans ?", "acceptedAnswer": {"@type": "Answer", "text": "Environ 180 bpm d'après la formule de Tanaka (208 − 0,7 × 40). C'est une moyenne : ta valeur réelle peut s'en écarter de 10 battements ou plus."}}, {"@type": "Question", "name": "La formule 220 moins l'âge est-elle fiable ?", "acceptedAnswer": {"@type": "Answer", "text": "Elle n'a jamais été validée par une étude. La formule de Tanaka, 208 − 0,7 × âge, a été établie sur des milliers de personnes et colle mieux, surtout après 40 ans."}}]}</script>
+<link rel="alternate" hreflang="fr" href="https://ecleptic.health/outils/calcul-zones-cardio.html">
+<link rel="alternate" hreflang="en" href="https://ecleptic.health/en/tools/heart-rate-zone-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://ecleptic.health/en/tools/heart-rate-zone-calculator.html">
+<script>
+(function(){try{
+  var d=document.documentElement,page=d.lang,ls=window.localStorage,ua=navigator.userAgent||'';
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-setlang]');if(a){try{ls.setItem('ecleptic.lang',a.getAttribute('data-setlang'))}catch(_){}}});
+  if(/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebook|whatsapp|telegram|twitter|linkedin|slack|discord|embed|preview|lighthouse|headless|pagespeed|gtmetrix|semrush|ahrefs|gpt|openai|oai-|perplexity|claude|anthropic|ccbot|applebot|amazonbot|bytespider|petal|mistral|cohere/i.test(ua))return;
+  var m=location.search.match(/[?&]lang=(fr|en)\b/),want=m?m[1]:null;
+  if(want){try{ls.setItem('ecleptic.lang',want)}catch(_){}}
+  if(!want){try{want=ls.getItem('ecleptic.lang')}catch(_){}}
+  if(!want){
+    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+    want=(/^fr\b/i.test(langs[0]||'')||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en';
+  }
+  if(want===page)return;
+  var alt=document.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
+  if(!alt)return;
+  var q=location.search.replace(/([?&])lang=(fr|en)\b&?/,'$1').replace(/[?&]$/,'');
+  location.replace(alt.href+q+location.hash);
+}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<nav class="site">
+  <a class="logo" href="/">Ecleptic</a>
+  <div class="links">
+    <a href="/" data-mega="app" >Accueil</a>
+    <span class="navjournal">
+    <a href="/articles/" data-mega="journal" >Journal</a>
+    </span>
+    <a href="/science.html" data-mega="science" >Science-Based</a>
+    <a href="/coachs.html">Coachs</a>
+    <span class="langsw"><a href="/outils/calcul-zones-cardio.html" hreflang="fr" lang="fr" data-setlang="fr" class="on" aria-current="true">FR</a><a href="/en/tools/heart-rate-zone-calculator.html" hreflang="en" lang="en" data-setlang="en">EN</a></span>
+  </div>
+</nav>
+<main class="wrap">
+<article class="methode tool">
+  <header>
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/outils/">Outils</a><span aria-hidden="true">/</span><span>Zones cardio</span></nav>
+    <span class="label"><span class="gold">Outil gratuit &nbsp;&middot;&nbsp; Calcul sur ton appareil, rien n'est envoyé</span></span>
+    <h1>Calcul des zones cardio : ta FC max et tes 5 zones</h1>
+    <p class="standfirst">Ton âge suffit, ou ta fréquence cardiaque maximale si tu l&#x27;as déjà mesurée : le calculateur donne tes 5 zones d&#x27;entraînement en battements par minute. Le calcul se fait sur ton appareil, rien n&#x27;est envoyé.</p>
+    <p class="byline">Par <a href="/a-propos.html" rel="author">Auguste Phily-Priou</a>, fondateur d'Ecleptic</p>
+  </header>
+  <section class="calc" data-tool="zones" data-lang="fr" aria-label="Zones cardio">
+    <form class="fields" novalidate>
+      <label><span>Âge</span><input type="number" name="age" inputmode="decimal" min="10" max="100" step="1" placeholder="ans"></label>
+      <label><span>FC max mesurée (facultatif)</span><input type="number" name="hrmax" inputmode="decimal" min="120" max="230" step="1" placeholder="bpm"></label>
+    </form>
+    <div class="calc-out" aria-live="polite"></div>
+  </section>
+<h2>Ta fréquence cardiaque maximale</h2>
+<p>Tes zones se calculent en pourcentage de ta <strong>fréquence cardiaque maximale</strong>, ou FC max. La mesurer demande un effort maximal ; sinon, on l'estime d'après l'âge. La formule la plus connue, 220 moins l'âge, n'a jamais été validée par une étude. Le calculateur utilise celle de Tanaka, tirée en 2001 d'une méta-analyse de 351 études et d'une étude en laboratoire : <strong>208 − 0,7 × âge</strong>.</p>
+<p>Les deux formules coïncident vers 40 ans, à 180 bpm. Elles s'écartent ensuite : à 20 ans, 200 bpm pour l'une, 194 pour Tanaka ; à 60 ans, 160 contre 166. Pour une personne donnée, l'erreur d'une formule peut dépasser 10 battements : si ta montre a déjà relevé ta FC max sur un effort à fond, saisis-la.</p>
+<h2>Les 5 zones</h2>
+<ul>
+<li><strong>Zone 1, de 50 à 60 %</strong> : récupération active, l'échauffement, le retour au calme.</li>
+<li><strong>Zone 2, de 60 à 70 %</strong> : l'endurance fondamentale. Tu peux tenir une conversation en phrases complètes.</li>
+<li><strong>Zone 3, de 70 à 80 %</strong> : le tempo. Soutenu, la parole devient hachée.</li>
+<li><strong>Zone 4, de 80 à 90 %</strong> : le seuil. Dur, quelques mots seulement.</li>
+<li><strong>Zone 5, de 90 à 100 %</strong> : l'effort maximal, des intervalles courts.</li>
+</ul>
+<p>Ce découpage en tranches de 10 % est celui de l'app, et celui de la plupart des montres. Il reste une approximation : les vrais seuils dépendent de ta forme.</p>
+<h2>La zone 2, la plus utile</h2>
+<p>Les sportifs d'endurance passent l'essentiel de leur entraînement à basse intensité. Le repère le plus simple pour la zone 2 reste le test de la parole : essoufflé, mais capable de parler sans t'arrêter. Tout est expliqué dans <a href="/articles/zone-2-cardio-cest-quoi.html">la zone 2, c'est quoi</a>.</p>
+<h2>Les limites</h2>
+<p>La chaleur, la fatigue, la caféine ou la déshydratation font monter le cœur à effort égal. Certains traitements, comme les bêtabloquants, le ralentissent : dans ce cas, les zones calculées ne s'appliquent pas, et c'est à ton médecin de te donner tes repères. Pour estimer ta forme cardiorespiratoire : le <a href="/outils/calcul-vo2max.html">calcul de la VO₂max</a>.</p>
+  <section class="faq">
+    <h2>Questions fréquentes</h2>
+    <h3>Comment calculer sa zone 2 ?</h3>
+    <p>Prends 60 à 70 % de ta fréquence cardiaque maximale. À 40 ans, avec une FC max estimée à 180 bpm, la zone 2 va de 108 à 126 bpm. Vérifie avec le test de la parole : tu dois pouvoir parler en phrases complètes.</p>
+    <h3>Quelle est la fréquence cardiaque maximale à 40 ans ?</h3>
+    <p>Environ 180 bpm d&#x27;après la formule de Tanaka (208 − 0,7 × 40). C&#x27;est une moyenne : ta valeur réelle peut s&#x27;en écarter de 10 battements ou plus.</p>
+    <h3>La formule 220 moins l&#x27;âge est-elle fiable ?</h3>
+    <p>Elle n&#x27;a jamais été validée par une étude. La formule de Tanaka, 208 − 0,7 × âge, a été établie sur des milliers de personnes et colle mieux, surtout après 40 ans.</p>
+  </section>
+  <section class="refs">
+    <h2>Sources</h2>
+    <ol>
+      <li>Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. <em>J Am Coll Cardiol</em>. 2001. <a href="https://doi.org/10.1016/s0735-1097(00)01054-8" rel="noopener" target="_blank">doi:10.1016/s0735-1097(00)01054-8</a></li>
+      <li>Seiler S. What is best practice for training intensity and duration distribution in endurance athletes? <em>Int J Sports Physiol Perform</em>. 2010. <a href="https://doi.org/10.1123/ijspp.5.3.276" rel="noopener" target="_blank">doi:10.1123/ijspp.5.3.276</a></li>
+      <li>Reed JL, Pipe AL. The talk test: a useful tool for prescribing and monitoring exercise intensity. <em>Curr Opin Cardiol</em>. 2014. <a href="https://doi.org/10.1097/HCO.0000000000000097" rel="noopener" target="_blank">doi:10.1097/HCO.0000000000000097</a></li>
+    </ol>
+  </section>
+  <div class="reward">
+    <span class="label">Pour aller plus loin</span>
+    <h2>Ce calcul, l'app le refait<br>chaque jour avec tes données.</h2>
+    <p>Ecleptic recalibre tes cibles sur tes pesées, tes repas, tes nuits et tes séances, et croise le tout en un seul score, chaque matin.</p>
+    <div class="stores"><a class="storebtn" data-store="ios" aria-disabled="true" onclick="track('tool_cta_click',{tool:'zones',lang:'fr',store:'ios'})"><small data-live="Télécharger l&#x27;application">Bientôt disponible</small><b>App Store</b></a>
+    <a class="storebtn" data-store="android" aria-disabled="true" onclick="track('tool_cta_click',{tool:'zones',lang:'fr',store:'android'})"><small data-live="Télécharger l&#x27;application">Bientôt disponible</small><b>Google Play</b></a></div>
+  </div>
+  <div class="next">
+    <span class="label">Les autres calculateurs</span>
+<a href="/outils/calcul-calories-journalieres.html">Calcul des calories par jour : combien en dépenses-tu ?</a>
+<a href="/outils/calcul-deficit-calorique.html">Calcul du déficit calorique : combien manger pour maigrir ?</a>
+<a href="/outils/calcul-besoin-proteines.html">Calcul du besoin en protéines : combien en manger par jour ?</a>
+<a href="/outils/calcul-cycles-sommeil.html">Calcul des cycles de sommeil : à quelle heure te coucher ?</a>
+<a href="/outils/calcul-vo2max.html">Calcul de la VO₂max : estime-la et compare-la à ton âge</a>
+<a href="/outils/calcul-besoin-eau.html">Calcul du besoin en eau : combien boire par jour ?</a>
+  </div>
+</article>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p class="flinks"><a href="/outils/">Outils gratuits</a> &nbsp;&middot;&nbsp; <a href="/a-propos.html">&Agrave; propos</a> &nbsp;&middot;&nbsp; <a href="/mentions-legales.html">Mentions l&eacute;gales</a> &nbsp;&middot;&nbsp; <a href="/confidentialite.html">Confidentialit&eacute;</a> &nbsp;&middot;&nbsp; <a href="mailto:contact@ecleptic.app">Contact</a></p>
+    <p class="disclaimer">Ecleptic est une application de bien-&ecirc;tre. Ses contenus ne remplacent pas un avis m&eacute;dical et ne constituent pas un dispositif m&eacute;dical.</p>
+  </div>
+</footer>
+<script>
+  var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
+  if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
+  function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
+  (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+</script>
+<script>track('tool_view',{tool:'zones',lang:'fr'});</script>
+<script src="/assets/outils.js" defer></script>
+<script src="/assets/stores.js" defer></script>
+<script src="/assets/nav-data.js" defer></script>
+<script src="/assets/nav.js" defer></script>
+</body>
+</html>

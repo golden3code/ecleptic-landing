@@ -134,6 +134,16 @@
 - [Aliments riches en potassium : le classement de la table Ciqual](https://ecleptic.health/donnees/aliments-riches-en-potassium.html): Les aliments les plus riches en potassium selon la table Ciqual de l'ANSES, tes besoins selon l'EFSA, et pourquoi la banane n'est pas la championne qu'on croit.
 - [Aliments riches en zinc : le classement de la table Ciqual](https://ecleptic.health/donnees/aliments-riches-en-zinc.html): Les aliments les plus riches en zinc selon la table Ciqual de l'ANSES, tes besoins selon l'EFSA, et pourquoi les phytates changent tout si tu manges végétal.
 
+## Outils gratuits (calculateurs, règles de l'app, calcul sur l'appareil)
+
+- [Calcul des calories par jour : combien en dépenses-tu ?](https://ecleptic.health/outils/calcul-calories-journalieres.html): Calcule tes calories par jour : métabolisme de repos (Mifflin-St Jeor), dépense selon ton activité et cibles pour maigrir, te maintenir ou prendre du muscle.
+- [Calcul du déficit calorique : combien manger pour maigrir ?](https://ecleptic.health/outils/calcul-deficit-calorique.html): Calcule ton déficit calorique : calories pour perdre du poids sans perdre de muscle, perte par semaine, protéines et délai jusqu'à ton objectif. Gratuit.
+- [Calcul du besoin en protéines : combien en manger par jour ?](https://ecleptic.health/outils/calcul-besoin-proteines.html): Calcule ton besoin en protéines par jour selon ton poids et ton objectif : perte de poids, prise de muscle ou endurance, avec les repères ISSN et EFSA.
+- [Calcul des cycles de sommeil : à quelle heure te coucher ?](https://ecleptic.health/outils/calcul-cycles-sommeil.html): Calcule l'heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.
+- [Calcul des zones cardio : ta FC max et tes 5 zones](https://ecleptic.health/outils/calcul-zones-cardio.html): Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d'entraînement en battements par minute, dont la zone 2. Gratuit.
+- [Calcul de la VO₂max : estime-la et compare-la à ton âge](https://ecleptic.health/outils/calcul-vo2max.html): Estime ta VO₂max avec le test de Cooper ou tes fréquences cardiaques, puis compare-la aux valeurs de référence de ton âge et de ton sexe (registre FRIEND).
+- [Calcul du besoin en eau : combien boire par jour ?](https://ecleptic.health/outils/calcul-besoin-eau.html): Calcule combien d'eau boire par jour selon ton poids, ton âge, la chaleur et ton sport, avec la règle de l'app Ecleptic et les repères officiels de l'EFSA.
+
 ## Comparatifs (informations publiques de chaque marque, sources liées)
 
 - [Score de récupération : comment Whoop, Oura, Garmin, Apple Watch et Ecleptic le calculent](https://ecleptic.health/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html): Whoop, Oura, Garmin, Apple Watch et Ecleptic : nom du score de récupération, échelle, signaux, fenêtre de référence, matériel et abonnement, sources liées.
@@ -144,6 +154,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Questionnaire de santé avant le sport : que demander à un client ?](https://ecleptic.health/coachs/questionnaire-sante-avant-le-sport-client.html): Questionnaire de santé avant le sport : ce qu'un coach peut demander à un client, PAR-Q+, QS-SPORT, droits d'auteur et conduite à tenir après un oui.
+- [Coach sportif : comment être trouvé sur Google dans ta ville](https://ecleptic.health/coachs/coach-sportif-google-fiche-etablissement.html): Coach sportif + ville : crée ta fiche Google, masque ton adresse sans local, choisis tes zones, ton nom, gère tes avis. Les règles de Google, sans raccourci.
 - [Coach sportif : BIC ou BNC ?](https://ecleptic.health/coachs/coach-sportif-bic-ou-bnc.html): Coach sportif auto-entrepreneur, BIC ou BNC ? Ce que disent l'Urssaf et le BOFiP, l'effet sur tes cotisations en 2026 et le cas des ventes de produits.
 - [Comment faire du coaching sportif en ligne ?](https://ecleptic.health/coachs/coaching-sportif-en-ligne-comment-faire.html): Comment faire du coaching sportif en ligne : carte et certification, formule à choisir, contrat et rétractation, premiers clients. Le guide pour bien démarrer.
 - [Coach sportif sans diplôme : ce que dit la loi et ce que tu risques](https://ecleptic.health/coachs/coach-sportif-sans-diplome.html): Coach sportif sans diplôme : ce que dit le code du sport, les peines prévues, le cas du coaching en ligne, les vraies exceptions et comment te mettre en règle.
@@ -276,6 +288,16 @@ The whole site is also available in English (visitors outside French-speaking co
 - [Foods high in potassium: ranked by France's official Ciqual table](https://ecleptic.health/en/data/foods-high-in-potassium.html): The foods highest in potassium in France's official Ciqual table, how much you need according to EFSA and US guidelines, and why bananas aren't the top source.
 - [Foods high in zinc: ranked by France's official Ciqual table](https://ecleptic.health/en/data/foods-high-in-zinc.html): The foods highest in zinc in France's official Ciqual table, how much you need according to EFSA, and why phytates matter if you eat mostly plants.
 
+### Free tools (calculators)
+
+- [Calorie calculator: how many calories do you burn a day?](https://ecleptic.health/en/tools/calorie-calculator.html): Work out your daily calories: resting metabolism (Mifflin-St Jeor), expenditure based on your activity, and targets to lose weight, maintain or build muscle.
+- [Calorie deficit calculator: how much to eat to lose weight?](https://ecleptic.health/en/tools/calorie-deficit-calculator.html): Work out your calorie deficit: calories to lose weight without losing muscle, weekly loss, protein and the time to reach your goal. Free, no sign-up.
+- [Protein calculator: how much protein do you need a day?](https://ecleptic.health/en/tools/protein-calculator.html): Work out how much protein you need a day based on your weight and goal: weight loss, muscle gain or endurance, with ISSN and EFSA benchmarks, split by meal.
+- [Sleep cycle calculator: what time should you go to bed?](https://ecleptic.health/en/tools/sleep-cycle-calculator.html): Find the best time to go to bed or wake up based on 90-minute sleep cycles and the sleep you need for your age, so you wake at the end of a cycle.
+- [Heart rate zone calculator: your max heart rate and 5 zones](https://ecleptic.health/en/tools/heart-rate-zone-calculator.html): Work out your maximum heart rate with the Tanaka formula and your 5 training zones in beats per minute, including zone 2. Free, no sign-up, runs on your device.
+- [VO₂max calculator: estimate it and compare it with your age](https://ecleptic.health/en/tools/vo2max-calculator.html): Estimate your VO₂max with the Cooper test or your heart rates, then compare it with reference values for your age and sex from the FRIEND registry. Free.
+- [Water intake calculator: how much water should you drink a day?](https://ecleptic.health/en/tools/water-intake-calculator.html): Work out how much water to drink a day based on your weight, age, heat and exercise, with the Ecleptic app's rule and the official EFSA benchmarks.
+
 ### Comparisons
 
 - [Recovery score: how Whoop, Oura, Garmin, Apple Watch and Ecleptic calculate it](https://ecleptic.health/en/compare/recovery-score-whoop-oura-garmin-apple.html): Whoop, Oura, Garmin, Apple Watch and Ecleptic: each recovery score's name, scale, signals, personal baseline, hardware and subscription, with linked sources.
@@ -285,6 +307,8 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Cuestionario de salud antes del ejercicio: qué preguntar a un cliente](https://ecleptic.health/es/entrenadores/cuestionario-salud-antes-del-ejercicio.html): Cuestionario de salud antes del ejercicio: qué puede preguntar un entrenador personal, cómo funcionan los derechos del PAR-Q+ y qué hacer si el cliente dice sí.
+- [Perfil de Empresa de Google para entrenadores personales: aparece en tu ciudad](https://ecleptic.health/es/entrenadores/perfil-empresa-google-entrenador-personal.html): Entrenador personal + ciudad: crea tu Perfil de Empresa de Google, oculta tu dirección sin local, elige áreas y nombre, gestiona reseñas. Las normas de Google.
 - [Cómo empezar como entrenador personal online](https://ecleptic.health/es/entrenadores/como-empezar-entrenador-personal-online.html): Cómo empezar como entrenador personal online: qué exige tu comunidad autónoma, qué formato elegir, qué preparar antes del primer cliente y cómo encontrarlo.
 - [Valoración inicial: cómo hacer la primera sesión con un cliente nuevo](https://ecleptic.health/es/entrenadores/valoracion-inicial-primera-sesion.html): Valoración inicial con un cliente nuevo: cómo prepararla, qué preguntar en la primera sesión, qué hacer ante una señal de salud y cómo cerrar la reunión.
 - [Cómo conseguir clientes como entrenador personal](https://ecleptic.health/es/entrenadores/conseguir-clientes-entrenador-personal.html): Cómo conseguir clientes como entrenador personal: tu red, recomendaciones, tu Perfil de Empresa de Google y colaboradores locales, y cómo medir qué funciona.
@@ -294,6 +318,8 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Gesundheitsfragebogen vor dem Training: Was fragst du ab?](https://ecleptic.health/de/personal-trainer/gesundheitsfragebogen-vor-dem-training.html): Gesundheitsfragebogen vor dem Training: was du als Personal Trainer abfragst, was beim PAR-Q+ zu beachten ist und was tun, wenn ein Kunde mit Ja antwortet.
+- [Google-Unternehmensprofil für Personal Trainer: in deiner Stadt gefunden werden](https://ecleptic.health/de/personal-trainer/google-unternehmensprofil-personal-trainer.html): Personal Trainer + Stadt: Google-Unternehmensprofil einrichten, Adresse ohne Studio ausblenden, Einzugsgebiete und Namen wählen, Bewertungen. Googles Regeln.
 - [Als Personal Trainer mit Online-Coaching starten](https://ecleptic.health/de/personal-trainer/online-coaching-starten-personal-trainer.html): Online-Coaching starten: welches Format passt, was du vor dem ersten Kunden regelst (Widerruf, Kündigungsbutton, Gesundheitsdaten) und wie du Kunden findest.
 - [Eingangscheck im Personal Training: So läuft das Erstgespräch ab](https://ecleptic.health/de/personal-trainer/eingangscheck-erstgespraech-personal-training.html): Eingangscheck im Personal Training: wie du das Erstgespräch vorbereitest, welche Fragen du stellst, was bei Warnzeichen gilt und wie du den Termin abschließt.
 - [Als Personal Trainer Kunden gewinnen: So gehst du vor](https://ecleptic.health/de/personal-trainer/kunden-gewinnen-personal-trainer.html): Als Personal Trainer Kunden gewinnen: Netzwerk, Empfehlungen, Google-Unternehmensprofil, lokale Partner. Eine praktische Methode und wie du misst, was wirkt.
@@ -303,6 +329,8 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Questionario sulla salute prima dell'attività fisica: cosa chiedere](https://ecleptic.health/it/personal-trainer/questionario-salute-attivita-fisica.html): Questionario sulla salute prima dell'attività fisica: cosa chiedere al cliente, certificato medico, limiti del PAR-Q+ e cosa fare se risponde sì.
+- [Profilo dell'attività su Google per personal trainer: fatti trovare nella tua città](https://ecleptic.health/it/personal-trainer/profilo-attivita-google-personal-trainer.html): Personal trainer + città: crea il profilo dell'attività su Google, nascondi l'indirizzo se non hai uno studio, scegli aree e nome, gestisci le recensioni.
 - [Come iniziare a fare coaching online da personal trainer](https://ecleptic.health/it/personal-trainer/coaching-online-come-iniziare.html): Come iniziare a fare coaching online: il formato da scegliere, cosa preparare prima del primo cliente, come proteggere i dati sulla salute e trovare clienti.
 - [Valutazione iniziale: come condurre il primo incontro con un cliente](https://ecleptic.health/it/personal-trainer/valutazione-iniziale-primo-incontro-cliente.html): Valutazione iniziale per personal trainer: come prepararla, quali domande fare, cosa fare se emerge un problema di salute e come chiudere il primo incontro.
 - [Come trovare clienti da personal trainer](https://ecleptic.health/it/personal-trainer/come-trovare-clienti-personal-trainer.html): Come trovare clienti da personal trainer: rete di contatti, passaparola, profilo Google, partner locali. Un metodo pratico e come misurare cosa funziona.
@@ -312,6 +340,8 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Gezondheidsvragenlijst vóór het sporten: wat vraag je een klant?](https://ecleptic.health/nl/personal-trainer/gezondheidsvragenlijst-sporten-klant.html): Gezondheidsvragenlijst vóór het sporten: wat je als personal trainer een klant vraagt, hoe het auteursrecht op de PAR-Q+ werkt en wat je doet bij een ja.
+- [Google Bedrijfsprofiel voor personal trainers: gevonden worden in je stad](https://ecleptic.health/nl/personal-trainer/google-bedrijfsprofiel-personal-trainer.html): Personal trainer + stad: maak een Google Bedrijfsprofiel, verberg je adres zonder studio, kies servicegebieden en een naam, beheer reviews. Volgens Google.
 - [Zo begin je met online coaching als personal trainer](https://ecleptic.health/nl/personal-trainer/beginnen-met-online-coaching.html): Beginnen met online coaching: welke vorm je kiest, wat je regelt vóór je eerste klant, hoe je gezondheidsgegevens beschermt en hoe je je eerste klanten vindt.
 - [Intake met een nieuwe klant: zo pak je het eerste gesprek aan](https://ecleptic.health/nl/personal-trainer/intake-nieuwe-klant-personal-trainer.html): Intake met een nieuwe klant: hoe je je als personal trainer voorbereidt, welke vragen je stelt, wat je doet bij een gezondheidssignaal en hoe je afsluit.
 - [Hoe krijg je klanten als personal trainer?](https://ecleptic.health/nl/personal-trainer/klanten-werven-als-personal-trainer.html): Klanten werven als personal trainer: je netwerk, aanbevelingen, je Google Bedrijfsprofiel en lokale partners. Een praktische methode en een manier om te meten.
@@ -321,6 +351,8 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Questionário de saúde antes do treino: o que perguntar ao aluno](https://ecleptic.health/pt/personal-trainer/questionario-de-saude-antes-do-treino.html): Questionário de saúde antes do treino: o que o personal pode perguntar, a lei do PAR-Q em São Paulo, o uso do PAR-Q+ e o que fazer quando o aluno diz sim.
+- [Perfil da Empresa no Google para personal trainer: apareça na sua cidade](https://ecleptic.health/pt/personal-trainer/perfil-empresa-google-personal-trainer.html): Personal trainer + cidade: crie o Perfil da Empresa no Google, oculte o endereço sem estúdio, escolha áreas e nome, cuide das avaliações. As regras do Google.
 - [Como montar uma consultoria online de personal trainer](https://ecleptic.health/pt/personal-trainer/como-montar-consultoria-online.html): Como montar uma consultoria online de personal trainer: o formato, o registro no CREF, o que preparar antes do primeiro aluno e como achar os primeiros alunos.
 - [Primeira avaliação física: como conduzir com um aluno novo](https://ecleptic.health/pt/personal-trainer/primeira-avaliacao-fisica-aluno-novo.html): Primeira avaliação física com um aluno novo: como se preparar, o que perguntar, o que fazer diante de um sinal de alerta de saúde e como encerrar o encontro.
 - [Como conseguir alunos sendo personal trainer](https://ecleptic.health/pt/personal-trainer/como-conseguir-alunos-personal-trainer.html): Como conseguir alunos sendo personal trainer: sua rede, indicações, Perfil da Empresa no Google e parceiros locais. Um método prático para medir o que funciona.
