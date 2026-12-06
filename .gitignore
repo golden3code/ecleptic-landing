@@ -8,3 +8,7 @@ __pycache__/
 .env*
 .DS_Store
 tools/donnees/ciqual-2025/
+
+# Annuaire des coachs : écrit au moment de publier (pages.yml), JAMAIS commité (dépôt public).
+/trouver-un-coach/
+/coach-sportif/

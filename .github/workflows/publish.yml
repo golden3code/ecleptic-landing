@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # lance « Déployer le site » après un push (un push du GITHUB_TOKEN ne le déclenche pas)
 
 concurrency:
   group: publish-scheduled
@@ -52,12 +53,19 @@ jobs:
           echo "published=1" >> "$GITHUB_OUTPUT"
         id: publish
 
+      # Depuis le 06/12/2026, le site se publie par .github/workflows/pages.yml (annuaire des coachs).
+      - name: Déployer le site
+        if: steps.publish.outputs.published == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+
       # Bing (donc ChatGPT, Copilot, DuckDuckGo), Yandex, Seznam, Naver : prévenus
-      # des nouvelles URL et des lastmod changés, une fois GitHub Pages déployé.
+      # des nouvelles URL et des lastmod changés, une fois le site déployé (pages.yml).
       - name: IndexNow
         if: steps.publish.outputs.published == '1'
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
-          sleep 120
+          sleep 240
           python3 tools/indexnow.py --diff "$RUNNER_TEMP/sitemap-avant.xml" sitemap.xml || true
