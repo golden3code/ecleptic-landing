@@ -149,6 +149,9 @@
 - [Score de récupération : comment Whoop, Oura, Garmin, Apple Watch et Ecleptic le calculent](https://ecleptic.health/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html): Whoop, Oura, Garmin, Apple Watch et Ecleptic : nom du score de récupération, échelle, signaux, fenêtre de référence, matériel et abonnement, sources liées.
 - [Quelle app pour relier sommeil, alimentation et sport sur iPhone ?](https://ecleptic.health/comparatifs/application-sommeil-alimentation-sport-iphone.html): Whoop, Oura, Athlytic, Apple Santé, MyFitnessPal, Yazio, Ecleptic : ce que chaque app relie entre sommeil, alimentation et sport, d'après ses pages officielles.
 - [Âge biologique, âge cardio, âge de forme : comment les apps le calculent](https://ecleptic.health/comparatifs/age-biologique-application-whoop-garmin-oura.html): Âge physique Garmin, WHOOP Age, âge cardiovasculaire Oura, VO₂max Apple, âge biologique Ecleptic : ce que chaque app estime et avec quelles données.
+- [Alternative à Whoop : Oura, Athlytic, Bevel ou Ecleptic ?](https://ecleptic.health/comparatifs/alternative-a-whoop.html): Whoop demande son capteur et un abonnement. Oura, Athlytic, Bevel et Ecleptic : matériel, abonnement, score et alimentation, d'après leurs pages officielles.
+- [Alternative à Oura : Whoop, Athlytic, Bevel ou Ecleptic ?](https://ecleptic.health/comparatifs/alternative-a-oura.html): Oura demande sa bague, et sans abonnement tu ne vois que tes 3 scores du jour. Whoop, Athlytic, Bevel et Ecleptic comparés d'après leurs pages officielles.
+- [Alternative à Athlytic : Bevel, Apple Watch ou Ecleptic ?](https://ecleptic.health/comparatifs/alternative-a-athlytic.html): Athlytic demande une Apple Watch et un abonnement pour l'app complète. Bevel, le score de l'Apple Watch, Ecleptic, Whoop et Oura comparés, sources officielles.
 
 ## Pour les coachs sportifs
 
@@ -303,6 +306,9 @@ The whole site is also available in English (visitors outside French-speaking co
 - [Recovery score: how Whoop, Oura, Garmin, Apple Watch and Ecleptic calculate it](https://ecleptic.health/en/compare/recovery-score-whoop-oura-garmin-apple.html): Whoop, Oura, Garmin, Apple Watch and Ecleptic: each recovery score's name, scale, signals, personal baseline, hardware and subscription, with linked sources.
 - [Which app connects sleep, nutrition and training on iPhone?](https://ecleptic.health/en/compare/app-sleep-nutrition-training-iphone.html): Whoop, Oura, Athlytic, Apple Health, MyFitnessPal, Yazio and Ecleptic: what each app connects across sleep, food and training, based on official pages.
 - [Biological age, heart age, fitness age: how apps calculate it](https://ecleptic.health/en/compare/biological-age-app-whoop-garmin-oura.html): Garmin Fitness Age, WHOOP Age, Oura Cardiovascular Age, Apple cardio fitness and Ecleptic's biological age: what each app estimates and from which data.
+- [Whoop alternative: Oura, Athlytic, Bevel or Ecleptic?](https://ecleptic.health/en/compare/whoop-alternative.html): Whoop needs its sensor and a membership. Oura, Athlytic, Bevel and Ecleptic compared: hardware, subscription, daily score and nutrition, from official pages.
+- [Oura Ring alternative: Whoop, Athlytic, Bevel or Ecleptic?](https://ecleptic.health/en/compare/oura-ring-alternative.html): Oura needs its ring, and without a membership you only see your 3 daily scores. Whoop, Athlytic, Bevel and Ecleptic compared from their official pages.
+- [Athlytic alternative: Bevel, Apple Watch or Ecleptic?](https://ecleptic.health/en/compare/athlytic-alternative.html): Athlytic needs an Apple Watch and a subscription for the full app. Bevel, Apple Watch's own score, Ecleptic, Whoop and Oura compared from official sources.
 
 ## Español · Para entrenadores personales
 

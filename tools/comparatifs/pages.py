@@ -30,6 +30,7 @@ TRANSPARENCE_EN = ("<p><em>Ecleptic is our app; this comparison sticks to each b
 # ---------------------------------------------------------------------------
 P_RECUPERATION = {
     "key": "recuperation",
+    "updated": "2026-12-06",
     "slug_fr": "score-de-recuperation-whoop-oura-garmin-apple",
     "slug_en": "recovery-score-whoop-oura-garmin-apple",
     "date": "2026-09-30",
@@ -37,8 +38,8 @@ P_RECUPERATION = {
         "title": "Score de récupération : comment Whoop, Oura, Garmin, Apple Watch et Ecleptic le calculent",
         "seo_title": "Score de récupération : Whoop, Oura, Garmin, Apple",
         "description": "Whoop, Oura, Garmin, Apple Watch et Ecleptic : nom du score de récupération, échelle, signaux, fenêtre de référence, matériel et abonnement, sources liées.",
-        "lead": "Les cinq comparent tes signaux de la nuit à ta propre normale, mais pas sur la même échelle : 0 à 100 % chez Whoop, 1 à 100 chez Garmin, 0 à 10 sur l'Apple Watch, sur 100 chez Oura et Ecleptic. D'après les pages officielles consultées, l'alimentation n'entre directement que dans le calcul d'Ecleptic.",
-        "body": TRANSPARENCE_FR + """
+        "lead": "Les cinq comparent tes signaux de la nuit à ta propre normale, mais pas sur la même échelle : un pourcentage chez Whoop, 1 à 100 chez Garmin, 0 à 10 sur l'Apple Watch, sur 100 chez Oura et Ecleptic. D'après les pages officielles consultées, l'alimentation n'entre directement que dans le calcul d'Ecleptic.",
+        "body": TRANSPARENCE_FR + "<p><em>Mise à jour du 6 décembre 2026 : informations de Whoop et d'Oura revérifiées sur leurs pages officielles.</em></p>" + """
 <h2>Le principe commun : toi contre toi</h2>
 <p>Un score de récupération répond à une question : ce matin, ton corps est-il prêt à encaisser un effort ? Les cinq partent de la même idée : situer tes signaux de la nuit, à commencer par ta <a href="/articles/hrv-variabilite-frequence-cardiaque.html">variabilité cardiaque (HRV)</a> et ta <a href="/articles/frequence-cardiaque-repos-normale.html">fréquence cardiaque au repos</a>, face à ta propre normale, pas à une moyenne de population.</p>
 
@@ -47,19 +48,19 @@ P_RECUPERATION = {
 <caption>Informations publiées par chaque marque, vérifiées le 30 septembre 2026. Sources en bas de page.</caption>
 <thead><tr><th>Marque</th><th>Score</th><th>Échelle</th><th>Signaux publiés</th><th>Référence personnelle</th><th>Matériel</th><th>Abonnement requis</th></tr></thead>
 <tbody>
-<tr><td>Whoop</td><td>Recovery</td><td>0 à 100 %</td><td>HRV, FC au repos, respiration, sommeil face au besoin, sommeil léger et éveils, température cutanée, SpO₂, phase du cycle</td><td>HRV : 30 jours</td><td>Capteur WHOOP</td><td>Oui, capteur inclus</td></tr>
-<tr><td>Oura</td><td>Score de préparation</td><td>0 à 100</td><td>9 contributeurs : FC au repos, HRV, température, indice de récupération, sommeil, activité</td><td>14 jours face à 2 ou 3 mois</td><td>Bague Oura</td><td>Non pour le score du jour ; oui pour le détail</td></tr>
+<tr><td>Whoop</td><td>Recovery</td><td>En %, de 1 à 99 % selon sa fiche App Store</td><td>HRV, FC au repos, respiration, sommeil face au besoin, sommeil léger et éveils, température cutanée, SpO₂, phase du cycle</td><td>HRV : 30 jours</td><td>Capteur WHOOP</td><td>Oui, capteur inclus</td></tr>
+<tr><td>Oura</td><td>Score de préparation</td><td>0 à 100</td><td>Récupération (équilibre HRV, FC au repos, temps en récupération), sommeil, équilibre du corps (température, respiration) ; plus d'activité depuis décembre 2026</td><td>Jusqu'à 2 semaines pour apprendre ; long terme sur 2 mois</td><td>Bague Oura</td><td>Non pour le score du jour ; oui pour le détail</td></tr>
 <tr><td>Garmin</td><td>Préparation à l'entraînement</td><td>1 à 100</td><td>Sommeil, temps de récupération, état HRV, charge aiguë, stress des 3 derniers jours</td><td>HRV : moyenne sur 7 jours face à ta plage de référence</td><td>Montre Garmin compatible</td><td>Non, calculé par la montre</td></tr>
 <tr><td>Apple Watch</td><td>Score de préparation</td><td>0 à 10</td><td>Activité et charge d'entraînement, signes vitaux de nuit et de jour, score de sommeil</td><td>Au moins 7 des 49 dernières nuits</td><td>Series 12 ou Ultra 4</td><td>Aucun dans les prérequis</td></tr>
 <tr><td>Ecleptic</td><td>Readiness Score</td><td>Sur 100</td><td>Vitaux de la nuit, sommeil, nutrition, rythme et charge</td><td>Vitaux : 42 jours</td><td>iPhone ; montre facultative</td><td>Sortie à venir</td></tr>
 </tbody>
 </table></div>
 
-<h2>Whoop : la Recovery, de 0 à 100 %</h2>
-<p>Calculée chaque nuit et livrée au réveil, la Recovery est verte à partir de 67 %, rouge à 33 % et moins. Elle combine huit signaux : HRV, fréquence au repos, fréquence respiratoire, heures de sommeil face au besoin estimé, sommeil léger et éveils, température cutanée, SpO₂ et, le cas échéant, phase du cycle. Whoop précise que la HRV et la fréquence au repos pèsent le plus, et que ta HRV est comparée à ta ligne de base sur 30 jours. Le score ne change pas dans la journée, sauf si tu modifies ta nuit.</p>
+<h2>Whoop : la Recovery, en pourcentage</h2>
+<p>Sa fiche App Store la décrit de 1 à 99 %, sa documentation pour développeurs de 0 à 100 %. Calculée chaque nuit et livrée au réveil, la Recovery est verte à partir de 67 %, rouge à 33 % et moins. Elle combine huit signaux : HRV, fréquence au repos, fréquence respiratoire, heures de sommeil face au besoin estimé, sommeil léger et éveils, température cutanée, SpO₂ et, le cas échéant, phase du cycle. Whoop précise que la HRV et la fréquence au repos pèsent le plus, et que ta HRV est comparée à ta ligne de base sur 30 jours. Le score ne change pas dans la journée, sauf si tu modifies ta nuit.</p>
 
 <h2>Oura : le score de préparation</h2>
-<p>Noté de 0 à 100 (optimal à partir de 85), il repose sur neuf contributeurs : fréquence au repos, équilibre HRV, température, indice de récupération, sommeil, équilibre et régularité du sommeil, activité de la veille, équilibre d'activité. Les contributeurs « équilibre » comparent tes 14 derniers jours à ta moyenne de long terme (deux mois, trois pour l'équilibre HRV), et Oura compte jusqu'à deux semaines pour apprendre tes valeurs. Sans abonnement actif, l'app affiche encore tes trois scores du jour ; l'abonnement débloque le détail.</p>
+<p>Noté de 0 à 100 (optimal à partir de 85). Depuis décembre 2026, Oura déploie progressivement un nouveau modèle : ses contributeurs se rangent en trois familles, la récupération (équilibre HRV, fréquence au repos, temps passé en état de récupération), le sommeil (durée, sommeil réparateur, éveils, fragmentation) et l'équilibre du corps (température, fréquence respiratoire, respiration nocturne). L'activité de la veille et l'équilibre d'activité n'en font plus partie. Oura compte jusqu'à deux semaines pour apprendre tes valeurs, et appelle « long terme » tes deux derniers mois. Sans abonnement actif, l'app affiche encore tes trois scores du jour ; l'abonnement débloque le détail.</p>
 
 <h2>Garmin : la préparation à l'entraînement</h2>
 <p>Sur les montres compatibles, comme la Venu X1 ou la Forerunner 965, ce score de 1 à 100 est recalculé en continu à partir de six facteurs : score de sommeil de la nuit, temps de récupération, état HRV, charge aiguë, sommeil des trois dernières nuits et stress des trois derniers jours. La comparaison à ta normale passe par l'état HRV : ta moyenne sur sept jours face à ta plage de référence, affichée après trois semaines de nuits régulières.</p>
@@ -73,7 +74,7 @@ P_RECUPERATION = {
 <h2>Ce qui change vraiment d'un score à l'autre</h2>
 <ul>
 <li><strong>L'échelle :</strong> un 70 chez l'un ne vaut pas un 70 chez l'autre ; compare chaque score à son propre historique.</li>
-<li><strong>La fenêtre :</strong> 30 jours pour la HRV chez Whoop, 14 jours face à deux ou trois mois chez Oura, 49 nuits chez Apple, 42 jours chez Ecleptic. Courte, elle réagit vite ; longue, elle lisse.</li>
+<li><strong>La fenêtre :</strong> 30 jours pour la HRV chez Whoop, deux mois de long terme chez Oura, 49 nuits chez Apple, 42 jours chez Ecleptic. Courte, elle réagit vite ; longue, elle lisse.</li>
 <li><strong>Le rythme :</strong> Whoop fige sa Recovery pour la journée ; Garmin, Apple et Ecleptic font évoluer leur score.</li>
 <li><strong>Les ingrédients :</strong> tous lisent le cœur et le sommeil ; Garmin, Oura et Apple ajoutent l'activité ou la charge. Parmi les signaux publiés, l'alimentation n'apparaît que chez Ecleptic ; Whoop la relie à la Recovery par les corrélations de son Journal.</li>
 </ul>
@@ -83,9 +84,9 @@ P_RECUPERATION = {
 """,
         "faq": [
             {"q": "Comment Whoop calcule-t-il son score de récupération ?",
-             "a": "Chaque nuit, Whoop combine ta HRV, comparée à ta ligne de base sur 30 jours, ta fréquence au repos, ta respiration, ton sommeil face à ton besoin, ta température cutanée, ta SpO₂ et la phase du cycle. Le score va de 0 à 100 % : vert à partir de 67 %."},
+             "a": "Chaque nuit, Whoop combine ta HRV, comparée à ta ligne de base sur 30 jours, ta fréquence au repos, ta respiration, ton sommeil face à ton besoin, ta température cutanée, ta SpO₂ et la phase du cycle. Le score s'exprime en pourcentage : vert à partir de 67 %."},
             {"q": "Quelle différence entre le score de préparation de l'Apple Watch et la Recovery de Whoop ?",
-             "a": "Apple note de 0 à 10, Whoop de 0 à 100 %. Apple intègre ton activité et ta charge d'entraînement et fait évoluer son score dans la journée ; la Recovery de Whoop reste fixe jusqu'au lendemain."},
+             "a": "Apple note de 0 à 10, Whoop en pourcentage. Apple intègre ton activité et ta charge d'entraînement et fait évoluer son score dans la journée ; la Recovery de Whoop reste fixe jusqu'au lendemain."},
             {"q": "Peut-on avoir un score de récupération sans montre ni bague ?",
              "a": "Whoop, Oura, Garmin et Apple calculent leur score avec leur propre appareil. Ecleptic fonctionne aussi sans montre : le pilier des vitaux est retiré et son poids redistribué entre le sommeil, la nutrition et le rythme, avec un indice de confiance."},
         ],
@@ -94,8 +95,8 @@ P_RECUPERATION = {
         "title": "Recovery score: how Whoop, Oura, Garmin, Apple Watch and Ecleptic calculate it",
         "seo_title": "Recovery score: Whoop, Oura, Garmin, Apple compared",
         "description": "Whoop, Oura, Garmin, Apple Watch and Ecleptic: each recovery score's name, scale, signals, personal baseline, hardware and subscription, with linked sources.",
-        "lead": "All five compare your overnight signals with your own normal, but not on the same scale or with the same ingredients: Whoop rates Recovery from 0 to 100%, Oura and Ecleptic out of 100, Garmin from 1 to 100, Apple Watch from 0 to 10, and among the signals these five brands publish, only Ecleptic's includes what you eat.",
-        "body": TRANSPARENCE_EN + """
+        "lead": "All five compare your overnight signals with your own normal, but not on the same scale or with the same ingredients: Whoop rates Recovery as a percentage, Oura and Ecleptic out of 100, Garmin from 1 to 100, Apple Watch from 0 to 10, and among the signals these five brands publish, only Ecleptic's includes what you eat.",
+        "body": TRANSPARENCE_EN + '<p><em>Updated December 6, 2026: Whoop and Oura information rechecked on their official pages.</em></p>' + """
 <h2>The shared principle: you versus you</h2>
 <p>A recovery score answers one question: is your body ready to take on effort this morning? The five tools compared here start from the same idea: place your overnight signals, starting with your <a href="/articles/hrv-variabilite-frequence-cardiaque.html">heart rate variability (HRV)</a> and your <a href="/articles/frequence-cardiaque-repos-normale.html">resting heart rate</a>, against your own normal rather than a population average.</p>
 
@@ -104,19 +105,19 @@ P_RECUPERATION = {
 <caption>Information published by each brand, checked on September 30, 2026. Sources at the bottom of the page.</caption>
 <thead><tr><th>Brand</th><th>Score</th><th>Scale</th><th>Published signals</th><th>Personal baseline</th><th>Hardware</th><th>Subscription required</th></tr></thead>
 <tbody>
-<tr><td>Whoop</td><td>Recovery</td><td>0 to 100%</td><td>HRV, resting heart rate, respiratory rate, sleep vs. need, light sleep and awake time, skin temperature, SpO₂, cycle phase</td><td>HRV: 30 days</td><td>WHOOP sensor</td><td>Yes, sensor included</td></tr>
-<tr><td>Oura</td><td>Readiness Score</td><td>0 to 100</td><td>9 contributors: resting heart rate, HRV, temperature, recovery index, sleep, activity</td><td>14 days vs. 2 or 3 months</td><td>Oura Ring</td><td>No for the daily score; yes for the details</td></tr>
+<tr><td>Whoop</td><td>Recovery</td><td>Percentage, 1 to 99% per its App Store listing</td><td>HRV, resting heart rate, respiratory rate, sleep vs. need, light sleep and awake time, skin temperature, SpO₂, cycle phase</td><td>HRV: 30 days</td><td>WHOOP sensor</td><td>Yes, sensor included</td></tr>
+<tr><td>Oura</td><td>Readiness Score</td><td>0 to 100</td><td>Recovery (HRV balance, resting heart rate, time in recovery state), sleep, body balance (temperature, breathing); no activity since December 2026</td><td>Up to 2 weeks to learn; long term over 2 months</td><td>Oura Ring</td><td>No for the daily score; yes for the details</td></tr>
 <tr><td>Garmin</td><td>Training Readiness</td><td>1 to 100</td><td>Sleep, recovery time, HRV status, acute load, stress over the last 3 days</td><td>HRV: 7-day average vs. your baseline range</td><td>Compatible Garmin watch</td><td>No, calculated on the watch</td></tr>
 <tr><td>Apple Watch</td><td>Readiness score</td><td>0 to 10</td><td>Activity and training load, overnight and daytime vitals, sleep score</td><td>At least 7 of the past 49 nights</td><td>Series 12 or Ultra 4</td><td>None among the requirements</td></tr>
 <tr><td>Ecleptic</td><td>Readiness Score</td><td>Out of 100</td><td>Overnight vitals, sleep, nutrition, rhythm and load</td><td>Vitals: 42 days</td><td>iPhone; watch optional</td><td>Coming soon</td></tr>
 </tbody>
 </table></div>
 
-<h2>Whoop: Recovery, from 0 to 100%</h2>
-<p>Calculated every night and delivered when you wake up, Recovery is green from 67% and red at 33% or below. It combines eight signals: HRV, resting heart rate, respiratory rate, hours of sleep versus estimated need, light sleep and awake time, skin temperature, SpO₂ and, where applicable, cycle phase. Whoop states that HRV and resting heart rate weigh the most, and that your HRV is compared with your 30-day baseline. The score does not change during the day unless you edit your sleep.</p>
+<h2>Whoop: Recovery, as a percentage</h2>
+<p>Its App Store listing describes it from 1 to 99%, its developer documentation from 0 to 100%. Calculated every night and delivered when you wake up, Recovery is green from 67% and red at 33% or below. It combines eight signals: HRV, resting heart rate, respiratory rate, hours of sleep versus estimated need, light sleep and awake time, skin temperature, SpO₂ and, where applicable, cycle phase. Whoop states that HRV and resting heart rate weigh the most, and that your HRV is compared with your 30-day baseline. The score does not change during the day unless you edit your sleep.</p>
 
 <h2>Oura: the Readiness Score</h2>
-<p>Rated from 0 to 100 (optimal from 85), it rests on nine contributors: resting heart rate, HRV balance, body temperature, recovery index, sleep, sleep balance, sleep regularity, previous day activity and activity balance. The "balance" contributors compare your last 14 days with your long-term average (two months, three for HRV balance), and Oura allows up to two weeks to learn your values. Without an active membership, the app still shows your three daily scores; the membership unlocks the details.</p>
+<p>Rated from 0 to 100 (optimal from 85). Since December 2026, Oura has been gradually rolling out a new model: its contributors fall into three groups, recovery (HRV balance, resting heart rate, time in recovery state), sleep (total sleep, restorative sleep, time awake, fragmentation) and body balance (body temperature, respiratory rate, nighttime breathing). Previous day activity and activity balance are no longer used. Oura allows up to two weeks to learn your values and calls your last two months "long term". Without an active membership, the app still shows your three daily scores; the membership unlocks the details.</p>
 
 <h2>Garmin: Training Readiness</h2>
 <p>On compatible watches, such as the Venu X1 or the Forerunner 965, this 1-to-100 score is recalculated continuously from six factors: last night's sleep score, recovery time, HRV status, acute load, sleep over the last three nights and stress over the last three days. The comparison with your normal comes through HRV status: your seven-day average against your baseline range, shown after three weeks of consistent sleep data.</p>
@@ -130,7 +131,7 @@ P_RECUPERATION = {
 <h2>What actually differs from one score to the next</h2>
 <ul>
 <li><strong>The scale:</strong> a 70 on one app is not a 70 on another. Compare each score with its own history, never across brands.</li>
-<li><strong>The window:</strong> 30 days for HRV on Whoop, 14 days against two or three months on Oura, 49 nights on Apple Watch, 42 days on Ecleptic. A short window reacts fast; a long one smooths.</li>
+<li><strong>The window:</strong> 30 days for HRV on Whoop, two months of long term on Oura, 49 nights on Apple Watch, 42 days on Ecleptic. A short window reacts fast; a long one smooths.</li>
 <li><strong>The timing:</strong> Whoop locks Recovery for the day; Garmin, Apple and Ecleptic let their score move.</li>
 <li><strong>The ingredients:</strong> all of them read your heart and your sleep; Garmin, Oura and Apple add activity or load. According to the official pages we checked, food feeds directly into Ecleptic's calculation only; Whoop links it to Recovery through the correlations in its Journal.</li>
 </ul>
@@ -140,29 +141,31 @@ P_RECUPERATION = {
 """,
         "faq": [
             {"q": "How does Whoop calculate its recovery score?",
-             "a": "Every night, Whoop combines your HRV, compared with your 30-day baseline, resting heart rate, respiratory rate, sleep versus need, skin temperature, SpO₂ and cycle phase. The score runs from 0 to 100%: green from 67%, red at 33% or below."},
+             "a": "Every night, Whoop combines your HRV, compared with your 30-day baseline, resting heart rate, respiratory rate, sleep versus need, skin temperature, SpO₂ and cycle phase. The score is a percentage: green from 67%, red at 33% or below."},
             {"q": "What is the difference between the Apple Watch readiness score and Whoop Recovery?",
-             "a": "Apple scores from 0 to 10, Whoop from 0 to 100%. Apple factors in your activity and training load and lets its score move during the day; Whoop Recovery stays fixed until the next morning."},
+             "a": "Apple scores from 0 to 10, Whoop as a percentage. Apple factors in your activity and training load and lets its score move during the day; Whoop Recovery stays fixed until the next morning."},
             {"q": "Can you get a recovery score without a watch or a ring?",
              "a": "Whoop, Oura, Garmin and Apple calculate their score with their own device. Ecleptic also works without a watch: the vitals pillar is removed and its weight shared among sleep, nutrition and rhythm, with a confidence index."},
         ],
     },
     "sources": [
-        {"t": "WHOOP. WHOOP Recovery (support, publié le 11 septembre 2025). Consulté le 30 septembre 2026.",
+        {"t": "WHOOP. WHOOP Recovery (support, publié le 11 septembre 2025). Consulté le 6 décembre 2026.",
          "u": "https://support.whoop.com/s/article/WHOOP-Recovery?language=en_US"},
-        {"t": "WHOOP for Developers. WHOOP 101. Consulté le 30 septembre 2026.",
+        {"t": "WHOOP for Developers. WHOOP 101. Consulté le 6 décembre 2026.",
          "u": "https://developer.whoop.com/docs/whoop-101/"},
+        {"t": "WHOOP. Fiche App Store de l'app WHOOP (France). Consultée le 6 décembre 2026.",
+         "u": "https://apps.apple.com/fr/app/whoop/id933944389"},
         {"t": "WHOOP. Membership Pricing (support, publié le 28 mai 2026). Consulté le 30 septembre 2026.",
          "u": "https://support.whoop.com/s/article/Membership-Pricing?language=en_US"},
         {"t": "WHOOP. WHOOP Journal Overview (support, publié le 18 septembre 2026). Consulté le 30 septembre 2026.",
          "u": "https://support.whoop.com/s/article/WHOOP-Journal-Overview?language=en_US"},
-        {"t": "Oura. Readiness Score (Member Care, mis à jour le 14 juillet 2026). Consulté le 30 septembre 2026.",
+        {"t": "Oura. Readiness Score (Member Care, mis à jour le 2 décembre 2026). Consulté le 6 décembre 2026.",
          "u": "https://support.ouraring.com/hc/en-us/articles/360025589793-Readiness-Score"},
-        {"t": "Oura. Readiness Contributors (Member Care, mis à jour le 14 juillet 2026). Consulté le 30 septembre 2026.",
+        {"t": "Oura. Readiness Contributors (Member Care, mis à jour le 2 décembre 2026). Consulté le 6 décembre 2026.",
          "u": "https://support.ouraring.com/hc/en-us/articles/360057791533-Readiness-Contributors"},
         {"t": "Oura. Score de préparation (Member Care, version française). Consulté le 30 septembre 2026.",
          "u": "https://support.ouraring.com/hc/fr/articles/360025589793-Score-de-pr%C3%A9paration"},
-        {"t": "Oura. Oura Membership (Member Care, mis à jour le 8 septembre 2026). Consulté le 30 septembre 2026.",
+        {"t": "Oura. Oura Membership (Member Care, mis à jour le 30 novembre 2026). Consulté le 6 décembre 2026.",
          "u": "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership"},
         {"t": "Garmin. Manuel d'utilisation Venu X1 : Training Readiness (septembre 2026). Consulté le 30 septembre 2026.",
          "u": "https://www8.garmin.com/manuals/webhelp/GUID-C144B465-A0C8-4FE9-AFE6-41A3FE3F1D9A/EN-US/GUID-C21BE0C8-A08E-4DA1-B6C6-2E0E2DDDB372.html"},
@@ -189,6 +192,7 @@ P_RECUPERATION = {
 # ---------------------------------------------------------------------------
 P_APPS = {
     "key": "apps-iphone",
+    "updated": "2026-12-06",
     "slug_fr": "application-sommeil-alimentation-sport-iphone",
     "slug_en": "app-sleep-nutrition-training-iphone",
     "date": "2026-09-30",
@@ -197,7 +201,7 @@ P_APPS = {
         "seo_title": "Sommeil, alimentation et sport sur iPhone : quelle app ?",
         "description": "Whoop, Oura, Athlytic, Apple Santé, MyFitnessPal, Yazio, Ecleptic : ce que chaque app relie entre sommeil, alimentation et sport, d'après ses pages officielles.",
         "lead": "Sur iPhone, les apps de récupération (Whoop, Oura, Athlytic, Apple) partent du sommeil et du cœur, les journaux alimentaires (MyFitnessPal, Yazio) partent de l'assiette. Pour relier les deux, certaines corrèlent un journal de comportements avec ta récupération ; Ecleptic fait entrer ta nutrition dans le calcul du score du jour lui-même.",
-        "body": TRANSPARENCE_FR + """
+        "body": TRANSPARENCE_FR + "<p><em>Mise à jour du 6 décembre 2026 : informations de Whoop et d'Oura revérifiées sur leurs pages officielles.</em></p>" + """
 <h2>Relier, ça peut vouloir dire trois choses</h2>
 <ul>
 <li><strong>Juxtaposer :</strong> voir ta nuit, tes repas et tes séances dans la même app.</li>
@@ -212,7 +216,7 @@ P_APPS = {
 <thead><tr><th>App</th><th>Sommeil</th><th>Alimentation</th><th>Entraînement</th><th>Repère quotidien</th><th>Matériel</th><th>Abonnement requis</th></tr></thead>
 <tbody>
 <tr><td>Whoop</td><td>Oui</td><td>Comportements du Journal ; import d'autres apps via Apple Santé</td><td>Strain, activités détectées ou importées</td><td>Recovery (cœur, sommeil, température, SpO₂)</td><td>Capteur WHOOP</td><td>Oui</td></tr>
-<tr><td>Oura</td><td>Oui</td><td>Meals : photo ou texte, analyse assistée par IA (en anglais)</td><td>Activité, détection automatique</td><td>Score de préparation (9 contributeurs)</td><td>Bague Oura</td><td>Oui pour Meals ; score du jour visible sans</td></tr>
+<tr><td>Oura</td><td>Oui</td><td>Meals : photo ou texte, analyse assistée par IA (en anglais)</td><td>Activité, détection automatique</td><td>Score de préparation (récupération, sommeil, équilibre du corps)</td><td>Bague Oura</td><td>Oui pour Meals ; score du jour visible sans</td></tr>
 <tr><td>Athlytic</td><td>Oui</td><td>Énergie consommée et macros, lues dans Apple Santé</td><td>Effort (Exertion), séances</td><td>Recovery (HRV et FC au repos de la nuit)</td><td>iPhone et Apple Watch pour l'essentiel</td><td>Oui pour l'app complète</td></tr>
 <tr><td>Apple Santé et Fitness</td><td>Score de sommeil</td><td>Via d'autres apps, dont Santé centralise les données</td><td>Activité, charge d'entraînement</td><td>Score de préparation (activité, signes vitaux, sommeil)</td><td>Apple Watch Series 12 ou Ultra 4 pour la Préparation</td><td>Aucun dans les prérequis</td></tr>
 <tr><td>MyFitnessPal</td><td>Non décrit sur sa fiche</td><td>Calories et macros ; scans code-barres et repas en Premium</td><td>Séances et pas ; plus de 40 appareils et apps connectables</td><td>Objectifs caloriques et macros</td><td>iPhone</td><td>Non pour le journal ; Premium pour les scans</td></tr>
@@ -256,7 +260,7 @@ P_APPS = {
         "seo_title": "Which iPhone app connects sleep, nutrition and training?",
         "description": "Whoop, Oura, Athlytic, Apple Health, MyFitnessPal, Yazio and Ecleptic: what each app connects across sleep, food and training, based on official pages.",
         "lead": "On iPhone, recovery apps (Whoop, Oura, Athlytic, Apple) start from your sleep and your heart, while food logs (MyFitnessPal, Yazio) start from your plate. To connect the two, some correlate a behavior journal with your recovery; Ecleptic feeds your nutrition into the daily score itself.",
-        "body": TRANSPARENCE_EN + """
+        "body": TRANSPARENCE_EN + '<p><em>Updated December 6, 2026: Whoop and Oura information rechecked on their official pages.</em></p>' + """
 <h2>"Connecting" can mean three things</h2>
 <ul>
 <li><strong>Side by side:</strong> seeing your night, your meals and your workouts in the same app.</li>
@@ -271,7 +275,7 @@ P_APPS = {
 <thead><tr><th>App</th><th>Sleep</th><th>Food</th><th>Training</th><th>Daily metric</th><th>Hardware</th><th>Subscription required</th></tr></thead>
 <tbody>
 <tr><td>Whoop</td><td>Yes</td><td>Journal behaviors; import from other apps via Apple Health</td><td>Strain, detected or imported activities</td><td>Recovery (heart, sleep, temperature, SpO₂)</td><td>WHOOP sensor</td><td>Yes</td></tr>
-<tr><td>Oura</td><td>Yes</td><td>Meals: photo or text, AI-assisted analysis (English only)</td><td>Activity, automatic detection</td><td>Readiness Score (9 contributors)</td><td>Oura Ring</td><td>Yes for Meals; daily score visible without</td></tr>
+<tr><td>Oura</td><td>Yes</td><td>Meals: photo or text, AI-assisted analysis (English only)</td><td>Activity, automatic detection</td><td>Readiness Score (recovery, sleep, body balance)</td><td>Oura Ring</td><td>Yes for Meals; daily score visible without</td></tr>
 <tr><td>Athlytic</td><td>Yes</td><td>Energy consumed and macros, read from Apple Health</td><td>Exertion, workouts</td><td>Recovery (overnight HRV and resting heart rate)</td><td>iPhone and Apple Watch for most features</td><td>Yes for the full app</td></tr>
 <tr><td>Apple Health and Fitness</td><td>Sleep score</td><td>Through other apps, whose data Health brings together</td><td>Activity, training load</td><td>Readiness score (activity, vitals, sleep)</td><td>Apple Watch Series 12 or Ultra 4 for Readiness</td><td>None among the requirements</td></tr>
 <tr><td>MyFitnessPal</td><td>Not described in its listing</td><td>Calories and macros; barcode and meal scan with Premium</td><td>Workouts and steps; 40+ devices and apps can connect</td><td>Calorie and macro goals</td><td>iPhone</td><td>No for the log; Premium for scanning</td></tr>
@@ -311,7 +315,7 @@ P_APPS = {
         ],
     },
     "sources": [
-        {"t": "WHOOP. WHOOP Recovery (support, publié le 11 septembre 2025). Consulté le 30 septembre 2026.",
+        {"t": "WHOOP. WHOOP Recovery (support, publié le 11 septembre 2025). Consulté le 6 décembre 2026.",
          "u": "https://support.whoop.com/s/article/WHOOP-Recovery?language=en_US"},
         {"t": "WHOOP. WHOOP Journal Overview (support, publié le 18 septembre 2026). Consulté le 30 septembre 2026.",
          "u": "https://support.whoop.com/s/article/WHOOP-Journal-Overview?language=en_US"},
@@ -321,11 +325,11 @@ P_APPS = {
          "u": "https://support.whoop.com/s/article/Membership-Pricing?language=en_US"},
         {"t": "WHOOP for Developers. WHOOP 101. Consulté le 30 septembre 2026.",
          "u": "https://developer.whoop.com/docs/whoop-101/"},
-        {"t": "Oura. Readiness Contributors (Member Care, mis à jour le 14 juillet 2026). Consulté le 30 septembre 2026.",
+        {"t": "Oura. Readiness Contributors (Member Care, mis à jour le 2 décembre 2026). Consulté le 6 décembre 2026.",
          "u": "https://support.ouraring.com/hc/en-us/articles/360057791533-Readiness-Contributors"},
         {"t": "Oura. Meals (Member Care, mis à jour le 5 août 2026). Consulté le 30 septembre 2026.",
          "u": "https://support.ouraring.com/hc/en-us/articles/40264659421843-Meals"},
-        {"t": "Oura. Oura Membership (Member Care, mis à jour le 8 septembre 2026). Consulté le 30 septembre 2026.",
+        {"t": "Oura. Oura Membership (Member Care, mis à jour le 30 novembre 2026). Consulté le 6 décembre 2026.",
          "u": "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership"},
         {"t": "MyndArc. Athlytic: Fitness & Recovery, fiche App Store (États-Unis). Consulté le 30 septembre 2026.",
          "u": "https://apps.apple.com/us/app/athlytic-fitness-recovery/id1543571755"},
@@ -512,3 +516,195 @@ def _android_rows():
 
 
 _android_rows()
+
+
+# ---------------------------------------------------------------------------
+# 4 à 6. Pages « alternative à… » (06/12/2026). Mêmes règles que plus haut.
+# Faits des concurrents relevés le 06/12/2026 sur leurs seules pages officielles
+# (support, sites, fiches App Store), copies brutes dans le scratchpad de la session.
+# Ecleptic : faits des pages méthode uniquement ; aucun prix pour personne.
+# ---------------------------------------------------------------------------
+T6_FR = ("<p><em>Ecleptic est notre application ; ce comparatif s'en tient aux informations "
+         "publiques de chaque marque, liées en source, vérifiées le 6 décembre 2026.</em></p>")
+T6_EN = ("<p><em>Ecleptic is our app; this comparison sticks to each brand's public "
+         "information, linked in the sources below, checked on December 6, 2026.</em></p>")
+
+ALT_TABLE_FR = """<div class="tablewrap"><table>
+<caption>Informations publiées par chaque marque, vérifiées le 6 décembre 2026. Sources en bas de page.</caption>
+<thead><tr><th>App</th><th>Matériel</th><th>Abonnement</th><th>Score du jour</th><th>Alimentation</th><th>Âge estimé</th><th>Plateformes</th></tr></thead>
+<tbody>
+<tr><td>Whoop</td><td>Capteur WHOOP obligatoire</td><td>Oui, capteur inclus (One, Peak, Life)</td><td>Recovery, en %</td><td>Données d'apps tierces importées via Apple Santé</td><td>WHOOP Age (Peak, Life)</td><td>iOS, Android</td></tr>
+<tr><td>Oura</td><td>Bague Oura obligatoire</td><td>Sans abonnement : les 3 scores du jour seulement</td><td>Préparation, 0 à 100</td><td>Meals : photo analysée par IA (abonnement, en anglais)</td><td>Âge cardiovasculaire (abonnement)</td><td>iOS, Android</td></tr>
+<tr><td>Athlytic</td><td>Apple Watch pour l'essentiel</td><td>Oui pour l'app complète, 7 jours d'essai</td><td>Recovery, 0 à 100 %</td><td>Lue dans Apple Santé</td><td>Athlytic Age</td><td>iOS</td></tr>
+<tr><td>Bevel</td><td>Aucun appareil propre : lit Apple Santé, Garmin, Oura, Google Health</td><td>Formule gratuite ; Pro pour l'âge biologique</td><td>Recovery, 1 à 100 %</td><td>Code-barres, photo, recette, description</td><td>Âge biologique (Pro)</td><td>iOS</td></tr>
+<tr><td>Ecleptic</td><td>iPhone ; montre facultative</td><td>Sortie à venir</td><td>Readiness Score sur 100</td><td>Photo, code-barres, recherche ; comptée dans le score</td><td>Âge biologique dès le premier jour</td><td>iPhone, Android (sortie en cours)</td></tr>
+</tbody>
+</table></div>"""
+
+ALT_TABLE_EN = """<div class="tablewrap"><table>
+<caption>Information published by each brand, checked on December 6, 2026. Sources below.</caption>
+<thead><tr><th>App</th><th>Hardware</th><th>Subscription</th><th>Daily score</th><th>Nutrition</th><th>Age estimate</th><th>Platforms</th></tr></thead>
+<tbody>
+<tr><td>Whoop</td><td>WHOOP sensor required</td><td>Yes, sensor included (One, Peak, Life)</td><td>Recovery, as a %</td><td>Third-party app data imported via Apple Health</td><td>WHOOP Age (Peak, Life)</td><td>iOS, Android</td></tr>
+<tr><td>Oura</td><td>Oura Ring required</td><td>Without one: the 3 daily scores only</td><td>Readiness, 0 to 100</td><td>Meals: AI-assisted photo analysis (membership, English)</td><td>Cardiovascular Age (membership)</td><td>iOS, Android</td></tr>
+<tr><td>Athlytic</td><td>Apple Watch for most features</td><td>Yes for the full app, 7-day trial</td><td>Recovery, 0 to 100%</td><td>Read from Apple Health</td><td>Athlytic Age</td><td>iOS</td></tr>
+<tr><td>Bevel</td><td>No device of its own: reads Apple Health, Garmin, Oura, Google Health</td><td>Free plan; Pro for biological age</td><td>Recovery, 1 to 100%</td><td>Barcode, image, recipe, description</td><td>Biological age (Pro)</td><td>iOS</td></tr>
+<tr><td>Ecleptic</td><td>iPhone; watch optional</td><td>Coming at launch</td><td>Readiness Score out of 100</td><td>Photo, barcode, search; counted in the score</td><td>Biological age from day one</td><td>iPhone, Android (launch in progress)</td></tr>
+</tbody>
+</table></div>"""
+
+ALT_WHOOP_FR = """<p>L'app WHOOP nécessite son capteur. Chaque abonnement comprend le capteur, un chargeur et les fonctionnalités, en trois formules (One, Peak, Life), et sa fiche App Store annonce un premier mois d'essai gratuit. Son score du jour, la Recovery, s'exprime en pourcentage : vert à partir de 67 %, rouge à 33 % et moins. Il combine huit signaux, dont ta HRV comparée à ta ligne de base de 30 jours. Côté alimentation, des apps tierces peuvent envoyer leurs données de nutrition dans le Journal de Whoop via Apple Santé. Sa fonction Healthspan (WHOOP Age, Pace of Aging) est réservée aux formules Peak et Life. Une fois l'abonnement terminé, Whoop cesse de collecter et d'analyser tes données.</p>"""
+ALT_WHOOP_EN = """<p>The WHOOP app requires its sensor. Every membership includes the sensor, a charger and the features, in three tiers (One, Peak, Life), and its App Store listing mentions a free first month. Its daily score, Recovery, is a percentage: green from 67%, red at 33% or below. It combines eight signals, including your HRV compared with your 30-day baseline. On nutrition, third-party apps can sync their nutrition data into the WHOOP Journal through Apple Health. Its Healthspan feature (WHOOP Age, Pace of Aging) is limited to the Peak and Life tiers. Once your membership ends, WHOOP stops collecting and analysing your data.</p>"""
+ALT_OURA_FR = """<p>Oura demande sa bague. Sans abonnement actif, l'app n'affiche que tes trois scores du jour (préparation, activité, sommeil) ; les bagues Gen2 n'ont pas besoin d'abonnement. L'abonnement débloque le reste, dont Meals, qui analyse la photo d'un repas avec un outil assisté par IA (en anglais, bague Gen3 ou plus récente), et l'âge cardiovasculaire. Son score de préparation, noté de 0 à 100, passe depuis décembre 2026 à un nouveau modèle : récupération, sommeil et équilibre du corps, sans contributeur d'activité.</p>"""
+ALT_OURA_EN = """<p>Oura requires its ring. Without an active membership, the app only shows your three daily scores (Readiness, Activity, Sleep); Gen2 rings don't need a membership. The membership unlocks the rest, including Meals, which analyses a photo of your meal with an AI-assisted tool (English only, Gen3 ring or newer), and Cardiovascular Age. Its Readiness Score, rated 0 to 100, has been moving since December 2026 to a new model: recovery, sleep and body balance, with no activity contributor.</p>"""
+ALT_WATCH_FR = """<p><strong>Athlytic</strong> lit tes données dans Apple Santé. Une Apple Watch est nécessaire pour l'essentiel, d'après sa fiche App Store, et l'app complète demande un abonnement, après 7 jours d'essai. Sa Recovery, de 0 à 100 %, compare ta HRV et ta fréquence au repos de la nuit à ta ligne de base de 60 jours ; les données de nutrition sont lues dans Apple Santé.</p>
+<p><strong>Bevel</strong> n'a pas d'appareil propre : il lit Apple Santé, Garmin, Oura ou Google Health. Sa formule gratuite comprend la Recovery, le sommeil, l'effort, le stress et le suivi de la nutrition (code-barres, photo, recette ou description du repas) ; la formule Pro ajoute notamment l'âge biologique. Sans données de nuit, fréquence au repos et HRV, Bevel ne peut pas calculer ses scores.</p>
+<p>Avec watchOS 27, l'Apple Watch calcule aussi son propre score de préparation : le détail est dans notre <a href="/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html">comparatif des scores de récupération</a>.</p>"""
+ALT_WATCH_EN = """<p><strong>Athlytic</strong> reads your data from Apple Health. An Apple Watch is needed for most features, per its App Store listing, and the full app requires a subscription after a 7-day trial. Its Recovery, from 0 to 100%, compares your overnight HRV and resting heart rate with your 60-day baseline; nutrition data is read from Apple Health.</p>
+<p><strong>Bevel</strong> has no device of its own: it reads Apple Health, Garmin, Oura or Google Health. Its free plan includes Recovery, Sleep, Strain, Stress and nutrition tracking (barcode, image, recipe or meal description); Pro adds biological age, among other things. Without overnight data, resting heart rate and HRV, Bevel can't calculate its scores.</p>
+<p>With watchOS 27, Apple Watch also calculates its own readiness score: the details are in our <a href="/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html">recovery score comparison</a>.</p>"""
+ALT_ECLEPTIC_FR = """<p>Ecleptic part de l'iPhone ; la montre est facultative. Son Readiness Score sur 100 croise quatre piliers : les vitaux de la nuit (42 points), le sommeil (21), la nutrition (21), le rythme et la charge d'entraînement (16), jugés face à ta ligne de base de 42 jours. D'après les pages officielles consultées, c'est la seule de ces cinq apps où tes repas entrent directement dans le score du jour : photo, code-barres ou recherche, avec les valeurs des bases officielles (table Ciqual de l'ANSES, USDA, Open Food Facts). L'âge biologique est estimé dès le premier jour, et toute la méthode est publiée : <a href="/methode/readiness-score.html">le Readiness Score</a>, <a href="/methode/nutrition.html">la nutrition</a>.</p>"""
+ALT_ECLEPTIC_EN = """<p>Ecleptic starts from the iPhone; the watch is optional. Its Readiness Score out of 100 combines four pillars: overnight vitals (42 points), sleep (21), nutrition (21), and rhythm with training load (16), judged against your 42-day baseline. According to the official pages checked, it is the only one of these five apps where your meals feed directly into the daily score: photo, barcode or search, with values from official databases (ANSES Ciqual table, USDA, Open Food Facts). Biological age is estimated from day one, and the whole method is published: <a href="/methode/readiness-score.html">the Readiness Score</a>, <a href="/methode/nutrition.html">nutrition</a>.</p>"""
+
+ALT_SOURCES = [
+    {"t": "WHOOP. Fiche App Store de l'app WHOOP (France). Consultée le 6 décembre 2026.", "u": "https://apps.apple.com/fr/app/whoop/id933944389"},
+    {"t": "WHOOP. Abonnement WHOOP (whoop.com). Consulté le 6 décembre 2026.", "u": "https://www.whoop.com/fr/fr/membership/"},
+    {"t": "WHOOP. WHOOP Recovery (support). Consulté le 6 décembre 2026.", "u": "https://support.whoop.com/s/article/WHOOP-Recovery?language=en_US"},
+    {"t": "WHOOP. Apple Health Integration (support, 26 novembre 2026). Consulté le 6 décembre 2026.", "u": "https://support.whoop.com/s/article/Apple-Health-Integration?language=en_US"},
+    {"t": "WHOOP. Healthspan, WHOOP Age and Pace of Aging Guide (support, 21 avril 2026). Consulté le 6 décembre 2026.", "u": "https://support.whoop.com/s/article/Healthspan-WHOOP-Age-Pace-of-Aging-Guide?language=en_US"},
+    {"t": "WHOOP. Canceling Your Membership (support, 12 novembre 2026). Consulté le 6 décembre 2026.", "u": "https://support.whoop.com/s/article/Canceling-Your-Membership?language=en_US"},
+    {"t": "Oura. Membership (ouraring.com). Consulté le 6 décembre 2026.", "u": "https://ouraring.com/membership"},
+    {"t": "Oura. Oura Membership (Member Care, 30 novembre 2026). Consulté le 6 décembre 2026.", "u": "https://support.ouraring.com/hc/en-us/articles/4409086524819-Oura-Membership"},
+    {"t": "Oura. Readiness Contributors (Member Care, 2 décembre 2026). Consulté le 6 décembre 2026.", "u": "https://support.ouraring.com/hc/en-us/articles/360057791533-Readiness-Contributors"},
+    {"t": "Oura. Meals (Member Care, 14 octobre 2026). Consulté le 6 décembre 2026.", "u": "https://support.ouraring.com/hc/en-us/articles/40264659421843-Meals"},
+    {"t": "Oura. Cardiovascular Age (Member Care). Consulté le 6 décembre 2026.", "u": "https://support.ouraring.com/hc/en-us/articles/28451491040019-Cardiovascular-Age"},
+    {"t": "Athlytic. Fiche App Store d'Athlytic (États-Unis). Consultée le 6 décembre 2026.", "u": "https://apps.apple.com/us/app/athlytic-fitness-recovery/id1543571755"},
+    {"t": "Athlytic. Getting started (athlyticapp.com). Consulté le 6 décembre 2026.", "u": "https://athlyticapp.com/getting-started/"},
+    {"t": "Athlytic. Missing or incorrect calories from your nutrition tracker (aide). Consulté le 6 décembre 2026.", "u": "https://athlyticapp.helpscoutdocs.com/article/51-missing-or-incorrect-calories-from-your-nutrition-tracker-in-athlytic"},
+    {"t": "Athlytic. Athlytic Age (aide, 20 octobre 2026). Consulté le 6 décembre 2026.", "u": "https://athlyticapp.helpscoutdocs.com/article/68-athlytic-age"},
+    {"t": "Bevel. Free et Pro (aide). Consulté le 6 décembre 2026.", "u": "https://help.bevel.health/en/articles/11583937"},
+    {"t": "Bevel. Recovery Score (aide). Consulté le 6 décembre 2026.", "u": "https://help.bevel.health/en/articles/11258177"},
+    {"t": "Bevel. Sources de données compatibles (aide). Consulté le 6 décembre 2026.", "u": "https://help.bevel.health/en/articles/10400449"},
+    {"t": "Bevel. Données de nuit nécessaires (aide). Consulté le 6 décembre 2026.", "u": "https://help.bevel.health/en/articles/10431297"},
+    {"t": "Bevel. Fiche App Store de Bevel (États-Unis). Consultée le 6 décembre 2026.", "u": "https://apps.apple.com/us/app/bevel-ai-health-coach/id6456176249"},
+]
+
+CHOOSE_FR = """<h2>Comment choisir</h2>
+<ul>
+<li><strong>Un appareil dédié, sans écran :</strong> Whoop (bracelet, abonnement) ou Oura (bague).</li>
+<li><strong>Tu as déjà une Apple Watch :</strong> Athlytic, Bevel, ou le score de préparation intégré à watchOS 27.</li>
+<li><strong>Tu veux que ton alimentation pèse dans ton score du matin :</strong> c'est le principe d'Ecleptic.</li>
+<li><strong>Tu changes d'app :</strong> exporte d'abord ce que tu veux garder. Dans tous les cas, c'est dans Apple Santé que tu choisis ce que chaque app peut lire.</li>
+</ul>"""
+CHOOSE_EN = """<h2>How to choose</h2>
+<ul>
+<li><strong>A dedicated device, no screen:</strong> Whoop (band, membership) or Oura (ring).</li>
+<li><strong>You already have an Apple Watch:</strong> Athlytic, Bevel, or the readiness score built into watchOS 27.</li>
+<li><strong>You want your nutrition to count in your morning score:</strong> that's Ecleptic's principle.</li>
+<li><strong>You're switching apps:</strong> export what you want to keep first. Either way, Apple Health is where you choose what each app can read.</li>
+</ul>"""
+
+P_ALT_WHOOP = {
+    "key": "alt-whoop", "slug_fr": "alternative-a-whoop", "slug_en": "whoop-alternative", "date": "2026-12-06",
+    "fr": {
+        "title": "Alternative à Whoop : Oura, Athlytic, Bevel ou Ecleptic ?",
+        "seo_title": "Alternative à Whoop : Oura, Athlytic, Bevel, Ecleptic",
+        "description": "Whoop demande son capteur et un abonnement. Oura, Athlytic, Bevel et Ecleptic : matériel, abonnement, score et alimentation, d'après leurs pages officielles.",
+        "lead": "Whoop ne fonctionne qu'avec son capteur, fourni avec un abonnement. Une alternative se choisit d'abord selon ce que tu portes déjà : une bague (Oura), une Apple Watch (Athlytic, Bevel) ou ton seul iPhone, montre en option (Ecleptic).",
+        "body": T6_FR + "\n<h2>Ce que propose Whoop</h2>\n" + ALT_WHOOP_FR + "\n<h2>Le tableau</h2>\n" + ALT_TABLE_FR
+                + "\n<h2>Avec une Apple Watch : Athlytic, Bevel ou Apple</h2>\n" + ALT_WATCH_FR
+                + "\n<h2>Avec une bague : Oura</h2>\n" + ALT_OURA_FR
+                + "\n<h2>Pour que tes repas comptent : Ecleptic</h2>\n" + ALT_ECLEPTIC_FR + "\n" + CHOOSE_FR,
+        "faq": [
+            {"q": "Quelle alternative à Whoop sans abonnement ?", "a": "D'après leurs pages officielles, Bevel propose une formule gratuite (Recovery, sommeil, effort, stress, nutrition) avec une montre que tu as déjà, et Oura affiche ses trois scores du jour sans abonnement, mais demande sa bague. Whoop et Athlytic demandent un abonnement pour l'essentiel."},
+            {"q": "Peut-on utiliser l'app Whoop sans le capteur ?", "a": "Non : sa fiche App Store indique que l'app WHOOP nécessite un capteur WHOOP, fourni avec l'abonnement."},
+            {"q": "Quelle alternative à Whoop avec une Apple Watch ?", "a": "Athlytic et Bevel calculent une Recovery à partir des données de nuit de ta montre, lues dans Apple Santé ; Ecleptic lit aussi Apple Santé et ajoute ta nutrition au score du jour. Avec watchOS 27, l'Apple Watch a aussi son propre score de préparation."},
+        ],
+    },
+    "en": {
+        "title": "Whoop alternative: Oura, Athlytic, Bevel or Ecleptic?",
+        "seo_title": "Whoop alternative: Oura, Athlytic, Bevel, Ecleptic",
+        "description": "Whoop needs its sensor and a membership. Oura, Athlytic, Bevel and Ecleptic compared: hardware, subscription, daily score and nutrition, from official pages.",
+        "lead": "Whoop only works with its sensor, which comes with a membership. Picking an alternative starts with what you already wear: a ring (Oura), an Apple Watch (Athlytic, Bevel) or just your iPhone, watch optional (Ecleptic).",
+        "body": T6_EN + "\n<h2>What Whoop offers</h2>\n" + ALT_WHOOP_EN + "\n<h2>The table</h2>\n" + ALT_TABLE_EN
+                + "\n<h2>With an Apple Watch: Athlytic, Bevel or Apple</h2>\n" + ALT_WATCH_EN
+                + "\n<h2>With a ring: Oura</h2>\n" + ALT_OURA_EN
+                + "\n<h2>For your meals to count: Ecleptic</h2>\n" + ALT_ECLEPTIC_EN + "\n" + CHOOSE_EN,
+        "faq": [
+            {"q": "What is a Whoop alternative without a subscription?", "a": "According to their official pages, Bevel offers a free plan (Recovery, sleep, strain, stress, nutrition) using a watch you already own, and Oura shows its three daily scores without a membership, but needs its ring. Whoop and Athlytic require a subscription for most features."},
+            {"q": "Can you use the Whoop app without the sensor?", "a": "No: its App Store listing states that the WHOOP app requires a WHOOP wearable, which comes with the membership."},
+            {"q": "What is a Whoop alternative for Apple Watch?", "a": "Athlytic and Bevel calculate a Recovery score from your watch's overnight data, read from Apple Health; Ecleptic also reads Apple Health and adds your nutrition to the daily score. With watchOS 27, Apple Watch also has its own readiness score."},
+        ],
+    },
+    "sources": ALT_SOURCES,
+}
+
+P_ALT_OURA = {
+    "key": "alt-oura", "slug_fr": "alternative-a-oura", "slug_en": "oura-ring-alternative", "date": "2026-12-06",
+    "fr": {
+        "title": "Alternative à Oura : Whoop, Athlytic, Bevel ou Ecleptic ?",
+        "seo_title": "Alternative à la bague Oura : Whoop, Athlytic, Bevel",
+        "description": "Oura demande sa bague, et sans abonnement tu ne vois que tes 3 scores du jour. Whoop, Athlytic, Bevel et Ecleptic comparés d'après leurs pages officielles.",
+        "lead": "Oura ne fonctionne qu'avec sa bague, et sans abonnement l'app se limite à tes trois scores du jour. Les alternatives partent d'un bracelet (Whoop), d'une Apple Watch (Athlytic, Bevel) ou de ton seul iPhone, montre en option (Ecleptic).",
+        "body": T6_FR + "\n<h2>Ce que propose Oura</h2>\n" + ALT_OURA_FR + "\n<h2>Le tableau</h2>\n" + ALT_TABLE_FR
+                + "\n<h2>Avec une Apple Watch : Athlytic, Bevel ou Apple</h2>\n" + ALT_WATCH_FR
+                + "\n<h2>Avec un bracelet : Whoop</h2>\n" + ALT_WHOOP_FR
+                + "\n<h2>Pour que tes repas comptent : Ecleptic</h2>\n" + ALT_ECLEPTIC_FR + "\n" + CHOOSE_FR,
+        "faq": [
+            {"q": "Peut-on utiliser Oura sans abonnement ?", "a": "Oui, mais l'app n'affiche alors que tes trois scores du jour : préparation, activité et sommeil. Les bagues Gen2 n'ont pas besoin d'abonnement, d'après la page d'aide d'Oura."},
+            {"q": "Quelle alternative à Oura sans bague ?", "a": "Avec une Apple Watch, Athlytic et Bevel calculent une Recovery à partir de tes données de nuit ; Ecleptic part de l'iPhone, la montre étant facultative. Whoop demande son propre capteur."},
+            {"q": "Quelle alternative à Oura pour suivre son alimentation ?", "a": "Oura propose Meals avec l'abonnement, en anglais. Bevel permet d'enregistrer ses repas dans sa formule gratuite, et Ecleptic fait entrer ta nutrition directement dans le score du jour."},
+        ],
+    },
+    "en": {
+        "title": "Oura Ring alternative: Whoop, Athlytic, Bevel or Ecleptic?",
+        "seo_title": "Oura Ring alternative: Whoop, Athlytic, Bevel, Ecleptic",
+        "description": "Oura needs its ring, and without a membership you only see your 3 daily scores. Whoop, Athlytic, Bevel and Ecleptic compared from their official pages.",
+        "lead": "Oura only works with its ring, and without a membership the app is limited to your three daily scores. The alternatives start from a band (Whoop), an Apple Watch (Athlytic, Bevel) or just your iPhone, watch optional (Ecleptic).",
+        "body": T6_EN + "\n<h2>What Oura offers</h2>\n" + ALT_OURA_EN + "\n<h2>The table</h2>\n" + ALT_TABLE_EN
+                + "\n<h2>With an Apple Watch: Athlytic, Bevel or Apple</h2>\n" + ALT_WATCH_EN
+                + "\n<h2>With a band: Whoop</h2>\n" + ALT_WHOOP_EN
+                + "\n<h2>For your meals to count: Ecleptic</h2>\n" + ALT_ECLEPTIC_EN + "\n" + CHOOSE_EN,
+        "faq": [
+            {"q": "Can you use Oura without a membership?", "a": "Yes, but the app then only shows your three daily scores: Readiness, Activity and Sleep. Gen2 rings don't need a membership, according to Oura's help page."},
+            {"q": "What is an Oura alternative without a ring?", "a": "With an Apple Watch, Athlytic and Bevel calculate a Recovery score from your overnight data; Ecleptic starts from the iPhone, with the watch optional. Whoop requires its own sensor."},
+            {"q": "What is an Oura alternative for tracking nutrition?", "a": "Oura offers Meals with the membership, in English. Bevel lets you log meals on its free plan, and Ecleptic feeds your nutrition directly into the daily score."},
+        ],
+    },
+    "sources": ALT_SOURCES,
+}
+
+P_ALT_ATHLYTIC = {
+    "key": "alt-athlytic", "slug_fr": "alternative-a-athlytic", "slug_en": "athlytic-alternative", "date": "2026-12-06",
+    "fr": {
+        "title": "Alternative à Athlytic : Bevel, Apple Watch ou Ecleptic ?",
+        "seo_title": "Alternative à Athlytic : Bevel, Apple Watch, Ecleptic",
+        "description": "Athlytic demande une Apple Watch et un abonnement pour l'app complète. Bevel, le score de l'Apple Watch, Ecleptic, Whoop et Oura comparés, sources officielles.",
+        "lead": "Athlytic lit les données de ton Apple Watch et demande un abonnement pour l'app complète. Si tu cherches autre chose, tu peux rester sur ta montre (Bevel, le score intégré d'Apple, Ecleptic) ou passer à un appareil dédié (Whoop, Oura).",
+        "body": T6_FR + "\n<h2>Ce que propose Athlytic, et Bevel</h2>\n" + ALT_WATCH_FR + "\n<h2>Le tableau</h2>\n" + ALT_TABLE_FR
+                + "\n<h2>Pour que tes repas comptent : Ecleptic</h2>\n" + ALT_ECLEPTIC_FR
+                + "\n<h2>Avec un appareil dédié : Whoop ou Oura</h2>\n" + ALT_WHOOP_FR + "\n" + ALT_OURA_FR + "\n" + CHOOSE_FR,
+        "faq": [
+            {"q": "Athlytic est-il gratuit ?", "a": "Pas l'app complète : d'après sa fiche App Store, les formules mensuelle et annuelle donnent accès à toute l'app iPhone et Apple Watch, après 7 jours d'essai gratuit."},
+            {"q": "Athlytic fonctionne-t-il sans Apple Watch ?", "a": "Une Apple Watch est nécessaire pour l'essentiel, d'après sa fiche App Store ; certains appareils qui écrivent la HRV dans Apple Santé fonctionnent aussi."},
+            {"q": "Quelle alternative gratuite à Athlytic ?", "a": "D'après ses pages d'aide, Bevel propose une formule gratuite qui comprend la Recovery, le sommeil, l'effort, le stress et le suivi de la nutrition. Avec watchOS 27, l'Apple Watch calcule aussi son propre score de préparation."},
+        ],
+    },
+    "en": {
+        "title": "Athlytic alternative: Bevel, Apple Watch or Ecleptic?",
+        "seo_title": "Athlytic alternative: Bevel, Apple Watch, Ecleptic",
+        "description": "Athlytic needs an Apple Watch and a subscription for the full app. Bevel, Apple Watch's own score, Ecleptic, Whoop and Oura compared from official sources.",
+        "lead": "Athlytic reads your Apple Watch data and requires a subscription for the full app. If you want something else, you can stay on your watch (Bevel, Apple's built-in score, Ecleptic) or move to a dedicated device (Whoop, Oura).",
+        "body": T6_EN + "\n<h2>What Athlytic offers, and Bevel</h2>\n" + ALT_WATCH_EN + "\n<h2>The table</h2>\n" + ALT_TABLE_EN
+                + "\n<h2>For your meals to count: Ecleptic</h2>\n" + ALT_ECLEPTIC_EN
+                + "\n<h2>With a dedicated device: Whoop or Oura</h2>\n" + ALT_WHOOP_EN + "\n" + ALT_OURA_EN + "\n" + CHOOSE_EN,
+        "faq": [
+            {"q": "Is Athlytic free?", "a": "Not the full app: according to its App Store listing, the monthly and annual plans give access to the full iPhone and Apple Watch app, after a 7-day free trial."},
+            {"q": "Does Athlytic work without an Apple Watch?", "a": "An Apple Watch is needed for most features, per its App Store listing; some third-party wearables that write HRV to Apple Health also work."},
+            {"q": "What is a free Athlytic alternative?", "a": "According to its help pages, Bevel offers a free plan that includes Recovery, sleep, strain, stress and nutrition tracking. With watchOS 27, Apple Watch also calculates its own readiness score."},
+        ],
+    },
+    "sources": ALT_SOURCES,
+}
+
+PAGES = PAGES + [P_ALT_WHOOP, P_ALT_OURA, P_ALT_ATHLYTIC]

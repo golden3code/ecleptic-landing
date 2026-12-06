@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ecleptic.health/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://ecleptic.health/science.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://ecleptic.health/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/science.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/coachs.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ecleptic.health/articles/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/articles/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/articles/sommeil-profond-comment-augmenter.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/articles/courbatures-que-faire.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/articles/sieste-ideale-duree.html</loc><lastmod>2026-09-30</lastmod></url>
@@ -111,14 +111,17 @@
   <url><loc>https://ecleptic.health/outils/calcul-zones-cardio.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/outils/calcul-vo2max.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/outils/calcul-besoin-eau.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ecleptic.health/comparatifs/</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://ecleptic.health/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://ecleptic.health/comparatifs/application-sommeil-alimentation-sport-iphone.html</loc><lastmod>2026-09-30</lastmod></url>
+  <url><loc>https://ecleptic.health/comparatifs/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/comparatifs/score-de-recuperation-whoop-oura-garmin-apple.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/comparatifs/application-sommeil-alimentation-sport-iphone.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/comparatifs/age-biologique-application-whoop-garmin-oura.html</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://ecleptic.health/en/</loc><lastmod>2026-11-24</lastmod></url>
-  <url><loc>https://ecleptic.health/en/science.html</loc><lastmod>2026-11-24</lastmod></url>
+  <url><loc>https://ecleptic.health/comparatifs/alternative-a-whoop.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/comparatifs/alternative-a-oura.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/comparatifs/alternative-a-athlytic.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/science.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ecleptic.health/en/journal/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/en/journal/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/how-to-get-more-deep-sleep.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/sore-muscles-how-to-recover-faster.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/ideal-nap-length.html</loc><lastmod>2026-09-30</lastmod></url>
@@ -223,10 +226,13 @@
   <url><loc>https://ecleptic.health/en/tools/heart-rate-zone-calculator.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/tools/vo2max-calculator.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/tools/water-intake-calculator.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ecleptic.health/en/compare/</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://ecleptic.health/en/compare/recovery-score-whoop-oura-garmin-apple.html</loc><lastmod>2026-09-30</lastmod></url>
-  <url><loc>https://ecleptic.health/en/compare/app-sleep-nutrition-training-iphone.html</loc><lastmod>2026-09-30</lastmod></url>
+  <url><loc>https://ecleptic.health/en/compare/</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/compare/recovery-score-whoop-oura-garmin-apple.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/compare/app-sleep-nutrition-training-iphone.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/compare/biological-age-app-whoop-garmin-oura.html</loc><lastmod>2026-09-30</lastmod></url>
+  <url><loc>https://ecleptic.health/en/compare/whoop-alternative.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/compare/oura-ring-alternative.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/compare/athlytic-alternative.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/cuestionario-salud-antes-del-ejercicio.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/perfil-empresa-google-entrenador-personal.html</loc><lastmod>2026-12-06</lastmod></url>

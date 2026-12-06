@@ -838,6 +838,10 @@ def localize_href(href, lang):
     if m:
         d = THEME_BY_SLUG.get(m.group(1))
         return theme_path(d, lang) if d else None
+    m = re.match(r"^/comparatifs/([a-z0-9-]+)\.html$", href)
+    if m:
+        c = next((c for c in COMPARE if c["slug_fr"] == m.group(1)), None)
+        return compare_path(c, lang) if c else None
     m = re.match(r"^/outils/([a-z0-9-]+)\.html(#.*)?$", href)
     if m:
         t = TOOL_BY_SLUG.get(m.group(1))
