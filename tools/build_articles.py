@@ -298,9 +298,16 @@ AUTHOR = {
     "role": "fondateur d'Ecleptic",
     "url": SITE + "/a-propos.html",
     "instagram": "https://www.instagram.com/_optimisateur/",
+    # Comptes du fondateur (Person.sameAs) ; Instagram reste en tête (liens visibles de /a-propos).
+    "profiles": [
+        "https://www.instagram.com/_optimisateur/",
+        "https://www.tiktok.com/@_optimisateur",
+        "https://www.youtube.com/@optimisateur_yt",
+        "https://www.threads.com/@_optimisateur",
+    ],
 }
 AUTHOR_LD = {"@type": "Person", "@id": SITE + "/a-propos.html#auguste", "name": AUTHOR["name"],
-             "jobTitle": "Fondateur d'Ecleptic", "url": AUTHOR["url"], "sameAs": [AUTHOR["instagram"]]}
+             "jobTitle": "Fondateur d'Ecleptic", "url": AUTHOR["url"], "sameAs": AUTHOR["profiles"]}
 PUBLISHER_LD = {"@type": "Organization", "@id": SITE + "/#organization", "name": "Ecleptic", "url": SITE + "/",
                 "alternateName": ["Ecleptic app", "Ecleptic Health", "ecleptic.health"],
                 "logo": {"@type": "ImageObject", "url": SITE + "/assets/icons/icon-512.png", "width": 512, "height": 512}}
