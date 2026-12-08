@@ -279,6 +279,12 @@ A user linked to a coach may, if they wish, tick the "Diet and tolerances" box: 
 
 For a session planned with their coach, the coach decides who fills it in: the coach, from their phone, or the user. Whoever does not fill it in sees the session live without being able to change it. The user can ask to take over; the coach decides. If the coach does not answer, the user fills it in themselves. A session filled in by the coach goes into the user's log like a session the coach records for them (section 9 bis.26): the user can correct or delete it, and the coach can correct it for 24 hours. What the coach logs is a training record, not medical advice.
 
+### 9 bis.28. Slot offered by the coach and status light seen by the coach
+
+When a slot frees up, the coach can offer to bring forward a session the user has planned later, within seven days. The user accepts or declines the offer with one tap in the messages; without an answer within twenty-four hours, the offer expires. Accepting moves the session to the proposed time, under the same conditions (duration, package, cancellation).
+
+For each person they coach, the coach sees a colour and a reason computed from what that person already shares with them (article 2.14 of the Privacy Policy). It is neither a diagnosis nor medical advice; the user stays in control of their sharing and can withdraw it at any time.
+
 ## Article 10 — Intellectual property
 
 10.1. The Application, its structure, code, interfaces, texts, graphics, logos, databases and any other component are the exclusive property of the Publisher or are licensed to the Publisher. They are protected by intellectual property law.
