@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ecleptic</title>
+<!-- Connecteur MCP (PLAN-MCP-COACH.md, L13) : Supabase Auth envoie ici la demande d'accord d'une IA
+     (authorization_url_path « /../oauth/consent » derrière l'URL du site …/confirmation.html) ; on la passe
+     à la console, page /autoriser, avec le même identifiant. Rien n'est gardé ni envoyé ailleurs. -->
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('authorization_id');
+    location.replace('https://coach.ecleptic.health/autoriser' + (id ? '?authorization_id=' + encodeURIComponent(id) : ''));
+  })();
+</script>
+<style>body{margin:0;background:#0A0A0A;color:#FAF8F4;font:15px -apple-system,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh}</style>
+</head>
+<body><p>Ouverture d'Ecleptic…</p></body>
+</html>
