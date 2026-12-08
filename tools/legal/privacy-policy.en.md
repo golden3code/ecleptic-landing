@@ -1,5 +1,5 @@
 <!-- version-fr: 2026-12-07 -->
-<!-- empreinte-fr: 3b3ecb27ca3f -->
+<!-- empreinte-fr: 059dd5df0beb -->
 <!-- English translation of ~/Desktop/Auros/legal/politique-de-confidentialite.md. Update it, and the date above, every time the French policy changes; tools/build_privacy.py refuses to build otherwise. -->
 <!-- English translation of ~/Desktop/Auros/legal/politique-de-confidentialite.md. Update it, and the date above, every time the French policy changes; tools/build_privacy.py refuses to build otherwise. -->
 # Privacy policy — Ecleptic
