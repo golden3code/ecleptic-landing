@@ -73,18 +73,20 @@
   <pre><code>https://mcp.ecleptic.health</code></pre>
   <p>C'est la même adresse pour Claude, ChatGPT et Gemini. Elle ne change pas.</p>
   <h2 id="2-relier-ton-assistant">2. Relier ton assistant</h2>
+  <p>Le plus simple : dans la console, ouvre <strong>Réglages › Assistants IA › Relier</strong>, puis le bouton de ton assistant.</p>
   <h3 id="claude">Claude</h3>
-  <p>1. Dans Claude, ouvre <strong>Réglages › Connecteurs</strong> et choisis <strong>Ajouter un connecteur personnalisé</strong>.</p>
-  <p>2. Nomme-le <strong>Ecleptic</strong>, colle l'adresse, puis clique <strong>Ajouter</strong> et <strong>Connecter</strong>.</p>
+  <p>1. Dans la console, touche <strong>Ajouter à Claude</strong> : Claude s'ouvre, sur ordinateur ou dans l'app, avec l'adresse déjà remplie. Sans le bouton : dans Claude, <strong>Plug-ins › Ajouter › Ajouter un connecteur personnalisé</strong>, puis colle l'adresse.</p>
+  <p>2. Vérifie l'adresse, puis touche <strong>Continuer</strong> et <strong>Connecter</strong>.</p>
   <p>3. Connecte-toi à Ecleptic et choisis ce que Claude peut lire et modifier.</p>
   <h3 id="chatgpt">ChatGPT</h3>
-  <p>1. Dans ChatGPT, ouvre <strong>Plugins › Ajouter</strong> et choisis <strong>Ajouter un serveur MCP personnalisé</strong>.</p>
-  <p>2. Nomme-le <strong>Ecleptic</strong>, colle l'adresse, choisis l'authentification <strong>OAuth</strong> et coche <strong>Je comprends</strong>.</p>
+  <p>1. Dans la console, touche <strong>Copier et ouvrir ChatGPT</strong> : l'adresse est copiée et la page <strong>Plugins</strong> de ChatGPT s'ouvre. Sinon, ouvre-la toi-même.</p>
+  <p>2. Touche <strong>Ajouter › Ajouter un serveur MCP personnalisé</strong>, nomme-le <strong>Ecleptic</strong>, colle l'adresse, choisis l'authentification <strong>OAuth</strong> et coche <strong>Je comprends</strong>. Pour l'icône, le logo Ecleptic se télécharge depuis la console.</p>
   <p>3. Connecte-toi à Ecleptic et choisis ce que ChatGPT peut lire et modifier.</p>
   <h3 id="gemini">Gemini</h3>
-  <p>1. Sur <strong>gemini.google.com</strong>, ouvre <strong>Customize › Connectors</strong>, puis <strong>+ Custom</strong>.</p>
-  <p>2. Colle l'adresse, accepte, puis lie ton compte Google.</p>
+  <p>1. Sur ordinateur, dans la console, touche <strong>Copier et ouvrir Gemini</strong> : l'adresse est copiée et la page <strong>Customize › Connectors</strong> de gemini.google.com s'ouvre.</p>
+  <p>2. Touche <strong>+ Custom</strong>, colle l'adresse, touche <strong>Next</strong>, accepte, puis lie ton compte Google.</p>
   <p>3. Connecte-toi à Ecleptic, choisis ce que Gemini peut lire et modifier, puis clique <strong>Save your custom app</strong>.</p>
+  <p>Gemini demande <strong>Autoriser</strong> avant d'utiliser chaque outil, et sa réponse peut prendre une à deux minutes. Il garde la liste des outils du jour où tu l'as ajouté : après une mise à jour d'Ecleptic, retire Ecleptic (<strong>Customize › Connectors</strong>, <strong>⋯ › Delete</strong>), puis ajoute-le à nouveau.</p>
   <p>L'assistant ne reçoit jamais ton mot de passe : la connexion passe par OAuth 2.1, et il reçoit un jeton à ton nom.</p>
   <h2 id="3-ce-que-tu-ouvres-partie-par-partie">3. Ce que tu ouvres, partie par partie</h2>
   <p>À la connexion, pour chaque partie, tu choisis <strong>Coupé</strong>, <strong>Lecture</strong> ou <strong>Lecture et écriture</strong> :</p>
@@ -127,6 +129,8 @@
     <li><strong>L'assistant dit qu'une partie est coupée</strong> : ouvre-la dans Réglages › Assistants IA › Changer l'accès.</li>
     <li><strong>Il ne voit pas la santé d'un élève</strong> : l'élève n'a pas donné son accord dans l'app, ou il est mineur.</li>
     <li><strong>« Limite atteinte »</strong> : attends la minute suivante, ou le lendemain pour les limites du jour.</li>
+    <li><strong>Un rendez-vous créé par l'assistant ne se retrouve plus</strong> (pour le modifier ou le supprimer) : l'agenda Google ou Outlook où il a été créé n'est pas lu par Ecleptic. Active sa lecture dans <strong>Réglages › Agendas reliés</strong>, puis touche <strong>Relire</strong>.</li>
+    <li><strong>Gemini dit qu'un outil n'est pas disponible</strong> : retire Ecleptic dans Gemini, puis ajoute-le à nouveau (section 2).</li>
     <li><strong>Plus rien ne marche</strong> : déconnecte l'assistant dans la console, puis relie-le à nouveau.</li>
   </ul>
   <h2 id="9-donnees-et-conditions">9. Données et conditions</h2>

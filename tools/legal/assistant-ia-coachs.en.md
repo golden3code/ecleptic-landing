@@ -17,23 +17,27 @@ The same address works for Claude, ChatGPT and Gemini. It does not change.
 
 ## 2. Connect your assistant
 
+The easiest way: in the console, open **Settings › AI assistants › Connect**, then your assistant's button.
+
 ### Claude
 
-1. In Claude, open **Settings › Connectors** and choose **Add custom connector**.
-2. Name it **Ecleptic**, paste the address, then click **Add** and **Connect**.
+1. In the console, tap **Add to Claude**: Claude opens, on your computer or in the app, with the address already filled in. Without the button: in Claude, **Plugins › Add › Add custom connector**, then paste the address.
+2. Check the address, then tap **Continue** and **Connect**.
 3. Sign in to Ecleptic and choose what Claude can read and change.
 
 ### ChatGPT
 
-1. In ChatGPT, open **Plugins › Add** and choose **Add a custom MCP server**.
-2. Name it **Ecleptic**, paste the address, choose **OAuth** authentication and tick **I understand**.
+1. In the console, tap **Copy and open ChatGPT**: the address is copied and ChatGPT's **Plugins** page opens. Otherwise, open it yourself.
+2. Tap **Add › Add a custom MCP server**, name it **Ecleptic**, paste the address, choose **OAuth** authentication and tick **I understand**. For the icon, the Ecleptic logo can be downloaded from the console.
 3. Sign in to Ecleptic and choose what ChatGPT can read and change.
 
 ### Gemini
 
-1. On **gemini.google.com**, open **Customize › Connectors**, then **+ Custom**.
-2. Paste the address, accept, then link your Google account.
+1. On a computer, in the console, tap **Copy and open Gemini**: the address is copied and the **Customize › Connectors** page of gemini.google.com opens.
+2. Tap **+ Custom**, paste the address, tap **Next**, accept, then link your Google account.
 3. Sign in to Ecleptic, choose what Gemini can read and change, then click **Save your custom app**.
+
+Gemini asks you to **Allow** each tool before using it, and its answer can take a minute or two. It keeps the list of tools from the day you added it: after an Ecleptic update, remove Ecleptic (**Customize › Connectors**, **⋯ › Delete**), then add it again.
 
 The assistant never receives your password: sign-in uses OAuth 2.1, and it receives a token in your name.
 
@@ -83,6 +87,8 @@ The assistant never receives a client's or prospect's email address, phone numbe
 - **The assistant says a part is off**: open it in Settings › AI assistants › Change access.
 - **It cannot see a client's health**: the client has not agreed in the app, or is a minor.
 - **"Limit reached"**: wait for the next minute, or the next day for daily limits.
+- **An appointment created by the assistant cannot be found again** (to change or delete it): Ecleptic does not read the Google or Outlook calendar it was created in. Turn on reading it in **Settings › Linked calendars**, then tap **Read again**.
+- **Gemini says a tool is not available**: remove Ecleptic in Gemini, then add it again (section 2).
 - **Nothing works any more**: disconnect the assistant in the console, then connect it again.
 
 ## 9. Data and terms

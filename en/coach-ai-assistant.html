@@ -73,18 +73,20 @@
   <pre><code>https://mcp.ecleptic.health</code></pre>
   <p>The same address works for Claude, ChatGPT and Gemini. It does not change.</p>
   <h2 id="2-connect-your-assistant">2. Connect your assistant</h2>
+  <p>The easiest way: in the console, open <strong>Settings › AI assistants › Connect</strong>, then your assistant's button.</p>
   <h3 id="claude">Claude</h3>
-  <p>1. In Claude, open <strong>Settings › Connectors</strong> and choose <strong>Add custom connector</strong>.</p>
-  <p>2. Name it <strong>Ecleptic</strong>, paste the address, then click <strong>Add</strong> and <strong>Connect</strong>.</p>
+  <p>1. In the console, tap <strong>Add to Claude</strong>: Claude opens, on your computer or in the app, with the address already filled in. Without the button: in Claude, <strong>Plugins › Add › Add custom connector</strong>, then paste the address.</p>
+  <p>2. Check the address, then tap <strong>Continue</strong> and <strong>Connect</strong>.</p>
   <p>3. Sign in to Ecleptic and choose what Claude can read and change.</p>
   <h3 id="chatgpt">ChatGPT</h3>
-  <p>1. In ChatGPT, open <strong>Plugins › Add</strong> and choose <strong>Add a custom MCP server</strong>.</p>
-  <p>2. Name it <strong>Ecleptic</strong>, paste the address, choose <strong>OAuth</strong> authentication and tick <strong>I understand</strong>.</p>
+  <p>1. In the console, tap <strong>Copy and open ChatGPT</strong>: the address is copied and ChatGPT's <strong>Plugins</strong> page opens. Otherwise, open it yourself.</p>
+  <p>2. Tap <strong>Add › Add a custom MCP server</strong>, name it <strong>Ecleptic</strong>, paste the address, choose <strong>OAuth</strong> authentication and tick <strong>I understand</strong>. For the icon, the Ecleptic logo can be downloaded from the console.</p>
   <p>3. Sign in to Ecleptic and choose what ChatGPT can read and change.</p>
   <h3 id="gemini">Gemini</h3>
-  <p>1. On <strong>gemini.google.com</strong>, open <strong>Customize › Connectors</strong>, then <strong>+ Custom</strong>.</p>
-  <p>2. Paste the address, accept, then link your Google account.</p>
+  <p>1. On a computer, in the console, tap <strong>Copy and open Gemini</strong>: the address is copied and the <strong>Customize › Connectors</strong> page of gemini.google.com opens.</p>
+  <p>2. Tap <strong>+ Custom</strong>, paste the address, tap <strong>Next</strong>, accept, then link your Google account.</p>
   <p>3. Sign in to Ecleptic, choose what Gemini can read and change, then click <strong>Save your custom app</strong>.</p>
+  <p>Gemini asks you to <strong>Allow</strong> each tool before using it, and its answer can take a minute or two. It keeps the list of tools from the day you added it: after an Ecleptic update, remove Ecleptic (<strong>Customize › Connectors</strong>, <strong>⋯ › Delete</strong>), then add it again.</p>
   <p>The assistant never receives your password: sign-in uses OAuth 2.1, and it receives a token in your name.</p>
   <h2 id="3-what-you-open-part-by-part">3. What you open, part by part</h2>
   <p>When you connect, for each part you choose <strong>Off</strong>, <strong>Read</strong> or <strong>Read and write</strong>:</p>
@@ -127,6 +129,8 @@
     <li><strong>The assistant says a part is off</strong>: open it in Settings › AI assistants › Change access.</li>
     <li><strong>It cannot see a client's health</strong>: the client has not agreed in the app, or is a minor.</li>
     <li><strong>"Limit reached"</strong>: wait for the next minute, or the next day for daily limits.</li>
+    <li><strong>An appointment created by the assistant cannot be found again</strong> (to change or delete it): Ecleptic does not read the Google or Outlook calendar it was created in. Turn on reading it in <strong>Settings › Linked calendars</strong>, then tap <strong>Read again</strong>.</li>
+    <li><strong>Gemini says a tool is not available</strong>: remove Ecleptic in Gemini, then add it again (section 2).</li>
     <li><strong>Nothing works any more</strong>: disconnect the assistant in the console, then connect it again.</li>
   </ul>
   <h2 id="9-data-and-terms">9. Data and terms</h2>
