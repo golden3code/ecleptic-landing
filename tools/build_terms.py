@@ -68,6 +68,17 @@ DOCS = [
             "description": "Documentation of the Ecleptic coach API: keys, reading clients, sessions, sales and bookings, signed webhooks, limits. No health data ever leaves.",
             "lead": "To connect your coach space to a spreadsheet, your accounting, your gym software or Zapier. English translation of the French documentation; the French version prevails.",
             "footer": FOOT_EN % '<a href="/cgv-coachs.html">Coach terms of sale (French)</a>'}},
+    # Documentation publique du connecteur MCP des coachs (annuaires Claude, ChatGPT, Gemini :
+    # DOSSIER-ANNUAIRES-MCP.md), vérifiée dans le code de feat/mcp-coach.
+    {"fr_source": "assistant-ia-coachs.md", "en_source": "assistant-ia-coachs.en.md", "code": True,
+     "fr": {"file": "assistant-ia-coachs.html", "title": "Assistant IA du coach : documentation — Ecleptic",
+            "description": "Relier Claude, ChatGPT ou Gemini à ta console de coach Ecleptic : adresse, connexion, parties ouvertes, confirmation avant tout envoi, santé des élèves sur leur accord, journal et limites.",
+            "lead": "Pour relier ton Claude, ton ChatGPT ou ton Gemini à ta console de coach.",
+            "footer": FOOT_FR % '<a href="/cgv-coachs.html">Conditions de vente des coachs</a>'},
+     "en": {"file": "en/coach-ai-assistant.html", "title": "Coach AI assistant: documentation — Ecleptic",
+            "description": "Connect Claude, ChatGPT or Gemini to your Ecleptic coach console: address, sign-in, parts you open, confirmation before anything is sent, client health only with consent, log and limits.",
+            "lead": "To connect your Claude, ChatGPT or Gemini to your coach console. English translation of the French documentation; the French version prevails.",
+            "footer": FOOT_EN % '<a href="/cgv-coachs.html">Coach terms of sale (French)</a>'}},
 ]
 
 # Pages en français seul, sans traduction anglaise publiée. CGV des coachs (B2B) : les

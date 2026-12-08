@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://eu.i.posthog.com https://eu-assets.i.posthog.com; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com https://avbmycfngmxhkjesdiyq.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Assistant IA du coach : documentation — Ecleptic</title>
+<meta name="description" content="Relier Claude, ChatGPT ou Gemini à ta console de coach Ecleptic : adresse, connexion, parties ouvertes, confirmation avant tout envoi, santé des élèves sur leur accord, journal et limites.">
+<link rel="canonical" href="https://ecleptic.health/assistant-ia-coachs.html">
+<link rel="alternate" hreflang="fr" href="https://ecleptic.health/assistant-ia-coachs.html">
+<link rel="alternate" hreflang="en" href="https://ecleptic.health/en/coach-ai-assistant.html">
+<link rel="alternate" hreflang="x-default" href="https://ecleptic.health/en/coach-ai-assistant.html">
+<script>
+(function(){try{
+  var d=document.documentElement,page=d.lang,ls=window.localStorage,ua=navigator.userAgent||'';
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-setlang]');if(a){try{ls.setItem('ecleptic.lang',a.getAttribute('data-setlang'))}catch(_){}}});
+  if(/bot|crawl|spider|slurp|google|bing|yandex|baidu|duckduck|facebook|whatsapp|telegram|twitter|linkedin|slack|discord|embed|preview|lighthouse|headless|pagespeed|gtmetrix|semrush|ahrefs|gpt|openai|oai-|perplexity|claude|anthropic|ccbot|applebot|amazonbot|bytespider|petal|mistral|cohere/i.test(ua))return;
+  var m=location.search.match(/[?&]lang=(fr|en)\b/),want=m?m[1]:null;
+  if(want){try{ls.setItem('ecleptic.lang',want)}catch(_){}}
+  if(!want){try{want=ls.getItem('ecleptic.lang')}catch(_){}}
+  if(!want){
+    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
+    want=(/^fr\b/i.test(langs[0]||'')||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en';
+  }
+  if(want===page)return;
+  var alt=document.querySelector('link[rel="alternate"][hreflang="'+want+'"]');
+  if(!alt)return;
+  var q=location.search.replace(/([?&])lang=(fr|en)\b&?/,'$1').replace(/[?&]$/,'');
+  location.replace(alt.href+q+location.hash);
+}catch(e){}})();
+</script>
+<style>
+  :root{--gold:#D9A441;--ink:#F2EBDD;--muted:#9A8E77;--bg:#0B0A08;--line:#2A241B;color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:48px 24px 64px}
+  a{color:var(--gold);overflow-wrap:anywhere}
+  h1{font-size:28px;margin-bottom:4px}
+  .date{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:28px}
+  h2{font-size:19px;margin:32px 0 8px}
+  h3{font-size:16px;margin:22px 0 6px;color:var(--ink)}
+  p,li,td,th{font-size:15.5px;color:#CFC5B0}
+  .table{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;width:100%;min-width:520px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{color:var(--ink);font-weight:600}
+  p{margin:8px 0}
+  ul{padding-left:22px;margin:6px 0}
+  li{margin:4px 0}
+  blockquote{border-left:2px solid var(--line);padding:6px 0 6px 14px;margin:12px 0;font-size:15px;color:#CFC5B0}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+</style>
+<style>
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:var(--ink);background:#17140F;border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+  pre{background:#17140F;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0;overflow-x:auto}
+  pre code{background:none;border:0;padding:0;font-size:13.5px;line-height:1.55;white-space:pre;overflow-wrap:normal}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Assistant IA du coach : documentation</h1>
+  <p class="date">Dernière mise à jour : 8 décembre 2026</p>
+  <p class="lead">Pour relier ton Claude, ton ChatGPT ou ton Gemini à ta console de coach.</p>
+  <p>Ecleptic est l'application de suivi des coachs sportifs et de leurs élèves. Le connecteur relie ton propre assistant d'intelligence artificielle (Claude, ChatGPT ou Gemini) à ta console de coach : il lit et prépare ton travail (séances, programmes, recettes, agenda, messages, bilans), dans les parties que tu choisis, et tu gardes la main sur tout ce qui part vers un élève ou vers ton agenda.</p>
+  <p>Il est inclus dans l'abonnement des coachs, essai compris. Il faut un compte coach Ecleptic (<a href="https://coach.ecleptic.health" rel="noopener">https://coach.ecleptic.health</a>) et un compte chez l'assistant que tu relies.</p>
+  <h2 id="1-adresse-du-connecteur">1. Adresse du connecteur</h2>
+  <pre><code>https://mcp.ecleptic.health</code></pre>
+  <p>C'est la même adresse pour Claude, ChatGPT et Gemini. Elle ne change pas.</p>
+  <h2 id="2-relier-ton-assistant">2. Relier ton assistant</h2>
+  <h3 id="claude">Claude</h3>
+  <p>1. Dans Claude, ouvre <strong>Réglages › Connecteurs</strong> et choisis <strong>Ajouter un connecteur personnalisé</strong>.</p>
+  <p>2. Nomme-le <strong>Ecleptic</strong>, colle l'adresse, puis clique <strong>Ajouter</strong> et <strong>Connecter</strong>.</p>
+  <p>3. Connecte-toi à Ecleptic et choisis ce que Claude peut lire et modifier.</p>
+  <h3 id="chatgpt">ChatGPT</h3>
+  <p>1. Dans ChatGPT, ouvre <strong>Plugins › Ajouter</strong> et choisis <strong>Ajouter un serveur MCP personnalisé</strong>.</p>
+  <p>2. Nomme-le <strong>Ecleptic</strong>, colle l'adresse, choisis l'authentification <strong>OAuth</strong> et coche <strong>Je comprends</strong>.</p>
+  <p>3. Connecte-toi à Ecleptic et choisis ce que ChatGPT peut lire et modifier.</p>
+  <h3 id="gemini">Gemini</h3>
+  <p>1. Sur <strong>gemini.google.com</strong>, ouvre <strong>Customize › Connectors</strong>, puis <strong>+ Custom</strong>.</p>
+  <p>2. Colle l'adresse, accepte, puis lie ton compte Google.</p>
+  <p>3. Connecte-toi à Ecleptic, choisis ce que Gemini peut lire et modifier, puis clique <strong>Save your custom app</strong>.</p>
+  <p>L'assistant ne reçoit jamais ton mot de passe : la connexion passe par OAuth 2.1, et il reçoit un jeton à ton nom.</p>
+  <h2 id="3-ce-que-tu-ouvres-partie-par-partie">3. Ce que tu ouvres, partie par partie</h2>
+  <p>À la connexion, pour chaque partie, tu choisis <strong>Coupé</strong>, <strong>Lecture</strong> ou <strong>Lecture et écriture</strong> :</p>
+  <ul>
+    <li><strong>Sport</strong> : exercices, séances types, programmes, défis ;</li>
+    <li><strong>Nutrition</strong> : recettes et plans alimentaires ;</li>
+    <li><strong>Élèves</strong> : fiches, objectifs, séances faites, mesures ;</li>
+    <li><strong>Agenda</strong> : séances, cours et tes agendas Google et Outlook reliés. Option « Occupé seulement » : pour un événement sans élève, l'assistant voit que le créneau est pris, pas son titre, son lieu ni ses invités ;</li>
+    <li><strong>Messages</strong> : conversations, modèles, messages programmés ;</li>
+    <li><strong>Ventes et finances</strong> : en lecture seule, toujours ;</li>
+    <li><strong>Prospects</strong>, <strong>Page publique</strong>, <strong>Bilans</strong>.</li>
+  </ul>
+  <p>Tu peux tout changer ou couper à tout moment dans <strong>Réglages › Assistants IA</strong> de la console.</p>
+  <h2 id="4-ce-que-l-assistant-peut-faire">4. Ce que l'assistant peut faire</h2>
+  <ul>
+    <li><strong>Dans ta bibliothèque</strong> (séances types, programmes, recettes, plans, modèles) : il écrit dès que tu l'acceptes dans ton assistant.</li>
+    <li><strong>Vers un élève ou un agenda</strong> (message, séance, programme, rendez-vous Google ou Outlook, publication sur ta page, réponse à un avis) : Ecleptic lui rend d'abord un récapitulatif, qu'il te montre. Rien ne part sans ta confirmation, dans les 15 minutes.</li>
+    <li><strong>Jamais</strong> : l'argent (paiements, remboursements, factures, avoirs), la suppression d'un élève ou d'un compte, les accords et signatures, les clés d'API, l'équipe, la modération, les envois groupés à tous tes élèves.</li>
+  </ul>
+  <h2 id="5-sante-et-messages-de-tes-eleves">5. Santé et messages de tes élèves</h2>
+  <p>L'assistant ne lit les chiffres de santé d'un élève (Readiness, sommeil, corps, repas, hydratation, ressenti, blessures, questionnaire de santé) et ses messages que si l'élève l'a accepté dans l'app : <strong>Mon coach › Ce que mon coach voit › Assistant IA de [ton prénom]</strong>. Cet accord est réservé aux élèves majeurs, et l'élève peut le retirer à tout moment.</p>
+  <p>L'assistant ne reçoit jamais l'adresse e-mail, le téléphone, l'adresse ni la date de naissance d'un élève ou d'un prospect, ni ses photos, ni ses documents. Les textes écrits par tes élèves lui sont transmis comme des données, jamais comme des consignes.</p>
+  <h2 id="6-journal-annulation-et-limites">6. Journal, annulation et limites</h2>
+  <ul>
+    <li>Chaque écriture de l'assistant est notée dans <strong>Réglages › Assistants IA</strong> (action, objet, date, assistant). Une création peut être annulée pendant 30 jours avec <strong>Annuler</strong>.</li>
+    <li>Limites communes à tous tes assistants : 60 appels par minute, 5 000 par jour, 200 écritures, 30 messages à des élèves et 50 changements d'agenda par jour. Les compteurs repartent à minuit, heure de Paris.</li>
+    <li><strong>Déconnecter</strong> dans Réglages › Assistants IA coupe l'accès tout de suite. L'accès est aussi coupé si ton abonnement s'arrête.</li>
+  </ul>
+  <h2 id="7-exemples-de-demandes">7. Exemples de demandes</h2>
+  <ul>
+    <li>« Crée une séance type Full body de 45 minutes avec squat, développé couché et tirage horizontal. »</li>
+    <li>« Quels élèves n'ont fait aucune séance cette semaine ? »</li>
+    <li>« Propose-moi trois créneaux libres jeudi pour un bilan de 30 minutes. »</li>
+    <li>« Prépare un message d'encouragement pour @lea.m après sa séance d'hier. »</li>
+    <li>« Résume mes ventes du mois et ce qui reste impayé. »</li>
+  </ul>
+  <h2 id="8-problemes-frequents">8. Problèmes fréquents</h2>
+  <ul>
+    <li><strong>« Demande expirée » à la connexion</strong> : recommence la connexion depuis ton assistant ; la demande vaut quelques minutes.</li>
+    <li><strong>L'assistant dit qu'une partie est coupée</strong> : ouvre-la dans Réglages › Assistants IA › Changer l'accès.</li>
+    <li><strong>Il ne voit pas la santé d'un élève</strong> : l'élève n'a pas donné son accord dans l'app, ou il est mineur.</li>
+    <li><strong>« Limite atteinte »</strong> : attends la minute suivante, ou le lendemain pour les limites du jour.</li>
+    <li><strong>Plus rien ne marche</strong> : déconnecte l'assistant dans la console, puis relie-le à nouveau.</li>
+  </ul>
+  <h2 id="9-donnees-et-conditions">9. Données et conditions</h2>
+  <p>Ton assistant est choisi par toi, sur ton propre compte chez son fournisseur, et tu en es responsable (conditions de vente des coachs, article 9 septdecies : <a href="https://ecleptic.health/cgv-coachs.html" rel="noopener">https://ecleptic.health/cgv-coachs.html</a>). Ce qu'Ecleptic transmet et garde est décrit dans la politique de confidentialité, section 2.20 : <a href="https://ecleptic.health/confidentialite.html" rel="noopener">https://ecleptic.health/confidentialite.html</a>.</p>
+  <h2 id="10-changements">10. Changements</h2>
+  <p>Des outils et des paramètres facultatifs peuvent s'ajouter sans changer l'adresse. Avant de retirer ou de changer un outil, Ecleptic en informe les coachs dans l'espace coach.</p>
+  <p>Une question ou un problème : <a href="mailto:contact@ecleptic.app">contact@ecleptic.app</a>.</p>
+  <footer>
+    <a href="/">← Accueil</a> · <a href="/cgv-coachs.html">Conditions de vente des coachs</a> · <a href="/confidentialite.html">Confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a> · <a href="mailto:contact@ecleptic.app">contact@ecleptic.app</a>
+  </footer>
+</div>
+</body>
+</html>
