@@ -275,6 +275,10 @@ A user linked to a coach may, if they wish, tick the "Diet and tolerances" box: 
 
 **Live follow.** With the user's consent, their coach sees the user's strength session as it goes and can send a word while the user trains. These words are encouragement and training cues: they are not medical advice, and the user remains the sole judge of what they do. This feature is reserved for people aged 18 or over.
 
+### 9 bis.27. Planned session filled in together
+
+For a session planned with their coach, the coach decides who fills it in: the coach, from their phone, or the user. Whoever does not fill it in sees the session live without being able to change it. The user can ask to take over; the coach decides. If the coach does not answer, the user fills it in themselves. A session filled in by the coach goes into the user's log like a session the coach records for them (section 9 bis.26): the user can correct or delete it, and the coach can correct it for 24 hours. What the coach logs is a training record, not medical advice.
+
 ## Article 10 — Intellectual property
 
 10.1. The Application, its structure, code, interfaces, texts, graphics, logos, databases and any other component are the exclusive property of the Publisher or are licensed to the Publisher. They are protected by intellectual property law.
