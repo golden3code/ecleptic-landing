@@ -1282,6 +1282,97 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Déprime hivernale : la luminothérapie, ça marche ?
+
+URL : https://ecleptic.health/articles/depression-saisonniere-luminotherapie.html
+Thème : Humeur · Auteur : Auguste Phily-Priou · Publié le 2026-12-09
+
+Déprime hivernale : la luminothérapie marche-t-elle ? Horloge biologique, lampe à 10 000 lux le matin, lumière naturelle, précautions : ce que dit la science.
+
+La réponse courte : **oui, pour la dépression saisonnière**, la luminothérapie fait partie des approches les mieux étudiées, et une amélioration apparaît souvent dans les deux premières semaines. Pour le simple coup de mou de l'hiver, elle peut aussi aider, mais les preuves sont plus minces. Dans tous les cas, la base reste la **lumière naturelle du matin** — et si les symptômes sont importants, on en parle d'abord à un médecin.
+
+## Pourquoi l'hiver pèse-t-il sur le moral ?
+
+En hiver, les jours raccourcissent et on passe l'essentiel de la journée à l'intérieur, sous un éclairage bien plus faible que celui du dehors. Or la lumière du matin est le principal signal qui remet ton **horloge biologique** à l'heure chaque jour. Quand ce signal faiblit, plusieurs mécanismes sont avancés :
+
+- **Une horloge qui dérive :** sans lumière franche le matin, ton rythme interne a tendance à se décaler, et le réveil devient pénible.
+
+- **La mélatonine qui déborde :** l'hormone de la nuit reste sécrétée plus longtemps, ce qui entretient la somnolence matinale.
+
+- **La sérotonine :** la lumière semble influencer ce messager impliqué dans l'humeur.
+
+Il existe un continuum entre le « blues de l'hiver », fréquent et modéré — fatigue, envie de sucre, besoin de dormir plus — et la **dépression saisonnière**, un véritable trouble de l'humeur qui revient chaque automne ou hiver et s'efface au printemps. Seul un professionnel peut faire la différence.
+
+## La luminothérapie, comment ça marche ?
+
+Le principe : recréer la lumière intense d'un matin d'été. Des cellules spécialisées de la rétine captent cette lumière et transmettent le message à l'horloge centrale du cerveau, qui recale le rythme veille-sommeil et freine la mélatonine du matin. Ce sont donc les yeux qui travaillent, pas la peau — d'où l'importance d'avoir la lampe face à soi, yeux ouverts.
+
+Côté efficacité, une méta-analyse de 2020 (19 essais randomisés) confirme qu'elle fait mieux qu'une lumière placebo, avec un effet de taille petite à moyenne et des essais souvent modestes. Dans l'essai canadien CAN-SAD (2006, 96 patients), 30 minutes à 10 000 lux chaque matin ont fait aussi bien qu'un antidépresseur au bout de 8 semaines (67 % de patients répondeurs dans les deux groupes), avec une amélioration plus nette dès la première semaine.
+
+Précision utile : les lampes filtrent les UV, elles ne font donc pas fabriquer de vitamine D. C'est un sujet distinct, à voir du côté de la vitamine D et la fatigue.
+
+## Comment faire une séance de luminothérapie ?
+
+Le protocole le plus étudié, à prendre comme un **repère** à ajuster avec un médecin :
+
+- **L'intensité :** une lampe d'environ **10 000 lux**, à la distance indiquée par le fabricant, car c'est à cette distance que l'intensité annoncée est atteinte.
+
+- **Le moment :** **le matin**, peu après le lever, de l'ordre d'une demi-heure. Le soir, la lumière vive décale l'horloge dans le mauvais sens et peut gâcher l'endormissement.
+
+- **La position :** la lampe dans ton champ de vision, légèrement en hauteur, sans la fixer. Tu peux lire ou prendre ton petit-déjeuner en même temps.
+
+- **La régularité :** chaque jour pendant la période difficile, car l'effet s'estompe souvent quand on arrête trop tôt.
+
+- **Le matériel :** privilégie un appareil certifié comme dispositif médical, à lumière blanche et filtrant les UV.
+
+## Comment profiter de la lumière naturelle en hiver ?
+
+Même par temps gris, la lumière extérieure est généralement bien plus intense que celle d'un bureau. Une **marche de 20 à 30 minutes dehors le matin** cumule donc lumière et mouvement — et l'activité physique a elle-même un effet documenté sur l'humeur, comme on le voit avec le sport face à la dépression.
+
+Complète avec des horaires stables, car [se coucher et se lever à la même heure](https://ecleptic.health/articles/se-coucher-meme-heure-regularite.html) aide ton horloge à tenir le cap, et avec des soirées plus sombres, en limitant la [lumière des écrans avant de dormir](https://ecleptic.health/articles/lumiere-bleue-ecrans-avant-de-dormir.html). Et si tu peux, travaille près d'une fenêtre.
+
+## Quelles précautions, et quand consulter ?
+
+- **Les effets indésirables :** maux de tête, fatigue visuelle, nausées ou nervosité, en général légers et passagers.
+
+- **Les yeux :** en cas de maladie oculaire, notamment de la rétine, ou de traitement photosensibilisant, demande l'avis de ton médecin ou de ton ophtalmologue avant de commencer.
+
+- **Le trouble bipolaire :** la lumière vive peut, chez certaines personnes, déclencher une phase d'exaltation. La luminothérapie ne se démarre alors qu'avec un suivi médical, comme le recommande l'International Society for Bipolar Disorders (2025).
+
+Surtout, si la tristesse, la perte d'intérêt ou l'épuisement sont marqués, durent plus de deux semaines ou pèsent sur ton quotidien, **parles-en à un médecin** avant de te lancer seul : la luminothérapie peut faire partie d'une prise en charge, pas la remplacer. En cas d'idées noires, le **3114** répond gratuitement, 24 h/24.
+
+## Ce qu'il faut retenir
+
+- En hiver, le manque de lumière du matin dérègle l'horloge biologique et pèse sur l'humeur.
+
+- Repère le plus étudié : lampe d'environ 10 000 lux, le matin, une demi-heure, chaque jour, jamais le soir.
+
+- La lumière naturelle et des horaires réguliers restent la base ; symptômes marqués, troubles oculaires ou bipolaires : avis médical d'abord.
+
+## Questions fréquentes
+
+### Quelle lampe de luminothérapie choisir ?
+
+Un appareil certifié comme dispositif médical, à lumière blanche et filtrant les UV, capable de délivrer environ 10 000 lux. Vérifie la distance indiquée par le fabricant : l'intensité annoncée n'est atteinte qu'à cette distance.
+
+### Combien de temps faut-il faire de la luminothérapie ?
+
+En général chaque matin pendant toute la période où les symptômes se manifestent, souvent de l'automne à la fin de l'hiver. Une amélioration se ressent souvent dans les deux premières semaines, mais arrêter trop tôt expose au retour des symptômes ; les modalités se discutent avec un médecin.
+
+### La luminothérapie fait-elle produire de la vitamine D ?
+
+Non : les lampes de luminothérapie filtrent les UV, or ce sont les UVB qui permettent à la peau de fabriquer la vitamine D. Luminothérapie et vitamine D sont deux sujets distincts, à aborder séparément avec un médecin.
+
+## Sources
+
+- Pjrek E, Friedrich ME, Cambioli L, et al. The efficacy of light therapy in the treatment of seasonal affective disorder: a meta-analysis of randomized controlled trials. *Psychother Psychosom*. 2020. — https://doi.org/10.1159/000502891
+- Lam RW, Levitt AJ, Levitan RD, et al. The Can-SAD study: a randomized controlled trial of the effectiveness of light therapy and fluoxetine in patients with winter seasonal affective disorder. *Am J Psychiatry*. 2006. — https://doi.org/10.1176/ajp.2006.163.5.805
+- Terman M, Terman JS. Light therapy for seasonal and nonseasonal depression: efficacy, protocol, safety, and side effects. *CNS Spectr*. 2005. — https://doi.org/10.1017/s1092852900019611
+- Lewy AJ, Lefler BJ, Emens JS, Bauer VK. The circadian basis of winter depression. *Proc Natl Acad Sci U S A*. 2006. — https://doi.org/10.1073/pnas.0602425103
+- Geoffroy PA, Palagini L, Henriksen TEG, et al. Light therapy for bipolar disorders: clinical recommendations from the International Society for Bipolar Disorders (ISBD) Chronobiology and Chronotherapy Task Force. *Dialogues Clin Neurosci*. 2025. — https://doi.org/10.1080/19585969.2025.2533806
+
+---
+
 # Comment se lever tôt sans souffrir ?
 
 URL : https://ecleptic.health/articles/comment-se-lever-tot.html

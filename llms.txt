@@ -98,6 +98,7 @@
 ### Humeur
 
 - [Thème Humeur](https://ecleptic.health/articles/humeur/): Stress, anxiété, cortisol, cohérence cardiaque, irritabilité : ce que le mental fait à ta récupération, et les leviers simples qui aident vraiment au quotidien.
+- [Déprime hivernale : la luminothérapie, ça marche ?](https://ecleptic.health/articles/depression-saisonniere-luminotherapie.html): Déprime hivernale : la luminothérapie marche-t-elle ? Horloge biologique, lampe à 10 000 lux le matin, lumière naturelle, précautions : ce que dit la science.
 - [Cortisol : comment faire baisser le stress chronique ?](https://ecleptic.health/articles/cortisol-comment-le-faire-baisser.html): Le cortisol n'est pas l'ennemi : le vrai problème est son élévation chronique. Sommeil, sport à dose juste, respiration — les leviers réels et les arnaques.
 - [Cohérence cardiaque : la respiration qui calme le stress](https://ecleptic.health/articles/coherence-cardiaque-respiration.html): Respirer à six cycles par minute pendant cinq minutes calme le système nerveux et fait monter ta HRV. Le schéma 5-5, pourquoi ça marche et quand l'utiliser.
 - [Le sport contre l'anxiété : que dit la science ?](https://ecleptic.health/articles/sport-contre-anxiete-stress.html): L'exercice régulier réduit l'anxiété et la déprime légère, parfois autant que d'autres approches de référence. Les mécanismes, la bonne dose et les limites.
@@ -160,6 +161,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Coach sportif et TVA : franchise, seuils et taux](https://ecleptic.health/coachs/coach-sportif-tva.html): Coach sportif et TVA : franchise en 2026, seuils de 37 500 € et 41 250 €, taux de 20 %, exonération des cours. Ce qui s'applique et ce qui reste incertain.
+- [Tarif du coaching en ligne : combien facturer ?](https://ecleptic.health/coachs/tarif-coaching-en-ligne.html): Tarif coaching en ligne : aucun prix moyen officiel n'existe. Calcule ton prix par mois selon ton temps par client, tes frais et tes cotisations de 2026.
 - [Tests physiques : lesquels faire passer à un nouveau client ?](https://ecleptic.health/coachs/tests-physiques-nouveau-client.html): Tests physiques pour un nouveau client : lesquels choisir selon le profil, comment les faire passer, comment lire les résultats et que penser du Ruffier.
 - [Instagram pour coach sportif : ce qui amène vraiment des clients](https://ecleptic.health/coachs/instagram-coach-sportif.html): Coach sportif sur Instagram : profil facile à trouver, contenus, statistiques utiles, avant/après et publicité. Ce qui amène des clients, sans recette miracle.
 - [Carte professionnelle d'éducateur sportif : l'obtenir, la renouveler, la vérifier](https://ecleptic.health/coachs/carte-professionnelle-educateur-sportif.html): Carte professionnelle d'éducateur sportif : se déclarer sur le bon portail, les pièces à réunir, le renouvellement tous les 5 ans et comment vérifier une carte.
@@ -265,6 +268,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Mood
 
+- [Winter blues: does light therapy really work?](https://ecleptic.health/en/journal/seasonal-depression-light-therapy.html): Does light therapy work for winter blues and seasonal depression? Body clock, a 10,000 lux lamp in the morning, daylight, precautions: what science says.
 - [Cortisol: how to lower it and ease chronic stress](https://ecleptic.health/en/journal/how-to-lower-cortisol.html): Cortisol isn't the enemy: the real problem is chronic elevation. Sleep, the right dose of exercise, slow breathing — the levers that work, and the scams.
 - [Resonance breathing: a breathing exercise that calms stress](https://ecleptic.health/en/journal/resonance-breathing-for-stress.html): Breathing at six breaths per minute for five minutes calms your nervous system and raises your HRV. The 5-5 pattern, why it works and when to use it.
 - [Exercise for anxiety: what does the science say?](https://ecleptic.health/en/journal/exercise-for-anxiety-and-stress.html): Regular exercise reduces anxiety and mild depression, sometimes as much as other standard approaches. The mechanisms, the right dose and the limits.
@@ -323,6 +327,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Precio del entrenamiento online: ¿cuánto cobrar?](https://ecleptic.health/es/entrenadores/precio-entrenamiento-online.html): Precio del entrenamiento online: no hay una media oficial. Calcula tu precio mensual con tu tiempo por cliente, tus gastos, tu cuota de autónomo y el IVA.
 - [Tests físicos para un cliente nuevo: ¿cuáles elegir?](https://ecleptic.health/es/entrenadores/tests-fisicos-cliente-nuevo.html): Tests físicos para un cliente nuevo: cuáles elegir según su perfil, cómo hacerlos de forma fiable, cómo leer los resultados y qué pensar del test de Ruffier.
 - [Instagram para entrenadores personales: lo que de verdad trae clientes](https://ecleptic.health/es/entrenadores/instagram-entrenador-personal.html): Entrenador personal en Instagram: un perfil fácil de encontrar, qué publicar, las métricas útiles, el antes y después y los anuncios. Lo que trae clientes.
 - [Cuestionario de salud antes del ejercicio: qué preguntar a un cliente](https://ecleptic.health/es/entrenadores/cuestionario-salud-antes-del-ejercicio.html): Cuestionario de salud antes del ejercicio: qué puede preguntar un entrenador personal, cómo funcionan los derechos del PAR-Q+ y qué hacer si el cliente dice sí.
@@ -336,6 +341,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Preise für Online-Coaching: Wie viel solltest du verlangen?](https://ecleptic.health/de/personal-trainer/online-coaching-preise.html): Preise für Online-Coaching: Einen offiziellen Durchschnitt gibt es nicht. Berechne deinen Monatspreis aus Zeit pro Kunde, Kosten, Steuern und Beiträgen.
 - [Fitnesstests für neue Kunden: Welche eignen sich?](https://ecleptic.health/de/personal-trainer/fitnesstests-neue-kunden.html): Fitnesstests für neue Kunden: welche du je nach Profil wählst, wie du sie zuverlässig durchführst, wie du die Ergebnisse liest und was der Ruffier-Test taugt.
 - [Instagram für Personal Trainer: Was wirklich Kunden bringt](https://ecleptic.health/de/personal-trainer/instagram-personal-trainer-kunden.html): Instagram für Personal Trainer: ein auffindbares Profil, was du postest, welche Zahlen zählen, Vorher-Nachher-Fotos, Werbung. Was Kunden bringt, ohne Zauberei.
 - [Gesundheitsfragebogen vor dem Training: Was fragst du ab?](https://ecleptic.health/de/personal-trainer/gesundheitsfragebogen-vor-dem-training.html): Gesundheitsfragebogen vor dem Training: was du als Personal Trainer abfragst, was beim PAR-Q+ zu beachten ist und was tun, wenn ein Kunde mit Ja antwortet.
@@ -349,6 +355,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Prezzo del coaching online: quanto far pagare?](https://ecleptic.health/it/personal-trainer/prezzo-coaching-online.html): Prezzo del coaching online: non esiste una media ufficiale. Calcola il tuo prezzo mensile dal tempo per cliente, dai costi, dalle imposte e dai contributi.
 - [Test fisici per un nuovo cliente: quali scegliere?](https://ecleptic.health/it/personal-trainer/test-fisici-nuovo-cliente.html): Test fisici per un nuovo cliente: quali scegliere in base al profilo, come svolgerli bene, come leggere i risultati e cosa pensare del test di Ruffier.
 - [Instagram per personal trainer: cosa porta davvero clienti](https://ecleptic.health/it/personal-trainer/instagram-per-personal-trainer.html): Instagram per personal trainer: un profilo che si trova, cosa pubblicare, i dati che contano, foto prima e dopo, pubblicità. Cosa porta clienti, senza magia.
 - [Questionario sulla salute prima dell'attività fisica: cosa chiedere](https://ecleptic.health/it/personal-trainer/questionario-salute-attivita-fisica.html): Questionario sulla salute prima dell'attività fisica: cosa chiedere al cliente, certificato medico, limiti del PAR-Q+ e cosa fare se risponde sì.
@@ -362,6 +369,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Tarieven voor online coaching: hoeveel vraag je?](https://ecleptic.health/nl/personal-trainer/tarief-online-coaching.html): Tarieven voor online coaching: een officieel gemiddelde bestaat niet. Bereken je maandprijs uit je tijd per klant, je kosten, je belasting en de btw.
 - [Nulmeting bij een nieuwe klant: welke testen kies je?](https://ecleptic.health/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html): Nulmeting bij een nieuwe klant: welke fysieke testen je per profiel kiest, hoe je ze betrouwbaar afneemt, hoe je de uitslag leest en wat de Ruffiertest zegt.
 - [Instagram voor personal trainers: wat echt klanten oplevert](https://ecleptic.health/nl/personal-trainer/instagram-voor-personal-trainers.html): Personal trainer op Instagram: een vindbaar profiel, wat je post, de cijfers die tellen, voor- en nafoto's en advertenties. Wat klanten oplevert, zonder trucs.
 - [Gezondheidsvragenlijst vóór het sporten: wat vraag je een klant?](https://ecleptic.health/nl/personal-trainer/gezondheidsvragenlijst-sporten-klant.html): Gezondheidsvragenlijst vóór het sporten: wat je als personal trainer een klant vraagt, hoe het auteursrecht op de PAR-Q+ werkt en wat je doet bij een ja.
@@ -375,6 +383,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Preço da consultoria online: quanto cobrar por mês?](https://ecleptic.health/pt/personal-trainer/quanto-cobrar-consultoria-online.html): Preço da consultoria online: não existe média oficial. Calcule o valor mensal pelo tempo por aluno, pelos custos e pelos impostos e contribuições do seu país.
 - [Testes físicos para aluno novo: quais escolher?](https://ecleptic.health/pt/personal-trainer/testes-fisicos-aluno-novo.html): Testes físicos para aluno novo: quais escolher para cada perfil, como aplicá-los de forma confiável, como ler os resultados e o que pensar do teste de Ruffier.
 - [Instagram para personal trainer: o que realmente traz alunos](https://ecleptic.health/pt/personal-trainer/instagram-para-personal-trainer.html): Instagram para personal trainer: perfil fácil de achar, o que postar, métricas que importam, antes e depois e anúncios. O que traz alunos, sem fórmula mágica.
 - [Questionário de saúde antes do treino: o que perguntar ao aluno](https://ecleptic.health/pt/personal-trainer/questionario-de-saude-antes-do-treino.html): Questionário de saúde antes do treino: o que o personal pode perguntar, a lei do PAR-Q em São Paulo, o uso do PAR-Q+ e o que fazer quando o aluno diz sim.
