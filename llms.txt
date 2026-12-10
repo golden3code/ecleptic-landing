@@ -161,6 +161,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Facture de coach sportif : mentions obligatoires et facture électronique](https://ecleptic.health/coachs/facture-coach-sportif.html): Facture de coach sportif : mentions obligatoires, note dès 25 € TTC, auto-entrepreneur et facture électronique, réception depuis 2026, émission d'ici 2027.
+- [Créer un programme personnalisé pour un client : la méthode](https://ecleptic.health/coachs/creer-programme-personnalise-client.html): Programme personnalisé pour un client : la méthode du coach sportif, du bilan à la progression, avec les repères de l'OMS et de l'ACSM pour chaque objectif.
 - [Coach sportif et TVA : franchise, seuils et taux](https://ecleptic.health/coachs/coach-sportif-tva.html): Coach sportif et TVA : franchise en 2026, seuils de 37 500 € et 41 250 €, taux de 20 %, exonération des cours. Ce qui s'applique et ce qui reste incertain.
 - [Tarif du coaching en ligne : combien facturer ?](https://ecleptic.health/coachs/tarif-coaching-en-ligne.html): Tarif coaching en ligne : aucun prix moyen officiel n'existe. Calcule ton prix par mois selon ton temps par client, tes frais et tes cotisations de 2026.
 - [Tests physiques : lesquels faire passer à un nouveau client ?](https://ecleptic.health/coachs/tests-physiques-nouveau-client.html): Tests physiques pour un nouveau client : lesquels choisir selon le profil, comment les faire passer, comment lire les résultats et que penser du Ruffier.
@@ -327,6 +329,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Cómo hacer un plan de entrenamiento personalizado: el método](https://ecleptic.health/es/entrenadores/plan-entrenamiento-personalizado-cliente.html): Cómo hacer un plan de entrenamiento personalizado para un cliente: de la valoración inicial a la progresión, con las referencias de la OMS y del ACSM.
 - [Precio del entrenamiento online: ¿cuánto cobrar?](https://ecleptic.health/es/entrenadores/precio-entrenamiento-online.html): Precio del entrenamiento online: no hay una media oficial. Calcula tu precio mensual con tu tiempo por cliente, tus gastos, tu cuota de autónomo y el IVA.
 - [Tests físicos para un cliente nuevo: ¿cuáles elegir?](https://ecleptic.health/es/entrenadores/tests-fisicos-cliente-nuevo.html): Tests físicos para un cliente nuevo: cuáles elegir según su perfil, cómo hacerlos de forma fiable, cómo leer los resultados y qué pensar del test de Ruffier.
 - [Instagram para entrenadores personales: lo que de verdad trae clientes](https://ecleptic.health/es/entrenadores/instagram-entrenador-personal.html): Entrenador personal en Instagram: un perfil fácil de encontrar, qué publicar, las métricas útiles, el antes y después y los anuncios. Lo que trae clientes.
@@ -341,6 +344,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Trainingsplan für Kunden erstellen: So gehst du vor](https://ecleptic.health/de/personal-trainer/trainingsplan-fuer-kunden-erstellen.html): Trainingsplan für Kunden erstellen: vom Eingangscheck bis zur Progression, mit Richtwerten von WHO und ACSM für jedes Ziel und den Grenzen bei der Ernährung.
 - [Preise für Online-Coaching: Wie viel solltest du verlangen?](https://ecleptic.health/de/personal-trainer/online-coaching-preise.html): Preise für Online-Coaching: Einen offiziellen Durchschnitt gibt es nicht. Berechne deinen Monatspreis aus Zeit pro Kunde, Kosten, Steuern und Beiträgen.
 - [Fitnesstests für neue Kunden: Welche eignen sich?](https://ecleptic.health/de/personal-trainer/fitnesstests-neue-kunden.html): Fitnesstests für neue Kunden: welche du je nach Profil wählst, wie du sie zuverlässig durchführst, wie du die Ergebnisse liest und was der Ruffier-Test taugt.
 - [Instagram für Personal Trainer: Was wirklich Kunden bringt](https://ecleptic.health/de/personal-trainer/instagram-personal-trainer-kunden.html): Instagram für Personal Trainer: ein auffindbares Profil, was du postest, welche Zahlen zählen, Vorher-Nachher-Fotos, Werbung. Was Kunden bringt, ohne Zauberei.
@@ -355,6 +359,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Come creare una scheda di allenamento personalizzata: il metodo](https://ecleptic.health/it/personal-trainer/scheda-allenamento-personalizzata-cliente.html): Scheda di allenamento personalizzata per un cliente: dalla valutazione iniziale alla progressione, con i riferimenti di OMS e ACSM per ogni obiettivo.
 - [Prezzo del coaching online: quanto far pagare?](https://ecleptic.health/it/personal-trainer/prezzo-coaching-online.html): Prezzo del coaching online: non esiste una media ufficiale. Calcola il tuo prezzo mensile dal tempo per cliente, dai costi, dalle imposte e dai contributi.
 - [Test fisici per un nuovo cliente: quali scegliere?](https://ecleptic.health/it/personal-trainer/test-fisici-nuovo-cliente.html): Test fisici per un nuovo cliente: quali scegliere in base al profilo, come svolgerli bene, come leggere i risultati e cosa pensare del test di Ruffier.
 - [Instagram per personal trainer: cosa porta davvero clienti](https://ecleptic.health/it/personal-trainer/instagram-per-personal-trainer.html): Instagram per personal trainer: un profilo che si trova, cosa pubblicare, i dati che contano, foto prima e dopo, pubblicità. Cosa porta clienti, senza magia.
@@ -369,6 +374,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Persoonlijk trainingsschema maken voor een klant: de methode](https://ecleptic.health/nl/personal-trainer/persoonlijk-trainingsschema-maken-klant.html): Een persoonlijk trainingsschema maken voor een klant: van de intake tot de progressie, met de richtwaarden van de WHO en het ACSM voor elk trainingsdoel.
 - [Tarieven voor online coaching: hoeveel vraag je?](https://ecleptic.health/nl/personal-trainer/tarief-online-coaching.html): Tarieven voor online coaching: een officieel gemiddelde bestaat niet. Bereken je maandprijs uit je tijd per klant, je kosten, je belasting en de btw.
 - [Nulmeting bij een nieuwe klant: welke testen kies je?](https://ecleptic.health/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html): Nulmeting bij een nieuwe klant: welke fysieke testen je per profiel kiest, hoe je ze betrouwbaar afneemt, hoe je de uitslag leest en wat de Ruffiertest zegt.
 - [Instagram voor personal trainers: wat echt klanten oplevert](https://ecleptic.health/nl/personal-trainer/instagram-voor-personal-trainers.html): Personal trainer op Instagram: een vindbaar profiel, wat je post, de cijfers die tellen, voor- en nafoto's en advertenties. Wat klanten oplevert, zonder trucs.
@@ -383,6 +389,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Como montar um treino personalizado para o aluno: o método](https://ecleptic.health/pt/personal-trainer/como-montar-treino-personalizado-aluno.html): Como montar um treino personalizado para o aluno: da primeira avaliação à progressão, com as referências da OMS e do ACSM para cada objetivo de treino.
 - [Preço da consultoria online: quanto cobrar por mês?](https://ecleptic.health/pt/personal-trainer/quanto-cobrar-consultoria-online.html): Preço da consultoria online: não existe média oficial. Calcule o valor mensal pelo tempo por aluno, pelos custos e pelos impostos e contribuições do seu país.
 - [Testes físicos para aluno novo: quais escolher?](https://ecleptic.health/pt/personal-trainer/testes-fisicos-aluno-novo.html): Testes físicos para aluno novo: quais escolher para cada perfil, como aplicá-los de forma confiável, como ler os resultados e o que pensar do teste de Ruffier.
 - [Instagram para personal trainer: o que realmente traz alunos](https://ecleptic.health/pt/personal-trainer/instagram-para-personal-trainer.html): Instagram para personal trainer: perfil fácil de achar, o que postar, métricas que importam, antes e depois e anúncios. O que traz alunos, sem fórmula mágica.
