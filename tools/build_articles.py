@@ -999,7 +999,7 @@ def nav(section, lang="fr", fr_path=None, en_path=None, alts=None):
     <a href="%(journal)s" data-mega="journal" %(on_articles)s>%(l_journal)s</a>
     </span>
     <a href="%(science)s" data-mega="science" %(on_science)s>Science-Based</a>
-    %(coachs)s%(switch)s
+    %(formules)s%(coachs)s%(switch)s
   </div>
 </nav>""" % {
         "home": home_path(lang), "journal": journal_path(lang),
@@ -1007,6 +1007,7 @@ def nav(section, lang="fr", fr_path=None, en_path=None, alts=None):
         "on_home": 'class="on"' if section == "home" else "",
         "on_articles": 'class="on"' if section == "articles" else "",
         "on_science": 'class="on"' if section == "science" else "",
+        "formules": formules_nav_link(lang, section),
         "coachs": coach_nav_link(lang, section),
         "l_home": U(lang, "nav_home"), "l_journal": U(lang, "nav_journal"),
         "switch": (I.switcher_multi(lang, alts) if multi else I.switcher(lang, fr_path, en_path)) if "en" in LANGS_BUILT() else "",
@@ -1019,6 +1020,40 @@ def nav(section, lang="fr", fr_path=None, en_path=None, alts=None):
 COACH_OFFER_PAGE = "/coachs.html"
 # Miroir anglais écrit à la main (25/11) : en/coaches.html, à tenir à jour avec coachs.html.
 COACH_OFFER_PAGES = {"fr": COACH_OFFER_PAGE, "en": "/en/coaches.html"}
+
+
+# Onglet « Formules » (11/12/2026) : entre Science-Based et Coachs, mène au hub des
+# calculateurs (/outils/, /en/tools/) et ouvre un panneau qui les liste tous.
+FORMULES_NAV = {"fr": "Formules", "en": "Formulas"}
+
+
+def formules_nav_link(lang, section):
+    if not globals().get("TOOLS") or lang not in FORMULES_NAV:
+        return ""
+    on = ' class="on"' if section == "tools" else ""
+    return '<a href="%s" data-mega="formules"%s>%s</a>\n    ' % (tools_hub_path(lang), on, FORMULES_NAV[lang])
+
+
+def formules_panel(lang):
+    """Panneau du méga-menu « Formules » : les calculateurs en deux colonnes."""
+    if not globals().get("TOOLS") or lang not in FORMULES_NAV:
+        return {}
+    en = lang == "en"
+    groups = [("Nutrition", "Nutrition", ("calories", "deficit", "proteines", "eau")),
+              ("Forme et sommeil", "Fitness and sleep", None)]
+    by_key = {t["key"]: t for t in TOOLS}
+    first = [by_key[k] for k in groups[0][2] if k in by_key]
+    rest = [t for t in TOOLS if t not in first]
+    def item(t):
+        v = t[lang]
+        return {"t": v["name"], "d": v["intro"], "u": tool_path(t, lang)}
+    cols = []
+    for (fr_l, en_l, _), lst in zip(groups, (first, rest)):
+        if lst:
+            cols.append({"label": en_l if en else fr_l, "big": False, "items": [item(t) for t in lst]})
+    if cols:
+        cols[0]["more"] = {"t": "All the formulas →" if en else "Toutes les formules →", "u": tools_hub_path(lang)}
+    return {"formules": {"t": FORMULES_NAV[lang], "u": tools_hub_path(lang), "cols": cols}}
 
 
 def coach_nav_link(lang, section):
@@ -1077,6 +1112,7 @@ def nav_data(lang="fr"):
     pop = [{"t": article_view(idx[s], lang)["title"], "u": article_path(idx[s], lang)} for s in POPULAR if s in idx][:5]
     data = {"journal": {"cats": cats, "popular": pop, "total": len(arts)}}
     data.update(nav_panels(idx, lang))
+    data.update(formules_panel(lang))
     # Lien ajouté par nav.js sur les pages écrites à la main ; « guides » : lien de coachs.html.
     if lang in COACH_OFFER_PAGES:
         data["coachs"] = {"t": COACH_UI[lang]["nav"], "u": COACH_OFFER_PAGES[lang]}

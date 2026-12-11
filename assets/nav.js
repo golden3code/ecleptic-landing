@@ -27,9 +27,22 @@
   var nav = document.querySelector("nav.site");
   if (!nav) return;
 
+  // Onglet « Formules » des pages écrites à la main : juste après Science-Based.
+  if (NAV.formules && !nav.querySelector('[data-mega="formules"]')) {
+    var sciLink = nav.querySelector('[data-mega="science"]');
+    if (sciLink) {
+      var fLink = document.createElement("a");
+      fLink.href = NAV.formules.u;
+      fLink.textContent = NAV.formules.t;
+      fLink.setAttribute("data-mega", "formules");
+      if (location.pathname.indexOf(NAV.formules.u) === 0) fLink.className = "on";
+      sciLink.parentNode.insertBefore(fLink, sciLink.nextSibling);
+    }
+  }
+
   // Lien « Coachs » des pages écrites à la main : apparaît seul quand la rubrique ouvre.
   if (NAV.coachs && !nav.querySelector('a[href="' + NAV.coachs.u + '"]')) {
-    var lastLink = nav.querySelector('[data-mega="science"]');
+    var lastLink = nav.querySelector('[data-mega="formules"]') || nav.querySelector('[data-mega="science"]');
     if (lastLink) {
       var coachLink = document.createElement("a");
       coachLink.href = NAV.coachs.u;
@@ -39,7 +52,7 @@
   }
 
   // Panneaux visibles par tous ; les autres ne s'ouvrent qu'en aperçu.
-  var LIVE = { journal: true, science: true, app: true };
+  var LIVE = { journal: true, science: true, app: true, formules: true };
   var PREVIEW = false;
   try {
     var ap = new URLSearchParams(location.search).get("apercu");

@@ -116,6 +116,7 @@
 ### Énergie
 
 - [Thème Énergie](https://ecleptic.health/articles/energie/): Fatigue constante, coup de barre après manger, sieste, carence en fer, glycémie : comprendre d'où vient ta fatigue et retrouver une énergie stable toute la journée.
+- [Comment avoir plus d'énergie le matin ?](https://ecleptic.health/articles/comment-avoir-plus-d-energie-le-matin.html): Comment avoir plus d'énergie le matin : lever fixe, lumière du jour, verre d'eau, café décalé, mouvement et petit-déjeuner protéiné. La routine qui marche.
 - [Carence en fer : le premier suspect de la fatigue](https://ecleptic.health/articles/carence-en-fer-fatigue.html): Cause nutritionnelle nº1 de fatigue, surtout chez les femmes et les coureurs. Pourquoi doser la ferritine et ne jamais te supplémenter seul en fer.
 - [Coup de barre après manger : pourquoi, et comment l'éviter ?](https://ecleptic.health/articles/coup-de-barre-apres-manger.html): Le creux de début d'après-midi est d'abord circadien, il existe même sans déjeuner, puis un repas lourd et sucré l'aggrave. Comment vraiment l'éviter.
 - [Sieste idéale : combien de temps faut-il dormir ?](https://ecleptic.health/articles/sieste-ideale-duree.html): 10 à 20 minutes avant 15 heures : la formule de la sieste qui recharge sans brouillard. Pourquoi 30 minutes est un format piège, et quand la sieste est un signal.
@@ -161,6 +162,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Site internet de coach sportif : ce qu'il doit contenir](https://ecleptic.health/coachs/site-internet-coach-sportif.html): Site internet de coach sportif : mentions légales, médiateur, CGV, cookies, formulaire, mais aussi offre et prix. Ce qu'il doit contenir, règle par règle.
+- [Vendre un programme sportif en ligne : comment s'y prendre](https://ecleptic.health/coachs/vendre-programme-sportif-en-ligne.html): Vendre un programme sportif en ligne : format, carte professionnelle, page de vente, rétractation et garantie. Ce qui est clair et ce qui reste incertain.
 - [Facture de coach sportif : mentions obligatoires et facture électronique](https://ecleptic.health/coachs/facture-coach-sportif.html): Facture de coach sportif : mentions obligatoires, note dès 25 € TTC, auto-entrepreneur et facture électronique, réception depuis 2026, émission d'ici 2027.
 - [Créer un programme personnalisé pour un client : la méthode](https://ecleptic.health/coachs/creer-programme-personnalise-client.html): Programme personnalisé pour un client : la méthode du coach sportif, du bilan à la progression, avec les repères de l'OMS et de l'ACSM pour chaque objectif.
 - [Coach sportif et TVA : franchise, seuils et taux](https://ecleptic.health/coachs/coach-sportif-tva.html): Coach sportif et TVA : franchise en 2026, seuils de 37 500 € et 41 250 €, taux de 20 %, exonération des cours. Ce qui s'applique et ce qui reste incertain.
@@ -286,6 +289,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Energy
 
+- [How to have more energy in the morning](https://ecleptic.health/en/journal/how-to-have-more-energy-in-the-morning.html): How to have more energy in the morning: a fixed wake time, daylight, a glass of water, delayed coffee, movement and a protein breakfast. The routine that works.
 - [Iron deficiency: the first suspect behind your fatigue](https://ecleptic.health/en/journal/iron-deficiency-fatigue.html): The No. 1 nutritional cause of fatigue, especially in women and runners. Why you should test your ferritin, and never take iron supplements on your own.
 - [Tired after eating: why it happens, and how to avoid it](https://ecleptic.health/en/journal/tired-after-eating.html): The early-afternoon slump is circadian first (it happens even without lunch), and a heavy, sugary meal makes it worse. How to actually avoid it.
 - [Ideal nap length: how long should you nap?](https://ecleptic.health/en/journal/ideal-nap-length.html): 10 to 20 minutes before 3 p.m.: the nap formula that recharges you without the grogginess. Why 30 minutes backfires, and when napping is a warning sign.
