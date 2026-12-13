@@ -1,22 +1,23 @@
-<!-- version-fr: 2026-11-19 -->
+<!-- version-fr: 2026-12-13 -->
 <!-- English translation of ~/Desktop/Auros/legal/api-coachs.md. Update it, and the date above, every time the French API documentation changes; tools/build_terms.py refuses to build otherwise. -->
 # Coach API: documentation
 
-**Last updated: 19 November 2026**
+**Last updated: 13 December 2026**
 
-The Ecleptic API connects your coach space to your other tools: a spreadsheet, your accounting, your gym software, Zapier. It does two things:
+The Ecleptic API connects your coach space to your other tools: a spreadsheet, your accounting, your gym software, Zapier. It does three things:
 
 - **read** your management data (clients, planned sessions, sales, class bookings) with a key;
-- **notify** your tool when something happens (client joined, sale, class booked…) through a webhook: Ecleptic sends a short message to the address you choose.
+- **notify** your tool when something happens (client joined, sale, class booked…) through a webhook: Ecleptic sends a short message to the address you choose;
+- **write** to your library and **propose** sends to your clients, which you confirm in the console (section 4 bis).
 
-It is open to every plan, trial included. It is read-only: no key can create, change or delete a client, a session or a sale. **No health data ever leaves through the API or the webhooks**, whatever the settings.
+It is open to every plan, trial included. No key can change or delete a client, a session or a sale, or touch money. **No health data ever leaves through the API or the webhooks**, whatever the settings.
 
 You choose the tools you connect, and you are responsible for them (coach terms of sale, article 9 octies, in French: https://ecleptic.health/cgv-coachs.html). What happens to your clients' data is explained in the privacy policy, section 2.14: https://ecleptic.health/en/privacy.html.
 
 ## 1. Keys
 
 - Create a key in the console, **Settings › Connections and API**, at https://coach.ecleptic.health.
-- Tick what it can read: clients, planned sessions, sales, bookings. The “Manages its webhooks (Zapier)” box also lets it subscribe an address to your events. Tick as little as possible.
+- Tick what it can read: clients, planned sessions, sales, bookings. The “Manages its webhooks (Zapier)” box also lets it subscribe an address to your events. Two more boxes: “Writes to my library” and “Proposes sends to my clients” (section 4 bis). From Connections › Zapier, every box is ticked for you. Elsewhere, tick as little as possible.
 - Validity: 1 year, 90 days or no end date. You can revoke it at any time: it stops working at once.
 - Keys start with `ecl_`. A key is shown **only once**, when it is created. Ecleptic only keeps a fingerprint of it: nobody can read it again. If you lose it, revoke it and create another one.
 - 5 active keys at most.
@@ -25,13 +26,13 @@ You choose the tools you connect, and you are responsible for them (coach terms 
 Every call carries the key in the `Authorization` header:
 
 ```
-GET https://avbmycfngmxhkjesdiyq.supabase.co/functions/v1/coach-api/v1/sales?since=2026-11-01T00:00:00Z
+GET https://api.ecleptic.health/v1/sales?since=2026-11-01T00:00:00Z
 Authorization: Bearer ecl_…
 ```
 
 ## 2. Reading
 
-Base URL: `https://avbmycfngmxhkjesdiyq.supabase.co/functions/v1/coach-api/v1`
+Base URL: `https://api.ecleptic.health/v1`
 
 | Route | Box to tick | What it returns |
 |---|---|---|
@@ -76,7 +77,7 @@ A webhook tells your tool as soon as an event happens, without it having to poll
 ### Addresses
 
 - Create an address in the console (**Settings › Connections and API › Add an address**), or through the API with a key that “manages its webhooks” (section 4).
-- 3 addresses at most, however they were created. `https` only, on port 443, to a public address: no address written as an IP number, no local network. Ecleptic checks it when it is saved and before every delivery.
+- 3 addresses entered by hand at most, and 10 created by keys that manage their webhooks (Zapier: one per Zap turned on). `https` only, on port 443, to a public address: no address written as an IP number, no local network. Ecleptic checks it when it is saved and before every delivery.
 - You choose which events are sent. You can pause the address, turn it back on, delete it.
 - “Send a test” sends a `webhook.test` event (`{"test": true}`), once a minute at most, with no retry if it fails.
 
@@ -151,9 +152,19 @@ With a key that “manages its webhooks”, a tool can create and remove its own
 - `POST /webhooks`, body `{"url": "https://…", "events": ["sale.paid", "student.joined"]}` (1 to 8 events from the list above). Answer `201`: `{"id", "url", "events", "secret"}`. The secret is only returned at that moment.
 - `DELETE /webhooks/{id}`: removes an address created by the same key. Answer `200`: `{"deleted": true}`.
 
-An address created this way shows in your console, counts towards the 3, and goes away with the key when you revoke it.
+An address created this way shows in your console, counts towards the 10 addresses of keys (apart from the 3 entered by hand), and goes away with the key when you revoke it.
 
-The Ecleptic app for Zapier will be offered by invitation. Until then, any tool that can receive a webhook or call an address with a key can use the API.
+The Ecleptic app for Zapier is offered by invitation: ask for it at contact@ecleptic.app. Any other tool that can receive a webhook or call an address with a key can use the API too.
+
+## 4 bis. Writing to your coach space (Zapier and similar tools)
+
+**Library** (box “Writes to my library”): `POST /actions/{action}`, JSON body. Response `201`: `{"id", "object", "title", "status": "created"}`. Creation only: nothing is changed or deleted. Actions: `create_session_template` (`title`, `sport`, `exercises`: one exercise per line, “Squat 4x8 60kg rest 90s”, or one step per line for running, cycling, swimming), `create_program` (`title`, `days`: “Monday: Upper body”), `create_exercise`, `create_task_template`, `create_challenge_template`, `create_recipe` (`ingredients`: one food per line with grams; nutrition values come from Ecleptic's food database, never from the tool), `create_meal_plan` (`days`: “Monday lunch: Salmon bowl”), `create_message_template`, `create_tag`, `create_article_draft` (never published), `block_time`, `add_time_off`.
+
+**Proposals** (box “Proposes sends to my clients”): `POST /proposals/{action}`, one client at a time, by `stu_…` code or exact display name (`client`). Response `201`: `{"id", "status": "pending", "expires_at", "summary"}`. **Nothing is sent**: the proposal waits in the console (Connections › Zapier › To confirm), where you confirm or dismiss it; it disappears after 7 days. Actions: `propose_session`, `propose_program`, `propose_recipe`, `propose_message`.
+
+**Searches** (either box): `GET /search/{type}?q=…`, `type` among `clients`, `session_templates`, `programs`, `recipes`, `message_templates`.
+
+Every write shows in the console (“Latest writes”) and can be undone for 30 days. Per key and per day: 200 writes and 30 proposals. Never through the API: money, deletions, consents, keys, bulk sends, health data.
 
 ## 5. What is only sent with the client's consent
 
@@ -189,19 +200,19 @@ The titles you write (sessions, classes, forms) can leave: never write health da
 
 - **60 calls per minute and 5,000 per day** (UTC day), per key. Beyond that: a `429` answer with a `Retry-After` header (in seconds).
 - Every call is logged for 30 days: the key, the route without its parameters, the answer, the duration, and a fingerprint of the caller's IP address, never the address itself. You see the latest calls in the console.
-- Subscription ended (read-only): the API can still be read, webhooks stop, no key or address can be created. Coach space suspended or closed: everything stops.
+- Subscription ended (read-only): the API can still be read; webhooks, writes and proposals stop; no key or address can be created. Coach space suspended or closed: everything stops.
 
 An error returns `{"error": "…", "message": "…"}`:
 
 | Code | `error` | Meaning |
 |---|---|---|
-| 400 | `bad_since`, `bad_until`, `bad_limit`, `bad_cursor`, `bad_webhook`, `bad_url`, `bad_events` | Malformed parameter or body |
+| 400 | `bad_since`, `bad_until`, `bad_limit`, `bad_cursor`, `bad_webhook`, `bad_url`, `bad_events`, `invalid`, `unknown_exercise`, `unknown_food`, `ambiguous` | Malformed parameter or body; for a write, the message says which line or title was not understood |
 | 401 | `unauthorized` | Key missing, unknown, revoked or expired, or coach space suspended (always the same answer) |
-| 403 | `forbidden`, `browser_not_allowed`, `read_only`, `not_coach` | Box not ticked for this route, call from a browser, subscription ended (to create an address), coach space not active |
-| 404 | `not_found` | Unknown route or address |
+| 403 | `forbidden`, `not_allowed`, `browser_not_allowed`, `read_only`, `not_coach` | Box not ticked for this route, call from a browser, subscription ended (to create an address), coach space not active |
+| 404 | `not_found` | Unknown route, address, client or title |
 | 405 | `method_not_allowed` | Method refused (the `Allow` header says which one to use) |
-| 409 | `too_many`, `duplicate` | Already 3 addresses, or address already saved |
-| 429 | `rate_limited` | Too many calls |
+| 409 | `too_many`, `duplicate` | Address limit reached (3 entered, 10 by keys), or address already saved |
+| 429 | `rate_limited`, `per_day` | Too many calls, or more than 200 writes or 30 proposals in the day for this key |
 | 503 | `unavailable` | Service unavailable: try again later |
 
 ## 8. Team API
@@ -221,7 +232,7 @@ A structure (gym, studio) that brings several coaches together in an Ecleptic te
 ### Team webhooks
 
 - No address is typed in the console: the software subscribes itself through the API (`POST /webhooks`, `DELETE /webhooks/{id}`), with a key that has the “webhooks” box.
-- 3 addresses at most per team. Same deliveries, signature, retries and turn-off as for a coach (section 3).
+- 10 addresses at most per team. Same deliveries, signature, retries and turn-off as for a coach (section 3).
 - **5 management events only**:
 
 | Event | When | `data` |

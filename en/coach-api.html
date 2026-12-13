@@ -65,29 +65,30 @@
 <body>
 <div class="wrap">
   <h1>Coach API: documentation</h1>
-  <p class="date">Last updated: 19 November 2026</p>
+  <p class="date">Last updated: 13 December 2026</p>
   <p class="lead">To connect your coach space to a spreadsheet, your accounting, your gym software or Zapier. English translation of the French documentation; the French version prevails.</p>
-  <p>The Ecleptic API connects your coach space to your other tools: a spreadsheet, your accounting, your gym software, Zapier. It does two things:</p>
+  <p>The Ecleptic API connects your coach space to your other tools: a spreadsheet, your accounting, your gym software, Zapier. It does three things:</p>
   <ul>
     <li><strong>read</strong> your management data (clients, planned sessions, sales, class bookings) with a key;</li>
-    <li><strong>notify</strong> your tool when something happens (client joined, sale, class booked…) through a webhook: Ecleptic sends a short message to the address you choose.</li>
+    <li><strong>notify</strong> your tool when something happens (client joined, sale, class booked…) through a webhook: Ecleptic sends a short message to the address you choose;</li>
+    <li><strong>write</strong> to your library and <strong>propose</strong> sends to your clients, which you confirm in the console (section 4 bis).</li>
   </ul>
-  <p>It is open to every plan, trial included. It is read-only: no key can create, change or delete a client, a session or a sale. <strong>No health data ever leaves through the API or the webhooks</strong>, whatever the settings.</p>
+  <p>It is open to every plan, trial included. No key can change or delete a client, a session or a sale, or touch money. <strong>No health data ever leaves through the API or the webhooks</strong>, whatever the settings.</p>
   <p>You choose the tools you connect, and you are responsible for them (coach terms of sale, article 9 octies, in French: <a href="https://ecleptic.health/cgv-coachs.html" rel="noopener">https://ecleptic.health/cgv-coachs.html</a>). What happens to your clients' data is explained in the privacy policy, section 2.14: <a href="https://ecleptic.health/en/privacy.html" rel="noopener">https://ecleptic.health/en/privacy.html</a>.</p>
   <h2 id="1-keys">1. Keys</h2>
   <ul>
     <li>Create a key in the console, <strong>Settings › Connections and API</strong>, at <a href="https://coach.ecleptic.health" rel="noopener">https://coach.ecleptic.health</a>.</li>
-    <li>Tick what it can read: clients, planned sessions, sales, bookings. The “Manages its webhooks (Zapier)” box also lets it subscribe an address to your events. Tick as little as possible.</li>
+    <li>Tick what it can read: clients, planned sessions, sales, bookings. The “Manages its webhooks (Zapier)” box also lets it subscribe an address to your events. Two more boxes: “Writes to my library” and “Proposes sends to my clients” (section 4 bis). From Connections › Zapier, every box is ticked for you. Elsewhere, tick as little as possible.</li>
     <li>Validity: 1 year, 90 days or no end date. You can revoke it at any time: it stops working at once.</li>
     <li>Keys start with <code>ecl_</code>. A key is shown <strong>only once</strong>, when it is created. Ecleptic only keeps a fingerprint of it: nobody can read it again. If you lose it, revoke it and create another one.</li>
     <li>5 active keys at most.</li>
     <li>Keep it like a password. It must never live in a web page: a call made from a browser (one that carries an <code>Origin</code> header) is refused.</li>
   </ul>
   <p>Every call carries the key in the <code>Authorization</code> header:</p>
-  <pre><code>GET https://avbmycfngmxhkjesdiyq.supabase.co/functions/v1/coach-api/v1/sales?since=2026-11-01T00:00:00Z
+  <pre><code>GET https://api.ecleptic.health/v1/sales?since=2026-11-01T00:00:00Z
 Authorization: Bearer ecl_…</code></pre>
   <h2 id="2-reading">2. Reading</h2>
-  <p>Base URL: <code>https://avbmycfngmxhkjesdiyq.supabase.co/functions/v1/coach-api/v1</code></p>
+  <p>Base URL: <code>https://api.ecleptic.health/v1</code></p>
   <div class="table"><table>
     <thead><tr><th>Route</th><th>Box to tick</th><th>What it returns</th></tr></thead>
     <tbody>
@@ -126,7 +127,7 @@ Authorization: Bearer ecl_…</code></pre>
   <h3 id="addresses">Addresses</h3>
   <ul>
     <li>Create an address in the console (<strong>Settings › Connections and API › Add an address</strong>), or through the API with a key that “manages its webhooks” (section 4).</li>
-    <li>3 addresses at most, however they were created. <code>https</code> only, on port 443, to a public address: no address written as an IP number, no local network. Ecleptic checks it when it is saved and before every delivery.</li>
+    <li>3 addresses entered by hand at most, and 10 created by keys that manage their webhooks (Zapier: one per Zap turned on). <code>https</code> only, on port 443, to a public address: no address written as an IP number, no local network. Ecleptic checks it when it is saved and before every delivery.</li>
     <li>You choose which events are sent. You can pause the address, turn it back on, delete it.</li>
     <li>“Send a test” sends a <code>webhook.test</code> event (<code>{"test": true}</code>), once a minute at most, with no retry if it fails.</li>
   </ul>
@@ -185,8 +186,13 @@ function signatureOk(header, rawBody, secret) {
     <li><code>POST /webhooks</code>, body <code>{"url": "https://…", "events": ["sale.paid", "student.joined"]}</code> (1 to 8 events from the list above). Answer <code>201</code>: <code>{"id", "url", "events", "secret"}</code>. The secret is only returned at that moment.</li>
     <li><code>DELETE /webhooks/{id}</code>: removes an address created by the same key. Answer <code>200</code>: <code>{"deleted": true}</code>.</li>
   </ul>
-  <p>An address created this way shows in your console, counts towards the 3, and goes away with the key when you revoke it.</p>
-  <p>The Ecleptic app for Zapier will be offered by invitation. Until then, any tool that can receive a webhook or call an address with a key can use the API.</p>
+  <p>An address created this way shows in your console, counts towards the 10 addresses of keys (apart from the 3 entered by hand), and goes away with the key when you revoke it.</p>
+  <p>The Ecleptic app for Zapier is offered by invitation: ask for it at <a href="mailto:contact@ecleptic.app">contact@ecleptic.app</a>. Any other tool that can receive a webhook or call an address with a key can use the API too.</p>
+  <h2 id="4-bis-writing-to-your-coach-space-zapier-and-similar-tools">4 bis. Writing to your coach space (Zapier and similar tools)</h2>
+  <p><strong>Library</strong> (box “Writes to my library”): <code>POST /actions/{action}</code>, JSON body. Response <code>201</code>: <code>{"id", "object", "title", "status": "created"}</code>. Creation only: nothing is changed or deleted. Actions: <code>create_session_template</code> (<code>title</code>, <code>sport</code>, <code>exercises</code>: one exercise per line, “Squat 4x8 60kg rest 90s”, or one step per line for running, cycling, swimming), <code>create_program</code> (<code>title</code>, <code>days</code>: “Monday: Upper body”), <code>create_exercise</code>, <code>create_task_template</code>, <code>create_challenge_template</code>, <code>create_recipe</code> (<code>ingredients</code>: one food per line with grams; nutrition values come from Ecleptic's food database, never from the tool), <code>create_meal_plan</code> (<code>days</code>: “Monday lunch: Salmon bowl”), <code>create_message_template</code>, <code>create_tag</code>, <code>create_article_draft</code> (never published), <code>block_time</code>, <code>add_time_off</code>.</p>
+  <p><strong>Proposals</strong> (box “Proposes sends to my clients”): <code>POST /proposals/{action}</code>, one client at a time, by <code>stu_…</code> code or exact display name (<code>client</code>). Response <code>201</code>: <code>{"id", "status": "pending", "expires_at", "summary"}</code>. <strong>Nothing is sent</strong>: the proposal waits in the console (Connections › Zapier › To confirm), where you confirm or dismiss it; it disappears after 7 days. Actions: <code>propose_session</code>, <code>propose_program</code>, <code>propose_recipe</code>, <code>propose_message</code>.</p>
+  <p><strong>Searches</strong> (either box): <code>GET /search/{type}?q=…</code>, <code>type</code> among <code>clients</code>, <code>session_templates</code>, <code>programs</code>, <code>recipes</code>, <code>message_templates</code>.</p>
+  <p>Every write shows in the console (“Latest writes”) and can be undone for 30 days. Per key and per day: 200 writes and 30 proposals. Never through the API: money, deletions, consents, keys, bulk sends, health data.</p>
   <h2 id="5-what-is-only-sent-with-the-client-s-consent">5. What is only sent with the client's consent</h2>
   <p>The client gives this consent in their app, in “What my coach sees”, box “Tools connected by” their coach. They can withdraw it whenever they want: deliveries still waiting for them are cancelled. The consent ends with the follow-up. It cannot be given during a trial. Do not ask for it any other way than through the app.</p>
   <p>Without this consent, none of this is sent:</p>
@@ -215,19 +221,19 @@ function signatureOk(header, rawBody, secret) {
   <ul>
     <li><strong>60 calls per minute and 5,000 per day</strong> (UTC day), per key. Beyond that: a <code>429</code> answer with a <code>Retry-After</code> header (in seconds).</li>
     <li>Every call is logged for 30 days: the key, the route without its parameters, the answer, the duration, and a fingerprint of the caller's IP address, never the address itself. You see the latest calls in the console.</li>
-    <li>Subscription ended (read-only): the API can still be read, webhooks stop, no key or address can be created. Coach space suspended or closed: everything stops.</li>
+    <li>Subscription ended (read-only): the API can still be read; webhooks, writes and proposals stop; no key or address can be created. Coach space suspended or closed: everything stops.</li>
   </ul>
   <p>An error returns <code>{"error": "…", "message": "…"}</code>:</p>
   <div class="table"><table>
     <thead><tr><th>Code</th><th><code>error</code></th><th>Meaning</th></tr></thead>
     <tbody>
-      <tr><td>400</td><td><code>bad_since</code>, <code>bad_until</code>, <code>bad_limit</code>, <code>bad_cursor</code>, <code>bad_webhook</code>, <code>bad_url</code>, <code>bad_events</code></td><td>Malformed parameter or body</td></tr>
+      <tr><td>400</td><td><code>bad_since</code>, <code>bad_until</code>, <code>bad_limit</code>, <code>bad_cursor</code>, <code>bad_webhook</code>, <code>bad_url</code>, <code>bad_events</code>, <code>invalid</code>, <code>unknown_exercise</code>, <code>unknown_food</code>, <code>ambiguous</code></td><td>Malformed parameter or body; for a write, the message says which line or title was not understood</td></tr>
       <tr><td>401</td><td><code>unauthorized</code></td><td>Key missing, unknown, revoked or expired, or coach space suspended (always the same answer)</td></tr>
-      <tr><td>403</td><td><code>forbidden</code>, <code>browser_not_allowed</code>, <code>read_only</code>, <code>not_coach</code></td><td>Box not ticked for this route, call from a browser, subscription ended (to create an address), coach space not active</td></tr>
-      <tr><td>404</td><td><code>not_found</code></td><td>Unknown route or address</td></tr>
+      <tr><td>403</td><td><code>forbidden</code>, <code>not_allowed</code>, <code>browser_not_allowed</code>, <code>read_only</code>, <code>not_coach</code></td><td>Box not ticked for this route, call from a browser, subscription ended (to create an address), coach space not active</td></tr>
+      <tr><td>404</td><td><code>not_found</code></td><td>Unknown route, address, client or title</td></tr>
       <tr><td>405</td><td><code>method_not_allowed</code></td><td>Method refused (the <code>Allow</code> header says which one to use)</td></tr>
-      <tr><td>409</td><td><code>too_many</code>, <code>duplicate</code></td><td>Already 3 addresses, or address already saved</td></tr>
-      <tr><td>429</td><td><code>rate_limited</code></td><td>Too many calls</td></tr>
+      <tr><td>409</td><td><code>too_many</code>, <code>duplicate</code></td><td>Address limit reached (3 entered, 10 by keys), or address already saved</td></tr>
+      <tr><td>429</td><td><code>rate_limited</code>, <code>per_day</code></td><td>Too many calls, or more than 200 writes or 30 proposals in the day for this key</td></tr>
       <tr><td>503</td><td><code>unavailable</code></td><td>Service unavailable: try again later</td></tr>
     </tbody>
   </table></div>
@@ -246,7 +252,7 @@ function signatureOk(header, rawBody, secret) {
   <h3 id="team-webhooks">Team webhooks</h3>
   <ul>
     <li>No address is typed in the console: the software subscribes itself through the API (<code>POST /webhooks</code>, <code>DELETE /webhooks/{id}</code>), with a key that has the “webhooks” box.</li>
-    <li>3 addresses at most per team. Same deliveries, signature, retries and turn-off as for a coach (section 3).</li>
+    <li>10 addresses at most per team. Same deliveries, signature, retries and turn-off as for a coach (section 3).</li>
     <li><strong>5 management events only</strong>:</li>
   </ul>
   <div class="table"><table>
