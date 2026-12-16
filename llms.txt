@@ -61,6 +61,7 @@
 ### Récupération
 
 - [Thème Récupération](https://ecleptic.health/articles/recuperation/): Courbatures, HRV, bain froid, sauna, étirements, massage : ce qui accélère vraiment la récupération après le sport, ce qui ne sert à rien, et pourquoi.
+- [Rouleau de massage : comment l'utiliser pour récupérer ?](https://ecleptic.health/articles/foam-roller-comment-l-utiliser.html): Rouleau de massage : roule lentement 30 à 90 secondes par zone, bref avant la séance, plus long après. Bonne technique, zones à éviter et vraies limites.
 - [Sauna : quels bienfaits pour la récupération et la santé ?](https://ecleptic.health/articles/sauna-bienfaits-recuperation.html): De grandes études finlandaises l'associent à un cœur en meilleure santé. Côté récup : détente et circulation. Bien s'hydrater, pas avant de dormir.
 - [Étirements : avant ou après le sport, et à quoi ça sert ?](https://ecleptic.health/articles/etirements-avant-ou-apres-le-sport.html): Avant : dynamique ; le statique long juste avant coupe la force. Après : pour la souplesse. Et non, ils ne préviennent pas vraiment les courbatures.
 - [Bain froid : vrais bienfaits ou effet de mode ?](https://ecleptic.health/articles/bain-froid-recuperation-bienfaits.html): Il soulage vraiment les courbatures et rafraîchit le mental — mais juste après la muscu, il freine tes gains. Quand l'utiliser, quand l'éviter.
@@ -163,6 +164,10 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Comment devenir coach sportif en France](https://ecleptic.health/coachs/comment-devenir-coach-sportif.html): Comment devenir coach sportif en France : quel diplôme choisir, les étapes de la formation, la carte professionnelle et les débouchés. Les faits, sans détour.
+- [Travailler en salle quand on est coach indépendant](https://ecleptic.health/coachs/coach-independant-en-salle.html): Coach sportif en salle : salarié, prestataire ou indépendant avec ses clients ? Les contrats possibles, le risque de requalification et ce qu'il faut vérifier.
+- [Contrat entre un coach sportif et son client : les clauses utiles](https://ecleptic.health/coachs/contrat-coach-sportif-client.html): Contrat coach sportif : faut-il un écrit, quelles clauses prévoir, où signer et quand encaisser. Ce que dit le droit de la consommation, sans modèle à recopier.
+- [Suivre un client à distance sans y passer tes soirées](https://ecleptic.health/coachs/suivre-client-a-distance.html): Coach sportif à distance : quel rythme de suivi tenir, quoi demander chaque semaine, combien de temps ça prend et où ranger les données de tes clients.
 - [CGV de coach sportif : ce qu'elles doivent prévoir](https://ecleptic.health/coachs/cgv-coach-sportif.html): CGV coach sportif : ce qu'elles doivent contenir, les clauses abusives à retirer, la rétractation de 14 jours et le médiateur à désigner, textes à l'appui.
 - [Vente de programmes sportifs : ce que dit la réglementation](https://ecleptic.health/coachs/reglementation-vente-programme-sportif.html): Réglementation de la vente de programmes sportifs : carte professionnelle, rétractation, garantie, promesses, fiscalité. Ce qui est clair, ce qui reste ouvert.
 - [Séance d'essai : gratuite ou payante, et comment la transformer](https://ecleptic.health/coachs/seance-essai-coach-sportif.html): Séance d'essai de coach sportif, gratuite ou payante : comment choisir, préparer la séance, proposer la suite, et les règles sur les arrhes et la rétractation.
@@ -247,6 +252,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Recovery
 
+- [Foam rolling: how to use a foam roller for recovery](https://ecleptic.health/en/journal/how-to-use-a-foam-roller.html): How to use a foam roller: roll slowly for 30 to 90 seconds per area, briefly before a workout and longer after. Proper technique, areas to avoid, real limits.
 - [Sauna benefits: what does it do for recovery and health?](https://ecleptic.health/en/journal/sauna-benefits-for-recovery.html): Large Finnish studies link regular sauna use to a healthier heart. For recovery: relaxation and circulation. Stay hydrated, and skip it right before bed.
 - [Stretching: before or after exercise, and what does it do?](https://ecleptic.health/en/journal/stretching-before-or-after-exercise.html): Before: dynamic stretches, because long static holds right before exercise sap your strength. After: for flexibility. And no, it won't really prevent soreness.
 - [Ice bath benefits: real recovery tool or just a fad?](https://ecleptic.health/en/journal/cold-water-immersion-benefits.html): Ice baths really do ease soreness and reset your mind — but right after lifting, they blunt your gains. When to use a cold plunge, and when to skip it.
@@ -341,6 +347,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Cómo hacer el seguimiento de clientes a distancia sin perder las tardes](https://ecleptic.health/es/entrenadores/seguimiento-clientes-a-distancia.html): Seguimiento de clientes a distancia: qué ritmo de controles fijar, qué preguntar cada semana, cuánto tiempo lleva de verdad y dónde guardar sus datos.
 - [Sesión de prueba: gratis o de pago, y cómo convertirla en un cliente](https://ecleptic.health/es/entrenadores/sesion-de-prueba-entrenador-personal.html): Sesión de prueba de entrenamiento personal, gratis o de pago: cómo elegir, cuánto te cuesta un cliente, cómo prepararla y cómo proponer el siguiente paso.
 - [Bono de sesiones, cuota mensual o sesión suelta: ¿qué ofrecer?](https://ecleptic.health/es/entrenadores/bono-sesiones-o-cuota-mensual.html): Bono de sesiones, cuota mensual o sesión suelta: calcula el precio mensual de un entrenador personal y fija normas de renovación, baja y sesiones sin usar.
 - [Por qué se van tus clientes: cómo fidelizar como entrenador personal](https://ecleptic.health/es/entrenadores/fidelizar-clientes-entrenador-personal.html): Fidelizar clientes como entrenador personal: por qué se van, qué muestran de verdad los estudios sobre el abandono y cómo calcular tu tasa de retención real.
@@ -359,6 +366,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Kunden aus der Ferne betreuen, ohne deine Abende zu opfern](https://ecleptic.health/de/personal-trainer/kunden-aus-der-ferne-betreuen.html): Kunden aus der Ferne betreuen: welcher Rhythmus für Rückmeldungen passt, was du jede Woche fragst, wie viel Zeit es wirklich kostet und wo die Daten hingehören.
 - [Probetraining: kostenlos oder bezahlt, und wie daraus ein Kunde wird](https://ecleptic.health/de/personal-trainer/probetraining-kostenlos-oder-bezahlt.html): Probetraining im Personal Training, kostenlos oder bezahlt: wie du wählst, was dich ein Kunde kostet, wie du es vorbereitest und das Folgeangebot machst.
 - [10er-Karte, Monatsabo oder Einzeleinheit: Was bietest du an?](https://ecleptic.health/de/personal-trainer/paket-oder-monatsabo-personal-training.html): 10er-Karte, Monatsabo oder Einzeleinheit? Berechne den Monatspreis fürs Personal Training und regle Verlängerung, Kündigung und nicht genutzte Einheiten klar.
 - [Warum Kunden abspringen: Kundenbindung für Personal Trainer](https://ecleptic.health/de/personal-trainer/kundenbindung-personal-trainer.html): Kundenbindung für Personal Trainer: warum Kunden abspringen, was Studien zu Abbrüchen zeigen und wie du deine Bindungsquote aus eigenen Zahlen berechnest.
@@ -377,6 +385,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Come seguire i clienti a distanza senza perdere le serate](https://ecleptic.health/it/personal-trainer/seguire-clienti-a-distanza.html): Come seguire i clienti a distanza: il ritmo dei check settimanali, cosa chiedere ogni settimana, quanto tempo serve davvero e dove conservare i loro dati.
 - [Lezione di prova: gratis o a pagamento, e come trasformarla in un cliente](https://ecleptic.health/it/personal-trainer/lezione-di-prova-personal-trainer.html): Lezione di prova del personal trainer, gratis o a pagamento: come scegliere, quanto costa un cliente acquisito, come prepararla e proporre il passo successivo.
 - [Pacchetti, abbonamento o sedute singole: cosa proporre?](https://ecleptic.health/it/personal-trainer/pacchetti-abbonamento-personal-trainer.html): Pacchetti, abbonamento mensile o sedute singole? Calcola il prezzo mensile da personal trainer e fissa regole chiare su rinnovo, disdetta e sedute non usate.
 - [Perché i clienti se ne vanno: come fidelizzarli da personal trainer](https://ecleptic.health/it/personal-trainer/fidelizzare-clienti-personal-trainer.html): Fidelizzare i clienti da personal trainer: perché se ne vanno, cosa mostrano davvero gli studi sugli abbandoni e come calcolare il tuo tasso di fidelizzazione.
@@ -395,6 +404,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Klanten op afstand begeleiden zonder je avonden kwijt te raken](https://ecleptic.health/nl/personal-trainer/klanten-op-afstand-begeleiden.html): Klanten op afstand begeleiden: het ritme van je check-ins, wat je elke week vraagt, hoeveel tijd het echt kost en waar je de gegevens van klanten bewaart.
 - [Proeftraining: gratis of betaald, en hoe maak je er een klant van?](https://ecleptic.health/nl/personal-trainer/proeftraining-gratis-of-betaald.html): Proeftraining als personal trainer, gratis of betaald: zo kies je, bereken je wat een gewonnen klant kost, bereid je hem voor en bied je de volgende stap aan.
 - [Strippenkaart, abonnement of losse sessie: wat bied je aan?](https://ecleptic.health/nl/personal-trainer/strippenkaart-of-abonnement-personal-training.html): Strippenkaart, maandabonnement of losse sessies voor personal training? Bereken je maandprijs en leg verlenging, opzegging en ongebruikte sessies helder vast.
 - [Waarom je klanten stoppen: klantbehoud als personal trainer](https://ecleptic.health/nl/personal-trainer/klantbehoud-personal-trainer.html): Klantbehoud als personal trainer: waarom klanten stoppen, wat studies over uitval echt laten zien en hoe je je klantbehoud uit je eigen cijfers berekent.
@@ -413,6 +423,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Como acompanhar alunos à distância sem perder as noites](https://ecleptic.health/pt/personal-trainer/acompanhar-alunos-a-distancia.html): Como acompanhar alunos à distância: o ritmo dos retornos, o que perguntar toda semana, quanto tempo isso leva de verdade e onde guardar os dados dos alunos.
 - [Aula experimental: grátis ou paga, e como converter em aluno](https://ecleptic.health/pt/personal-trainer/aula-experimental-personal-trainer.html): Aula experimental de personal trainer, grátis ou paga: como escolher, quanto custa um aluno conquistado, como preparar a aula e propor o próximo passo.
 - [Pacote de aulas, plano mensal ou aula avulsa: o que oferecer?](https://ecleptic.health/pt/personal-trainer/pacote-de-aulas-ou-plano-mensal.html): Mensalidade de personal trainer: pacote de aulas, plano mensal ou aula avulsa? Calcule o valor por mês e defina renovação, cancelamento e aulas não usadas.
 - [Por que seus alunos desistem: como fidelizar alunos de personal](https://ecleptic.health/pt/personal-trainer/fidelizar-alunos-personal-trainer.html): Como fidelizar alunos de personal trainer: por que eles desistem, o que os estudos de abandono mostram de verdade e como calcular a sua taxa de retenção.
