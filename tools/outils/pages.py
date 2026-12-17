@@ -96,7 +96,7 @@ TOOLS = [
         "sources": ["mifflin", "frankenfield", "hall2011"],
         "fr": {
             "name": "Calories par jour", "cta": "Calculer mes calories par jour",
-            "h1": "Calcul des calories par jour", "intro": "Ta dépense par jour et tes cibles, selon ton objectif.", "pitch": "Ecleptic recale ces cibles chaque jour sur tes repas et tes pesées.",
+            "h1": "Calcul des calories par jour", "intro": "Ta dépense par jour et tes cibles, selon ton objectif.", "pitch": "Télécharge Ecleptic pour suivre tes calories chaque jour : l'app recale ces cibles sur tes repas et tes pesées.",
             "title": "Calcul des calories par jour : combien en dépenses-tu ?",
             "seo_title": "Calcul des calories par jour : ta dépense réelle",
             "description": "Calcule tes calories par jour : métabolisme de repos (Mifflin-St Jeor), dépense selon ton activité et cibles pour maigrir, te maintenir ou prendre du muscle.",
@@ -127,7 +127,7 @@ TOOLS = [
         },
         "en": {
             "name": "Calories per day", "cta": "Calculate my daily calories",
-            "h1": "Calorie calculator", "intro": "Your daily expenditure and targets, for your goal.", "pitch": "Ecleptic recalibrates these targets every day from your meals and weigh-ins.",
+            "h1": "Calorie calculator", "intro": "Your daily expenditure and targets, for your goal.", "pitch": "Download Ecleptic to track your calories every day: the app recalibrates these targets from your meals and weigh-ins.",
             "title": "Calorie calculator: how many calories do you burn a day?",
             "seo_title": "Calorie calculator: how many calories you burn a day",
             "description": "Work out your daily calories: resting metabolism (Mifflin-St Jeor), expenditure based on your activity, and targets to lose weight, maintain or build muscle.",
@@ -168,7 +168,7 @@ TOOLS = [
         "sources": ["mifflin", "helms_prep", "hall2008", "hall2011", "nedeltcheva", "jager"],
         "fr": {
             "name": "Déficit calorique", "cta": "Calculer mon déficit calorique",
-            "h1": "Calcul du déficit calorique", "intro": "Combien manger pour maigrir, sans perdre ton muscle.", "pitch": "Ecleptic recalcule ta dépense réelle à chaque pesée.",
+            "h1": "Calcul du déficit calorique", "intro": "Combien manger pour maigrir, sans perdre ton muscle.", "pitch": "Télécharge Ecleptic pour suivre ton déficit dans la durée : l'app recalcule ta dépense réelle à chaque pesée.",
             "title": "Calcul du déficit calorique : combien manger pour maigrir ?",
             "seo_title": "Calcul du déficit calorique : combien manger pour maigrir",
             "description": "Calcule ton déficit calorique : calories pour perdre du poids sans perdre de muscle, perte par semaine, protéines et délai jusqu'à ton objectif. Gratuit.",
@@ -198,7 +198,7 @@ TOOLS = [
         },
         "en": {
             "name": "Calorie deficit", "cta": "Calculate my calorie deficit",
-            "h1": "Calorie deficit calculator", "intro": "How much to eat to lose weight, without losing muscle.", "pitch": "Ecleptic recalculates your real expenditure at every weigh-in.",
+            "h1": "Calorie deficit calculator", "intro": "How much to eat to lose weight, without losing muscle.", "pitch": "Download Ecleptic to track your deficit over time: the app recalculates your real expenditure at every weigh-in.",
             "title": "Calorie deficit calculator: how much to eat to lose weight?",
             "seo_title": "Calorie deficit calculator: how much to eat to lose weight",
             "description": "Work out your calorie deficit: calories to lose weight without losing muscle, weekly loss, protein and the time to reach your goal. Free, no sign-up.",
@@ -242,7 +242,7 @@ TOOLS = [
         "sources": ["jager", "efsa_prot", "schoenfeld", "devries"],
         "fr": {
             "name": "Protéines", "cta": "Calculer mon besoin en protéines",
-            "h1": "Calcul du besoin en protéines", "intro": "Combien de protéines par jour, selon ton poids et ton objectif.", "pitch": "Ecleptic suit tes protéines repas après repas.",
+            "h1": "Calcul du besoin en protéines", "intro": "Combien de protéines par jour, selon ton poids et ton objectif.", "pitch": "Télécharge Ecleptic pour suivre tes protéines, repas après repas.",
             "title": "Calcul du besoin en protéines : combien en manger par jour ?",
             "seo_title": "Calcul du besoin en protéines par jour",
             "description": "Calcule ton besoin en protéines par jour selon ton poids et ton objectif : perte de poids, prise de muscle ou endurance, avec les repères ISSN et EFSA.",
@@ -270,7 +270,7 @@ TOOLS = [
         },
         "en": {
             "name": "Protein", "cta": "Calculate my protein needs",
-            "h1": "Protein calculator", "intro": "How much protein a day, for your weight and goal.", "pitch": "Ecleptic tracks your protein meal after meal.",
+            "h1": "Protein calculator", "intro": "How much protein a day, for your weight and goal.", "pitch": "Download Ecleptic to track your protein, meal after meal.",
             "title": "Protein calculator: how much protein do you need a day?",
             "seo_title": "Protein calculator: how much protein you need a day",
             "description": "Work out how much protein you need a day based on your weight and goal: weight loss, muscle gain or endurance, with ISSN and EFSA benchmarks, split by meal.",
@@ -316,7 +316,7 @@ TOOLS = [
         "sources": ["hirshkowitz", "windred"],
         "fr": {
             "name": "Cycles de sommeil", "cta": "Calculer mon heure de coucher",
-            "h1": "Calcul des cycles de sommeil", "intro": "À quelle heure te coucher pour te réveiller en fin de cycle.", "pitch": "Ecleptic apprend la longueur de tes propres cycles, nuit après nuit.",
+            "h1": "Calcul des cycles de sommeil", "intro": "À quelle heure te coucher pour te réveiller en fin de cycle.", "pitch": "Télécharge Ecleptic pour suivre ton sommeil : l'app apprend la longueur de tes propres cycles, nuit après nuit.",
             "title": "Calcul des cycles de sommeil : à quelle heure te coucher ?",
             "seo_title": "Calcul des cycles de sommeil : à quelle heure te coucher",
             "description": "Calcule l'heure de coucher ou de réveil idéale selon tes cycles de sommeil de 90 minutes et ton besoin selon ton âge, pour te réveiller en fin de cycle.",
@@ -341,7 +341,7 @@ TOOLS = [
         },
         "en": {
             "name": "Sleep cycles", "cta": "Find my best bedtime",
-            "h1": "Sleep cycle calculator", "intro": "What time to go to bed to wake up at the end of a cycle.", "pitch": "Ecleptic learns the length of your own cycles, night after night.",
+            "h1": "Sleep cycle calculator", "intro": "What time to go to bed to wake up at the end of a cycle.", "pitch": "Download Ecleptic to track your sleep: the app learns the length of your own cycles, night after night.",
             "title": "Sleep cycle calculator: what time should you go to bed?",
             "seo_title": "Sleep cycle calculator: what time to go to bed",
             "description": "Find the best time to go to bed or wake up based on 90-minute sleep cycles and the sleep you need for your age, so you wake at the end of a cycle.",
@@ -375,7 +375,7 @@ TOOLS = [
         "sources": ["tanaka", "seiler", "talk"],
         "fr": {
             "name": "Zones cardio", "cta": "Calculer mes zones cardio",
-            "h1": "Calcul des zones cardio", "intro": "Ta fréquence cardiaque maximale et tes 5 zones d'entraînement.", "pitch": "Ecleptic lit tes zones à chaque séance, avec ta montre.",
+            "h1": "Calcul des zones cardio", "intro": "Ta fréquence cardiaque maximale et tes 5 zones d'entraînement.", "pitch": "Télécharge Ecleptic pour suivre tes zones cardio à chaque séance, avec ta montre.",
             "title": "Calcul des zones cardio : ta FC max et tes 5 zones",
             "seo_title": "Calcul des zones cardio et de la FC max",
             "description": "Calcule ta fréquence cardiaque maximale avec la formule de Tanaka et tes 5 zones d'entraînement en battements par minute, dont la zone 2. Gratuit.",
@@ -406,7 +406,7 @@ TOOLS = [
         },
         "en": {
             "name": "Heart rate zones", "cta": "Calculate my heart rate zones",
-            "h1": "Heart rate zone calculator", "intro": "Your maximum heart rate and your 5 training zones.", "pitch": "Ecleptic reads your zones at every session, from your watch.",
+            "h1": "Heart rate zone calculator", "intro": "Your maximum heart rate and your 5 training zones.", "pitch": "Download Ecleptic to track your heart rate zones at every session, from your watch.",
             "title": "Heart rate zone calculator: your max heart rate and 5 zones",
             "seo_title": "Heart rate zone calculator and max heart rate",
             "description": "Work out your maximum heart rate with the Tanaka formula and your 5 training zones in beats per minute, including zone 2. Free, no sign-up, runs on your device.",
@@ -452,7 +452,7 @@ TOOLS = [
         "sources": ["cooper", "uth", "kaminsky", "kodama", "mandsager"],
         "fr": {
             "name": "VO₂max", "cta": "Estimer ma VO₂max",
-            "h1": "Calcul de la VO₂max", "intro": "Estime ta VO₂max et situe-toi face aux gens de ton âge.", "pitch": "Ecleptic suit ta VO₂max et en tire ton âge biologique.",
+            "h1": "Calcul de la VO₂max", "intro": "Estime ta VO₂max et situe-toi face aux gens de ton âge.", "pitch": "Télécharge Ecleptic pour suivre ta VO₂max dans le temps et en tirer ton âge biologique.",
             "title": "Calcul de la VO₂max : estime-la et compare-la à ton âge",
             "seo_title": "Calcul de la VO2max : test de Cooper et valeurs par âge",
             "description": "Estime ta VO₂max avec le test de Cooper ou tes fréquences cardiaques, puis compare-la aux valeurs de référence de ton âge et de ton sexe (registre FRIEND).",
@@ -478,7 +478,7 @@ TOOLS = [
         },
         "en": {
             "name": "VO₂max", "cta": "Estimate my VO₂max",
-            "h1": "VO₂max calculator", "intro": "Estimate your VO₂max and see how you compare with people your age.", "pitch": "Ecleptic tracks your VO₂max and turns it into your biological age.",
+            "h1": "VO₂max calculator", "intro": "Estimate your VO₂max and see how you compare with people your age.", "pitch": "Download Ecleptic to track your VO₂max over time and turn it into your biological age.",
             "title": "VO₂max calculator: estimate it and compare it with your age",
             "seo_title": "VO2max calculator: Cooper test and values by age",
             "description": "Estimate your VO₂max with the Cooper test or your heart rates, then compare it with reference values for your age and sex from the FRIEND registry. Free.",
@@ -515,7 +515,7 @@ TOOLS = [
         "sources": ["efsa_water", "sawka", "killer", "armstrong"],
         "fr": {
             "name": "Eau", "cta": "Calculer combien d'eau boire",
-            "h1": "Calcul du besoin en eau", "intro": "Combien boire par jour, selon ton poids, la chaleur et ton sport.", "pitch": "Ecleptic ajuste ton objectif à la météo du jour.",
+            "h1": "Calcul du besoin en eau", "intro": "Combien boire par jour, selon ton poids, la chaleur et ton sport.", "pitch": "Télécharge Ecleptic pour suivre ton hydratation : l'app ajuste ton objectif à la météo du jour.",
             "title": "Calcul du besoin en eau : combien boire par jour ?",
             "seo_title": "Calcul du besoin en eau : combien boire par jour",
             "description": "Calcule combien d'eau boire par jour selon ton poids, ton âge, la chaleur et ton sport, avec la règle de l'app Ecleptic et les repères officiels de l'EFSA.",
@@ -545,7 +545,7 @@ TOOLS = [
         },
         "en": {
             "name": "Water", "cta": "Calculate how much water to drink",
-            "h1": "Water intake calculator", "intro": "How much to drink a day, for your weight, the heat and your exercise.", "pitch": "Ecleptic adjusts your target to the day's weather.",
+            "h1": "Water intake calculator", "intro": "How much to drink a day, for your weight, the heat and your exercise.", "pitch": "Download Ecleptic to track your hydration: the app adjusts your target to the day's weather.",
             "title": "Water intake calculator: how much water should you drink a day?",
             "seo_title": "Water intake calculator: how much water to drink a day",
             "description": "Work out how much water to drink a day based on your weight, age, heat and exercise, with the Ecleptic app's rule and the official EFSA benchmarks.",
@@ -613,7 +613,7 @@ AGE_TOOL = {
     "fr": {
         "name": "Âge biologique", "cta": "Calculer mon âge biologique",
         "h1": "Calcul de l'âge biologique", "intro": "Ton âge de forme, d'après ta VO₂max.",
-        "pitch": "Ecleptic affine ton âge biologique chaque jour avec tes habitudes.",
+        "pitch": "Télécharge Ecleptic pour suivre ton âge biologique : l'app l'affine chaque jour avec tes habitudes.",
         "title": "Calcul de l'âge biologique : quel est ton âge de forme ?",
         "seo_title": "Calcul de l'âge biologique : ton âge de forme",
         "description": "Calcule ton âge biologique de forme à partir de ta VO₂max : l'âge auquel la moitié des adultes en bonne santé ont au moins ta capacité cardio.",
@@ -639,7 +639,7 @@ AGE_TOOL = {
     "en": {
         "name": "Biological age", "cta": "Calculate my biological age",
         "h1": "Biological age calculator", "intro": "Your fitness age, from your VO₂max.",
-        "pitch": "Ecleptic refines your biological age every day with your habits.",
+        "pitch": "Download Ecleptic to track your biological age: the app refines it every day with your habits.",
         "title": "Biological age calculator: what is your fitness age?",
         "seo_title": "Biological age calculator: your fitness age",
         "description": "Work out your biological fitness age from your VO₂max: the age at which half of healthy adults have at least your cardio fitness. Free.",
