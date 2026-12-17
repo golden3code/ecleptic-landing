@@ -52,7 +52,7 @@ P_RECUPERATION = {
 <tr><td>Oura</td><td>Score de préparation</td><td>0 à 100</td><td>Récupération (équilibre HRV, FC au repos, temps en récupération), sommeil, équilibre du corps (température, respiration) ; plus d'activité depuis décembre 2026</td><td>Jusqu'à 2 semaines pour apprendre ; long terme sur 2 mois</td><td>Bague Oura</td><td>Non pour le score du jour ; oui pour le détail</td></tr>
 <tr><td>Garmin</td><td>Préparation à l'entraînement</td><td>1 à 100</td><td>Sommeil, temps de récupération, état HRV, charge aiguë, stress des 3 derniers jours</td><td>HRV : moyenne sur 7 jours face à ta plage de référence</td><td>Montre Garmin compatible</td><td>Non, calculé par la montre</td></tr>
 <tr><td>Apple Watch</td><td>Score de préparation</td><td>0 à 10</td><td>Activité et charge d'entraînement, signes vitaux de nuit et de jour, score de sommeil</td><td>Au moins 7 des 49 dernières nuits</td><td>Series 12 ou Ultra 4</td><td>Aucun dans les prérequis</td></tr>
-<tr><td>Ecleptic</td><td>Readiness Score</td><td>Sur 100</td><td>Vitaux de la nuit, sommeil, nutrition, rythme et charge</td><td>Vitaux : 42 jours</td><td>iPhone ; montre facultative</td><td>Sortie à venir</td></tr>
+<tr><td>Ecleptic</td><td>Readiness Score</td><td>Sur 100</td><td>Vitaux de la nuit, sommeil, nutrition, rythme et charge</td><td>Vitaux : 42 jours</td><td>iPhone ; montre facultative</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td></tr>
 </tbody>
 </table></div>
 
@@ -109,7 +109,7 @@ P_RECUPERATION = {
 <tr><td>Oura</td><td>Readiness Score</td><td>0 to 100</td><td>Recovery (HRV balance, resting heart rate, time in recovery state), sleep, body balance (temperature, breathing); no activity since December 2026</td><td>Up to 2 weeks to learn; long term over 2 months</td><td>Oura Ring</td><td>No for the daily score; yes for the details</td></tr>
 <tr><td>Garmin</td><td>Training Readiness</td><td>1 to 100</td><td>Sleep, recovery time, HRV status, acute load, stress over the last 3 days</td><td>HRV: 7-day average vs. your baseline range</td><td>Compatible Garmin watch</td><td>No, calculated on the watch</td></tr>
 <tr><td>Apple Watch</td><td>Readiness score</td><td>0 to 10</td><td>Activity and training load, overnight and daytime vitals, sleep score</td><td>At least 7 of the past 49 nights</td><td>Series 12 or Ultra 4</td><td>None among the requirements</td></tr>
-<tr><td>Ecleptic</td><td>Readiness Score</td><td>Out of 100</td><td>Overnight vitals, sleep, nutrition, rhythm and load</td><td>Vitals: 42 days</td><td>iPhone; watch optional</td><td>Coming soon</td></tr>
+<tr><td>Ecleptic</td><td>Readiness Score</td><td>Out of 100</td><td>Overnight vitals, sleep, nutrition, rhythm and load</td><td>Vitals: 42 days</td><td>iPhone; watch optional</td><td>Free version; Zenith with a 1-month trial</td></tr>
 </tbody>
 </table></div>
 
@@ -221,7 +221,7 @@ P_APPS = {
 <tr><td>Apple Santé et Fitness</td><td>Score de sommeil</td><td>Via d'autres apps, dont Santé centralise les données</td><td>Activité, charge d'entraînement</td><td>Score de préparation (activité, signes vitaux, sommeil)</td><td>Apple Watch Series 12 ou Ultra 4 pour la Préparation</td><td>Aucun dans les prérequis</td></tr>
 <tr><td>MyFitnessPal</td><td>Non décrit sur sa fiche</td><td>Calories et macros ; scans code-barres et repas en Premium</td><td>Séances et pas ; plus de 40 appareils et apps connectables</td><td>Objectifs caloriques et macros</td><td>iPhone</td><td>Non pour le journal ; Premium pour les scans</td></tr>
 <tr><td>Yazio</td><td>Non décrit sur sa fiche</td><td>Compteur de calories assisté par IA, code-barres, jeûne</td><td>Pas et activité ; synchro Fitbit ou Garmin en Pro</td><td>Objectif calorique</td><td>iPhone</td><td>Non pour le compteur ; Pro pour les fonctions avancées</td></tr>
-<tr><td>Ecleptic</td><td>Oui</td><td>Scan photo, code-barres, recherche ; valeurs Ciqual, USDA, Open Food Facts</td><td>Séances, charge d'entraînement</td><td>Readiness Score (vitaux, sommeil, nutrition, rythme)</td><td>iPhone ; montre facultative</td><td>Sortie à venir</td></tr>
+<tr><td>Ecleptic</td><td>Oui</td><td>Scan photo, code-barres, recherche ; valeurs Ciqual, USDA, Open Food Facts</td><td>Séances, charge d'entraînement</td><td>Readiness Score (vitaux, sommeil, nutrition, rythme)</td><td>iPhone ; montre facultative</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td></tr>
 </tbody>
 </table></div>
 
@@ -280,7 +280,7 @@ P_APPS = {
 <tr><td>Apple Health and Fitness</td><td>Sleep score</td><td>Through other apps, whose data Health brings together</td><td>Activity, training load</td><td>Readiness score (activity, vitals, sleep)</td><td>Apple Watch Series 12 or Ultra 4 for Readiness</td><td>None among the requirements</td></tr>
 <tr><td>MyFitnessPal</td><td>Not described in its listing</td><td>Calories and macros; barcode and meal scan with Premium</td><td>Workouts and steps; 40+ devices and apps can connect</td><td>Calorie and macro goals</td><td>iPhone</td><td>No for the log; Premium for scanning</td></tr>
 <tr><td>Yazio</td><td>Not described in its listing</td><td>AI-assisted calorie counter, barcode scanner, fasting</td><td>Steps and activity; Fitbit or Garmin sync with Pro</td><td>Calorie goal</td><td>iPhone</td><td>No for the counter; Pro for advanced features</td></tr>
-<tr><td>Ecleptic</td><td>Yes</td><td>Photo scan, barcode, search; values from Ciqual, USDA, Open Food Facts</td><td>Workouts, training load</td><td>Readiness Score (vitals, sleep, nutrition, rhythm)</td><td>iPhone; watch optional</td><td>Coming soon</td></tr>
+<tr><td>Ecleptic</td><td>Yes</td><td>Photo scan, barcode, search; values from Ciqual, USDA, Open Food Facts</td><td>Workouts, training load</td><td>Readiness Score (vitals, sleep, nutrition, rhythm)</td><td>iPhone; watch optional</td><td>Free version; Zenith with a 1-month trial</td></tr>
 </tbody>
 </table></div>
 
@@ -380,7 +380,7 @@ P_AGE = {
 <tr><td>Oura</td><td>Âge cardiovasculaire</td><td>Ton système cardiovasculaire</td><td>Onde de pouls estimée par capteur optique</td><td>14 nuits sur 30 jours</td><td>Bague Gen3 ou plus récente</td><td>Oui</td></tr>
 <tr><td>Apple</td><td>Santé cardiovasculaire</td><td>Ta VO₂max, par âge et sexe</td><td>Effort cardiaque en extérieur, profil, traitements</td><td>Plusieurs séances en extérieur</td><td>Apple Watch</td><td>Aucun dans les prérequis</td></tr>
 <tr><td>Athlytic</td><td>Athlytic Age</td><td>Un âge de forme</td><td>FC au repos, VO₂max, sommeil, composition corporelle, pas, entraînement</td><td>Non précisé</td><td>iPhone et Apple Watch</td><td>Oui pour l'app complète</td></tr>
-<tr><td>Ecleptic</td><td>Âge biologique</td><td>L'âge de ton corps</td><td>VO₂max, puis 7 facteurs du quotidien</td><td>Dès l'inscription</td><td>iPhone ; montre facultative</td><td>Sortie à venir</td></tr>
+<tr><td>Ecleptic</td><td>Âge biologique</td><td>L'âge de ton corps</td><td>VO₂max, puis 7 facteurs du quotidien</td><td>Dès l'inscription</td><td>iPhone ; montre facultative</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td></tr>
 </tbody>
 </table></div>
 
@@ -433,7 +433,7 @@ P_AGE = {
 <tr><td>Oura</td><td>Cardiovascular Age</td><td>Your cardiovascular system</td><td>Pulse wave estimated by the optical sensor</td><td>14 nights in 30 days</td><td>Gen3 ring or later</td><td>Yes</td></tr>
 <tr><td>Apple</td><td>Cardio Fitness</td><td>Your VO₂ max, by age and sex</td><td>Heart effort outdoors, profile, medications</td><td>Several outdoor workouts</td><td>Apple Watch</td><td>None among the requirements</td></tr>
 <tr><td>Athlytic</td><td>Athlytic Age</td><td>A fitness age</td><td>Resting heart rate, VO₂ max, sleep, body composition, steps, training</td><td>Not specified</td><td>iPhone and Apple Watch</td><td>Yes for the full app</td></tr>
-<tr><td>Ecleptic</td><td>Biological age</td><td>Your body's age</td><td>VO₂ max, then 7 everyday factors</td><td>From sign-up</td><td>iPhone; watch optional</td><td>Coming soon</td></tr>
+<tr><td>Ecleptic</td><td>Biological age</td><td>Your body's age</td><td>VO₂ max, then 7 everyday factors</td><td>From sign-up</td><td>iPhone; watch optional</td><td>Free version; Zenith with a 1-month trial</td></tr>
 </tbody>
 </table></div>
 
@@ -505,10 +505,10 @@ def _android_rows():
     if not _I.ANDROID_LIVE:
         return
     rows = {
-        "fr": ("<td>iPhone ; montre facultative</td><td>Sortie à venir</td>",
-               "<td>iPhone et Android ; montre facultative</td><td>Sortie à venir</td>"),
-        "en": ("<td>iPhone; watch optional</td><td>Coming soon</td>",
-               "<td>iPhone and Android; watch optional</td><td>Coming soon</td>"),
+        "fr": ("<td>iPhone ; montre facultative</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td>",
+               "<td>iPhone et Android ; montre facultative</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td>"),
+        "en": ("<td>iPhone; watch optional</td><td>Free version; Zenith with a 1-month trial</td>",
+               "<td>iPhone and Android; watch optional</td><td>Free version; Zenith with a 1-month trial</td>"),
     }
     for page in PAGES:
         for lang, (old_row, new_row) in rows.items():
@@ -537,7 +537,7 @@ ALT_TABLE_FR = """<div class="tablewrap"><table>
 <tr><td>Oura</td><td>Bague Oura obligatoire</td><td>Sans abonnement : les 3 scores du jour seulement</td><td>Préparation, 0 à 100</td><td>Meals : photo analysée par IA (abonnement, en anglais)</td><td>Âge cardiovasculaire (abonnement)</td><td>iOS, Android</td></tr>
 <tr><td>Athlytic</td><td>Apple Watch pour l'essentiel</td><td>Oui pour l'app complète, 7 jours d'essai</td><td>Recovery, 0 à 100 %</td><td>Lue dans Apple Santé</td><td>Athlytic Age</td><td>iOS</td></tr>
 <tr><td>Bevel</td><td>Aucun appareil propre : lit Apple Santé, Garmin, Oura, Google Health</td><td>Formule gratuite ; Pro pour l'âge biologique</td><td>Recovery, 1 à 100 %</td><td>Code-barres, photo, recette, description</td><td>Âge biologique (Pro)</td><td>iOS</td></tr>
-<tr><td>Ecleptic</td><td>iPhone ; montre facultative</td><td>Sortie à venir</td><td>Readiness Score sur 100</td><td>Photo, code-barres, recherche ; comptée dans le score</td><td>Âge biologique dès le premier jour</td><td>iPhone, Android (sortie en cours)</td></tr>
+<tr><td>Ecleptic</td><td>iPhone ; montre facultative</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td><td>Readiness Score sur 100</td><td>Photo, code-barres, recherche ; comptée dans le score</td><td>Âge biologique dès le premier jour</td><td>iPhone, Android</td></tr>
 </tbody>
 </table></div>"""
 
@@ -549,7 +549,7 @@ ALT_TABLE_EN = """<div class="tablewrap"><table>
 <tr><td>Oura</td><td>Oura Ring required</td><td>Without one: the 3 daily scores only</td><td>Readiness, 0 to 100</td><td>Meals: AI-assisted photo analysis (membership, English)</td><td>Cardiovascular Age (membership)</td><td>iOS, Android</td></tr>
 <tr><td>Athlytic</td><td>Apple Watch for most features</td><td>Yes for the full app, 7-day trial</td><td>Recovery, 0 to 100%</td><td>Read from Apple Health</td><td>Athlytic Age</td><td>iOS</td></tr>
 <tr><td>Bevel</td><td>No device of its own: reads Apple Health, Garmin, Oura, Google Health</td><td>Free plan; Pro for biological age</td><td>Recovery, 1 to 100%</td><td>Barcode, image, recipe, description</td><td>Biological age (Pro)</td><td>iOS</td></tr>
-<tr><td>Ecleptic</td><td>iPhone; watch optional</td><td>Coming at launch</td><td>Readiness Score out of 100</td><td>Photo, barcode, search; counted in the score</td><td>Biological age from day one</td><td>iPhone, Android (launch in progress)</td></tr>
+<tr><td>Ecleptic</td><td>iPhone; watch optional</td><td>Free version; Zenith with a 1-month trial</td><td>Readiness Score out of 100</td><td>Photo, barcode, search; counted in the score</td><td>Biological age from day one</td><td>iPhone, Android</td></tr>
 </tbody>
 </table></div>"""
 
@@ -725,7 +725,7 @@ SLEEP_TABLE_FR = """<div class="tablewrap"><table>
 <tr><td>AutoSleep</td><td>Apple Watch obligatoire</td><td>Aucun : app payante, sans achat intégré</td><td>Sleep Rating, 1 à 100</td><td>Phases d'Apple, FC, VFC, SpO₂, respiration, température</td><td>Score de forme (VFC et pouls au réveil)</td></tr>
 <tr><td>Pillow</td><td>iPhone sur le matelas, ou Apple Watch</td><td>Version gratuite après un essai ; Premium pour les phases détaillées, l'audio, le réveil intelligent</td><td>Qualité du sommeil, en %</td><td>Phases, sons (ronflement, paroles), FC lue dans Santé</td><td>Comparaisons avec des données de Santé (Premium)</td></tr>
 <tr><td>Apple (Santé et Apple Watch)</td><td>Apple Watch pour les données</td><td>Aucun dans les pages consultées</td><td>Sleep Score, 0 à 100</td><td>Phases (paradoxal, léger, profond), signes vitaux, apnée</td><td>Score de préparation 0 à 10 (Series 12, Ultra 4)</td></tr>
-<tr><td>Ecleptic</td><td>iPhone ; montre facultative, saisie à la main possible</td><td>Sortie à venir</td><td>Pilier sommeil : durée, phases, efficacité, régularité</td><td>Nuits lues dans Apple Santé ; phases seulement si mesurées</td><td>Readiness Score sur 100 : vitaux, nutrition, charge d'entraînement</td></tr>
+<tr><td>Ecleptic</td><td>iPhone ; montre facultative, saisie à la main possible</td><td>Version gratuite ; Zenith avec 1 mois d'essai</td><td>Pilier sommeil : durée, phases, efficacité, régularité</td><td>Nuits lues dans Apple Santé ; phases seulement si mesurées</td><td>Readiness Score sur 100 : vitaux, nutrition, charge d'entraînement</td></tr>
 </tbody>
 </table></div>"""
 
@@ -737,7 +737,7 @@ SLEEP_TABLE_EN = """<div class="tablewrap"><table>
 <tr><td>AutoSleep</td><td>Apple Watch required</td><td>None: paid app, no in-app purchases</td><td>Sleep Rating, 1 to 100</td><td>Apple's stages, heart rate, HRV, SpO₂, breathing, temperature</td><td>Readiness (HRV and waking pulse)</td></tr>
 <tr><td>Pillow</td><td>iPhone on the mattress, or Apple Watch</td><td>Free version after a trial; Premium for detailed stages, audio, smart alarm</td><td>Sleep quality, in %</td><td>Stages, sounds (snoring, sleep talking), heart rate read from Health</td><td>Comparisons with Health data (Premium)</td></tr>
 <tr><td>Apple (Health and Apple Watch)</td><td>Apple Watch for the data</td><td>None in the pages checked</td><td>Sleep Score, 0 to 100</td><td>Stages (REM, Core, Deep), vitals, sleep apnea</td><td>Readiness score 0 to 10 (Series 12, Ultra 4)</td></tr>
-<tr><td>Ecleptic</td><td>iPhone; watch optional, manual logging possible</td><td>Coming at launch</td><td>Sleep pillar: duration, stages, efficiency, regularity</td><td>Nights read from Apple Health; stages only when measured</td><td>Readiness Score out of 100: vitals, nutrition, training load</td></tr>
+<tr><td>Ecleptic</td><td>iPhone; watch optional, manual logging possible</td><td>Free version; Zenith with a 1-month trial</td><td>Sleep pillar: duration, stages, efficiency, regularity</td><td>Nights read from Apple Health; stages only when measured</td><td>Readiness Score out of 100: vitals, nutrition, training load</td></tr>
 </tbody>
 </table></div>"""
 

@@ -1,6 +1,6 @@
 # Ecleptic
 
-> Ecleptic est une application iOS de bien-être qui croise le sommeil, l'alimentation et l'entraînement en un seul score quotidien, le Readiness Score. Ce site publie la méthode de calcul de l'application (formules, cohortes et bases de données citées) et le Journal, des articles sourcés qui répondent aux questions les plus posées sur le sommeil, la nutrition, l'entraînement et la récupération.
+> Ecleptic est une application de bien-être pour iPhone et Android qui croise le sommeil, l'alimentation et l'entraînement en un seul score quotidien, le Readiness Score. Ce site publie la méthode de calcul de l'application (formules, cohortes et bases de données citées) et le Journal, des articles sourcés qui répondent aux questions les plus posées sur le sommeil, la nutrition, l'entraînement et la récupération.
 
 - Auteur et éditeur : Auguste Phily-Priou, fondateur d'Ecleptic (https://ecleptic.health/a-propos.html)
 - Langue : français
@@ -109,6 +109,7 @@
 ### Contexte
 
 - [Thème Contexte](https://ecleptic.health/articles/contexte/): Alcool, maladie, cycle menstruel, âge, tabac, chaleur, altitude : les facteurs qui changent ta récupération et tes performances, et comment t'y adapter.
+- [Sport le matin ou le soir : quel est le meilleur moment ?](https://ecleptic.health/articles/sport-le-matin-ou-le-soir.html): Sport le matin ou le soir ? Le meilleur moment est celui que tu tiens. Performance, sommeil, chronotype : ce qui change vraiment selon l'heure de ta séance.
 - [Récupérer après 40 ans : ce qui change vraiment](https://ecleptic.health/articles/recuperation-apres-40-ans.html): Récupérer après 40 ans : ça ralentit moins qu'on ne le croit si tu restes actif. Musculation, protéines, sommeil, échauffement : les vrais ajustements.
 - [Tabac, nicotine et sport : quels effets sur la performance ?](https://ecleptic.health/articles/tabac-nicotine-et-sport.html): Tabac, nicotine et sport : le monoxyde de carbone plombe la VO2max, la nicotine freine la récup. Les effets réels sur la performance, et arrêter paie vite.
 - [Cycle menstruel et sport : faut-il adapter son entraînement ?](https://ecleptic.health/articles/cycle-menstruel-et-sport.html): Cycle menstruel et sport : la science est limitée et très individuelle. Écoute ton corps plutôt qu'un calendrier, et l'aménorrhée n'est jamais anodine.
@@ -164,6 +165,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Données de santé de tes clients : ce que le RGPD t'impose](https://ecleptic.health/coachs/rgpd-donnees-sante-coach-sportif.html): Coach sportif et RGPD : quelles données sont des données de santé, quel consentement demander, combien de temps les garder et quels outils choisir.
+- [Augmenter ses tarifs de coach sans perdre ses clients](https://ecleptic.health/coachs/augmenter-ses-tarifs-coach.html): Augmenter ses tarifs de coach sportif : ce que permet chaque contrat, combien de séances tu peux perdre sans gagner moins, et comment annoncer la hausse.
 - [Comment devenir coach sportif en France](https://ecleptic.health/coachs/comment-devenir-coach-sportif.html): Comment devenir coach sportif en France : quel diplôme choisir, les étapes de la formation, la carte professionnelle et les débouchés. Les faits, sans détour.
 - [Travailler en salle quand on est coach indépendant](https://ecleptic.health/coachs/coach-independant-en-salle.html): Coach sportif en salle : salarié, prestataire ou indépendant avec ses clients ? Les contrats possibles, le risque de requalification et ce qu'il faut vérifier.
 - [Contrat entre un coach sportif et son client : les clauses utiles](https://ecleptic.health/coachs/contrat-coach-sportif-client.html): Contrat coach sportif : faut-il un écrit, quelles clauses prévoir, où signer et quand encaisser. Ce que dit le droit de la consommation, sans modèle à recopier.
@@ -295,6 +298,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Context
 
+- [Morning or evening workout: what's the best time to exercise?](https://ecleptic.health/en/journal/morning-or-evening-workout.html): Morning or evening workout? The best time is the one you stick to. Performance, sleep, chronotype: what really changes depending on when you train.
 - [Recovery after 40: what really changes](https://ecleptic.health/en/journal/recovery-after-40.html): Recovery after 40 slows down less than you think if you stay active. Strength training, protein, sleep, warm-ups: the adjustments that actually matter.
 - [Smoking, nicotine and exercise: how do they affect performance?](https://ecleptic.health/en/journal/smoking-nicotine-and-exercise.html): Smoking, nicotine and exercise: carbon monoxide drags down VO2 max, nicotine slows recovery. The real effects on performance, and why quitting pays off fast.
 - [Menstrual cycle and exercise: should you adjust your training?](https://ecleptic.health/en/journal/menstrual-cycle-and-training.html): Menstrual cycle and training: the science is limited and highly individual. Listen to your body, not a calendar. And losing your period is never trivial.
@@ -347,6 +351,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Cómo subir tus tarifas de entrenador personal sin perder clientes](https://ecleptic.health/es/entrenadores/subir-tarifas-entrenador-personal.html): Cómo subir tus tarifas de entrenador personal: qué permite cada contrato, cuántas sesiones puedes perder sin ganar menos y cómo anunciar la subida.
 - [Cómo hacer el seguimiento de clientes a distancia sin perder las tardes](https://ecleptic.health/es/entrenadores/seguimiento-clientes-a-distancia.html): Seguimiento de clientes a distancia: qué ritmo de controles fijar, qué preguntar cada semana, cuánto tiempo lleva de verdad y dónde guardar sus datos.
 - [Sesión de prueba: gratis o de pago, y cómo convertirla en un cliente](https://ecleptic.health/es/entrenadores/sesion-de-prueba-entrenador-personal.html): Sesión de prueba de entrenamiento personal, gratis o de pago: cómo elegir, cuánto te cuesta un cliente, cómo prepararla y cómo proponer el siguiente paso.
 - [Bono de sesiones, cuota mensual o sesión suelta: ¿qué ofrecer?](https://ecleptic.health/es/entrenadores/bono-sesiones-o-cuota-mensual.html): Bono de sesiones, cuota mensual o sesión suelta: calcula el precio mensual de un entrenador personal y fija normas de renovación, baja y sesiones sin usar.
@@ -366,6 +371,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Preise erhöhen als Personal Trainer, ohne Kunden zu verlieren](https://ecleptic.health/de/personal-trainer/preise-erhoehen-personal-trainer.html): Preise erhöhen als Personal Trainer: was jeder Vertrag erlaubt, wie viele Einheiten du verlieren kannst, ohne weniger zu verdienen, und wie du es ankündigst.
 - [Kunden aus der Ferne betreuen, ohne deine Abende zu opfern](https://ecleptic.health/de/personal-trainer/kunden-aus-der-ferne-betreuen.html): Kunden aus der Ferne betreuen: welcher Rhythmus für Rückmeldungen passt, was du jede Woche fragst, wie viel Zeit es wirklich kostet und wo die Daten hingehören.
 - [Probetraining: kostenlos oder bezahlt, und wie daraus ein Kunde wird](https://ecleptic.health/de/personal-trainer/probetraining-kostenlos-oder-bezahlt.html): Probetraining im Personal Training, kostenlos oder bezahlt: wie du wählst, was dich ein Kunde kostet, wie du es vorbereitest und das Folgeangebot machst.
 - [10er-Karte, Monatsabo oder Einzeleinheit: Was bietest du an?](https://ecleptic.health/de/personal-trainer/paket-oder-monatsabo-personal-training.html): 10er-Karte, Monatsabo oder Einzeleinheit? Berechne den Monatspreis fürs Personal Training und regle Verlängerung, Kündigung und nicht genutzte Einheiten klar.
@@ -385,6 +391,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Come aumentare i prezzi da personal trainer senza perdere clienti](https://ecleptic.health/it/personal-trainer/aumentare-prezzi-personal-trainer.html): Come aumentare i prezzi da personal trainer: cosa consente ogni contratto, quante sedute puoi perdere senza guadagnare meno e come annunciare l'aumento.
 - [Come seguire i clienti a distanza senza perdere le serate](https://ecleptic.health/it/personal-trainer/seguire-clienti-a-distanza.html): Come seguire i clienti a distanza: il ritmo dei check settimanali, cosa chiedere ogni settimana, quanto tempo serve davvero e dove conservare i loro dati.
 - [Lezione di prova: gratis o a pagamento, e come trasformarla in un cliente](https://ecleptic.health/it/personal-trainer/lezione-di-prova-personal-trainer.html): Lezione di prova del personal trainer, gratis o a pagamento: come scegliere, quanto costa un cliente acquisito, come prepararla e proporre il passo successivo.
 - [Pacchetti, abbonamento o sedute singole: cosa proporre?](https://ecleptic.health/it/personal-trainer/pacchetti-abbonamento-personal-trainer.html): Pacchetti, abbonamento mensile o sedute singole? Calcola il prezzo mensile da personal trainer e fissa regole chiare su rinnovo, disdetta e sedute non usate.
@@ -404,6 +411,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Je tarieven verhogen als personal trainer zonder klanten te verliezen](https://ecleptic.health/nl/personal-trainer/tarieven-verhogen-personal-trainer.html): Je tarieven verhogen als personal trainer: wat elk contract toelaat, hoeveel sessies je kunt verliezen zonder minder te verdienen en hoe je het aankondigt.
 - [Klanten op afstand begeleiden zonder je avonden kwijt te raken](https://ecleptic.health/nl/personal-trainer/klanten-op-afstand-begeleiden.html): Klanten op afstand begeleiden: het ritme van je check-ins, wat je elke week vraagt, hoeveel tijd het echt kost en waar je de gegevens van klanten bewaart.
 - [Proeftraining: gratis of betaald, en hoe maak je er een klant van?](https://ecleptic.health/nl/personal-trainer/proeftraining-gratis-of-betaald.html): Proeftraining als personal trainer, gratis of betaald: zo kies je, bereken je wat een gewonnen klant kost, bereid je hem voor en bied je de volgende stap aan.
 - [Strippenkaart, abonnement of losse sessie: wat bied je aan?](https://ecleptic.health/nl/personal-trainer/strippenkaart-of-abonnement-personal-training.html): Strippenkaart, maandabonnement of losse sessies voor personal training? Bereken je maandprijs en leg verlenging, opzegging en ongebruikte sessies helder vast.
@@ -423,6 +431,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Como aumentar o preço da aula de personal sem perder alunos](https://ecleptic.health/pt/personal-trainer/como-aumentar-preco-aula-personal.html): Como aumentar o preço da aula de personal: o que cada contrato permite, quantas aulas você pode perder sem ganhar menos e como anunciar o reajuste.
 - [Como acompanhar alunos à distância sem perder as noites](https://ecleptic.health/pt/personal-trainer/acompanhar-alunos-a-distancia.html): Como acompanhar alunos à distância: o ritmo dos retornos, o que perguntar toda semana, quanto tempo isso leva de verdade e onde guardar os dados dos alunos.
 - [Aula experimental: grátis ou paga, e como converter em aluno](https://ecleptic.health/pt/personal-trainer/aula-experimental-personal-trainer.html): Aula experimental de personal trainer, grátis ou paga: como escolher, quanto custa um aluno conquistado, como preparar a aula e propor o próximo passo.
 - [Pacote de aulas, plano mensal ou aula avulsa: o que oferecer?](https://ecleptic.health/pt/personal-trainer/pacote-de-aulas-ou-plano-mensal.html): Mensalidade de personal trainer: pacote de aulas, plano mensal ou aula avulsa? Calcule o valor por mês e defina renovação, cancelamento e aulas não usadas.

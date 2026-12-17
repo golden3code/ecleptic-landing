@@ -1,6 +1,6 @@
 # Ecleptic
 
-> Ecleptic est une application iOS de bien-être qui croise le sommeil, l'alimentation et l'entraînement en un seul score quotidien, le Readiness Score. Ce site publie la méthode de calcul de l'application (formules, cohortes et bases de données citées) et le Journal, des articles sourcés qui répondent aux questions les plus posées sur le sommeil, la nutrition, l'entraînement et la récupération.
+> Ecleptic est une application de bien-être pour iPhone et Android qui croise le sommeil, l'alimentation et l'entraînement en un seul score quotidien, le Readiness Score. Ce site publie la méthode de calcul de l'application (formules, cohortes et bases de données citées) et le Journal, des articles sourcés qui répondent aux questions les plus posées sur le sommeil, la nutrition, l'entraînement et la récupération.
 
 - Auteur et éditeur : Auguste Phily-Priou, fondateur d'Ecleptic (https://ecleptic.health/a-propos.html)
 - Langue : français
@@ -1279,6 +1279,93 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 - Mifflin M. D., St Jeor S. T. et al. (1990), nouvelle équation du métabolisme de repos chez l'adulte sain, *American Journal of Clinical Nutrition*. [doi:10.1093/ajcn/51.2.241](https://doi.org/10.1093/ajcn/51.2.241)
 - Hall K. D. et al. (2011), quantification de l'effet d'un déséquilibre énergétique sur le poids, *The Lancet*. [doi:10.1016/S0140-6736(11)60812-X](https://doi.org/10.1016/S0140-6736(11)60812-X)
+
+---
+
+# Sport le matin ou le soir : quel est le meilleur moment ?
+
+URL : https://ecleptic.health/articles/sport-le-matin-ou-le-soir.html
+Thème : Contexte · Auteur : Auguste Phily-Priou · Publié le 2026-12-17
+
+Sport le matin ou le soir ? Le meilleur moment est celui que tu tiens. Performance, sommeil, chronotype : ce qui change vraiment selon l'heure de ta séance.
+
+La réponse courte : le meilleur moment pour faire du sport, c'est **celui que tu peux tenir chaque semaine**. La régularité pèse bien plus que l'horaire. Si tu as le choix, la performance physique est souvent **un peu meilleure en fin d'après-midi**, et le sport du soir ne gêne pas le sommeil de la plupart des gens — sauf, chez certains, une séance intense qui se termine juste avant le coucher.
+
+Autrement dit, il n'y a pas de créneau magique : il y a ton emploi du temps, ton horloge interne et le type de séance. Voici comment trancher, sans dogme.
+
+## Est-on plus performant le soir ?
+
+En moyenne, oui, un peu. La force, la puissance et la vitesse suivent un rythme sur 24 heures : plus basses au réveil, elles culminent généralement entre l'après-midi et le début de soirée. Selon une méta-analyse de 2022 (63 études), la puissance et la détente sont à leur maximum entre 13 h et 20 h ; pour l'endurance, le pic horaire est beaucoup moins net. La température du corps, plus élevée à ce moment-là, rend les muscles plus efficaces et l'effort plus facile.
+
+- **L'écart reste modeste :** de l'ordre de 3 à 7 % entre le matin et la fin de journée dans la plupart des études de cette méta-analyse. Décisif pour battre un record, secondaire pour ta forme générale.
+
+- **Le corps s'habitue :** en t'entraînant régulièrement le matin, tu réduis en partie ce handicap matinal. Selon une méta-analyse de 2019 (11 études), la musculation du matin ramène la force matinale au niveau du soir, avec des gains de force et de muscle similaires à toute heure.
+
+- **Ton chronotype module tout ça :** un lève-tôt marqué peut être à son meilleur bien plus tôt qu'un couche-tard.
+
+Si ta compétition a lieu le matin, t'entraîner régulièrement à cette heure-là est d'ailleurs une bonne préparation.
+
+## Quels sont les avantages du sport le matin ?
+
+- **La régularité :** c'est le créneau le moins exposé aux imprévus. Une fois la séance faite, la journée ne peut plus la faire sauter.
+
+- **La lumière :** une séance dehors le matin t'expose à la lumière du jour, qui aide à caler ton horloge interne et à mieux dormir le soir venu.
+
+- **La fraîcheur :** en été, c'est le créneau le plus frais, et de loin le plus sûr — les détails sont dans faire du sport quand il fait chaud.
+
+Deux précautions. Au réveil, le corps est raide et plus froid : **échauffe-toi plus longtemps**. Et si tu t'entraînes à jeun, réserve-le aux séances faciles ; pour une séance intense, un petit apport avant change souvent la donne (vois [que manger avant le sport](https://ecleptic.health/articles/que-manger-avant-le-sport.html)).
+
+## Faire du sport le soir empêche-t-il de dormir ?
+
+C'est la grande crainte, et elle est largement exagérée. Chez la plupart des gens, une séance en soirée ne dégrade pas le sommeil, et une activité régulière, quelle que soit l'heure, aide plutôt à mieux dormir. Une méta-analyse de 2019 (23 études) ne trouve pas d'effet négatif du sport du soir sur le sommeil, plutôt l'inverse. L'exception concerne les **séances très intenses qui se terminent peu avant le coucher**, moins d'une heure avant selon ce travail : chez certaines personnes, le cœur et la température restent élevés, et l'endormissement s'allonge. Et selon une méta-analyse de 2021 (15 études), une séance intense finie deux à quatre heures avant le coucher ne perturbe pas la nuit.
+
+- **Observe-toi :** si tu dors mal après tes séances tardives, avance les séances dures et garde le soir pour le facile, la mobilité ou le renforcement léger.
+
+- **Méfie-toi du « pré-workout » :** la caféine prise en fin de journée te suit jusqu'au lit, et c'est souvent elle, plus que la séance, qui gâche la nuit (vois [café et sommeil](https://ecleptic.health/articles/cafe-et-sommeil-combien-de-temps-avant.html)).
+
+- **Soigne le retour au calme :** douche tiède, repas léger, lumière tamisée.
+
+## Chronotype : du matin ou du soir, ça change quoi ?
+
+Tout le monde n'a pas la même horloge. Les « alouettes » sont en forme tôt et s'éteignent tôt ; les « chouettes » démarrent lentement et atteignent leur pic plus tard. Cette tendance, en partie génétique, influence le moment où tu te sens le plus fort : chez des athlètes étudiés en 2015, le pic de performance dépendait surtout du temps écoulé depuis le réveil, donc arrivait plus tôt chez les alouettes — pour savoir où tu te situes, vois chronotype du matin ou du soir.
+
+- **Tu es du matin :** profite de ton pic naturel, les séances matinales te coûteront peu.
+
+- **Tu es du soir :** forcer des séances intenses à 6 heures risque de te coûter du sommeil et de la motivation ; place-les plutôt en fin de journée.
+
+- **Tu es entre les deux :** c'est le cas de la majorité — choisis selon ton agenda.
+
+Au fond, le critère décisif reste le créneau que ta semaine protège le mieux. Une séance à 7 heures tenue chaque semaine battra toujours une séance « idéale » à 18 heures que les imprévus annulent une fois sur deux. La pause de midi, souvent oubliée, marche très bien aussi. Et si ton planning varie, alterner les créneaux ne pose aucun problème : ce qui compte, c'est le total de la semaine.
+
+## Ce qu'il faut retenir
+
+- Le meilleur moment est celui que tu tiens : la régularité compte bien plus que l'horaire.
+
+- La performance est souvent un peu meilleure en fin d'après-midi, mais le corps s'adapte en partie à ton heure habituelle.
+
+- Le soir ne nuit pas au sommeil de la plupart des gens ; si une séance intense tardive te tient éveillé, avance-la.
+
+## Questions fréquentes
+
+### Faire du sport à jeun le matin, est-ce une bonne idée ?
+
+Pour une séance facile, oui, si tu te sens bien : le corps dispose de réserves suffisantes. Pour une séance intense ou longue, un petit apport glucidique avant améliore en général la qualité de l'effort. Dans tous les cas, bois un grand verre d'eau au réveil.
+
+### Faire du sport le matin fait-il plus maigrir ?
+
+Aucun horaire n'a démontré d'avantage net et constant pour la perte de poids. Ce qui compte, c'est le volume d'activité sur la semaine, ton alimentation et ton sommeil. Choisis le créneau qui te permet d'être régulier.
+
+### Combien de temps avant de dormir faut-il arrêter le sport ?
+
+Pour la plupart des gens, une séance modérée en soirée ne pose aucun problème. Si tu es sensible, termine les séances intenses au moins une à deux heures avant le coucher et évite la caféine en fin de journée.
+
+## Sources
+
+- Knaier R, Qian J, Roth R, et al. Diurnal Variation in Maximum Endurance and Maximum Strength Performance: A Systematic Review and Meta-analysis. *Med Sci Sports Exerc*. 2022. — https://doi.org/10.1249/MSS.0000000000002773
+- Grgic J, Lazinica B, Garofolini A, et al. The effects of time of day-specific resistance training on adaptations in skeletal muscle hypertrophy and muscle strength: A systematic review and meta-analysis. *Chronobiol Int*. 2019. — https://doi.org/10.1080/07420528.2019.1567524
+- Stutz J, Eiholzer R, Spengler CM. Effects of Evening Exercise on Sleep in Healthy Participants: A Systematic Review and Meta-Analysis. *Sports Med*. 2019. — https://doi.org/10.1007/s40279-018-1015-0
+- Frimpong E, Mograss M, Zvionow T, Dang-Vu TT. The effects of evening high-intensity exercise on sleep in healthy adults: A systematic review and meta-analysis. *Sleep Med Rev*. 2021. — https://doi.org/10.1016/j.smrv.2021.101535
+- Facer-Childs E, Brandstaetter R. The impact of circadian phenotype and time since awakening on diurnal performance in athletes. *Curr Biol*. 2015. — https://doi.org/10.1016/j.cub.2014.12.036
 
 ---
 
@@ -5840,7 +5927,7 @@ Informations publiées par chaque marque, vérifiées le 30 septembre 2026. Sour
 
 | Apple Watch | Score de préparation | 0 à 10 | Activité et charge d'entraînement, signes vitaux de nuit et de jour, score de sommeil | Au moins 7 des 49 dernières nuits | Series 12 ou Ultra 4 | Aucun dans les prérequis |
 
-| Ecleptic | Readiness Score | Sur 100 | Vitaux de la nuit, sommeil, nutrition, rythme et charge | Vitaux : 42 jours | iPhone ; montre facultative | Sortie à venir |
+| Ecleptic | Readiness Score | Sur 100 | Vitaux de la nuit, sommeil, nutrition, rythme et charge | Vitaux : 42 jours | iPhone et Android ; montre facultative | Version gratuite ; Zenith avec 1 mois d'essai |
 
 ## Whoop : la Recovery, en pourcentage
 
@@ -5935,7 +6022,7 @@ Fonctionnalités décrites par chaque éditeur (pages d'assistance ou fiche App 
 
 | Yazio | Non décrit sur sa fiche | Compteur de calories assisté par IA, code-barres, jeûne | Pas et activité ; synchro Fitbit ou Garmin en Pro | Objectif calorique | iPhone | Non pour le compteur ; Pro pour les fonctions avancées |
 
-| Ecleptic | Oui | Scan photo, code-barres, recherche ; valeurs Ciqual, USDA, Open Food Facts | Séances, charge d'entraînement | Readiness Score (vitaux, sommeil, nutrition, rythme) | iPhone ; montre facultative | Sortie à venir |
+| Ecleptic | Oui | Scan photo, code-barres, recherche ; valeurs Ciqual, USDA, Open Food Facts | Séances, charge d'entraînement | Readiness Score (vitaux, sommeil, nutrition, rythme) | iPhone et Android ; montre facultative | Version gratuite ; Zenith avec 1 mois d'essai |
 
 ## Whoop et Oura : le capteur d'abord
 
@@ -6015,7 +6102,7 @@ Informations publiées par chaque marque, vérifiées le 30 septembre 2026. Sour
 
 | Athlytic | Athlytic Age | Un âge de forme | FC au repos, VO₂max, sommeil, composition corporelle, pas, entraînement | Non précisé | iPhone et Apple Watch | Oui pour l'app complète |
 
-| Ecleptic | Âge biologique | L'âge de ton corps | VO₂max, puis 7 facteurs du quotidien | Dès l'inscription | iPhone ; montre facultative | Sortie à venir |
+| Ecleptic | Âge biologique | L'âge de ton corps | VO₂max, puis 7 facteurs du quotidien | Dès l'inscription | iPhone et Android ; montre facultative | Version gratuite ; Zenith avec 1 mois d'essai |
 
 ## Garmin : l'âge physique
 
@@ -6087,7 +6174,7 @@ Informations publiées par chaque marque, vérifiées le 6 décembre 2026. Sourc
 
 | Bevel | Aucun appareil propre : lit Apple Santé, Garmin, Oura, Google Health | Formule gratuite ; Pro pour l'âge biologique | Recovery, 1 à 100 % | Code-barres, photo, recette, description | Âge biologique (Pro) | iOS |
 
-| Ecleptic | iPhone ; montre facultative | Sortie à venir | Readiness Score sur 100 | Photo, code-barres, recherche ; comptée dans le score | Âge biologique dès le premier jour | iPhone, Android (sortie en cours) |
+| Ecleptic | iPhone ; montre facultative | Version gratuite ; Zenith avec 1 mois d'essai | Readiness Score sur 100 | Photo, code-barres, recherche ; comptée dans le score | Âge biologique dès le premier jour | iPhone, Android |
 
 ## Avec une Apple Watch : Athlytic, Bevel ou Apple
 
@@ -6166,7 +6253,7 @@ Informations publiées par chaque marque, vérifiées le 6 décembre 2026. Sourc
 
 | Bevel | Aucun appareil propre : lit Apple Santé, Garmin, Oura, Google Health | Formule gratuite ; Pro pour l'âge biologique | Recovery, 1 à 100 % | Code-barres, photo, recette, description | Âge biologique (Pro) | iOS |
 
-| Ecleptic | iPhone ; montre facultative | Sortie à venir | Readiness Score sur 100 | Photo, code-barres, recherche ; comptée dans le score | Âge biologique dès le premier jour | iPhone, Android (sortie en cours) |
+| Ecleptic | iPhone ; montre facultative | Version gratuite ; Zenith avec 1 mois d'essai | Readiness Score sur 100 | Photo, code-barres, recherche ; comptée dans le score | Âge biologique dès le premier jour | iPhone, Android |
 
 ## Avec une Apple Watch : Athlytic, Bevel ou Apple
 
@@ -6249,7 +6336,7 @@ Informations publiées par chaque marque, vérifiées le 6 décembre 2026. Sourc
 
 | Bevel | Aucun appareil propre : lit Apple Santé, Garmin, Oura, Google Health | Formule gratuite ; Pro pour l'âge biologique | Recovery, 1 à 100 % | Code-barres, photo, recette, description | Âge biologique (Pro) | iOS |
 
-| Ecleptic | iPhone ; montre facultative | Sortie à venir | Readiness Score sur 100 | Photo, code-barres, recherche ; comptée dans le score | Âge biologique dès le premier jour | iPhone, Android (sortie en cours) |
+| Ecleptic | iPhone ; montre facultative | Version gratuite ; Zenith avec 1 mois d'essai | Readiness Score sur 100 | Photo, code-barres, recherche ; comptée dans le score | Âge biologique dès le premier jour | iPhone, Android |
 
 ## Pour que tes repas comptent : Ecleptic
 
@@ -6318,7 +6405,7 @@ Informations publiées par chaque éditeur, vérifiées le 6 décembre 2026. Sou
 
 | Apple (Santé et Apple Watch) | Apple Watch pour les données | Aucun dans les pages consultées | Sleep Score, 0 à 100 | Phases (paradoxal, léger, profond), signes vitaux, apnée | Score de préparation 0 à 10 (Series 12, Ultra 4) |
 
-| Ecleptic | iPhone ; montre facultative, saisie à la main possible | Sortie à venir | Pilier sommeil : durée, phases, efficacité, régularité | Nuits lues dans Apple Santé ; phases seulement si mesurées | Readiness Score sur 100 : vitaux, nutrition, charge d'entraînement |
+| Ecleptic | iPhone ; montre facultative, saisie à la main possible | Version gratuite ; Zenith avec 1 mois d'essai | Pilier sommeil : durée, phases, efficacité, régularité | Nuits lues dans Apple Santé ; phases seulement si mesurées | Readiness Score sur 100 : vitaux, nutrition, charge d'entraînement |
 
 ## Sans montre : Sleep Cycle et Pillow
 
