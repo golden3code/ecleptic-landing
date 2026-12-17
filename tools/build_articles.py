@@ -517,6 +517,18 @@ article .faq p{color:var(--muted);font-size:15.5px;margin-bottom:0}
 .storebtn[href] b{color:var(--gold)}
 .storebtn[href]:hover{background:var(--gold);color:#1C1710}
 .storebtn[href]:hover b{color:#1C1710}
+/* badges officiels App Store / Google Play (artwork non modifie). Survol ou toucher : filet blanc
+   colle au bord (memes coins arrondis), halo blanc, zoom 5 %. Rayons : Apple 0,17 x hauteur, Google 0,105. */
+.badges{--bh:50px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;position:relative;z-index:1}
+.badge{--r:calc(var(--bh)*.17);position:relative;display:block;line-height:0;border-radius:var(--r);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.badge.gp{--r:calc(var(--bh)*.105)}
+.badge img{position:relative;display:block;height:var(--bh);width:auto;max-width:none}
+.badge::before{content:"";position:absolute;inset:-1.5px;border-radius:calc(var(--r) + 1.5px);border:1.5px solid #fff;opacity:0;box-shadow:0 0 0 0 rgba(255,255,255,0);transition:opacity .3s ease,box-shadow .45s ease;pointer-events:none}
+.badge:hover,.badge:active{transform:scale(1.05)}
+.badge:hover::before,.badge:active::before{opacity:1;box-shadow:0 0 24px 3px rgba(255,255,255,.3)}
+.badge:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.badge,.badge::before{transition:none}}
+@media(max-width:560px){.badges{--bh:min(44px,calc((100vw - 60px)/6.6));gap:12px;flex-wrap:nowrap}}
 .next{padding:40px 0 8px}
 .next .label{display:block;margin-bottom:18px}
 .next a{display:block;text-decoration:none;padding:16px 0;font-weight:300;position:relative;
@@ -685,6 +697,16 @@ article .calc-out p.wait{font-size:14px;color:var(--muted);margin:0}
 .tooldl{margin:30px 0 6px;font-size:16px;line-height:1.6;color:var(--muted)}
 .tooldl .pitch{margin:0 0 18px;color:var(--ink)}
 .tooldl .stores{justify-content:flex-start}
+.getapp{margin:34px 0 30px;padding:52px 0 54px;text-align:center;position:relative}
+.getapp::before,.getapp::after{content:"";position:absolute;left:6%;right:6%;border-top:1px solid var(--line)}
+.getapp::before{top:0}.getapp::after{bottom:0}
+.getapp .label{display:block;margin-bottom:22px}
+.getapp h2{font-size:clamp(25px,5.2vw,38px);font-weight:200;text-transform:uppercase;letter-spacing:-.01em;line-height:1.08;margin:0 0 18px;color:var(--ink);text-wrap:balance}
+.getapp h2 .gold{color:var(--gold)}
+.getapp h2::before,.getapp h2::after{content:none}
+.getapp h2{padding:0;border:0}
+.getapp p{color:var(--muted);font-size:15.5px;max-width:400px;margin:0 auto 30px}
+@media(max-width:560px){.getapp{padding:44px 0 46px}}
 .tooldl a.dl{color:var(--gold);text-decoration:none;white-space:nowrap}
 .tooldl a.dl:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tooldl .dl.soon{color:var(--ink);white-space:normal}
@@ -1066,19 +1088,31 @@ def coach_nav_link(lang, section):
     return ""
 
 
-def store_buttons(lang, event, props):
-    """Les deux boutons de téléchargement (App Store, Google Play) qui remplacent l'ancienne page
-    bêta. Inactifs (sans lien) tant que assets/stores.js n'a ni APP_STORE_URL ni PLAY_STORE_URL :
-    ce script pose le lien et le libellé « Télécharger l'application » dès qu'un lien y est écrit."""
-    soon, live = (("Bientôt disponible", "Télécharger l'application") if lang == "fr"
-                  else ("Coming soon", "Download the app"))
+APP_STORE_URL = "https://apps.apple.com/app/id6791049105"
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.ecleptic.app"
 
-    def one(store, name):
-        return ('<a class="storebtn" data-store="%s" aria-disabled="true" '
-                'onclick="track(\'%s\',{%s,store:\'%s\'})">'
-                '<small data-live="%s">%s</small><b>%s</b></a>'
-                % (store, event, props, store, html.escape(live, quote=True), soon, name))
-    return '<div class="stores">%s\n    %s</div>' % (one("ios", "App Store"), one("android", "Google Play"))
+
+def store_badges_html(lang, onclick=None):
+    """Badges officiels App Store et Google Play (artwork non modifie : Apple interdit son logo
+    seul, Google impose son badge tel quel). Francais sur les pages FR, anglais ailleurs.
+    onclick(store) rend l'attribut onclick du lien (suivi), ou None."""
+    fr = lang == "fr"
+    items = [("ios", "ap", APP_STORE_URL, "/assets/stores/app-store-%s.svg" % ("fr" if fr else "en"),
+              "Télécharger dans l'App Store" if fr else "Download on the App Store", 127 if fr else 120, 40),
+             ("android", "gp", PLAY_STORE_URL, "/assets/stores/google-play-%s.png" % ("fr" if fr else "en"),
+              "Disponible sur Google Play" if fr else "Get it on Google Play", 646 if fr else 564, 192 if fr else 168)]
+    out = []
+    for store, cls, url, src, alt, w, h in items:
+        oc = (' onclick="%s"' % onclick(store)) if onclick else ""
+        out.append('<a class="badge %s" data-store="%s" href="%s" rel="noopener"%s>'
+                   '<img src="%s" alt="%s" width="%d" height="%d"></a>'
+                   % (cls, store, url, oc, src, html.escape(alt, quote=True), w, h))
+    return '<div class="badges">%s\n    %s</div>' % (out[0], out[1])
+
+
+def store_buttons(lang, event, props):
+    """Les deux badges de telechargement (App Store, Google Play), partout sur le site."""
+    return store_badges_html(lang, lambda store: "track('%s',{%s,store:'%s'})" % (event, props, store))
 
 
 def footer(lang="fr"):
@@ -3190,8 +3224,12 @@ def tool_page(t, lang="fr"):
     <p class="standfirst">%(intro)s</p>
   </header>
   %(calc)s
-  <div class="tooldl"><p class="pitch">%(pitch)s</p>
-    %(stores)s</div>
+  <div class="getapp">
+    <span class="label">%(app_label)s</span>
+    <h2>%(app_h1)s<br><span class="gold">%(app_h2)s</span></h2>
+    <p>%(pitch)s</p>
+    %(stores)s
+  </div>
   <p class="toolnote">%(note)s</p>
   <details class="toolmore">
     <summary>%(more)s</summary>
@@ -3218,6 +3256,9 @@ def tool_page(t, lang="fr"):
        "calc": tool_form(t, lang), "body": localize_links(c["body"].strip(), lang), "faqblock": faqblock,
        "sources": sources_block(t["src"], lang), "pitch": html.escape(c.get("pitch", "")), "dl": H["dl"],
        "stores": store_buttons(lang, "tool_cta_click", "tool:'%s',lang:'%s'" % (t["key"], lang)),
+       "app_label": "L'application" if lang == "fr" else "The app",
+       "app_h1": "Télécharge Ecleptic." if lang == "fr" else "Download Ecleptic.",
+       "app_h2": html.escape(c["app_h2"]),
        "soon": html.escape(H["soon"], quote=True), "home": home_path(lang), "note": H["note"], "more": H["more"],
        "key": t["key"], "u_others": H["others"], "others": others,
        "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
