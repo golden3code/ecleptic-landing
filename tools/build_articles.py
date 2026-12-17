@@ -683,7 +683,8 @@ article .calc-out p.wait{font-size:14px;color:var(--muted);margin:0}
 .ticks .tk i.on{border-left-color:var(--gold)}
 .ticks .v{font-size:15px;font-weight:300;color:var(--ink);white-space:nowrap}
 .tooldl{margin:30px 0 6px;font-size:16px;line-height:1.6;color:var(--muted)}
-.tooldl .pitch{margin-right:6px}
+.tooldl .pitch{margin:0 0 18px}
+.tooldl .stores{justify-content:flex-start}
 .tooldl a.dl{color:var(--gold);text-decoration:none;white-space:nowrap}
 .tooldl a.dl:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .tooldl .dl.soon{color:var(--ink);white-space:normal}
@@ -3189,7 +3190,8 @@ def tool_page(t, lang="fr"):
     <p class="standfirst">%(intro)s</p>
   </header>
   %(calc)s
-  <p class="tooldl"><span class="pitch">%(pitch)s</span> <a class="dl" data-dl data-soon="%(soon)s" href="%(home)s" onclick="track('tool_cta_click',{tool:'%(key)s',lang:'%(lang)s'})">%(dl)s&nbsp;→</a></p>
+  <div class="tooldl"><p class="pitch">%(pitch)s</p>
+    %(stores)s</div>
   <p class="toolnote">%(note)s</p>
   <details class="toolmore">
     <summary>%(more)s</summary>
@@ -3215,6 +3217,7 @@ def tool_page(t, lang="fr"):
        "byline": author_line(lang, t["date"], t.get("updated")),
        "calc": tool_form(t, lang), "body": localize_links(c["body"].strip(), lang), "faqblock": faqblock,
        "sources": sources_block(t["src"], lang), "pitch": html.escape(c.get("pitch", "")), "dl": H["dl"],
+       "stores": store_buttons(lang, "tool_cta_click", "tool:'%s',lang:'%s'" % (t["key"], lang)),
        "soon": html.escape(H["soon"], quote=True), "home": home_path(lang), "note": H["note"], "more": H["more"],
        "key": t["key"], "u_others": H["others"], "others": others,
        "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
@@ -3263,6 +3266,12 @@ def tools_hub(lang="fr"):
   <div class="journal">
 %(items)s
   </div>
+  <div class="reward noafter">
+    <span class="label">%(rl)s</span>
+    <h2>%(rh)s</h2>
+    <p>%(rp)s</p>
+    %(stores)s
+  </div>
 </main>
 %(footer)s
 %(posthog)s
@@ -3276,6 +3285,8 @@ def tools_hub(lang="fr"):
        "i18n": head_i18n(tools_hub_path("fr"), tools_hub_path("en")),
        "nav": nav("tools", lang, tools_hub_path("fr"), tools_hub_path("en")),
        "label": H["label"], "h1": H["h1"], "p": H["p"], "items": items,
+       "rl": U(lang, "reward_label"), "rh": H["reward_h2"], "rp": html.escape(H["reward_p"]),
+       "stores": store_buttons(lang, "tools_hub_cta_click", "lang:'%s'" % lang),
        "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
 
 
