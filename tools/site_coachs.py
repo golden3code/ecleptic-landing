@@ -138,8 +138,8 @@ def footer():
 def cta(place, hint=True):
     note = "<small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small>" if hint else ""
     return f"""<div class="cta"><div>
-<a class="btn filled" data-essai="{place}" href="{TRIAL}">Commencer mon essai</a>
-<a class="btn" href="{DEMO}">Je veux une démo&nbsp;!</a>
+<a class="btn filled" data-essai="{place}" href="{TRIAL}">Commencer mon essai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+<a class="btn" href="{DEMO}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3v10l-6-3"/></svg>Je veux une démo&nbsp;!</a>
 </div>{note}</div>"""
 
 
@@ -268,11 +268,18 @@ def student():
 <div class="slab record lift">
 <div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
 <div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
-<circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>54</strong></div></div>
+<circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>78</strong></div></div>
 {"".join(f'<div class="reading">{icon(i)}<span>{label}</span><b>{value}</b></div>' for i, label, value in rows)}</div>
 {badge("nutrition", "Repas ajouté", "copper")}
 {badge("ok", "Séance terminée", "honey")}
 </div></div>"""
+
+
+def console_image(file, width, height, alt, label):
+    path = f"/assets/coachs/console-{file}-1812.webp"
+    return f"""<figure class="screen {file} motion">
+<a href="{path}"><span class="viewport"><img loading="lazy" width="{width}" height="{height}" src="{path}" alt="{alt}"></span>
+<span class="expand">Agrandir {label} <span aria-hidden="true">↗</span></span></a></figure>"""
 
 
 def lesson():
@@ -280,9 +287,9 @@ def lesson():
 <div class="split story">
 <div class="copy motion"><p class="label">Entre deux séances</p>
 <h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
-<p>Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p>
-<a class="link" href="/assets/coachs/console-fiche-1812.webp">Voir la fiche de Léa dans la console ↗</a></div>
+<p>Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
 {student()}</div>
+{console_image("fiche", 2120, 1800, "Sommeil, repas et entraînement de Léa dans la console", "la fiche de Léa")}
 <div class="exercise split"><div><p class="label">Exemple avec une élève fictive</p>
 <h3>Léa a peu dormi.<br>Tu gardes la séance prévue&nbsp;?</h3>
 <p>Tu lui demandes comment elle se sent. Elle veut courir moins longtemps. Ton IA propose de passer de 45 à 30 minutes.</p></div>
@@ -342,8 +349,8 @@ def management():
 <div class="split story">{crossed_list()}
 <div class="copy motion"><p class="label">Ton activité</p>
 <h2>Ta journée,<br>dans ta console.</h2>
-<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler.</p>
-<a class="link" href="/assets/coachs/console-accueil-1812.webp">Voir le tableau de bord ↗</a></div></div>
+<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler.</p></div></div>
+{console_image("accueil", 2560, 1604, "Séances du jour et élèves à relancer dans la console", "le tableau de bord")}
 <ul class="features motion" aria-label="Guides par fonction">{"".join(links)}</ul>
 <ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>
 <li>65<small>Sports</small></li><li>182<small>Compléments</small></li></ul></section>"""
@@ -367,7 +374,7 @@ def home_prices(founders):
 def home(founders):
     return f"""<section class="hero wrap center motion">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
-<h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>ton<span class="mobile-break"> </span>coaching sportif,<br>piloté par {eclipse()}</h1>
+<h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>les<span class="mobile-break"> </span>coachs sportifs,<br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">Suis la récupération de tes élèves.<br> Adapte leur prochaine séance avec ton IA.</p>
 {cta("haut")}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
