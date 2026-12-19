@@ -53,6 +53,18 @@
     }
   }
 
+  // Les guides utilisent le bandeau du Journal, même en arrivant de l'accueil coach.
+  if (/^\/(coachs|en\/coaches)\/[^/]+\.html$/.test(location.pathname)) {
+    var invite = new URLSearchParams(location.search).get("invite");
+    if (invite && /^[A-Za-z0-9_-]{1,128}$/.test(invite)) {
+      document.querySelectorAll('a[href^="/coachs/"],a[href^="/en/coaches/"],a[href="https://coach.ecleptic.health/connexion?inscription=1"]').forEach(function (a) {
+        var target = new URL(a.href);
+        target.searchParams.set("invite", invite);
+        a.href = target.href;
+      });
+    }
+  }
+
   // Panneaux visibles par tous ; les autres ne s'ouvrent qu'en aperçu.
   var LIVE = { journal: true, science: true, app: true, formules: true };
   var PREVIEW = false;

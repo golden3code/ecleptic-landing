@@ -3610,10 +3610,10 @@ def main():
         if lang == "fr":
             founders = TODAY <= C.END
             _write(root, "coachs/index.html", coach_page(
-                C.HOME, "Logiciel pour coach sportif", "Programmes, nutrition, agenda, paiements. Suis tes élèves entre deux séances et relie Claude, ChatGPT ou Gemini à ta console. 15 jours sans carte.",
+                C.HOME, "Logiciel pour coach sportif", "Suis la récupération de tes élèves et adapte leur prochaine séance. Relie Claude, ChatGPT ou Gemini à ta console. 15 jours d’essai sans carte.",
                 C.home(founders), C.FAQ_HOME))
             _write(root, "coachs/tarifs/index.html", coach_page(
-                C.PRICING, "Tarifs", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
+                C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
                 C.pricing(founders), C.FAQ_PRICING))
         for i, a in enumerate(cs):
             _write(root, article_path(a, lang).lstrip("/"), article_page(a, cs[i + 1:] + cs[:i], lang))

@@ -47,14 +47,72 @@
     }));
   }
 
+  // Un seul passage, avec le nom et le logo synchronisés. Hors écran, le cycle attend.
+  const hero = document.querySelector(".hero");
+  let updateEclipse;
+  if (hero && "IntersectionObserver" in window) {
+    const eclipse = hero.querySelector(".eclipse");
+    const logos = eclipse.querySelectorAll(".disc span");
+    const names = eclipse.querySelectorAll(".names span");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let step = 0;
+    let timer;
+    function show(index) {
+      logos.forEach((logo, i) => {
+        logo.classList.toggle("current", i === index);
+        names[i].classList.toggle("current", i === index);
+      });
+    }
+    function cycle() {
+      clearTimeout(timer);
+      if (reduced.matches) {
+        step = 0;
+        show(0);
+      } else if (step < names.length && !document.hidden && hero.classList.contains("active") && !hero.classList.contains("paused")) {
+        timer = setTimeout(() => {
+          eclipse.classList.add("changing");
+          step += 1;
+          show(step % names.length);
+          cycle();
+        }, 2400);
+      }
+    }
+    document.addEventListener("visibilitychange", cycle);
+    reduced.addEventListener("change", cycle);
+    updateEclipse = cycle;
+  }
+
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add("active");
         entry.target.classList.toggle("paused", !entry.isIntersecting);
+        if (entry.target === hero) updateEclipse();
       });
     });
     document.querySelectorAll(".motion").forEach(element => observer.observe(element));
+  }
+
+  // Démonstration locale, sans écriture ni envoi.
+  const simulation = document.querySelector(".simulation");
+  if (simulation) {
+    const choices = simulation.querySelector("fieldset");
+    const result = simulation.querySelector("[role=status]");
+    const button = simulation.querySelector("button");
+    simulation.hidden = false;
+    button.addEventListener("click", () => {
+      if (choices.hidden) {
+        choices.hidden = false;
+        result.textContent = "";
+        button.textContent = "Simuler l’envoi";
+        choices.querySelector("input:checked").focus();
+      } else {
+        const minutes = choices.querySelector("input:checked").value;
+        choices.hidden = true;
+        result.textContent = `Dans l’appli de Léa · Course à pied ce soir, ${minutes} min. Séance reçue après ta confirmation.`;
+        button.textContent = "Recommencer";
+      }
+    });
   }
 
   // Conserver l'invitation dans le parcours coach, sans la joindre au rendez-vous.
