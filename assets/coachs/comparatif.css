@@ -1,36 +1,39 @@
 /* Comparateur des consoles. L’en-tête du tableau reste visible pendant la lecture. */
-.comparatif { --entete:0px; --nom:clamp(12px,1vw,15px) }
-.comparatif .intro { padding-top:clamp(38px,5vw,76px) }
+.comparatif { --entete:0px }
+.comparatif .intro { padding-top:clamp(32px,3.8vw,60px) }
 .comparatif h1 { font-size:clamp(38px,5.1vw,72px); letter-spacing:-.035em }
 .comparatif h1 em { white-space:pre; display:inline-flex; border-bottom:1px solid }
 .comparatif h1 i { display:inline-block; animation:appear .38s calc(35ms * var(--i)) backwards }
 .comparatif .intro .lead { max-width:700px; font-size:clamp(16px,1.45vw,19px); margin-top:24px }
-.raccourcis { margin:28px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 24px }
+.raccourcis { margin:18px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 24px }
 .raccourcis a { padding:8px 0; font-size:14px; color:var(--text); border-bottom:1px solid transparent }
 .raccourcis a:first-child,.raccourcis a:hover { color:var(--gold); border-color:currentColor }
 .lecture { text-wrap:balance }
 .comparatif table { width:100%; table-layout:fixed; border-spacing:0; text-align:left }
-.comparatif caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.hors-ecran,.comparatif caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .comparatif th { font-weight:400 }
 .comparatif tr>* { border-bottom:1px solid var(--line); padding:22px 0; vertical-align:baseline }
 .comparatif tr>*:not(:last-child) { padding-right:clamp(26px,4vw,62px) }
-.comparatif thead th:first-child { width:27% }
-.duel { margin-top:46px; scroll-margin-top:var(--entete) }
-.duel thead { position:sticky; top:var(--entete); z-index:4; background:var(--bg); box-shadow:0 12px 14px -10px var(--bg) }
-.duel thead th { vertical-align:bottom; background:var(--bg); font-size:var(--nom); letter-spacing:.25em; text-transform:uppercase; line-height:1.35; padding:16px 0 24px }
-.duel thead th:first-child { font-size:14px; color:var(--text); letter-spacing:0; text-transform:none; vertical-align:middle }
-.duel thead .label { display:block; margin-bottom:8px }
-.duel img { border-radius:22%; object-fit:contain; height:52px; width:52px; margin-bottom:14px }
-.duel thead th:nth-child(2) img { padding:4px; background:linear-gradient(145deg,#413a31,#15130f); box-shadow:inset 0 1px 2px #fff3,0 4px #050403 }
+.couts thead th:first-child { width:24% }
+.consoles { margin-top:24px; scroll-margin-top:var(--entete) }
+.consoles thead { display:block; position:sticky; top:var(--entete); z-index:4; background:var(--bg); box-shadow:0 12px 14px -10px var(--bg) }
+.consoles tbody { display:block; scroll-margin-top:calc(68px + var(--entete)) }
+.consoles tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(20px,5vw,70px) }
+.consoles tr>*:not(:last-child) { padding-right:0 }
+.consoles thead tr { align-items:end; position:relative }
+.consoles thead th { font-size:clamp(15px,1.52vw,22px); font-weight:400; line-height:1.35; padding:16px 0 24px }
+.consoles thead th:nth-child(2) { color:var(--gold) }
+.consoles img { border-radius:22%; object-fit:contain; height:56px; width:56px; margin-bottom:16px }
+.consoles thead th:nth-child(2) img { padding:4px; background:linear-gradient(145deg,#413a31,#15130f); box-shadow:inset 0 1px 2px #fff3,0 4px #050403 }
 .choix-marque { position:relative }
 .choix-marque summary { display:block; width:fit-content; max-width:100% }
 .choix-marque summary::after { display:none }
-.choix-marque summary span { position:relative; display:inline-flex; gap:14px; align-items:center }
-.choix-marque summary span::before { content:""; position:absolute; bottom:-9px; width:100%; border-bottom:1px solid var(--gold) }
-.choix-marque summary span::after { content:""; width:7px; height:7px; border:solid var(--gold); border-width:0 1.5px 1.5px 0; rotate:45deg; flex:none; margin:-4px 3px 0 0 }
-.choix-marque[open] summary span::after { rotate:225deg; margin-top:5px }
+.choix-marque summary span:last-child { position:relative; display:inline-flex; gap:14px; align-items:center }
+.choix-marque summary span:last-child::before { content:""; position:absolute; bottom:-9px; width:100%; border-bottom:1px solid var(--gold) }
+.choix-marque summary span:last-child::after { content:""; width:7px; height:7px; border:solid var(--gold); border-width:0 1.5px 1.5px 0; rotate:45deg; flex:none; margin:-4px 3px 0 0 }
+.choix-marque[open] summary span:last-child::after { rotate:225deg; margin-top:5px }
 .choix-marque ul {
-  position:absolute; right:0; width:min(440px,85vw); top:calc(100% + 17px); display:grid;
+  position:absolute; left:0; width:min(420px,85vw); top:calc(100% + 17px); display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; padding:12px 20px; max-height:min(432px,50dvh);
   overflow:auto; overscroll-behavior:contain; background:#14110e; box-shadow:0 24px 70px #000b;
   border:1px solid #f2ebdd33; animation:appear .2s backwards; text-transform:none; letter-spacing:0; font-size:15px;
@@ -40,11 +43,12 @@
 .choix-marque a[aria-current] { color:var(--gold) }
 .choix-marque a:focus-visible { outline-offset:0 }
 .choix-marque a img { margin:0; width:29px; height:29px; flex:none }
-.duel tbody { scroll-margin-top:calc(76px + var(--entete)) }
-.duel .groupe { padding:48px 0 15px; color:var(--gold); font-size:12px; text-transform:uppercase; letter-spacing:.29em }
-.critere th { font-size:12px; text-transform:uppercase; letter-spacing:.15em }
-.critere td { font-size:16px; font-weight:350; line-height:1.55; overflow-wrap:anywhere; text-wrap:pretty }
-.critere td:last-child { color:var(--text); animation:appear .45s .14s backwards }
+.consoles th:last-child .choix-marque ul { left:auto; right:0 }
+.consoles tbody th { grid-column:1/-1; border:none }
+.consoles .groupe { padding:52px 0 16px; color:var(--gold); font-size:clamp(24px,2.4vw,36px); font-weight:300; letter-spacing:-.03em }
+.critere th { font-size:12px; text-transform:uppercase; letter-spacing:.16em; padding:24px 0 10px }
+.critere td { font-size:16px; padding:0 0 22px; font-weight:350; line-height:1.55; overflow-wrap:anywhere; text-wrap:pretty }
+.critere td:nth-last-child(-n+2) { color:var(--text); animation:appear .38s backwards }
 .assistant { white-space:nowrap }
 .assistant img { display:inline-block; width:17px; height:17px; vertical-align:middle; margin:0 6px 2px 0 }
 .inconnu { color:var(--muted) }
@@ -60,10 +64,40 @@
 .couts thead th { vertical-align:top; color:var(--gold) }
 .couts small { display:block; color:var(--muted); margin-top:8px }
 .couts td { color:var(--text) }
-.couts [data-founder]+.tarif-normal { display:none }
-.conditions-prix { display:grid; grid-template-columns:1fr 1fr; gap:8% }
+.comparatif [data-founder]+.tarif-normal { display:none }
+.conditions-prix { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5% }
 .conditions-prix h3 { font-size:22px }
 .conditions-prix .note { font-size:15px; color:var(--text) }
+.forfaits thead th:first-child { width:16% }
+.panorama .lead { max-width:740px }
+.par-effectif fieldset { display:none; margin:32px 0 22px; border:0; padding:0; min-width:0 }
+.par-effectif legend { color:var(--gold); font-size:13px; padding:0 0 14px }
+.par-effectif label { position:relative; cursor:pointer }
+.par-effectif input { position:absolute; opacity:0 }
+.par-effectif input+span { display:block; padding:12px 18px; border:1px solid var(--line); border-radius:10px; text-align:center }
+.par-effectif input:focus-visible+span { outline:2px solid var(--gold); outline-offset:3px }
+.par-effectif input:checked+span { background:var(--gold); color:#171005; border-color:var(--gold) }
+.extrait tr>* { padding-block:0; border:none; font-size:clamp(16px,1.4vw,20px); overflow-wrap:anywhere }
+.extrait legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.extrait fieldset { margin:20px 0 }
+.extrait input+span { padding:8px 18px; font-size:14px }
+.extrait small { display:block; font-size:13px; color:var(--muted); line-height:1.55; margin-top:5px }
+.extrait tr .note { grid-column:1/-1; margin-top:16px; font-size:13px; color:var(--muted) }
+.ensemble tr>* { vertical-align:middle; padding-block:16px }
+.ensemble th a { display:flex; align-items:center; gap:12px }
+.ensemble th img { width:30px; height:30px; object-fit:contain; border-radius:22%; flex:none }
+.par-effectif td>span[class^="effectif-"] { display:block }
+.ensemble td:last-child { color:var(--muted); font-size:14px }
+.ensemble tbody tr:first-child>* { color:var(--gold) }
+.ensemble tr.selection th a { text-decoration:underline; text-underline-offset:5px; text-decoration-color:var(--gold) }
+@supports selector(:has(*)) {
+  .par-effectif fieldset { display:flex; gap:10px; flex-wrap:wrap }
+  .par-effectif .seuil,
+  .par-effectif:has(input[value="5"]:checked) td>span[class^="effectif-"]:not(.effectif-5),
+  .par-effectif:has(input[value="10"]:checked) td>span[class^="effectif-"]:not(.effectif-10),
+  .par-effectif:has(input[value="20"]:checked) td>span[class^="effectif-"]:not(.effectif-20),
+  .par-effectif:has(input[value="40"]:checked) td>span[class^="effectif-"]:not(.effectif-40) { display:none }
+}
 @media (max-width:760px) {
   .js .comparatif { --entete:65px }
   .comparatif h1 { font-size:clamp(27px,8.35vw,47px) }
@@ -73,31 +107,49 @@
   .lecture { font-size:12px }
   .raccourcis { gap:0 16px; margin-top:18px }
   .raccourcis a { padding:6px 0; font-size:13px }
-  .duel { margin-top:24px }
-  .duel thead,.duel tbody,.duel tr,.duel th,.duel td { display:block }
-  .duel tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 16px }
-  .duel .critere { padding:19px 0; border-bottom:1px solid var(--line) }
-  .duel .critere>*,.duel thead tr>* { border:none; padding:0 }
-  .duel thead tr { align-items:end; border-bottom:1px solid var(--line); padding:12px 0 18px }
-  .duel thead th { font-size:clamp(10px,2.7vw,13px); letter-spacing:.1em }
-  .duel thead th:first-child { display:none }
-  .duel img { width:36px; height:36px; margin-bottom:10px }
-  .duel tbody th { grid-column:1/-1 }
-  .duel tbody { scroll-margin-top:calc(38px + var(--entete)) }
-  .duel .groupe { padding-top:32px; font-size:11px; letter-spacing:.2em }
+  .consoles { margin-top:24px }
+  .consoles tr { column-gap:16px }
+  .consoles thead th { font-size:clamp(12px,3.55vw,16px); padding:12px 0 18px }
+  .consoles img { width:36px; height:36px; margin-bottom:10px }
+  .consoles tbody { scroll-margin-top:calc(24px + var(--entete)) }
+  .consoles .groupe { padding:32px 0 8px }
   .critere th { font-size:11px; letter-spacing:.12em }
   .critere td { font-size:14px; line-height:1.5 }
-  .choix-marque summary span { gap:6px; letter-spacing:.08em }
-  .choix-marque ul { width:calc(100vw - 48px); font-size:13px; padding:6px 12px; gap:0 10px; max-height:min(360px,43dvh) }
+  .choix-marque { position:static }
+  .choix-marque summary span:last-child { gap:6px; align-items:center }
+  .choix-marque ul { width:100%; top:100%; font-size:13px; padding:6px 12px; gap:0 10px; max-height:min(360px,43dvh) }
   .choix-marque a { min-height:48px; gap:7px }
   .choix-marque a img { width:23px; height:23px }
   .couts { font-size:14px; overflow-wrap:anywhere; line-height:1.45 }
   .couts tr>*:not(:last-child) { padding-right:10px }
-  .couts thead th:first-child { width:23% }
   .conditions-prix { grid-template-columns:1fr; gap:30px }
+  .par-effectif fieldset { gap:6px }
+  .par-effectif label { flex:1 }
+  .par-effectif input+span { padding:12px 0; font-size:clamp(12px,3.3vw,15px) }
+  .ensemble thead,.forfaits thead th:first-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .ensemble tbody,.forfaits thead,.forfaits tbody { display:block }
+  .ensemble tr,.forfaits tr { display:grid; gap:8px 12px; align-items:baseline; border-bottom:1px solid var(--line); padding-block:16px }
+  .ensemble tr { grid-template-columns:43% 1fr }
+  .forfaits tr { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .ensemble tr>*,.forfaits tr>*,.couts tr>*:not(:last-child) { padding:0; border:0 }
+  .ensemble td:last-child,.forfaits tbody th { grid-column:1/-1; font-size:13px }
+  .ensemble th a { gap:7px }
+  .ensemble th img { width:24px; height:24px }
+}
+@media (max-width:520px) {
+  .comparatif.wrap { width:calc(100% - 32px) }
+  .consoles tr { column-gap:10px }
+  .extrait tr>* { font-size:14px; line-height:1.4 }
+  .extrait small,.extrait tr .note { font-size:12px }
+  .consoles thead th { font-size:clamp(11px,3.15vw,15px) }
+  .choix-marque summary span:last-child { gap:4px; overflow-wrap:anywhere }
+  .critere td { font-size:13px; hyphens:auto }
+  .refs { white-space:normal }
+  .assistant img { display:none }
+  .forfaits th,.forfaits td { font-size:13px }
 }
 @media (max-height:520px) {
-  .duel thead th>img,.duel summary img { display:none }
-  .duel thead tr { padding-block:10px 14px }
+  .consoles thead th>img,.consoles summary img { display:none }
+  .consoles thead th { padding-block:10px 14px }
   .choix-marque ul { max-height:40dvh }
 }

@@ -2040,7 +2040,7 @@ if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
 def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
     """Gabarit du site coachs. Seuls les guides ont déjà des traductions."""
     url = SITE + path
-    seo = html.escape(title + " — Ecleptic Coach")
+    seo = html.escape(title if path.startswith(C.COMPARATIF) else title + " — Ecleptic Coach")
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
     languages = head_i18n_alts(alts, auto=False) if alts else I.alt_links_multi({"fr": path}, SITE)
     return f"""<!doctype html>
@@ -2064,6 +2064,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
 <link rel="stylesheet" href="/assets/coachs/site.css">
 {'<link rel="stylesheet" href="/assets/coachs/comparatif.css">' if path.startswith(C.COMPARATIF) else ''}
 <script src="/assets/coachs/site.js" defer></script>
+{'<script src="/assets/coachs/comparatif.js" defer></script>' if path.startswith(C.COMPARATIF) else ''}
 </head>
 <body class="{'home' if path == C.HOME else 'interior'}">
 {C.nav(path)}
@@ -3410,6 +3411,7 @@ def llms_txt():
     out.append("\n## Pour les coachs sportifs\n")
     out.append("- [Ecleptic Coach](%s/coachs/): logiciel pour coachs sportifs, essai de 15 jours sans carte en France." % SITE)
     out.append("- [Tarifs](%s/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves." % SITE)
+    out.append("- [Comparateur de consoles coach](%s%s) — 14 logiciels de coaching sportif, 22 critères et tarifs selon l’effectif." % (SITE, C.COMPARATIF))
     if COACHS:
         out.append("- [Tous les guides](%s/coachs/guides/): guides sourcés pour les coachs sportifs indépendants." % SITE)
         out += ["- [%s](%s/coachs/%s.html): %s" % (a["title"], SITE, a["slug"], a["description"]) for a in COACHS]
@@ -3623,7 +3625,8 @@ def main():
             for slug in ("", *comparateur.MARQUES):
                 path = comparateur.chemin(slug)
                 titre, description, contenu = comparateur.page(slug, founders)
-                _write(root, path[1:] + "index.html", coach_page(path, titre, description, contenu))
+                extra = () if slug else (comparateur.collection(SITE, titre, description, PUBLISHER_LD),)
+                _write(root, path[1:] + "index.html", coach_page(path, titre, description, contenu, extra=extra))
         for i, a in enumerate(cs):
             _write(root, article_path(a, lang).lstrip("/"), article_page(a, cs[i + 1:] + cs[:i], lang))
         if cs:

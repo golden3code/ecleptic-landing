@@ -196,7 +196,8 @@ La remise de parrainage s'applique au premier paiement du filleul, selon
 <ul class="lines included">{"".join(f"<li>{n}</li>" for n in included)}</ul>
 <a class="link" href="{HOME}#fonctions">Voir les fonctions →</a>
 <p class="note">Les plafonds de <a href="/cgv-coachs.html#9-septies-bibliotheque-videos-d-exercice-et-stockage">vidéos et de stockage</a> varient selon le palier.
-Studio couvre un seul coach. Pour plusieurs coachs, consulte <a href="/cgv-coachs.html#3-ter-equipe-et-offre-equipe">l’offre Équipe</a>.</p></section>
+Studio couvre un seul coach. Pour plusieurs coachs, consulte <a href="/cgv-coachs.html#3-ter-equipe-et-offre-equipe">l’offre Équipe</a>.</p>
+<p class="note"><a href="{COMPARATIF}#prix">Comparer les tarifs de 14 logiciels de coaching sportif →</a></p></section>
 {offer}{questions(FAQ_PRICING)}
 <section class="wrap section center"><h2>Fais passer ton coaching<br>à <em>un autre niveau</em>.</h2>{cta("bas")}</section>"""
 
@@ -373,7 +374,8 @@ def home_prices(founders):
 <p class="lead">Toutes les fonctions dans chaque palier. Un abonnement par coach.</p>
 {prices(founders)}
 <p class="note">Sur les paiements encaissés via Ecleptic, compte 1 % de frais de service en plus des frais Stripe.</p>
-<a class="link" href="{PRICING}">Voir les quatre tarifs et leurs conditions →</a></div></section>"""
+<a class="link" href="{PRICING}">Voir les quatre tarifs et leurs conditions →</a>
+<p class="note"><a href="{COMPARATIF}">Comparer Ecleptic à 14 logiciels pour coach sportif →</a></p></div></section>"""
 
 
 def home(founders):

@@ -166,6 +166,7 @@
 
 - [Ecleptic Coach](https://ecleptic.health/coachs/): logiciel pour coachs sportifs, essai de 15 jours sans carte en France.
 - [Tarifs](https://ecleptic.health/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves.
+- [Comparateur de consoles coach](https://ecleptic.health/coachs/comparatifs/) — 14 logiciels de coaching sportif, 22 critères et tarifs selon l’effectif.
 - [Tous les guides](https://ecleptic.health/coachs/guides/): guides sourcés pour les coachs sportifs indépendants.
 - [Coach sportif et nutrition : ce que tu as le droit de dire](https://ecleptic.health/coachs/coach-sportif-nutrition-droit.html): Coach sportif et nutrition : les repères que tu peux donner, la limite avec le diététicien, le mot nutritionniste, et quand orienter un client vers un soignant.
 - [Coaching sportif en entreprise : comment décrocher un contrat](https://ecleptic.health/coachs/coaching-sportif-en-entreprise.html): Coaching sportif en entreprise : qualification, offre aux RH et au CSE, tarif à calculer, exonération pour l'employeur. Comment décrocher un premier contrat.

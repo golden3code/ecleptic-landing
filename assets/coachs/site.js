@@ -47,26 +47,6 @@
     }));
   }
 
-  const chooser = document.querySelector(".choix-marque");
-  if (chooser) {
-    chooser.addEventListener("toggle", () => {
-      if (!chooser.open) return;
-      const bottom = chooser.querySelector("ul").getBoundingClientRect().bottom;
-      if (bottom > window.innerHeight) window.scrollBy(0, bottom - window.innerHeight + 12);
-    });
-    const dismiss = event => {
-      if (!chooser.contains(event.target)) chooser.open = false;
-    };
-    document.addEventListener("click", dismiss);
-    document.addEventListener("focusin", dismiss);
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && chooser.open) {
-        chooser.open = false;
-        chooser.querySelector("summary").focus();
-      }
-    });
-  }
-
   const hero = document.querySelector(".home .hero");
   if (hero && "IntersectionObserver" in window) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
