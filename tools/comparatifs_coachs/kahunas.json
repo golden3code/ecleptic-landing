@@ -12,7 +12,9 @@
     "7": "https://kahunas.io/features/assistant",
     "8": "https://kahunas.io/features/calendar",
     "9": "https://kahunas.io/features/payments",
-    "10": "https://kahunas.io/features/wearables"
+    "10": "https://kahunas.io/features/wearables",
+    "11": "https://kahunas.io/blog/exercise-library-for-personal-trainers",
+    "12": "https://pipeline.kahunas.io/en/feature-requests/679c94c54375cef4d1ae433d"
   },
   "tarif": {
     "sources": [
@@ -33,10 +35,10 @@
     "age": {"sources":[1,2,3],"texte":null},
     "recuperation": {"sources":[1,2,3],"texte":null},
     "sommeil": {"sources":[2,10],"texte":"Qualité dans les bilans et synchronisation via les applications de santé."},
-    "photo": {"sources":[1,2,3],"texte":null},
+    "photo": {"sources":[12],"texte":"Journal par photo annoncé dans une évolution marquée comme terminée."},
     "croisements": {"sources":[2],"texte":"Historique des mesures et des bilans."},
     "exercices": {"sources":[4],"texte":"Plus de 1 700 vidéos d’exercices."},
-    "machines": {"sources":[1,2,3],"texte":null},
+    "machines": {"sources":[11],"texte":"Recherche du matériel par étiquette dans la bibliothèque."},
     "sports": {"sources":[1,2,3],"texte":null},
     "recettes": {"sources":[5],"texte":"Bibliothèque avec portions et macros à partir de 25 places."},
     "complements": {"sources":[6],"texte":"Plans de compléments dans l’appli."},

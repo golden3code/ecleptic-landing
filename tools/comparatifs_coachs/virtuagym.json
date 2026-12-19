@@ -10,7 +10,8 @@
     "5": "https://business.virtuagym.com/news/ai-coach/",
     "6": "https://business.virtuagym.com/fr/entrainements-video/",
     "7": "https://business.virtuagym.com/fr/logiciel-planification-reservation/",
-    "8": "https://business.virtuagym.com/fr/logiciel-paiements/"
+    "8": "https://business.virtuagym.com/fr/logiciel-paiements/",
+    "9": "https://business.virtuagym.com/equipment-integrations/"
   },
   "tarif": {
     "sources": [
@@ -30,7 +31,7 @@
     "forme": {"sources":[1,2,3],"texte":null},
     "age": {"sources":[1,2,3],"texte":null},
     "recuperation": {"sources":[3],"texte":"Animations 3D des exercices. Récupération par muscle non précisée."},
-    "sommeil": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[9],"texte":"Suivi par les appareils connectés."},
     "photo": {"sources":[1,2,3],"texte":null},
     "croisements": {"sources":[4],"texte":"Comparaison des apports alimentaires et des résultats d’entraînement."},
     "exercices": {"sources":[3],"texte":"Plus de 6 000 exercices animés en 3D selon la page des programmes."},
@@ -43,7 +44,7 @@
     "plafond": {"sources":[1,2,3],"texte":null},
     "agenda": {"sources":[7],"texte":"Planning et réservations. Synchronisation externe non précisée."},
     "paiements": {"sources":[8],"texte":"Facturation et paiements intégrés."},
-    "profil": {"sources":[1,2,3],"texte":null},
+    "profil": {"sources":[7],"texte":"Boutique en ligne pour acheter des crédits de réservation."},
     "annuaire": {"sources":[1,2,3],"texte":null},
     "essai": {"sources":[2],"texte":"14 jours sans carte sur le site international."},
     "fonctions": {"sources":[2],"texte":"Modules de gestion et de coaching distincts."},

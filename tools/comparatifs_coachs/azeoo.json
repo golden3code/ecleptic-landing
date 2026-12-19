@@ -11,7 +11,9 @@
     "6": "https://support.azeoo.com/fr/article/presentation-du-module-nutrition-y0kn4q/",
     "7": "https://support.azeoo.com/fr/article/creer-un-plan-alimentaire-avec-lintelligence-artificielle-ia-1ywn191/",
     "8": "https://azeoo.com/logiciel-reservation",
-    "9": "https://azeoo.com/lp-vsl"
+    "9": "https://azeoo.com/lp-vsl",
+    "10": "https://support.azeoo.com/fr/article/ajouter-editer-supprimer-ou-dupliquer-un-programme-1scwp71/",
+    "11": "https://support.azeoo.com/fr/article/pages-web-dabonnements-z21qls/"
   },
   "tarif": {
     "sources": [
@@ -36,7 +38,7 @@
     "croisements": {"sources":[3],"texte":"Suivi du sommeil, du stress, de l’activité et de la composition corporelle."},
     "exercices": {"sources":[1],"texte":"Plus de 1 200 exercices personnalisables."},
     "machines": {"sources":[4],"texte":"Séances avec ou sans matériel."},
-    "sports": {"sources":[1,2,3],"texte":null},
+    "sports": {"sources":[10],"texte":"Programmes multisports, dont badminton, football, natation et yoga."},
     "recettes": {"sources":[1,5],"texte":"Plus de 2 000 recettes selon les tarifs. L’aide en indique plus de 1 800."},
     "complements": {"sources":[6],"texte":"Ajout de compléments dans les aliments."},
     "assistants": {"sources":[7],"texte":"Assistant intégré à la création des plans alimentaires."},
@@ -44,7 +46,7 @@
     "plafond": {"sources":[1,2,3],"texte":null},
     "agenda": {"sources":[8],"texte":"Planning de réservation dans l’appli. Synchronisation externe non précisée."},
     "paiements": {"sources":[1],"texte":"Stripe, carte et prélèvement SEPA."},
-    "profil": {"sources":[1,2,3],"texte":null},
+    "profil": {"sources":[11],"texte":"Pages web générées pour les abonnements publics."},
     "annuaire": {"sources":[8],"texte":"Choix d’un coach dans la structure. Annuaire public non précisé."},
     "essai": {"sources":[9],"texte":"Essai de 14 jours annoncé."},
     "fonctions": {"sources":[1],"texte":"Réservation en Professional. Application à ta marque dans l’offre supérieure."},

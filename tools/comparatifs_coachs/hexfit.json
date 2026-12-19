@@ -10,7 +10,8 @@
     "5": "https://help.myhexfit.com/en/articles/4252675-synchronize-hexfit-with-an-external-calendar",
     "6": "https://www.myhexfit.com/fr/fonctionnalites/facturation-rendez-vous/",
     "7": "https://www.myhexfit.com/fr-fr/maximiser-essai-gratuit/",
-    "8": "https://www.myhexfit.com/fr-fr/creation-programmes/"
+    "8": "https://www.myhexfit.com/fr-fr/creation-programmes/",
+    "9": "https://www.myhexfit.com/fr-fr/objectifs/augmenter-revenus/"
   },
   "tarif": {
     "sources": [
@@ -43,7 +44,7 @@
     "plafond": {"sources":[1,2,3],"texte":null},
     "agenda": {"sources":[5],"texte":"Agendas Google et Microsoft pour bloquer les créneaux occupés."},
     "paiements": {"sources":[6,1],"texte":"Paiements, factures et relances. Facturation comprise dans Pro."},
-    "profil": {"sources":[1,2,3],"texte":null},
+    "profil": {"sources":[9],"texte":"Lien de réservation public pour les prospects."},
     "annuaire": {"sources":[1,2,3],"texte":null},
     "essai": {"sources":[7],"texte":"14 jours selon le guide de prise en main."},
     "fonctions": {"sources":[1],"texte":"Nutrition en Essentiel et facturation en Pro. Options à la carte."},

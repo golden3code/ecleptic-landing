@@ -11,6 +11,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_coachs as C
+import comparateur_coachs as comparateur
 import i18n as I  # noqa: E402  (site bilingue : textes, chemins, routage)
 
 SITE = "https://ecleptic.health"
@@ -2061,6 +2062,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
 {ld(graph)}
 {languages}
 <link rel="stylesheet" href="/assets/coachs/site.css">
+{'<link rel="stylesheet" href="/assets/coachs/comparatif.css">' if path.startswith(C.COMPARATIF) else ''}
 <script src="/assets/coachs/site.js" defer></script>
 </head>
 <body class="{'home' if path == C.HOME else 'interior'}">
@@ -3505,6 +3507,9 @@ def sitemap():
                (SITE + C.HOME, git_lastmod("coachs/index.html")),
                (SITE + C.PRICING, git_lastmod("coachs/tarifs/index.html") or git_lastmod("coachs/index.html")),
                ("%s/articles/" % SITE, git_lastmod("articles/index.html"))]
+    for slug in ("", *comparateur.MARQUES):
+        path = comparateur.chemin(slug)
+        entries.append((SITE + path, git_lastmod(path[1:] + "index.html") or TODAY.isoformat()))
     for lang in LANGS_BUILT():
         if lang == "en":
             for rel, path in (("en/index.html", "/en/"), ("en/science.html", "/en/science.html"),
@@ -3615,6 +3620,10 @@ def main():
             _write(root, "coachs/tarifs/index.html", coach_page(
                 C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
                 C.pricing(founders), C.FAQ_PRICING))
+            for slug in ("", *comparateur.MARQUES):
+                path = comparateur.chemin(slug)
+                titre, description, contenu = comparateur.page(slug, founders)
+                _write(root, path[1:] + "index.html", coach_page(path, titre, description, contenu))
         for i, a in enumerate(cs):
             _write(root, article_path(a, lang).lstrip("/"), article_page(a, cs[i + 1:] + cs[:i], lang))
         if cs:

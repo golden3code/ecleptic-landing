@@ -6,7 +6,9 @@
     "1": "https://gymkee.com/fr/coach/pricing/",
     "2": "https://gymkee.com/fr/coach/gestion-clients/suivi-clients/",
     "3": "https://gymkee.com/fr/help/coach/connecter-claude-ou-chatgpt-a-gymkee/",
-    "4": "https://gymkee.com/fr/a-propos/"
+    "4": "https://gymkee.com/fr/a-propos/",
+    "5": "https://gymkee.com/fr/faq/",
+    "6": "https://gymkee.com/fr/coach/paiements/abonnements/"
   },
   "tarif": {
     "sources": [
@@ -30,7 +32,7 @@
     "photo": {"sources":[4],"texte":"Reconnaissance alimentaire par photo avec IA."},
     "croisements": {"sources":[2],"texte":"Vue des séances, des habitudes et de la nutrition."},
     "exercices": {"sources":[1],"texte":"Plus de 550 exercices filmés en 4K. Ajouts illimités."},
-    "machines": {"sources":[1,2,3],"texte":null},
+    "machines": {"sources":[5],"texte":"Vidéos couvrant différents types d’équipement. Nombre de machines non précisé."},
     "sports": {"sources":[1,2,3],"texte":null},
     "recettes": {"sources":[1],"texte":"Créateur et plus de 100 recettes en Pro."},
     "complements": {"sources":[1,2,3],"texte":null},
@@ -39,7 +41,7 @@
     "plafond": {"sources":[1,3],"texte":"De 3 500 crédits en Starter à 20 000 en Business par mois, hors extensions. Solde partagé avec Dwayne."},
     "agenda": {"sources":[1,2,3],"texte":null},
     "paiements": {"sources":[1],"texte":"Gymkee Pay, factures et Stripe. La grille affiche 0,97 % hors frais Stripe."},
-    "profil": {"sources":[1,2,3],"texte":null},
+    "profil": {"sources":[6],"texte":"Page de vente par produit avec lien de paiement."},
     "annuaire": {"sources":[1,2,3],"texte":null},
     "essai": {"sources":[1],"texte":"14 jours sans carte."},
     "fonctions": {"sources":[1],"texte":"Import par IA en Pro, contenu à la demande illimité en Business."},

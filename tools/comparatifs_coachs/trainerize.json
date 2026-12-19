@@ -12,7 +12,8 @@
     "7": "https://help.trainerize.com/hc/en-us/articles/208689196-How-Do-I-Search-for-Exercises",
     "8": "https://www.trainerize.com/blog/trainerize-update-introducing-google-calendar-sync/",
     "9": "https://help.trainerize.com/hc/en-us/articles/34700636273300-What-Happens-If-Your-Subscription-Payment-Fails",
-    "10": "https://www.trainerize.com/free-trial/"
+    "10": "https://www.trainerize.com/free-trial/",
+    "11": "https://help.trainerize.com/hc/en-us/articles/4401807494676-What-Cardio-Activities-Can-Be-Tracked-On-the-ABC-Trainerize-Apple-Watch-App"
   },
   "tarif": {
     "sources": [
@@ -37,7 +38,7 @@
     "croisements": {"sources":[2,5],"texte":"Tableau de suivi et données de récupération avec FitMetrics."},
     "exercices": {"sources":[4],"texte":"Plus de 2 400 vidéos dès la formule gratuite."},
     "machines": {"sources":[7],"texte":"Recherche par équipement et groupe musculaire."},
-    "sports": {"sources":[1,2,3],"texte":null},
+    "sports": {"sources":[11],"texte":"Course, marche, vélo, rameur et elliptique sur Apple Watch."},
     "recettes": {"sources":[1],"texte":"Plus de 2 400 recettes avec l’option de nutrition avancée."},
     "complements": {"sources":[1,2,3],"texte":null},
     "assistants": {"sources":[3],"texte":"Claude et ChatGPT via FitMetrics."},

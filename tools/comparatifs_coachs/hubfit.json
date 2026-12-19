@@ -10,7 +10,8 @@
     "5": "https://hubfit.com/help/articles/library/nutrition",
     "6": "https://hubfit.com/blog/everfit-alternatives",
     "7": "https://hubfit.com/help/articles/automations/hubfit-ai",
-    "8": "https://hubfit.com/help/articles/manage/packages"
+    "8": "https://hubfit.com/help/articles/manage/packages",
+    "9": "https://hubfit.com/changelog/hubfit-mcp"
   },
   "tarif": {
     "sources": [
@@ -41,7 +42,7 @@
     "assistants": {"sources":[1],"texte":"Claude, ChatGPT, Gemini, Grok, Muse et Perplexity dès Plus."},
     "outils": {"sources":[1,7],"texte":"Bilans, séances et nutrition. Création assistée dans le navigateur."},
     "plafond": {"sources":[7],"texte":"Système de crédits pour l’IA intégrée. Quota MCP non précisé."},
-    "agenda": {"sources":[1,2,3],"texte":null},
+    "agenda": {"sources":[9],"texte":"Google Agenda via un connecteur séparé dans ton assistant."},
     "paiements": {"sources":[8],"texte":"Paiements Stripe et historique des factures."},
     "profil": {"sources":[8],"texte":"Page publique des forfaits avec lien de paiement."},
     "annuaire": {"sources":[1,2,3],"texte":null},

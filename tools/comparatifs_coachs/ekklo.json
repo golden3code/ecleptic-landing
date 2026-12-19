@@ -19,7 +19,7 @@
     "sources": [
       1
     ],
-    "texte": "Grille mensuelle HT en euros, Starter à 29 € pour 5 clients, Pro à 59 € pour 50 et Business à 129 € pour 100.",
+    "texte": "Pour 100 clients, Business coûte 79 € HT par mois sans marque blanche ou 129 € HT avec une appli à ton nom.",
     "base": "Mensuel HT",
     "exemples": {
       "5": "Starter · 29 €",
@@ -45,7 +45,7 @@
     "outils": {"sources":[9,3],"texte":"Création et modification de programmes, consultation des dossiers et messages."},
     "plafond": {"sources":[1],"texte":"De 500 à 20 000 appels MCP ou API par mois selon la formule et la facturation."},
     "agenda": {"sources":[10],"texte":"Google Agenda."},
-    "paiements": {"sources":[1,1],"texte":"Paiements Stripe et factures automatisées."},
+    "paiements": {"sources":[1],"texte":"Paiements Stripe et factures automatisées."},
     "profil": {"sources":[1],"texte":"Profil public avec prestations."},
     "annuaire": {"sources":[11],"texte":"Recherche de coachs par ville et discipline."},
     "essai": {"sources":[2],"texte":"14 jours sans carte."},

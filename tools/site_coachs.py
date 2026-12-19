@@ -3,6 +3,7 @@ from datetime import date
 
 HOME = "/coachs/"
 PRICING = "/coachs/tarifs/"
+COMPARATIF = "/coachs/comparatifs/"
 GUIDES = "/coachs/guides/"
 LOGIN = "https://coach.ecleptic.health/connexion"
 TRIAL = LOGIN + "?inscription=1"
@@ -62,6 +63,8 @@ def money(cents, lang="fr"):
 
 def schema(site, path, title, faq, founders):
     crumbs = [("Ecleptic", "/"), ("Ecleptic Coach", HOME)]
+    if path.startswith(COMPARATIF) and path != COMPARATIF:
+        crumbs.append(("Comparatif", COMPARATIF))
     if path != HOME:
         crumbs.append((title, path))
     items = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -90,7 +93,8 @@ def brand():
 
 def nav(path):
     def link(url, label):
-        current = ' aria-current="page"' if path == url else ''
+        current = ' aria-current="page"' if path == url else (
+            ' aria-current="location"' if url == COMPARATIF and path.startswith(url) else '')
         return f'<a href="{url}"{current}>{label}</a>'
 
     def group(title, indices):
@@ -111,7 +115,7 @@ def nav(path):
 <a href="{PRICING}#inclus">Équipe et studios</a><a href="/api-coachs.html">Intégrations</a>
 <a class="link" href="{HOME}#fonctions">Toutes les fonctions →</a></div>
 </div></div></details>
-<a href="{HOME}#ia">IA</a>{link(PRICING, "Tarifs")}{link(GUIDES, "Guides")}
+{link(COMPARATIF, "Comparatif")}{link(PRICING, "Tarifs")}{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
 <a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>
 </nav></div></header>"""
@@ -125,6 +129,7 @@ def footer():
 <div><h2 class="label">Fonctions</h2><ul>{features}</ul></div>
 <div><h2 class="label">Ton IA</h2><ul>{ai}</ul></div>
 <div><h2 class="label">Ressources</h2><ul>
+<li><a href="{COMPARATIF}">Comparatif</a></li>
 <li><a href="{PRICING}">Tarifs</a></li><li><a href="{GUIDES}">Guides</a></li>
 <li><a href="{DEMO}">Démo</a></li><li><a href="/api-coachs.html">API</a></li>
 <li><a href="/">L'appli Ecleptic</a></li></ul></div></div>
