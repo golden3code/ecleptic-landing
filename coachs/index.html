@@ -52,85 +52,102 @@
 <a class="btn filled" data-essai="haut" href="https://coach.ecleptic.health/connexion?inscription=1">Commencer mon essai</a>
 <a class="btn" href="https://calendar.app.google/8Qans2NdSGmFuLDa8">Je veux une démo&nbsp;!</a>
 </div><small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small></div></div></section>
-<section class="wrap section center between" id="entre-deux">
-<p class="label">Entre deux séances</p>
-<h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres</em>.</h2>
-<p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle.
-Ton élève choisit ce qu’il partage avec toi.</p>
-<figure class="screen fiche">
-<a href="/assets/coachs/console-fiche-1812.webp"><span class="viewport"><img loading="lazy" width="2120" height="1800" src="/assets/coachs/console-fiche-1812.webp" alt="Fiche de Léa, élève fictive. Ses courbes de sommeil et d’alimentation sur sept jours, ses séances et son ressenti."></span>
-<span class="expand">Agrandir la fiche de Léa <span aria-hidden="true">↗</span></span></a></figure>
-</section>
-
-<section class="wrap section" id="ia">
-<div class="split example">
-<div><p class="label">Exemple avec une élève fictive</p>
-<h2>Léa a peu dormi.<br><em>Tu gardes la séance prévue&nbsp;?</em></h2>
-<p>Tu lui demandes comment elle se sent. Elle veut courir, mais moins longtemps. Vous décidez ensemble de raccourcir la sortie.</p></div>
-<div class="session motion">
-<p class="label">Course à pied · Ce soir</p>
-<div class="duration"><span>Séance prévue</span><strong>45 min</strong></div>
-<div class="duration"><span>Proposition de ton IA</span><strong>30 min</strong></div>
+<button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
+<section class="voice wrap section center" id="ia" aria-label="Ton assistant dans la console">
+<div class="takes motion"><div class="take hyrox">
+<div class="studio" aria-hidden="true"><span aria-hidden="true" class="cube lift ivory west"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg></span><span aria-hidden="true" class="cube lift mic"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span><span aria-hidden="true" class="cube lift copper east"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg></span></div>
+<h2>« Claude, crée-moi <span>un programme Hyrox<br>pour Bastien. »</span></h2>
+<div class="reply"><div class="bubble">C’est tout bon, ton programme est créé dans ta <b>console</b>.</div>
+<span class="cube paper lift"><img loading="lazy" src="/assets/coachs/pub-claude.svg" alt=""></span>
+<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Hyrox · Bastien</span></div>
+<div class="preview"><img loading="lazy" src="/assets/coachs/pub-console-hyrox.webp" alt="Exemple de programme dans la console"></div>
+</div><div class="take regime" hidden>
+<div class="studio" aria-hidden="true"><span aria-hidden="true" class="cube lift ivory west"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2c1 6 6 7 6 12a7 7 0 1 1-14 0c0-2 1-4 3-6 0 2 1 3 2 4 2-3 3-6 3-10z"/></svg></span><span aria-hidden="true" class="cube lift mic"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span><span aria-hidden="true" class="cube lift copper east"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span></div>
+<h2>« ChatGPT, crée-moi <span>un programme alimentaire<br>protéiné pour Léa. »</span></h2>
+<div class="reply"><div class="bubble">C’est tout bon, ton programme est créé dans ta <b>console</b>.</div>
+<span class="cube paper lift"><img loading="lazy" src="/assets/coachs/pub-chatgpt-noir.svg" alt=""></span>
+<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Nutrition · Léa</span></div>
+<div class="preview"><img loading="lazy" src="/assets/coachs/pub-console-regime.webp" alt="Exemple de programme dans la console"></div>
+</div></div>
+<div class="switcher" role="group" aria-label="Exemples fictifs de création de programme" hidden>
+<button type="button" aria-pressed="true">Hyrox avec Claude</button>
+<button type="button" aria-pressed="false">Nutrition avec ChatGPT</button></div>
+<p class="note">Exemples fictifs. Le connecteur est inclus dès l’essai. Tu utilises ton propre compte Claude, ChatGPT ou Gemini.</p>
+<details class="permissions"><summary>Que peut faire ton IA&nbsp;?</summary>
+<p>Tu choisis ses accès. Ton élève majeur décide séparément si elle peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</p>
+<p>Tu peux enregistrer un programme dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</p>
+<a class="link" href="/assistant-ia-coachs.html#2-relier-ton-assistant">Comment relier ton IA →</a></details></section>
+<section class="wrap section" id="entre-deux">
+<div class="split story">
+<div class="copy motion"><p class="label">Entre deux séances</p>
+<h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
+<p>Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p>
+<a class="link" href="/assets/coachs/console-fiche-1812.webp">Voir la fiche de Léa dans la console ↗</a></div>
+<div class="art motion" aria-hidden="true"><div class="props student">
+<div class="slab record lift">
+<div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
+<div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
+<circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>54</strong></div></div>
+<div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11z"/></svg><span>Sommeil</span><b>4 h 10</b></div><div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Repas</span><b>3 sur 3</b></div><div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Séance</span><b>Faite</b></div></div>
+<span class="badge lift copper"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span>Repas ajouté</span>
+<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Séance terminée</span>
+</div></div></div>
+<div class="exercise split"><div><p class="label">Exemple avec une élève fictive</p>
+<h3>Léa a peu dormi.<br>Tu gardes la séance prévue&nbsp;?</h3>
+<p>Tu lui demandes comment elle se sent. Elle veut courir moins longtemps. Ton IA propose de passer de 45 à 30 minutes.</p></div>
+<div class="session">
 <p class="decision">Tu peux encore ajuster la durée. Léa reçoit la séance dans son appli quand tu confirmes l’envoi.</p>
 <div class="simulation" hidden>
 <fieldset><legend>Quelle durée enverrais-tu à Léa&nbsp;?</legend>
 <div class="choices"><label><input type="radio" name="duree" value="25"><span>25 min</span></label><label><input type="radio" name="duree" value="30" checked><span>30 min</span></label><label><input type="radio" name="duree" value="45"><span>45 min</span></label></div></fieldset>
 <p role="status"></p><button class="btn" type="button">Simuler l’envoi</button></div>
-</div></div>
-<div class="providers"><p><span><img src="/assets/coachs/claude.svg" alt="">Claude</span><span><img src="/assets/coachs/chatgpt.svg" alt="">ChatGPT</span><span><img src="/assets/coachs/gemini.svg" alt="">Gemini</span></p>
-<a class="link" href="/assistant-ia-coachs.html#2-relier-ton-assistant">Comment relier ton IA →</a></div>
-<ul class="points"><li><b>Ton compte</b>Le connecteur est inclus dès l’essai. Tu utilises ton propre compte chez le fournisseur.</li>
-<li><b>Tes accès</b>Tu choisis ce que ton assistant peut consulter dans ta console.</li>
-<li><b>Son accord</b>Ton élève majeur décide séparément si ton IA peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</li>
-<li><b>Ta confirmation</b>Tu peux enregistrer une séance dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</li></ul></section>
+</div></div></section>
 <section class="wrap section split" id="appli">
-<div class="app"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
-<img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève"></div>
+<div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
+<img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">
+<span aria-hidden="true" class="cube lift copper"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21S2 15 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z"/></svg></span><span aria-hidden="true" class="cube lift ivory"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span></div>
 <div><p class="label">L’appli de tes élèves</p>
 <h2>Sa séance en poche.<br><em>L’appli gratuite.</em></h2>
 <p>Ton élève retrouve sa séance, ajoute ses repas en photo et voit les muscles sollicités sur son corps en 3D.</p>
 <p>Il veut suivre sa récupération, comme avec Whoop ou Bevel&nbsp;? Il peut saisir sa nuit sans bracelet. Pour voir ses phases de sommeil, il lui faut une montre qui les mesure.</p>
 <a class="link" href="/">Découvrir l’appli →</a></div></section>
-
 <section class="wrap section" id="fonctions">
-<div class="split"><h2>Ta journée,<br><em>dans ta console.</em></h2>
-<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler. Tu sais par où commencer.</p></div>
-<figure class="screen accueil">
-<a href="/assets/coachs/console-accueil-1812.webp"><span class="viewport"><img loading="lazy" width="2560" height="1604" src="/assets/coachs/console-accueil-1812.webp" alt="Tableau de bord de démonstration avec les séances du jour et les programmes à renouveler."></span>
-<span class="expand">Agrandir le tableau de bord <span aria-hidden="true">↗</span></span></a></figure>
-<ul class="features"><li id="programmes"><a href="/coachs/creer-programme-personnalise-client.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg>
-<h3>Programmes</h3><p>Construis une semaine de séances et adapte-la à chaque élève.</p><span>Guide · Créer un programme →</span></a></li><li id="nutrition"><a href="/coachs/coach-sportif-nutrition-droit.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg>
-<h3>Nutrition</h3><p>Prépare un plan alimentaire à partir de tes recettes.</p><span>Guide · Les règles en nutrition →</span></a></li><li id="suivi"><a href="/coachs/suivre-client-a-distance.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5h4L9.5 6l4.5 12 2.5-5.5H21"/></svg>
-<h3>Suivi des élèves</h3><p>Consulte les données que ton élève choisit de partager.</p><span>Guide · Suivre un élève à distance →</span></a></li><li id="agenda"><a href="/coachs/seance-essai-coach-sportif.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>
-<h3>Agenda et réservation</h3><p>Ouvre des créneaux et choisis les demandes à valider.</p><span>Guide · Préparer une séance d’essai →</span></a></li><li id="messagerie"><a href="/coachs/fideliser-clients-coaching-sportif.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>
-<h3>Messagerie</h3><p>Une messagerie pro, à part de ton WhatsApp perso.</p><span>Guide · Garder le contact →</span></a></li><li id="paiements"><a href="/coachs/facture-coach-sportif.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>
-<h3>Paiements et factures</h3><p>Encaisse un pack de séances et retrouve sa facture.</p><span>Guide · Établir une facture →</span></a></li><li id="bilans"><a href="/coachs/bilan-mensuel-client-coaching.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v16H5zM9 5V3h6v2M9 13l2 2 4-5"/></svg>
-<h3>Bilans et questionnaires</h3><p>Le bilan de la semaine, rempli par ton élève.</p><span>Guide · Faire le bilan du mois →</span></a></li><li id="page-publique"><a href="/coachs/site-internet-coach-sportif.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 3q7 9 0 18-7-9 0-18"/></svg>
-<h3>Page publique</h3><p>Ta page, tes formules, ta prise de rendez-vous.</p><span>Guide · Présenter son activité →</span></a></li></ul>
-<details class="creation"><summary>Voir un exemple de séance créée avec Claude</summary>
-<p>« Claude, prépare-moi une séance Hyrox pour Bastien. »</p>
-<p class="note">Exemple fictif. Une fois la création acceptée, la séance rejoint ta bibliothèque. Tu peux la relire avant de l’envoyer.</p>
-<div class="viewport"><img loading="lazy" src="/assets/coachs/pub-console-hyrox.webp" alt="Séance Hyrox dans la console, avec huit stations et une course entre chaque station"></div></details>
+<div class="split story"><div class="art motion" aria-hidden="true"><div class="props crossed">
+<div class="slip"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg>Le tableur de suivi</div><div class="slip"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>L’agenda papier</div><div class="slip"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Les messages éparpillés</div><div class="slip"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg>Le dossier de factures</div>
+<svg viewBox="0 0 480 380" fill="none"><path pathLength="1" d="M37 78Q180 56 446 38L39 167Q230 139 440 142L35 251Q190 239 444 229L40 347Q300 327 446 307"/></svg>
+<div class="slab seal lift"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt=""><span>Ecleptic</span> <b>Coach</b></div></div></div>
+<div class="copy motion"><p class="label">Ton activité</p>
+<h2>Ta journée,<br>dans ta console.</h2>
+<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler.</p>
+<a class="link" href="/assets/coachs/console-accueil-1812.webp">Voir le tableau de bord ↗</a></div></div>
+<ul class="features motion" aria-label="Guides par fonction"><li id="programmes" style="--i:0"><a href="/coachs/creer-programme-personnalise-client.html">
+<span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg></span><h3>Programmes</h3><span>Créer un programme →</span></a></li><li id="nutrition" style="--i:1"><a href="/coachs/coach-sportif-nutrition-droit.html">
+<span aria-hidden="true" class="cube lift copper"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span><h3>Nutrition</h3><span>Les règles en nutrition →</span></a></li><li id="suivi" style="--i:2"><a href="/coachs/suivre-client-a-distance.html">
+<span aria-hidden="true" class="cube lift ivory"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5h4L9.5 6l4.5 12 2.5-5.5H21"/></svg></span><h3>Suivi des élèves</h3><span>Suivre un élève à distance →</span></a></li><li id="agenda" style="--i:3"><a href="/coachs/seance-essai-coach-sportif.html">
+<span aria-hidden="true" class="cube lift amber"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></span><h3>Agenda et réservation</h3><span>Préparer une séance d’essai →</span></a></li><li id="messagerie" style="--i:4"><a href="/coachs/fideliser-clients-coaching-sportif.html">
+<span aria-hidden="true" class="cube lift copper"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><h3>Messagerie</h3><span>Garder le contact →</span></a></li><li id="paiements" style="--i:5"><a href="/coachs/facture-coach-sportif.html">
+<span aria-hidden="true" class="cube lift ivory"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg></span><h3>Paiements et factures</h3><span>Établir une facture →</span></a></li><li id="bilans" style="--i:6"><a href="/coachs/bilan-mensuel-client-coaching.html">
+<span aria-hidden="true" class="cube lift amber"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v16H5zM9 5V3h6v2M9 13l2 2 4-5"/></svg></span><h3>Bilans et questionnaires</h3><span>Faire le bilan du mois →</span></a></li><li id="page-publique" style="--i:7"><a href="/coachs/site-internet-coach-sportif.html">
+<span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 3q7 9 0 18-7-9 0-18"/></svg></span><h3>Page publique</h3><span>Présenter son activité →</span></a></li></ul>
 <ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>
 <li>65<small>Sports</small></li><li>182<small>Compléments</small></li></ul></section>
 <section class="wrap section split" id="sport-map"><div><p class="label">Sport Map</p>
 <h2>Du premier contact<br><em>à la séance d’essai.</em></h2>
 <p>Une personne cherche un coach près de chez elle. Elle découvre tes spécialités, consulte ta page et te demande une séance d’essai.</p>
 <p>Tu choisis ce qui apparaît sur la carte, de ta ville à ta salle.</p></div>
-<img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map"></section>
-
-<section class="wrap section trial"><h2>Ce que tu as <em>dès l’essai.</em></h2>
-<ul class="rows facts"><li><span>Sans carte bancaire, dès l’envoi du dossier</span><b>15 jours</b></li><li><span>Avant le contrôle de ta carte professionnelle</span><b>Jusqu’à 5 élèves</b></li><li><span>Après le contrôle</span><b>Jusqu’à 10 élèves</b></li></ul></section>
-<section id="tarifs" class="wrap section center summary">
-<p class="label">Tarifs</p><h2>Combien d’élèves<br><em>accompagnes-tu&nbsp;?</em></h2>
+<div class="map motion"><img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map">
+<span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0zM9.5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg></span><span aria-hidden="true" class="cube lift ivory"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zM15 15l6 6"/></svg></span></div></section>
+<section id="tarifs" class="wrap section summary">
+<div class="split story" data-founder>
+<div class="copy motion"><p class="label">Offre Fondateurs</p>
+<h2>Prix bloqué.<br>45 jours offerts.</h2>
+<p>15 jours d’essai, puis 30 jours offerts. Ton prix reste bloqué tant que tu gardes ton abonnement sur le même palier.</p>
+<p class="note" data-founder>Offre réservée aux coachs établis en France. Envoie ton dossier au plus tard le 31 janvier 2027
+et abonne-toi sur le site avant la fin de ton essai. <a href="/cgv-coachs.html#4-bis-offre-fondateurs">CGV coachs, article 4 bis</a>.</p></div><div class="art motion" aria-hidden="true"><div class="props lock">
+<div class="slab lift"><div class="shackle"></div><div class="bolt"></div></div>
+<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12C8 5 2 6 2 12s6 7 10 0 10-6 10 0-6 7-10 0z"/></svg></span>Prix bloqué</span><span class="badge lift copper"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></span>45 jours offerts</span>
+</div></div></div><div class="center">
+<h2>Combien d’élèves<br><em>accompagnes-tu&nbsp;?</em></h2>
 <p class="lead">Toutes les fonctions dans chaque palier. Un abonnement par coach.</p>
 <ul class="plans"><li><h3 class="label">Starter</h3><s>29,99 €</s>
 <strong>24,99<sup>€</sup></strong>
@@ -141,18 +158,23 @@ Ton élève choisit ce qu’il partage avec toi.</p>
 <small>TTC par mois</small><div>40 élèves</div></li><li><h3 class="label">Studio</h3><s>53,99 €</s>
 <strong>44,99<sup>€</sup></strong>
 <small>TTC par mois</small><div><span role="img" aria-label="Élèves sans plafond">∞</span></div></li></ul>
-<div class="offer" data-founder>
-<h3>45 jours offerts aux Fondateurs</h3>
-<p>15 jours d’essai, puis 30 jours offerts. Ton prix reste bloqué tant que tu gardes ton abonnement sur le même palier.</p>
-<p class="note" data-founder>Offre réservée aux coachs établis en France. Envoie ton dossier au plus tard le 31 janvier 2027
-et abonne-toi sur le site avant la fin de ton essai. <a href="/cgv-coachs.html#4-bis-offre-fondateurs">CGV coachs, article 4 bis</a>.</p></div>
 <p class="note">Sur les paiements encaissés via Ecleptic, compte 1 % de frais de service en plus des frais Stripe.</p>
-<a class="link" href="/coachs/tarifs/">Voir les quatre tarifs et leurs conditions →</a></section>
-<section class="wrap section"><h2 class="label">Questions fréquentes</h2><ul class="rows"><li><h3>Comment fonctionne l’essai gratuit ?</h3><p>Tu as 15 jours sans carte bancaire dès l’envoi de ton dossier. Tu peux suivre 5 élèves avant le contrôle de ta carte professionnelle, puis 10.</p></li><li><h3>Mes élèves doivent-ils payer ?</h3><p>Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment.</p></li><li><h3>Faut-il déjà avoir un compte chez un assistant IA ?</h3><p>Tu peux utiliser Ecleptic sans IA. Pour relier un assistant, utilise ton propre compte Claude, ChatGPT ou Gemini. Le connecteur est inclus dès l’essai.</p></li><li><h3>Que puis-je reprendre de mon ancien logiciel ?</h3><p>Commence par vérifier si tu peux exporter tes contacts au format CSV. Garde une copie de tes programmes et de tes historiques. Leur transfert automatique n’est pas garanti.</p></li><li><h3>Puis-je partager un abonnement Studio ?</h3><p>Studio couvre un seul coach, sans plafond d’élèves dans les limites d’un usage raisonnable. Pour travailler à plusieurs, chaque coach a son abonnement ou un siège de l’offre Équipe.</p></li><li><h3>Quels frais s’ajoutent à l’abonnement ?</h3><p>Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.</p></li><li><h3>Y a-t-il un engagement ?</h3><p>Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.</p></li></ul></section>
-<section class="wrap section center closing"><h2>Prépare la prochaine séance<br><em>de ton premier élève.</em></h2><div class="cta"><div>
+<a class="link" href="/coachs/tarifs/">Voir les quatre tarifs et leurs conditions →</a></div></section>
+<details class="faq wrap section"><summary>Questions fréquentes</summary>
+<ul class="rows"><li><h3>Comment fonctionne l’essai gratuit ?</h3><p>Tu as 15 jours sans carte bancaire dès l’envoi de ton dossier. Tu peux suivre 5 élèves avant le contrôle de ta carte professionnelle, puis 10.</p></li><li><h3>Mes élèves doivent-ils payer ?</h3><p>Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment.</p></li><li><h3>Faut-il déjà avoir un compte chez un assistant IA ?</h3><p>Tu peux utiliser Ecleptic sans IA. Pour relier un assistant, utilise ton propre compte Claude, ChatGPT ou Gemini. Le connecteur est inclus dès l’essai.</p></li><li><h3>Que puis-je reprendre de mon ancien logiciel ?</h3><p>Commence par vérifier si tu peux exporter tes contacts au format CSV. Garde une copie de tes programmes et de tes historiques. Leur transfert automatique n’est pas garanti.</p></li><li><h3>Puis-je partager un abonnement Studio ?</h3><p>Studio couvre un seul coach, sans plafond d’élèves dans les limites d’un usage raisonnable. Pour travailler à plusieurs, chaque coach a son abonnement ou un siège de l’offre Équipe.</p></li><li><h3>Quels frais s’ajoutent à l’abonnement ?</h3><p>Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.</p></li><li><h3>Y a-t-il un engagement ?</h3><p>Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.</p></li></ul></details>
+<section class="wrap section closing">
+<div class="split story"><div class="art motion" aria-hidden="true"><div class="props dash">
+<div class="slab lift"><div class="lights"></div><div class="rail"></div>
+<div class="metrics"><i></i><i></i><i></i></div><div class="bars"><i style="height:34%;--i:0"></i><i style="height:58%;--i:1"></i><i style="height:46%;--i:2"></i><i style="height:75%;--i:3"></i><i style="height:58%;--i:4"></i><i style="height:96%;--i:5"></i><i style="height:82%;--i:6"></i></div><div class="tasks"></div></div>
+<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg></span>Séances</span><span class="badge lift amber"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span>Nutrition</span>
+<span class="badge lift copper"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></span>Agenda</span><span class="badge lift ivory"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg></span>Factures</span>
+</div></div><div class="copy motion">
+<p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>
+<p>Essaie avec 5 élèves dès l’envoi de ton dossier, puis 10 après le contrôle de ta carte professionnelle.</p>
+</div></div><div class="center motion"><div class="cta"><div>
 <a class="btn filled" data-essai="bas" href="https://coach.ecleptic.health/connexion?inscription=1">Commencer mon essai</a>
 <a class="btn" href="https://calendar.app.google/8Qans2NdSGmFuLDa8">Je veux une démo&nbsp;!</a>
-</div><small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small></div></section></main>
+</div><small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small></div></div></section></main>
 <footer><div class="wrap">
 <div class="cols"><div><a class="brand" href="/coachs/"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="">Ecleptic <b>Coach</b></a><p>La console des coachs sportifs.<br>L'appli de leurs élèves.</p></div>
 <div><h2 class="label">Fonctions</h2><ul><li><a href="/coachs/#programmes">Programmes</a></li><li><a href="/coachs/#nutrition">Nutrition</a></li><li><a href="/coachs/#suivi">Suivi des élèves</a></li><li><a href="/coachs/#agenda">Agenda et réservation</a></li><li><a href="/coachs/#messagerie">Messagerie</a></li><li><a href="/coachs/#paiements">Paiements et factures</a></li></ul></div>

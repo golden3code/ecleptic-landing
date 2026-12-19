@@ -47,48 +47,113 @@
     }));
   }
 
-  // Un seul passage, avec le nom et le logo synchronisés. Hors écran, le cycle attend.
-  const hero = document.querySelector(".hero");
-  let updateEclipse;
+  const hero = document.querySelector(".home .hero");
   if (hero && "IntersectionObserver" in window) {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const control = document.querySelector(".motion-switch");
     const eclipse = hero.querySelector(".eclipse");
     const logos = eclipse.querySelectorAll(".disc span");
     const names = eclipse.querySelectorAll(".names span");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let step = 0;
-    let timer;
-    function show(index) {
+    const takes = document.querySelector(".takes");
+    const examples = takes.querySelectorAll(".take");
+    const switcher = document.querySelector(".switcher");
+    const buttons = switcher.querySelectorAll("button");
+    let manual = false;
+
+    function showName(index) {
+      eclipse.classList.toggle("changing", !reduced.matches);
       logos.forEach((logo, i) => {
-        logo.classList.toggle("current", i === index);
-        names[i].classList.toggle("current", i === index);
+        logo.classList.toggle("current", index === i);
+        names[i].classList.toggle("current", index === i);
       });
     }
-    function cycle() {
-      clearTimeout(timer);
-      if (reduced.matches) {
-        step = 0;
-        show(0);
-      } else if (step < names.length && !document.hidden && hero.classList.contains("active") && !hero.classList.contains("paused")) {
-        timer = setTimeout(() => {
-          eclipse.classList.add("changing");
-          step += 1;
-          show(step % names.length);
-          cycle();
-        }, 2400);
-      }
+    function showExample(index) {
+      examples.forEach((item, i) => {
+        item.hidden = index !== i;
+        buttons[i].setAttribute("aria-pressed", String(index === i));
+      });
     }
-    document.addEventListener("visibilitychange", cycle);
-    reduced.addEventListener("change", cycle);
-    updateEclipse = cycle;
-  }
 
-  if ("IntersectionObserver" in window) {
+    // Conserver le temps restant de chaque scène en quittant l'écran.
+    function rotation(element, count, duration, show) {
+      let timer, start, index = 0, remaining = duration;
+      function update() {
+        const run = !document.hidden && !reduced.matches && !page.classList.contains("still")
+          && element.classList.contains("active") && !element.classList.contains("paused")
+          && !(element === takes && manual);
+        if (!run && timer) {
+          clearTimeout(timer);
+          timer = null;
+          remaining = Math.max(0, remaining - (performance.now() - start));
+        } else if (run && !timer) {
+          start = performance.now();
+          timer = setTimeout(() => {
+            timer = null;
+            remaining = duration;
+            index = (index + 1) % count;
+            show(index);
+            update();
+          }, remaining);
+        }
+      }
+      return update;
+    }
+    const rotateName = rotation(hero, names.length, 2400, showName);
+    const rotateExample = rotation(takes, examples.length, 6800, showExample);
+    function refresh() {
+      control.hidden = reduced.matches;
+      if (reduced.matches) showName(0);
+      rotateName();
+      rotateExample();
+    }
+    control.addEventListener("click", () => {
+      const paused = page.classList.toggle("still");
+      if (!paused) manual = false;
+      control.title = paused ? "Reprendre les animations" : "Suspendre les animations";
+      control.setAttribute("aria-label", control.title);
+      refresh();
+    });
+    switcher.hidden = false;
+    buttons.forEach((button, i) => button.addEventListener("click", () => {
+      manual = true;
+      showExample(i);
+      refresh();
+    }));
+    document.addEventListener("visibilitychange", refresh);
+    reduced.addEventListener("change", refresh);
+    refresh();
+
+    // Les chiffres restent du texte dans le HTML et pour les lecteurs d'écran.
+    document.querySelectorAll(".stats li").forEach(item => {
+      const value = item.firstChild;
+      const number = document.createElement("span");
+      number.className = "wheels";
+      number.setAttribute("role", "img");
+      number.setAttribute("aria-label", value.textContent);
+      for (const char of value.textContent) {
+        if (char === " ") number.append(" ");
+        else {
+          const column = document.createElement("span");
+          column.className = "reel";
+          column.setAttribute("aria-hidden", "true");
+          for (let i = 0; i < 4; i++) {
+            const digit = document.createElement("span");
+            digit.textContent = (Number(char) + i) % 10;
+            column.append(digit);
+          }
+          number.append(column);
+        }
+      }
+      value.replaceWith(number);
+    });
+
+    document.querySelector(".summary .plans").classList.add("motion");
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
+      for (const entry of entries) {
         if (entry.isIntersecting) entry.target.classList.add("active");
         entry.target.classList.toggle("paused", !entry.isIntersecting);
-        if (entry.target === hero) updateEclipse();
-      });
+      }
+      refresh();
     });
     document.querySelectorAll(".motion").forEach(element => observer.observe(element));
   }

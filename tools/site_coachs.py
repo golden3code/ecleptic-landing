@@ -209,44 +209,116 @@ def eclipse():
 <span class="names" aria-hidden="true">{"".join(names)}</span></span>"""
 
 
-def console_image(file, width, height, alt, label):
-    path = f"/assets/coachs/console-{file}-1812.webp"
-    return f"""<figure class="screen {file}">
-<a href="{path}"><span class="viewport"><img loading="lazy" width="{width}" height="{height}" src="{path}" alt="{alt}"></span>
-<span class="expand">Agrandir {label} <span aria-hidden="true">↗</span></span></a></figure>"""
+# Pictogrammes communs aux tuiles et aux pastilles en relief.
+PICTOS = {slug: path for slug, _, _, path in FEATURES}
+PICTOS.update({
+    "micro": "M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6",
+    "chrono": "M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2",
+    "flamme": "M13 2c1 6 6 7 6 12a7 7 0 1 1-14 0c0-2 1-4 3-6 0 2 1 3 2 4 2-3 3-6 3-10z",
+    "nuit": "M20.5 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11z",
+    "ok": "M4 12l5 5L20 6",
+    "infini": "M12 12C8 5 2 6 2 12s6 7 10 0 10-6 10 0-6 7-10 0z",
+    "lieu": "M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0zM9.5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0",
+    "loupe": "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zM15 15l6 6",
+    "coeur": "M12 21S2 15 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z",
+})
+
+
+def icon(name):
+    return f'<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="{PICTOS[name]}"/></svg>'
+
+
+def cube(name, style):
+    return f'<span aria-hidden="true" class="cube lift {style}">{icon(name)}</span>'
+
+
+def badge(name, label, style):
+    return f'<span class="badge lift {style}"><span>{icon(name)}</span>{label}</span>'
+
+
+def voice():
+    examples = []
+    for assistant, left, right, question, title, screen, logo in (
+        ("Claude", "chrono", "programmes", "un programme Hyrox<br>pour Bastien.", "Hyrox · Bastien", "hyrox", "claude"),
+        ("ChatGPT", "flamme", "nutrition", "un programme alimentaire<br>protéiné pour Léa.", "Nutrition · Léa", "regime", "chatgpt-noir"),
+    ):
+        examples.append(f"""<div class="take {screen}"{'' if not examples else ' hidden'}>
+<div class="studio" aria-hidden="true">{cube(left, "ivory west")}{cube("micro", "mic")}{cube(right, "copper east")}</div>
+<h2>« {assistant}, crée-moi <span>{question} »</span></h2>
+<div class="reply"><div class="bubble">C’est tout bon, ton programme est créé dans ta <b>console</b>.</div>
+<span class="cube paper lift"><img loading="lazy" src="/assets/coachs/pub-{logo}.svg" alt=""></span>
+{badge("ok", title, "honey")}</div>
+<div class="preview"><img loading="lazy" src="/assets/coachs/pub-console-{screen}.webp" alt="Exemple de programme dans la console"></div>
+</div>""")
+    return f"""<section class="voice wrap section center" id="ia" aria-label="Ton assistant dans la console">
+<div class="takes motion">{"".join(examples)}</div>
+<div class="switcher" role="group" aria-label="Exemples fictifs de création de programme" hidden>
+<button type="button" aria-pressed="true">Hyrox avec Claude</button>
+<button type="button" aria-pressed="false">Nutrition avec ChatGPT</button></div>
+<p class="note">Exemples fictifs. Le connecteur est inclus dès l’essai. Tu utilises ton propre compte Claude, ChatGPT ou Gemini.</p>
+<details class="permissions"><summary>Que peut faire ton IA&nbsp;?</summary>
+<p>Tu choisis ses accès. Ton élève majeur décide séparément si elle peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</p>
+<p>Tu peux enregistrer un programme dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</p>
+<a class="link" href="/assistant-ia-coachs.html#2-relier-ton-assistant">Comment relier ton IA →</a></details></section>"""
+
+
+def student():
+    rows = (("nuit", "Sommeil", "4 h 10"), ("nutrition", "Repas", "3 sur 3"), ("programmes", "Séance", "Faite"))
+    return f"""<div class="art motion" aria-hidden="true"><div class="props student">
+<div class="slab record lift">
+<div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
+<div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
+<circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>54</strong></div></div>
+{"".join(f'<div class="reading">{icon(i)}<span>{label}</span><b>{value}</b></div>' for i, label, value in rows)}</div>
+{badge("nutrition", "Repas ajouté", "copper")}
+{badge("ok", "Séance terminée", "honey")}
+</div></div>"""
 
 
 def lesson():
-    providers = "".join(f'<span><img src="/assets/coachs/{n.lower()}.svg" alt="">{n}</span>' for n in ASSISTANTS)
-    return f"""<section class="wrap section center between" id="entre-deux">
-<p class="label">Entre deux séances</p>
-<h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres</em>.</h2>
-<p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle.
-Ton élève choisit ce qu’il partage avec toi.</p>
-{console_image("fiche", 2120, 1800, "Fiche de Léa, élève fictive. Ses courbes de sommeil et d’alimentation sur sept jours, ses séances et son ressenti.", "la fiche de Léa")}
-</section>
-
-<section class="wrap section" id="ia">
-<div class="split example">
-<div><p class="label">Exemple avec une élève fictive</p>
-<h2>Léa a peu dormi.<br><em>Tu gardes la séance prévue&nbsp;?</em></h2>
-<p>Tu lui demandes comment elle se sent. Elle veut courir, mais moins longtemps. Vous décidez ensemble de raccourcir la sortie.</p></div>
-<div class="session motion">
-<p class="label">Course à pied · Ce soir</p>
-<div class="duration"><span>Séance prévue</span><strong>45 min</strong></div>
-<div class="duration"><span>Proposition de ton IA</span><strong>30 min</strong></div>
+    return f"""<section class="wrap section" id="entre-deux">
+<div class="split story">
+<div class="copy motion"><p class="label">Entre deux séances</p>
+<h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
+<p>Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p>
+<a class="link" href="/assets/coachs/console-fiche-1812.webp">Voir la fiche de Léa dans la console ↗</a></div>
+{student()}</div>
+<div class="exercise split"><div><p class="label">Exemple avec une élève fictive</p>
+<h3>Léa a peu dormi.<br>Tu gardes la séance prévue&nbsp;?</h3>
+<p>Tu lui demandes comment elle se sent. Elle veut courir moins longtemps. Ton IA propose de passer de 45 à 30 minutes.</p></div>
+<div class="session">
 <p class="decision">Tu peux encore ajuster la durée. Léa reçoit la séance dans son appli quand tu confirmes l’envoi.</p>
 <div class="simulation" hidden>
 <fieldset><legend>Quelle durée enverrais-tu à Léa&nbsp;?</legend>
 <div class="choices">{"".join(f'<label><input type="radio" name="duree" value="{m}"{" checked" if m == 30 else ""}><span>{m} min</span></label>' for m in (25, 30, 45))}</div></fieldset>
 <p role="status"></p><button class="btn" type="button">Simuler l’envoi</button></div>
-</div></div>
-<div class="providers"><p>{providers}</p>
-<a class="link" href="/assistant-ia-coachs.html#2-relier-ton-assistant">Comment relier ton IA →</a></div>
-<ul class="points"><li><b>Ton compte</b>Le connecteur est inclus dès l’essai. Tu utilises ton propre compte chez le fournisseur.</li>
-<li><b>Tes accès</b>Tu choisis ce que ton assistant peut consulter dans ta console.</li>
-<li><b>Son accord</b>Ton élève majeur décide séparément si ton IA peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</li>
-<li><b>Ta confirmation</b>Tu peux enregistrer une séance dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</li></ul></section>"""
+</div></div></section>"""
+
+
+def crossed_list():
+    items = (("programmes", "Le tableur de suivi"), ("agenda", "L’agenda papier"),
+             ("messagerie", "Les messages éparpillés"), ("paiements", "Le dossier de factures"))
+    return f"""<div class="art motion" aria-hidden="true"><div class="props crossed">
+{"".join(f'<div class="slip">{icon(name)}{title}</div>' for name, title in items)}
+<svg viewBox="0 0 480 380" fill="none"><path pathLength="1" d="M37 78Q180 56 446 38L39 167Q230 139 440 142L35 251Q190 239 444 229L40 347Q300 327 446 307"/></svg>
+<div class="slab seal lift"><img src="{LOGO}" alt=""><span>Ecleptic</span> <b>Coach</b></div></div></div>"""
+
+
+def padlock():
+    return f"""<div class="art motion" aria-hidden="true"><div class="props lock">
+<div class="slab lift"><div class="shackle"></div><div class="bolt"></div></div>
+{badge("infini", "Prix bloqué", "honey")}{badge("agenda", "45 jours offerts", "copper")}
+</div></div>"""
+
+
+def dashboard():
+    bars = "".join(f'<i style="height:{height}%;--i:{i}"></i>' for i, height in enumerate((34, 58, 46, 75, 58, 96, 82)))
+    return f"""<div class="art motion" aria-hidden="true"><div class="props dash">
+<div class="slab lift"><div class="lights"></div><div class="rail"></div>
+<div class="metrics"><i></i><i></i><i></i></div><div class="bars">{bars}</div><div class="tasks"></div></div>
+{badge("programmes", "Séances", "honey")}{badge("nutrition", "Nutrition", "amber")}
+{badge("agenda", "Agenda", "copper")}{badge("paiements", "Factures", "ivory")}
+</div></div>"""
 
 
 def management():
@@ -261,36 +333,35 @@ def management():
         "page-publique": ("site-internet-coach-sportif", "Présenter son activité"),
     }
     links = []
-    for slug, label, desc, icon in FEATURES:
+    tones = ("honey", "copper", "ivory", "amber")
+    for i, (slug, label, _, _) in enumerate(FEATURES):
         article, task = examples[slug]
-        links.append(f"""<li id="{slug}"><a href="{HOME}{article}.html">
-<svg aria-hidden="true" viewBox="0 0 24 24"><path d="{icon}"/></svg>
-<h3>{label}</h3><p>{desc}</p><span>Guide · {task} →</span></a></li>""")
+        links.append(f"""<li id="{slug}" style="--i:{i}"><a href="{HOME}{article}.html">
+{cube(slug, tones[(i + i // 4) % 4])}<h3>{label}</h3><span>{task} →</span></a></li>""")
     return f"""<section class="wrap section" id="fonctions">
-<div class="split"><h2>Ta journée,<br><em>dans ta console.</em></h2>
-<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler. Tu sais par où commencer.</p></div>
-{console_image("accueil", 2560, 1604, "Tableau de bord de démonstration avec les séances du jour et les programmes à renouveler.", "le tableau de bord")}
-<ul class="features">{"".join(links)}</ul>
-<details class="creation"><summary>Voir un exemple de séance créée avec Claude</summary>
-<p>« Claude, prépare-moi une séance Hyrox pour Bastien. »</p>
-<p class="note">Exemple fictif. Une fois la création acceptée, la séance rejoint ta bibliothèque. Tu peux la relire avant de l’envoyer.</p>
-<div class="viewport"><img loading="lazy" src="/assets/coachs/pub-console-hyrox.webp" alt="Séance Hyrox dans la console, avec huit stations et une course entre chaque station"></div></details>
+<div class="split story">{crossed_list()}
+<div class="copy motion"><p class="label">Ton activité</p>
+<h2>Ta journée,<br>dans ta console.</h2>
+<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler.</p>
+<a class="link" href="/assets/coachs/console-accueil-1812.webp">Voir le tableau de bord ↗</a></div></div>
+<ul class="features motion" aria-label="Guides par fonction">{"".join(links)}</ul>
 <ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>
 <li>65<small>Sports</small></li><li>182<small>Compléments</small></li></ul></section>"""
 
 
 def home_prices(founders):
-    offer = f"""<div class="offer" data-founder>
-<h3>45 jours offerts aux Fondateurs</h3>
+    offer = f"""<div class="split story" data-founder>
+<div class="copy motion"><p class="label">Offre Fondateurs</p>
+<h2>Prix bloqué.<br>45 jours offerts.</h2>
 <p>15 jours d’essai, puis 30 jours offerts. Ton prix reste bloqué tant que tu gardes ton abonnement sur le même palier.</p>
-{CONDITIONS}</div>""" if founders else ""
-    return f"""<section id="tarifs" class="wrap section center summary">
-<p class="label">Tarifs</p><h2>Combien d’élèves<br><em>accompagnes-tu&nbsp;?</em></h2>
+{CONDITIONS}</div>{padlock()}</div>""" if founders else ""
+    return f"""<section id="tarifs" class="wrap section summary">
+{offer}<div class="center">
+<h2>Combien d’élèves<br><em>accompagnes-tu&nbsp;?</em></h2>
 <p class="lead">Toutes les fonctions dans chaque palier. Un abonnement par coach.</p>
 {prices(founders)}
-{offer}
 <p class="note">Sur les paiements encaissés via Ecleptic, compte 1 % de frais de service en plus des frais Stripe.</p>
-<a class="link" href="{PRICING}">Voir les quatre tarifs et leurs conditions →</a></section>"""
+<a class="link" href="{PRICING}">Voir les quatre tarifs et leurs conditions →</a></div></section>"""
 
 
 def home(founders):
@@ -299,27 +370,30 @@ def home(founders):
 <h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>ton<span class="mobile-break"> </span>coaching sportif,<br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">Suis la récupération de tes élèves.<br> Adapte leur prochaine séance avec ton IA.</p>
 {cta("haut")}</div></section>
+<button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
+{voice()}
 {lesson()}
 <section class="wrap section split" id="appli">
-<div class="app"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
-<img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève"></div>
+<div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
+<img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">
+{cube("coeur", "copper")}{cube("nutrition", "ivory")}</div>
 <div><p class="label">L’appli de tes élèves</p>
 <h2>Sa séance en poche.<br><em>L’appli gratuite.</em></h2>
 <p>Ton élève retrouve sa séance, ajoute ses repas en photo et voit les muscles sollicités sur son corps en 3D.</p>
 <p>Il veut suivre sa récupération, comme avec Whoop ou Bevel&nbsp;? Il peut saisir sa nuit sans bracelet. Pour voir ses phases de sommeil, il lui faut une montre qui les mesure.</p>
 <a class="link" href="/">Découvrir l’appli →</a></div></section>
-
 {management()}
 <section class="wrap section split" id="sport-map"><div><p class="label">Sport Map</p>
 <h2>Du premier contact<br><em>à la séance d’essai.</em></h2>
 <p>Une personne cherche un coach près de chez elle. Elle découvre tes spécialités, consulte ta page et te demande une séance d’essai.</p>
 <p>Tu choisis ce qui apparaît sur la carte, de ta ville à ta salle.</p></div>
-<img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map"></section>
-
-<section class="wrap section trial"><h2>Ce que tu as <em>dès l’essai.</em></h2>
-{facts((("Sans carte bancaire, dès l’envoi du dossier", "15 jours"),
-        ("Avant le contrôle de ta carte professionnelle", "Jusqu’à 5 élèves"),
-        ("Après le contrôle", "Jusqu’à 10 élèves")))}</section>
+<div class="map motion"><img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map">
+{cube("lieu", "honey")}{cube("loupe", "ivory")}</div></section>
 {home_prices(founders)}
-{questions(FAQ_HOME)}
-<section class="wrap section center closing"><h2>Prépare la prochaine séance<br><em>de ton premier élève.</em></h2>{cta("bas")}</section>"""
+<details class="faq wrap section"><summary>Questions fréquentes</summary>
+<ul class="rows">{"".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in FAQ_HOME)}</ul></details>
+<section class="wrap section closing">
+<div class="split story">{dashboard()}<div class="copy motion">
+<p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>
+<p>Essaie avec 5 élèves dès l’envoi de ton dossier, puis 10 après le contrôle de ta carte professionnelle.</p>
+</div></div><div class="center motion">{cta("bas")}</div></section>"""
