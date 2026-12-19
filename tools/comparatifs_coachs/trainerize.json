@@ -1,0 +1,55 @@
+{
+  "nom": "Trainerize",
+  "date": "2026-12-19",
+  "introduction": "Tu démarres avec un seul élève ? La formule gratuite peut suffire. Pour la suite, distingue les outils inclus des options de nutrition et de paiement.",
+  "sources": {
+    "1": "https://www.trainerize.com/pricing/",
+    "2": "https://help.trainerize.com/hc/en-us/articles/360033938972-Tracking-and-Measuring-Client-Progress",
+    "3": "https://www.trainerize.com/features/fitmetrics/",
+    "4": "https://www.trainerize.com/blog/trainerize-plans-and-pricing-explained/",
+    "5": "https://help.trainerize.com/hc/en-us/articles/53936407675796-FitMetrics-FAQ",
+    "6": "https://help.trainerize.com/hc/en-us/articles/360058683772-Sharing-Meal-Photos-In-App",
+    "7": "https://help.trainerize.com/hc/en-us/articles/208689196-How-Do-I-Search-for-Exercises",
+    "8": "https://www.trainerize.com/blog/trainerize-update-introducing-google-calendar-sync/",
+    "9": "https://help.trainerize.com/hc/en-us/articles/34700636273300-What-Happens-If-Your-Subscription-Payment-Fails",
+    "10": "https://www.trainerize.com/free-trial/"
+  },
+  "tarif": {
+    "sources": [
+      4
+    ],
+    "texte": "Basic gratuit pour 1 élève. Par mois en USD avant taxes, 25 pour 5, 50 pour 15, 79 pour 30 et 135 pour 50. Options en supplément.",
+    "base": "Mensuel avant taxes",
+    "exemples": {
+      "5": "Pro 5 · 25 USD",
+      "10": "Pro 15 · 50 USD",
+      "20": "Pro 30 · 79 USD",
+      "40": "Pro 50 · 135 USD"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[5],"texte":"Scores de récupération ou de forme importés de WHOOP ou Oura avec FitMetrics."},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[2],"texte":"Saisie manuelle ou synchronisation avec les appareils compatibles."},
+    "photo": {"sources":[6,3],"texte":"Photos de repas et analyse IA avec FitMetrics."},
+    "croisements": {"sources":[2,5],"texte":"Tableau de suivi et données de récupération avec FitMetrics."},
+    "exercices": {"sources":[4],"texte":"Plus de 2 400 vidéos dès la formule gratuite."},
+    "machines": {"sources":[7],"texte":"Recherche par équipement et groupe musculaire."},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[1],"texte":"Plus de 2 400 recettes avec l’option de nutrition avancée."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[3],"texte":"Claude et ChatGPT via FitMetrics."},
+    "outils": {"sources":[3],"texte":"Plus de 220 actions IA annoncées via MCP."},
+    "plafond": {"sources":[1],"texte":"FitMetrics affiche 0,01 $ par appel MCP et 0,10 $ par action IA, en plus du forfait."},
+    "agenda": {"sources":[8],"texte":"Synchronisation avec Google Agenda."},
+    "paiements": {"sources":[1],"texte":"Paiements Stripe en option sur Grow et Pro."},
+    "profil": {"sources":[1],"texte":"Profil et boutique Trainerize.me."},
+    "annuaire": {"sources":[9],"texte":"Annuaire Trainerize.me hors formule gratuite."},
+    "essai": {"sources":[10,1],"texte":"30 jours sans carte. Offre gratuite pour un élève."},
+    "fonctions": {"sources":[1],"texte":"Nutrition avancée, vidéo et paiement en option sur Grow et Pro."},
+    "appli": {"sources":[1],"texte":"iOS et Android."},
+    "effectifs": {"sources":[4],"texte":"1, 2, puis de 5 à 200 en Pro. Studio pour 500 ou 1 000."}
+  }
+}

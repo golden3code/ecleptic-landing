@@ -1,0 +1,55 @@
+{
+  "nom": "Kahunas",
+  "date": "2026-12-19",
+  "introduction": "Chez Kahunas, le prix par place baisse par tranche. Les recettes, l’assistant Whim et la marque blanche arrivent à des seuils différents.",
+  "sources": {
+    "1": "https://kahunas.io/pricing",
+    "2": "https://kahunas.io/features/metrics",
+    "3": "https://kahunas.io/features/nutrition",
+    "4": "https://kahunas.io/features/workouts",
+    "5": "https://kahunas.io/features/recipes",
+    "6": "https://kahunas.io/features/supplement-plans",
+    "7": "https://kahunas.io/features/assistant",
+    "8": "https://kahunas.io/features/calendar",
+    "9": "https://kahunas.io/features/payments",
+    "10": "https://kahunas.io/features/wearables"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Mensuel hors taxes en USD par place, 5 de 3 à 24 places, 2,50 de 25 à 49 puis 2 de 50 à 99. Le tarif le plus avantageux entre deux tranches s’applique. Pour 20 élèves, 25 places reviennent à 62,50 USD. Pour 40, les places 41 à 50 sont sans surcoût.",
+    "base": "Mensuel HT, forfait couvrant au moins cet effectif",
+    "exemples": {
+      "5": "5 places · 25 USD",
+      "10": "10 places · 50 USD",
+      "20": "25 places · 62,50 USD",
+      "40": "50 places · 100 USD"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[2,10],"texte":"Qualité dans les bilans et synchronisation via les applications de santé."},
+    "photo": {"sources":[1,2,3],"texte":null},
+    "croisements": {"sources":[2],"texte":"Historique des mesures et des bilans."},
+    "exercices": {"sources":[4],"texte":"Plus de 1 700 vidéos d’exercices."},
+    "machines": {"sources":[1,2,3],"texte":null},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[5],"texte":"Bibliothèque avec portions et macros à partir de 25 places."},
+    "complements": {"sources":[6],"texte":"Plans de compléments dans l’appli."},
+    "assistants": {"sources":[7],"texte":"Whim intégré à partir de 50 places."},
+    "outils": {"sources":[7],"texte":"Synthèse de suivi, programmes et nutrition."},
+    "plafond": {"sources":[1],"texte":"250 crédits IA par mois par entreprise, packs en supplément."},
+    "agenda": {"sources":[8],"texte":"Calendrier interne. Pas de synchronisation Google Agenda selon la FAQ."},
+    "paiements": {"sources":[9],"texte":"Liens de paiement et vente de packs inclus."},
+    "profil": {"sources":[9],"texte":"Page de tarifs et offres."},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[1],"texte":"14 jours."},
+    "fonctions": {"sources":[1],"texte":"Automatisations à 25 places, Whim à 50 et marque blanche à 200."},
+    "appli": {"sources":[4,6],"texte":"Appli pour suivre ses séances et consulter ses plans."},
+    "effectifs": {"sources":[1],"texte":"À partir de 3 places. Tranches jusqu’à 1 000 et plus."}
+  }
+}

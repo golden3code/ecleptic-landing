@@ -1,0 +1,56 @@
+{
+  "nom": "Ekklo",
+  "date": "2026-12-19",
+  "introduction": "Tu veux reprendre tes dossiers ou utiliser ton assistant habituel ? Regarde les plafonds d’appels, le nombre de clients actifs et la migration incluse dans Pro.",
+  "sources": {
+    "1": "https://www.ekklo.com/fr/tarifs",
+    "2": "https://www.ekklo.com/fr",
+    "3": "https://www.ekklo.com/fr/ia-coach-sportif",
+    "4": "https://www.ekklo.com/fr/integrations/google-health",
+    "5": "https://www.ekklo.com/integrations/apple-health",
+    "6": "https://www.ekklo.com/fr/changelog",
+    "7": "https://www.ekklo.com/features/exercise-library",
+    "8": "https://www.ekklo.com/features/recipes",
+    "9": "https://www.ekklo.com/fr/mcp",
+    "10": "https://www.ekklo.com/integrations/google-calendar",
+    "11": "https://find.ekklo.com/"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Grille mensuelle HT en euros, Starter à 29 € pour 5 clients, Pro à 59 € pour 50 et Business à 129 € pour 100.",
+    "base": "Mensuel HT",
+    "exemples": {
+      "5": "Starter · 29 €",
+      "10": "Pro · 59 €",
+      "20": "Pro · 59 €",
+      "40": "Pro · 59 €"
+    },
+    "marche": "Site francophone"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[4,5],"texte":"Durée et qualité via Google Health. Sommeil aussi via Apple Santé."},
+    "photo": {"sources":[6],"texte":"Scan de l’assiette par IA depuis une photo."},
+    "croisements": {"sources":[5],"texte":"Sommeil et activité via Apple Santé. Croisements automatiques non précisés."},
+    "exercices": {"sources":[7],"texte":"Bibliothèque personnalisable et vidéos du coach."},
+    "machines": {"sources":[7],"texte":"Filtre par équipement. Taille du catalogue non précisée."},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[8,1],"texte":"Recettes à choisir et à personnaliser."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[3,1],"texte":"Claude, ChatGPT et Gemini annoncés. La grille cite Claude et ChatGPT."},
+    "outils": {"sources":[9,3],"texte":"Création et modification de programmes, consultation des dossiers et messages."},
+    "plafond": {"sources":[1],"texte":"De 500 à 20 000 appels MCP ou API par mois selon la formule et la facturation."},
+    "agenda": {"sources":[10],"texte":"Google Agenda."},
+    "paiements": {"sources":[1,1],"texte":"Paiements Stripe et factures automatisées."},
+    "profil": {"sources":[1],"texte":"Profil public avec prestations."},
+    "annuaire": {"sources":[11],"texte":"Recherche de coachs par ville et discipline."},
+    "essai": {"sources":[2],"texte":"14 jours sans carte."},
+    "fonctions": {"sources":[1],"texte":"Migration incluse en Pro. Automatisations en Business."},
+    "appli": {"sources":[1],"texte":"iOS et Android. Personnalisation en Business."},
+    "effectifs": {"sources":[1],"texte":"5, 50 ou de 100 à 500 clients actifs."}
+  }
+}

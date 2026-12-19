@@ -1,0 +1,53 @@
+{
+  "nom": "Hexfit",
+  "date": "2026-12-19",
+  "introduction": "Si tu travailles en équipe, compare le nombre de professionnels et les outils de suivi inclus. Les forfaits Basic, Essentiel et Pro acceptent un nombre illimité de clients.",
+  "sources": {
+    "1": "https://www.myhexfit.com/fr-fr/tarifs/",
+    "2": "https://www.myhexfit.com/fr-fr/coachs-entraineurs-fitness/",
+    "3": "https://www.myhexfit.com/fr/intelligence-artificielle/",
+    "4": "https://help.myhexfit.com/fr/articles/4815206-client-remplir-son-journal-alimentaire",
+    "5": "https://help.myhexfit.com/en/articles/4252675-synchronize-hexfit-with-an-external-calendar",
+    "6": "https://www.myhexfit.com/fr/fonctionnalites/facturation-rendez-vous/",
+    "7": "https://www.myhexfit.com/fr-fr/maximiser-essai-gratuit/",
+    "8": "https://www.myhexfit.com/fr-fr/creation-programmes/"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Grille internationale, Basic à 59, Essentiel à 89 et Pro à 139 par mois. La devise dépend du pays de la carte. Vérifie le prix local auprès de Hexfit. Basic est retenu comme exemple de forfait illimité. Starter varie selon l’effectif.",
+    "base": "Mensuel, devise et taxes à confirmer",
+    "exemples": {
+      "5": "Basic · 59",
+      "10": "Basic · 59",
+      "20": "Basic · 59",
+      "40": "Basic · 59"
+    },
+    "marche": "Site francophone"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[2],"texte":"Qualité du sommeil via les montres connectées."},
+    "photo": {"sources":[4],"texte":"Journal avec prise de photo ou import depuis la galerie."},
+    "croisements": {"sources":[1,2],"texte":"Graphiques et données personnalisables dès Essentiel."},
+    "exercices": {"sources":[2],"texte":"10 000 exercices annoncés et ajout de vidéos personnelles."},
+    "machines": {"sources":[8],"texte":"Recherche par équipement, muscles et mouvements."},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[4],"texte":"Recettes proposées dans le journal et recettes personnalisées."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[3],"texte":"Assistant intégré Fred."},
+    "outils": {"sources":[3],"texte":"Création assistée de programmes."},
+    "plafond": {"sources":[1,2,3],"texte":null},
+    "agenda": {"sources":[5],"texte":"Agendas Google et Microsoft pour bloquer les créneaux occupés."},
+    "paiements": {"sources":[6,1],"texte":"Paiements, factures et relances. Facturation comprise dans Pro."},
+    "profil": {"sources":[1,2,3],"texte":null},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[7],"texte":"14 jours selon le guide de prise en main."},
+    "fonctions": {"sources":[1],"texte":"Nutrition en Essentiel et facturation en Pro. Options à la carte."},
+    "appli": {"sources":[1],"texte":"Application mobile pour les clients."},
+    "effectifs": {"sources":[1],"texte":"Starter selon l’effectif. Clients illimités à partir de Basic."}
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nom": "HubFit",
+  "date": "2026-12-19",
+  "introduction": "Tu utilises plusieurs assistants IA ? Vérifie les connexions disponibles, les crédits et les livres de recettes inclus dans chaque abonnement.",
+  "sources": {
+    "1": "https://hubfit.com/pricing",
+    "2": "https://hubfit.com/",
+    "3": "https://hubfit.com/help/articles/account/wearables",
+    "4": "https://hubfit.com/help/articles/library/training",
+    "5": "https://hubfit.com/help/articles/library/nutrition",
+    "6": "https://hubfit.com/blog/everfit-alternatives",
+    "7": "https://hubfit.com/help/articles/automations/hubfit-ai",
+    "8": "https://hubfit.com/help/articles/manage/packages"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Deux clients gratuits. Hors promotion, Plus à 49 $ par mois pour 50 clients et Pro à 99 $ pour 100. Ultra à partir de 149 $ par mois.",
+    "base": "Mensuel hors promotion, taxes à vérifier",
+    "exemples": {
+      "5": "Plus · 49 $",
+      "10": "Plus · 49 $",
+      "20": "Plus · 49 $",
+      "40": "Plus · 49 $"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[3],"texte":"Données des appareils reliés à Apple Santé et Health Connect."},
+    "photo": {"sources":[5],"texte":"Photos et légendes dans le journal alimentaire."},
+    "croisements": {"sources":[3,2],"texte":"Historique des appareils et bilans périodiques."},
+    "exercices": {"sources":[1],"texte":"Plus de 5 000 exercices."},
+    "machines": {"sources":[4],"texte":"Filtres par équipement et groupe musculaire."},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[1,5],"texte":"Plus de 5 000 recettes modifiables."},
+    "complements": {"sources":[6],"texte":"Plans de compléments."},
+    "assistants": {"sources":[1],"texte":"Claude, ChatGPT, Gemini, Grok, Muse et Perplexity dès Plus."},
+    "outils": {"sources":[1,7],"texte":"Bilans, séances et nutrition. Création assistée dans le navigateur."},
+    "plafond": {"sources":[7],"texte":"Système de crédits pour l’IA intégrée. Quota MCP non précisé."},
+    "agenda": {"sources":[1,2,3],"texte":null},
+    "paiements": {"sources":[8],"texte":"Paiements Stripe et historique des factures."},
+    "profil": {"sources":[8],"texte":"Page publique des forfaits avec lien de paiement."},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[1],"texte":"Deux clients gratuits, sans limite de durée."},
+    "fonctions": {"sources":[1],"texte":"Connecteurs IA sur les forfaits payants. Livres de recettes selon le palier."},
+    "appli": {"sources":[1],"texte":"Gratuite sur iOS et Android."},
+    "effectifs": {"sources":[1],"texte":"2, 50, 100 puis jusqu’à 500 et plus en Ultra."}
+  }
+}

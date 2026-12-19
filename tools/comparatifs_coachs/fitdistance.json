@@ -1,0 +1,53 @@
+{
+  "nom": "Fit’Distance",
+  "date": "2026-12-19",
+  "introduction": "Tu veux essayer avec un seul client ou garder le même forfait quand ton effectif augmente ? Compare la formule gratuite et le passage au nombre illimité d’élèves.",
+  "sources": {
+    "1": "https://fitdistance.io/tarifs",
+    "2": "https://fitdistance.io/",
+    "3": "https://fitdistance.io/fonctionnalites",
+    "4": "https://fitdistance.io/fonctionnalites/donnees-sante",
+    "5": "https://fitdistance.io/fonctionnalites/bibliotheque-exercices",
+    "6": "https://fitdistance.io/documentation/api/machines/mcp",
+    "7": "https://fitdistance.io/fonctionnalites/prise-rendez-vous",
+    "8": "https://fitdistance.io/fonctionnalites/programmes-alimentaires"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Un client gratuit à vie. En facturation annuelle, Champion revient à 13 € par mois pour 5 clients et Maestro à 34 € par mois sans plafond. Fiscalité à vérifier.",
+    "base": "Mensualité sur un an, taxes à vérifier",
+    "exemples": {
+      "5": "Champion · 13 €",
+      "10": "Maestro · 34 €",
+      "20": "Maestro · 34 €",
+      "40": "Maestro · 34 €"
+    },
+    "marche": "Site francophone"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[4],"texte":"Durée via Apple Santé ou Health Connect avec appareil compatible."},
+    "photo": {"sources":[8],"texte":"Journal de repas avec photos et commentaires du coach."},
+    "croisements": {"sources":[3,4],"texte":"Activité, fréquence cardiaque et sommeil sur le même profil."},
+    "exercices": {"sources":[1],"texte":"1 200 exercices et création de mouvements."},
+    "machines": {"sources":[5],"texte":"Filtre par matériel."},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[1],"texte":"Bibliothèque de recettes à importer."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[2],"texte":"ChatGPT, Claude et Gemini."},
+    "outils": {"sources":[6,2],"texte":"Lecture et modification de séances, programmes et messages."},
+    "plafond": {"sources":[6],"texte":"Cinq outils gratuits. Un crédit par appel pour les autres."},
+    "agenda": {"sources":[7],"texte":"Ajout à Google Agenda ou fichier ICS, sans mise à jour continue."},
+    "paiements": {"sources":[3],"texte":"Paiements Stripe et factures automatiques."},
+    "profil": {"sources":[1,2,3],"texte":null},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[1],"texte":"Un client actif gratuit, sans limite de temps ni carte."},
+    "fonctions": {"sources":[1],"texte":"Programmes et nutrition illimités en Champion. Marque personnalisée en Maestro."},
+    "appli": {"sources":[1],"texte":"Gratuite sur iOS et Android."},
+    "effectifs": {"sources":[1],"texte":"1, 5 ou sans plafond."}
+  }
+}

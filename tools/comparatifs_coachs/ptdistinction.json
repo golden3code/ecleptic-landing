@@ -1,0 +1,50 @@
+{
+  "nom": "PT Distinction",
+  "date": "2026-12-19",
+  "introduction": "Compare le prix d’un élève supplémentaire et vérifie à partir de quel palier tu peux mettre l’application à tes couleurs.",
+  "sources": {
+    "1": "https://www.ptdistinction.com/pricing",
+    "2": "https://www.ptdistinction.com/features",
+    "3": "https://www-webflow.ptdistinction.com/nutrition-coaching",
+    "4": "https://www.ptdistinction.com/blog/efficient-training-programs-program-builder-hacks",
+    "5": "https://www.ptdistinction.com/blog/pt-distinction-integrations-elevating-fitness-coaching"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Par mois en USD, 19,90 pour 3 élèves, 59,90 pour 25 et 89,90 pour 50. Après le premier mois, chaque élève supplémentaire coûte respectivement 6, 2,40 ou 1,60 USD. À 5 élèves, le calcul retient le forfait Basic et deux places supplémentaires.",
+    "base": "Mensuel après le premier mois, taxes à vérifier",
+    "exemples": {
+      "5": "Basic + 2 · 31,90 USD",
+      "10": "Pro · 59,90 USD",
+      "20": "Pro · 59,90 USD",
+      "40": "Master · 89,90 USD"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[2],"texte":"Suivi par Apple Watch."},
+    "photo": {"sources":[3],"texte":"Journal alimentaire en photos."},
+    "croisements": {"sources":[2,3],"texte":"Activité, habitudes et nutrition consultables. Corrélations automatiques non précisées."},
+    "exercices": {"sources":[4],"texte":"Plus de 1 000 vidéos et ajout de tes démonstrations."},
+    "machines": {"sources":[1,2,3],"texte":null},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[3,2],"texte":"Bibliothèque de recettes et création assistée par IA."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[1],"texte":"Assistant IA intégré."},
+    "outils": {"sources":[1,2],"texte":"Génération de programmes, de menus et de contenus."},
+    "plafond": {"sources":[1,2,3],"texte":null},
+    "agenda": {"sources":[2],"texte":"Calendrier interne. Synchronisation externe non précisée."},
+    "paiements": {"sources":[5],"texte":"Paiements via Stripe et PayPal."},
+    "profil": {"sources":[2],"texte":"Portail client et vente sur ton propre site."},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[1],"texte":"Un mois."},
+    "fonctions": {"sources":[1],"texte":"Nutrition incluse. Appli personnalisée à partir de Pro."},
+    "appli": {"sources":[1],"texte":"iOS et Android."},
+    "effectifs": {"sources":[1],"texte":"3, 25 ou 50 inclus, puis paiement par élève supplémentaire."}
+  }
+}

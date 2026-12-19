@@ -1,0 +1,58 @@
+{
+  "nom": "Everfit",
+  "date": "2026-12-19",
+  "introduction": "Si tu suis cinq personnes ou moins, regarde d’abord l’offre gratuite. Pour les élèves équipés d’un bracelet, compare les données de récupération réellement synchronisées.",
+  "sources": {
+    "1": "https://everfit.io/pricing/",
+    "2": "https://everfit.io/data-analytics/",
+    "3": "https://everfit.io/ai-suite/",
+    "4": "https://help.everfit.io/en/articles/5684968-processing-fees-for-payments",
+    "5": "https://help.everfit.io/en/articles/14635875-client-app-whoop-integration",
+    "6": "https://help.everfit.io/en/articles/9525788-sleep-tracking",
+    "7": "https://help.everfit.io/en/articles/15698674-macrosnap-client-owns-license",
+    "8": "https://help.everfit.io/en/articles/11532541-equipment-list-display",
+    "9": "https://help.everfit.io/en/articles/15376459-program-copilot-beta",
+    "10": "https://help.everfit.io/en/articles/14606899-google-calendar-integration",
+    "11": "https://everfit.io/",
+    "12": "https://help.everfit.io/en/articles/9262394-exercise-library-primary-focus"
+  },
+  "tarif": {
+    "sources": [
+      1,
+      4
+    ],
+    "texte": "Jusqu’à 5 élèves gratuitement. Pro mensuel à 19 $ pour 5, 29 $ pour 10, 49 $ pour 20 ou 95 $ pour 50. Paiements en supplément.",
+    "base": "Mensuel, taxes à vérifier",
+    "exemples": {
+      "5": "Gratuit · 0 $",
+      "10": "Pro · 29 $",
+      "20": "Pro · 49 $",
+      "40": "Pro 50 · 95 $"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[5],"texte":"Score de récupération importé de WHOOP."},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[6],"texte":"Saisie manuelle ou synchronisation. Les phases nécessitent un appareil compatible."},
+    "photo": {"sources":[7],"texte":"MacroSnap reconnaît les repas en photo, sous licence."},
+    "croisements": {"sources":[2],"texte":"Suivi des tendances du sommeil, de l’activité et de la récupération."},
+    "exercices": {"sources":[1],"texte":"Plus de 1 000 exercices, vidéos personnalisables."},
+    "machines": {"sources":[8],"texte":"Matériel renseigné par exercice."},
+    "sports": {"sources":[12],"texte":"Course, vélo et natation parmi les activités. Nombre total non précisé."},
+    "recettes": {"sources":[1],"texte":"Création de recettes par IA et livres de recettes en option."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[3],"texte":"Assistant intégré Olly."},
+    "outils": {"sources":[3,9],"texte":"Création de séances, attribution d’habitudes et messages."},
+    "plafond": {"sources":[9],"texte":"Un crédit par message dans Program Copilot en bêta."},
+    "agenda": {"sources":[10],"texte":"Synchronisation Google Agenda."},
+    "paiements": {"sources":[4],"texte":"Stripe. Option à 9 USD par mois, plus frais de transaction selon le pays et la carte."},
+    "profil": {"sources":[4,1],"texte":"Pages publiques pour les offres et profil de coach."},
+    "annuaire": {"sources":[1],"texte":"Everfit Marketplace."},
+    "essai": {"sources":[11,1],"texte":"30 jours et une formule gratuite pour 5 clients."},
+    "fonctions": {"sources":[1],"texte":"Automatisations et livres de recettes en option."},
+    "appli": {"sources":[1],"texte":"Gratuite pour les élèves."},
+    "effectifs": {"sources":[1],"texte":"5 gratuits. De 5 à 300 sur la grille Pro."}
+  }
+}

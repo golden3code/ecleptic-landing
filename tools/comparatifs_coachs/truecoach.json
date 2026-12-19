@@ -1,0 +1,53 @@
+{
+  "nom": "TrueCoach",
+  "date": "2026-12-19",
+  "introduction": "Pour suivre les montres de tes élèves et recevoir des demandes sur ton profil public, regarde ce qui change entre Starter et Standard.",
+  "sources": {
+    "1": "https://truecoach.co/pricing/",
+    "2": "https://truecoach.co/",
+    "3": "https://truecoach.co/features/wearables/",
+    "4": "https://truecoach.co/nutrition-software/",
+    "5": "https://truecoach.co/learning-resources/ai-workout-builder-for-personal-trainers/",
+    "6": "https://help.truecoach.co/en/articles/3491618-subscriptions-overview-and-faq",
+    "7": "https://help.truecoach.co/en/articles/10827765-coach-public-profile-feature",
+    "8": "https://help.truecoach.co/en/articles/8421397-truecoach-app-for-coaches-clients"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Équivalent mensuel en USD avec facturation annuelle, 26,34 pour 5 élèves, 57,99 pour 20 et 136,99 pour 50. Vérifie le rythme de paiement sélectionné.",
+    "base": "Mensualité sur un an, taxes à vérifier",
+    "exemples": {
+      "5": "Starter · 26,34 USD",
+      "10": "Standard · 57,99 USD",
+      "20": "Standard · 57,99 USD",
+      "40": "Pro · 136,99 USD"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[3],"texte":"Mesures de récupération via les appareils connectés. Score propre non précisé."},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[3],"texte":"Sommeil synchronisé avec les appareils compatibles."},
+    "photo": {"sources":[4],"texte":"Photos de repas ajoutées par l’élève."},
+    "croisements": {"sources":[3,1],"texte":"Activité, sommeil et récupération au tableau de suivi."},
+    "exercices": {"sources":[1],"texte":"Plus de 3 000 vidéos et ajout de démonstrations."},
+    "machines": {"sources":[5],"texte":"Filtres par équipement et type de mouvement."},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[4],"texte":"Plans alimentaires et MyFitnessPal. Nombre de recettes non précisé."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[5],"texte":"Assistant intégré au générateur de programmes."},
+    "outils": {"sources":[5],"texte":"Création et adaptation d’exercices et de séances."},
+    "plafond": {"sources":[1,2,3],"texte":null},
+    "agenda": {"sources":[1],"texte":"Programmation de séances. Liaison externe non précisée."},
+    "paiements": {"sources":[1,6],"texte":"Paiements récurrents et factures via Stripe, avec frais de traitement."},
+    "profil": {"sources":[1,7],"texte":"Profil et demandes de prospects dès Standard."},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[1],"texte":"14 jours."},
+    "fonctions": {"sources":[1],"texte":"Montres, profil public et automatisations à partir de Standard."},
+    "appli": {"sources":[8],"texte":"iOS et Android."},
+    "effectifs": {"sources":[1],"texte":"5, 20 ou 50 élèves actifs dans les trois formules présentées."}
+  }
+}

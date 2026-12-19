@@ -1,0 +1,49 @@
+{
+  "nom": "Gymkee",
+  "date": "2026-12-19",
+  "introduction": "Compare le coût des encaissements et la place de l’IA dans chaque formule. Chez Gymkee, les crédits mensuels évoluent avec l’abonnement.",
+  "sources": {
+    "1": "https://gymkee.com/fr/coach/pricing/",
+    "2": "https://gymkee.com/fr/coach/gestion-clients/suivi-clients/",
+    "3": "https://gymkee.com/fr/help/coach/connecter-claude-ou-chatgpt-a-gymkee/",
+    "4": "https://gymkee.com/fr/a-propos/"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Sans engagement mensuel, Starter à 34 € HT pour 5 clients, Pro à 79 € HT pour 35 et Business à 149 € HT sans plafond.",
+    "base": "Mensuel HT",
+    "exemples": {
+      "5": "Starter · 34 €",
+      "10": "Pro · 79 €",
+      "20": "Pro · 79 €",
+      "40": "Business · 149 €"
+    },
+    "marche": "Site francophone"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[1,2,3],"texte":null},
+    "sommeil": {"sources":[2],"texte":"Sommeil suivi comme habitude personnalisée."},
+    "photo": {"sources":[4],"texte":"Reconnaissance alimentaire par photo avec IA."},
+    "croisements": {"sources":[2],"texte":"Vue des séances, des habitudes et de la nutrition."},
+    "exercices": {"sources":[1],"texte":"Plus de 550 exercices filmés en 4K. Ajouts illimités."},
+    "machines": {"sources":[1,2,3],"texte":null},
+    "sports": {"sources":[1,2,3],"texte":null},
+    "recettes": {"sources":[1],"texte":"Créateur et plus de 100 recettes en Pro."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[3],"texte":"Dwayne, Claude et ChatGPT."},
+    "outils": {"sources":[3,1],"texte":"Préparation de séances et import d’exercices avec l’IA selon la formule."},
+    "plafond": {"sources":[1,3],"texte":"De 3 500 crédits en Starter à 20 000 en Business par mois, hors extensions. Solde partagé avec Dwayne."},
+    "agenda": {"sources":[1,2,3],"texte":null},
+    "paiements": {"sources":[1],"texte":"Gymkee Pay, factures et Stripe. La grille affiche 0,97 % hors frais Stripe."},
+    "profil": {"sources":[1,2,3],"texte":null},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[1],"texte":"14 jours sans carte."},
+    "fonctions": {"sources":[1],"texte":"Import par IA en Pro, contenu à la demande illimité en Business."},
+    "appli": {"sources":[1],"texte":"Application mobile client incluse."},
+    "effectifs": {"sources":[1],"texte":"5, 35 ou sans plafond en Business."}
+  }
+}

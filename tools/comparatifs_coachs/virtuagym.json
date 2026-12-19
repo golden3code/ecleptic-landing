@@ -1,0 +1,53 @@
+{
+  "nom": "Virtuagym",
+  "date": "2026-12-19",
+  "introduction": "Tu gères une salle ou un studio ? Regarde les modules par établissement, notamment les réservations, la facturation et le suivi sportif.",
+  "sources": {
+    "1": "https://business.virtuagym.com/fr/",
+    "2": "https://business.virtuagym.com/our-prices/",
+    "3": "https://business.virtuagym.com/fr/logiciel-programme-entrainement/",
+    "4": "https://business.virtuagym.com/fr/logiciel-nutrition/",
+    "5": "https://business.virtuagym.com/news/ai-coach/",
+    "6": "https://business.virtuagym.com/fr/entrainements-video/",
+    "7": "https://business.virtuagym.com/fr/logiciel-planification-reservation/",
+    "8": "https://business.virtuagym.com/fr/logiciel-paiements/"
+  },
+  "tarif": {
+    "sources": [
+      2
+    ],
+    "texte": "Le site international présente une grille par établissement et par module. Un devis local permet de confirmer le montant applicable en France.",
+    "base": "Par établissement",
+    "exemples": {
+      "5": "Sur devis local",
+      "10": "Sur devis local",
+      "20": "Sur devis local",
+      "40": "Sur devis local"
+    },
+    "marche": "Site international"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":null},
+    "age": {"sources":[1,2,3],"texte":null},
+    "recuperation": {"sources":[3],"texte":"Animations 3D des exercices. Récupération par muscle non précisée."},
+    "sommeil": {"sources":[1,2,3],"texte":null},
+    "photo": {"sources":[1,2,3],"texte":null},
+    "croisements": {"sources":[4],"texte":"Comparaison des apports alimentaires et des résultats d’entraînement."},
+    "exercices": {"sources":[3],"texte":"Plus de 6 000 exercices animés en 3D selon la page des programmes."},
+    "machines": {"sources":[5],"texte":"Matériel paramétrable dans la création assistée."},
+    "sports": {"sources":[6],"texte":"Cardio, danse, yoga et HIIT en vidéo. Nombre de sports suivis non précisé."},
+    "recettes": {"sources":[4],"texte":"Plans de repas personnalisables. Nombre de recettes non précisé."},
+    "complements": {"sources":[1,2,3],"texte":null},
+    "assistants": {"sources":[5],"texte":"AI Coach intégré."},
+    "outils": {"sources":[5],"texte":"Création d’entraînements selon la durée, le matériel et les objectifs."},
+    "plafond": {"sources":[1,2,3],"texte":null},
+    "agenda": {"sources":[7],"texte":"Planning et réservations. Synchronisation externe non précisée."},
+    "paiements": {"sources":[8],"texte":"Facturation et paiements intégrés."},
+    "profil": {"sources":[1,2,3],"texte":null},
+    "annuaire": {"sources":[1,2,3],"texte":null},
+    "essai": {"sources":[2],"texte":"14 jours sans carte sur le site international."},
+    "fonctions": {"sources":[2],"texte":"Modules de gestion et de coaching distincts."},
+    "appli": {"sources":[2],"texte":"Application mobile de fitness."},
+    "effectifs": {"sources":[2],"texte":"Grille par établissement. Plafond d’élèves non précisé."}
+  }
+}
