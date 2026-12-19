@@ -50,6 +50,7 @@
 ### Sport
 
 - [Thème Sport](https://ecleptic.health/articles/sport/): Séances par semaine, zone 2, VO₂max, répétitions, cardio ou musculation : des articles clairs et sourcés pour t'entraîner mieux, progresser et durer.
+- [Musculation à la maison sans matériel : le programme de base](https://ecleptic.health/articles/musculation-maison-sans-materiel.html): Musculation à la maison sans matériel : les 5 exercices de base, comment progresser sans poids (tempo, unilatéral, volume) et 3 séances type prêtes à suivre.
 - [Combien de répétitions pour prendre du muscle ?](https://ecleptic.health/articles/combien-de-repetitions-pour-prendre-du-muscle.html): Combien de répétitions pour prendre du muscle ? De 5 à 30 reps près de l'échec, tout fonctionne. Le mythe du 8-12, et le vrai moteur : le volume.
 - [Full body ou split : quel programme choisir ?](https://ecleptic.health/articles/full-body-ou-split-musculation.html): Full body ou split : le bon choix dépend de ta fréquence. 3 séances, vise le full body ; 4 et plus, un split. La règle qui prime sur tout le reste.
 - [Cardio ou musculation pour perdre du gras ?](https://ecleptic.health/articles/cardio-ou-muscu-pour-maigrir.html): Cardio ou muscu pour perdre du gras ? La perte vient du déficit calorique. Le rôle exact de chacun, et le plan qui garde le muscle en maigrissant.
@@ -165,6 +166,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Coach sportif et nutrition : ce que tu as le droit de dire](https://ecleptic.health/coachs/coach-sportif-nutrition-droit.html): Coach sportif et nutrition : les repères que tu peux donner, la limite avec le diététicien, le mot nutritionniste, et quand orienter un client vers un soignant.
+- [Coaching sportif en entreprise : comment décrocher un contrat](https://ecleptic.health/coachs/coaching-sportif-en-entreprise.html): Coaching sportif en entreprise : qualification, offre aux RH et au CSE, tarif à calculer, exonération pour l'employeur. Comment décrocher un premier contrat.
 - [BPJEPS AF ou CQP : quel diplôme pour devenir coach ?](https://ecleptic.health/coachs/bpjeps-af-ou-cqp.html): BPJEPS AF ou CQP instructeur fitness : ce que permet chaque diplôme, la réforme du BPJEPS forme, l'entrée en formation et quel choix faire selon ton projet.
 - [Bilan mensuel d'un client : quoi lui montrer](https://ecleptic.health/coachs/bilan-mensuel-client-coaching.html): Bilan mensuel d'un client de coach sportif : les mesures à lui montrer, comment les comparer, comment mener l'échange et que faire des données de santé.
 - [Données de santé de tes clients : ce que le RGPD t'impose](https://ecleptic.health/coachs/rgpd-donnees-sante-coach-sportif.html): Coach sportif et RGPD : quelles données sont des données de santé, quel consentement demander, combien de temps les garder et quels outils choisir.
@@ -247,6 +250,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Training
 
+- [Home workout with no equipment: the basic strength program](https://ecleptic.health/en/journal/home-workout-no-equipment.html): A no-equipment home workout: the 5 basic exercises, how to progress without weights (tempo, single-leg, volume) and 3 ready-to-follow bodyweight sessions.
 - [How many reps should you do to build muscle?](https://ecleptic.health/en/journal/how-many-reps-to-build-muscle.html): How many reps to build muscle? Anything from 5 to 30 reps close to failure works. The truth about the 8-12 myth, and what really drives growth: total volume.
 - [Full body vs split: which workout should you choose?](https://ecleptic.health/en/journal/full-body-vs-split-workout.html): Full body or split? The right choice depends on how often you train: 3 sessions, go full body; 4 or more, pick a split. And the rule that beats all the rest.
 - [Is cardio or weight training better for fat loss?](https://ecleptic.health/en/journal/cardio-or-weights-for-fat-loss.html): Cardio or weights for fat loss? Losing fat comes down to a calorie deficit. What each one actually does, and the plan that keeps your muscle as you lean out.
@@ -353,6 +357,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Entrenador personal para empresas: cómo cerrar un contrato](https://ecleptic.health/es/entrenadores/entrenador-personal-para-empresas.html): Entrenador personal para empresas: a quién presentar tu oferta, qué formatos proponer, cómo calcular tu precio y qué incluir en un primer presupuesto.
 - [Informe mensual de progreso del cliente: qué enseñarle](https://ecleptic.health/es/entrenadores/informe-mensual-progreso-cliente.html): Informe mensual de progreso para entrenadores personales: qué medidas enseñar al cliente, cómo compararlas, cómo hacer la revisión y cómo tratar sus datos.
 - [Cómo subir tus tarifas de entrenador personal sin perder clientes](https://ecleptic.health/es/entrenadores/subir-tarifas-entrenador-personal.html): Cómo subir tus tarifas de entrenador personal: qué permite cada contrato, cuántas sesiones puedes perder sin ganar menos y cómo anunciar la subida.
 - [Cómo hacer el seguimiento de clientes a distancia sin perder las tardes](https://ecleptic.health/es/entrenadores/seguimiento-clientes-a-distancia.html): Seguimiento de clientes a distancia: qué ritmo de controles fijar, qué preguntar cada semana, cuánto tiempo lleva de verdad y dónde guardar sus datos.
@@ -374,6 +379,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Firmenfitness als Personal Trainer: So bekommst du einen Auftrag](https://ecleptic.health/de/personal-trainer/firmenfitness-personal-trainer.html): Firmenfitness als Personal Trainer: wen du im Unternehmen ansprichst, welche Formate du anbietest, wie du den Preis berechnest und was ins erste Angebot gehört.
 - [Fortschrittsbericht für Kunden: Was zeigst du jeden Monat?](https://ecleptic.health/de/personal-trainer/monatlicher-fortschrittsbericht-kunden.html): Monatlicher Fortschrittsbericht für Kunden: welche Messwerte du zeigst, wie du sie vergleichst, wie das Gespräch läuft und wie du mit Gesundheitsdaten umgehst.
 - [Preise erhöhen als Personal Trainer, ohne Kunden zu verlieren](https://ecleptic.health/de/personal-trainer/preise-erhoehen-personal-trainer.html): Preise erhöhen als Personal Trainer: was jeder Vertrag erlaubt, wie viele Einheiten du verlieren kannst, ohne weniger zu verdienen, und wie du es ankündigst.
 - [Kunden aus der Ferne betreuen, ohne deine Abende zu opfern](https://ecleptic.health/de/personal-trainer/kunden-aus-der-ferne-betreuen.html): Kunden aus der Ferne betreuen: welcher Rhythmus für Rückmeldungen passt, was du jede Woche fragst, wie viel Zeit es wirklich kostet und wo die Daten hingehören.
@@ -395,6 +401,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Fitness aziendale: come ottenere un contratto](https://ecleptic.health/it/personal-trainer/fitness-aziendale-personal-trainer.html): Fitness aziendale: a chi proporlo, quali formati offrire, come calcolare il prezzo, cosa mettere nel preventivo e quando rientra nel welfare aziendale.
 - [Report mensile dei progressi: cosa mostrare al cliente](https://ecleptic.health/it/personal-trainer/report-mensile-progressi-cliente.html): Report mensile dei progressi del cliente: quali misure mostrare, come confrontarle, come condurre l'incontro e come gestire i dati sulla salute.
 - [Come aumentare i prezzi da personal trainer senza perdere clienti](https://ecleptic.health/it/personal-trainer/aumentare-prezzi-personal-trainer.html): Come aumentare i prezzi da personal trainer: cosa consente ogni contratto, quante sedute puoi perdere senza guadagnare meno e come annunciare l'aumento.
 - [Come seguire i clienti a distanza senza perdere le serate](https://ecleptic.health/it/personal-trainer/seguire-clienti-a-distanza.html): Come seguire i clienti a distanza: il ritmo dei check settimanali, cosa chiedere ogni settimana, quanto tempo serve davvero e dove conservare i loro dati.
@@ -416,6 +423,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Bedrijfsfitness als personal trainer: zo krijg je een opdracht](https://ecleptic.health/nl/personal-trainer/bedrijfsfitness-personal-trainer.html): Bedrijfsfitness als personal trainer: wie je benadert, welke vormen je aanbiedt, hoe je je prijs berekent en wat in de offerte staat voor een eerste opdracht.
 - [Maandelijks voortgangsrapport voor je klant: wat laat je zien?](https://ecleptic.health/nl/personal-trainer/maandelijks-voortgangsrapport-klant.html): Maandelijks voortgangsrapport voor je klant: welke metingen je toont, hoe je ze vergelijkt, hoe je de evaluatie voert en hoe je met gezondheidsgegevens omgaat.
 - [Je tarieven verhogen als personal trainer zonder klanten te verliezen](https://ecleptic.health/nl/personal-trainer/tarieven-verhogen-personal-trainer.html): Je tarieven verhogen als personal trainer: wat elk contract toelaat, hoeveel sessies je kunt verliezen zonder minder te verdienen en hoe je het aankondigt.
 - [Klanten op afstand begeleiden zonder je avonden kwijt te raken](https://ecleptic.health/nl/personal-trainer/klanten-op-afstand-begeleiden.html): Klanten op afstand begeleiden: het ritme van je check-ins, wat je elke week vraagt, hoeveel tijd het echt kost en waar je de gegevens van klanten bewaart.
@@ -437,6 +445,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Personal trainer para empresas: como fechar um contrato](https://ecleptic.health/pt/personal-trainer/personal-trainer-para-empresas.html): Personal trainer para empresas: para quem oferecer, que formatos propor, como calcular o preço e o que colocar no orçamento para fechar o primeiro contrato.
 - [Relatório mensal de evolução do aluno: o que mostrar](https://ecleptic.health/pt/personal-trainer/relatorio-mensal-evolucao-aluno.html): Relatório mensal de evolução do aluno: que medidas mostrar, como compará-las, como conduzir a reavaliação e como tratar os dados de saúde do aluno.
 - [Como aumentar o preço da aula de personal sem perder alunos](https://ecleptic.health/pt/personal-trainer/como-aumentar-preco-aula-personal.html): Como aumentar o preço da aula de personal: o que cada contrato permite, quantas aulas você pode perder sem ganhar menos e como anunciar o reajuste.
 - [Como acompanhar alunos à distância sem perder as noites](https://ecleptic.health/pt/personal-trainer/acompanhar-alunos-a-distancia.html): Como acompanhar alunos à distância: o ritmo dos retornos, o que perguntar toda semana, quanto tempo isso leva de verdade e onde guardar os dados dos alunos.
