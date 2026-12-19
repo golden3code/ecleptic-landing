@@ -40,7 +40,9 @@
     }
   }
 
-  // Lien « Coachs » des pages écrites à la main : apparaît seul quand la rubrique ouvre.
+  // Remplacer aussi le lien des anciens bandeaux avant de tester sa présence.
+  var previousCoachLink = nav.querySelector('a[href="/coachs.html"],a[href="/en/coaches.html"]');
+  if (NAV.coachs && previousCoachLink) previousCoachLink.href = NAV.coachs.u;
   if (NAV.coachs && !nav.querySelector('a[href="' + NAV.coachs.u + '"]')) {
     var lastLink = nav.querySelector('[data-mega="formules"]') || nav.querySelector('[data-mega="science"]');
     if (lastLink) {

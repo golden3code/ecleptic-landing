@@ -164,8 +164,9 @@
 
 ## Pour les coachs sportifs
 
-- [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
-- [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Ecleptic Coach](https://ecleptic.health/coachs/): logiciel pour coachs sportifs, essai de 15 jours sans carte en France.
+- [Tarifs](https://ecleptic.health/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves.
+- [Tous les guides](https://ecleptic.health/coachs/guides/): guides sourcés pour les coachs sportifs indépendants.
 - [Coach sportif et nutrition : ce que tu as le droit de dire](https://ecleptic.health/coachs/coach-sportif-nutrition-droit.html): Coach sportif et nutrition : les repères que tu peux donner, la limite avec le diététicien, le mot nutritionniste, et quand orienter un client vers un soignant.
 - [Coaching sportif en entreprise : comment décrocher un contrat](https://ecleptic.health/coachs/coaching-sportif-en-entreprise.html): Coaching sportif en entreprise : qualification, offre aux RH et au CSE, tarif à calculer, exonération pour l'employeur. Comment décrocher un premier contrat.
 - [BPJEPS AF ou CQP : quel diplôme pour devenir coach ?](https://ecleptic.health/coachs/bpjeps-af-ou-cqp.html): BPJEPS AF ou CQP instructeur fitness : ce que permet chaque diplôme, la réforme du BPJEPS forme, l'entrée en formation et quel choix faire selon ton projet.
@@ -214,7 +215,7 @@
 The whole site is also available in English (visitors outside French-speaking countries see it by default).
 - [Home](https://ecleptic.health/en/): Ecleptic in English.
 - [Science-Based](https://ecleptic.health/en/science.html): the method and its sources.
-- [Ecleptic for coaches](https://ecleptic.health/en/coaches.html): the coach console, its 4 tiers (from €24.99 to €44.99 a month), the 15-day trial with no card and the Founders offer until 31 January 2027.
+- [Ecleptic for coaches](https://ecleptic.health/en/coaches/): coaching software, plans and guides for fitness coaches.
 - [The Readiness Score, pillar by pillar](https://ecleptic.health/en/method/readiness-score.html): The Readiness Score combines your overnight vitals, sleep, nutrition and daily rhythm. Its 4 pillars, their weights and the full method, with no black box.
 - [Biological age, anchored on your VO₂max](https://ecleptic.health/en/method/biological-age.html): Your biological age starts from your VO₂max, converted into a fitness age, then seven everyday factors adjust it. Sources, bounds, margin of error: the method.
 - [Nutrition, from photo to official source](https://ecleptic.health/en/method/nutrition.html): Meal scanning: AI recognizes the foods and estimates portions, while Ciqual, USDA and Open Food Facts supply the values. The method, and its limits.

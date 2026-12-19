@@ -10,6 +10,7 @@ import os, html, re, sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import site_coachs as C
 import i18n as I  # noqa: E402  (site bilingue : textes, chemins, routage)
 
 SITE = "https://ecleptic.health"
@@ -81,12 +82,10 @@ ARTICLE_IDX = {a["slug"]: a for a in ARTICLES_ALL}
 # d'accueil et son bloc de fin. tools/coachs/batch_*.py expose ENTRIES, dates dans
 # COACH_SCHEDULE (tools/schedule.py). Tant que le premier guide n'est pas sorti, rien
 # n'existe sur le site : ni page, ni lien du bandeau, ni entrée du sitemap.
-COACH_LIVE = False  # True à la sortie de l'espace coach (1.1) : « Me prévenir » devient « Se connecter »
-COACH_LOGIN_URL = "https://coach.ecleptic.health"  # site de connexion des coachs (console web)
 # Guides en espagnol, allemand, italien, néerlandais, portugais (lot L10) : le bouton
 # « Se connecter » n'y apparaît qu'à l'ouverture de l'espace coach dans les pays de la
 # langue (vague 1 prévue le 15/12/2026, PLAN-COACH-INTERNATIONAL.md). Jusque-là, « Me
-# prévenir » (e-mail prérempli), même si COACH_LIVE est vrai. Le portugais vise le Portugal
+# prévenir » (e-mail prérempli), même si le site français est ouvert. Le portugais vise le Portugal
 # (vague 1) et le Brésil (vague 3) : à n'ouvrir qu'en connaissance de cause.
 COACH_INTL_LIVE = {"es": False, "de": False, "it": False, "nl": False, "pt": False}
 INTL_BUILT = I.INTL_LIVE and I.EN_LIVE  # les 5 langues renvoient vers le site anglais
@@ -94,7 +93,7 @@ INTL_BUILT = I.INTL_LIVE and I.EN_LIVE  # les 5 langues renvoient vers le site a
 
 def coach_open(lang):
     """Espace coach ouvert aux lecteurs de cette langue : « Se connecter » au lieu de « Me prévenir »."""
-    return COACH_LIVE and (lang in ("fr", "en") or COACH_INTL_LIVE.get(lang, False))
+    return lang in ("fr", "en") or COACH_INTL_LIVE.get(lang, False)
 
 
 def _load_coachs():
@@ -837,7 +836,7 @@ def article_path(a, lang):
 def coach_hub_path(lang):
     if lang in I.INTL_LANGS:
         return "/%s/%s/" % (lang, I.INTL_HUB[lang])
-    return "/coachs/" if lang == "fr" else "/en/coaches/"
+    return C.GUIDES if lang == "fr" else "/en/coaches/"
 
 
 def coach_live(lang):
@@ -978,12 +977,13 @@ def head_i18n(fr_path, en_path):
     return (alt + "\n" + I.ROUTER_JS) if alt else I.ROUTER_JS
 
 
-def head_i18n_alts(alts):
+def head_i18n_alts(alts, auto=True):
     """Comme head_i18n, pour une page qui peut exister dans plus de deux langues : tant
     qu'aucune des 5 langues n'est publiée, la sortie est celle de head_i18n à l'octet près."""
     if not any(alts.get(l) for l in I.INTL_LANGS):
         return head_i18n(alts.get("fr"), alts.get("en"))
-    return I.alt_links_multi(alts, SITE) + "\n" + I.ROUTER_JS_MULTI
+    router = I.ROUTER_JS_MULTI if auto else I.ROUTER_JS_MULTI_MANUAL
+    return I.alt_links_multi(alts, SITE) + "\n" + router
 
 
 def nav_scripts(lang="fr"):
@@ -1037,12 +1037,10 @@ def nav(section, lang="fr", fr_path=None, en_path=None, alts=None):
     }
 
 
-# Page Coach « Fondateurs » (coachs.html, écrite à la main, en français seulement : D7 de
-# PLAN-OFFRE-FONDATEURS.md). En français, « Coachs » du bandeau y mène toujours ; les guides
-# (/coachs/) sont liés depuis cette page. Ailleurs, le lien reste celui des guides, à leur sortie.
-COACH_OFFER_PAGE = "/coachs.html"
-# Miroir anglais écrit à la main (25/11) : en/coaches.html, à tenir à jour avec coachs.html.
-COACH_OFFER_PAGES = {"fr": COACH_OFFER_PAGE, "en": "/en/coaches.html"}
+# Le bandeau commun garde les anciennes adresses comme repli sans JS.
+# nav.js les remplace par les destinations canoniques des menus générés.
+COACH_REDIRECTS = {"fr": "/coachs.html", "en": "/en/coaches.html"}
+COACH_HOME = {"fr": C.HOME, "en": "/en/coaches/"}
 
 
 # Onglet « Formules » (11/12/2026) : entre Science-Based et Coachs, mène au hub des
@@ -1081,8 +1079,9 @@ def formules_panel(lang):
 
 def coach_nav_link(lang, section):
     on = ' class="on"' if section == "coachs" else ""
-    if lang in COACH_OFFER_PAGES:
-        return '<a href="%s"%s>%s</a>\n    ' % (COACH_OFFER_PAGES[lang], on, COACH_UI[lang]["nav"])
+    if lang in COACH_HOME:
+        links = COACH_HOME if section == "coachs" else COACH_REDIRECTS
+        return '<a href="%s"%s>%s</a>\n    ' % (links[lang], on, COACH_UI[lang]["nav"])
     if coach_live(lang):
         return '<a href="%s"%s>%s</a>\n    ' % (coach_hub_path(lang), on, COACH_UI[lang]["nav"])
     return ""
@@ -1148,11 +1147,8 @@ def nav_data(lang="fr"):
     data = {"journal": {"cats": cats, "popular": pop, "total": len(arts)}}
     data.update(nav_panels(idx, lang))
     data.update(formules_panel(lang))
-    # Lien ajouté par nav.js sur les pages écrites à la main ; « guides » : lien de coachs.html.
-    if lang in COACH_OFFER_PAGES:
-        data["coachs"] = {"t": COACH_UI[lang]["nav"], "u": COACH_OFFER_PAGES[lang]}
-        if coach_live(lang):
-            data["coachGuides"] = {"t": COACH_UI[lang]["label"], "u": coach_hub_path(lang)}
+    if lang in COACH_HOME:
+        data["coachs"] = {"t": COACH_UI[lang]["nav"], "u": COACH_HOME[lang]}
     elif coach_live(lang):
         data["coachs"] = {"t": COACH_UI[lang]["nav"], "u": coach_hub_path(lang)}
     return ("/* Genere par tools/build_articles.py (nav_data) - ne pas editer a la main. */\n"
@@ -1712,57 +1708,22 @@ def theme_meta(d, lang):
 COACH_UI = {
     "fr": {
         "nav": "Coachs", "label": "Pour les coachs sportifs",
-        "h1": "Tes élèves,<br><span class=\"gold\">entre deux séances</span>.",
-        "lead": "Tu les vois une heure par semaine. Le reste se joue sans toi : le sommeil, la fatigue, la séance sautée. L'espace coach d'Ecleptic te donne cette vue, avec leur accord.",
-        "soon": " Il ouvre bientôt.", "cta_wait": "Me prévenir à l'ouverture", "cta_live": "Se connecter",
-        "cta_article": "Essayer l'espace coach",
-        "hint": "Un e-mail déjà prêt, tu n'as qu'à l'envoyer.",
-        "f_label": "Ce que tu y trouveras",
-        "features": [("Programmes", "Compose une séance et envoie-la en message. Ton élève la lance dans l'app, avec tes séries et tes temps de repos."),
-                     ("Fiche élève", "Objectifs, blessures, préférences, matériel et notes au même endroit."),
-                     ("Agenda relié", "Ton agenda Google, Apple ou Outlook dans la console. Un rendez-vous Google se modifie sans quitter Ecleptic."),
-                     ("Agenda intelligent", "À chaque mise à jour, la console reconnaît tes élèves dans les titres de ton agenda et te propose de leur envoyer leur séance. Rien ne part sans ton clic."),
-                     ("Messages", "Tes échanges avec chaque élève au même endroit, sans WhatsApp à côté."),
-                     ("Progression", "Ce qui a été fait, ce qui a été sauté, ce qui avance, élève par élève."),
-                     ("Questionnaire de santé", "Le QS-SPORT et tes formulaires, remplis et signés avant la première séance."),
-                     ("Ta semaine, chaque lundi", "Séances prévues et faites, élèves à relancer, bilans reçus : un récapitulatif par e-mail, chaque lundi matin."),
-                     ("Vente des séances", "Séances, packs, abonnements et cours payés par carte, dans l'app ou sur ta page publique. Une facture est émise à chaque paiement."),
-                     ("Équipe", "Pour une salle ou un studio : invite tes coachs et des assistants. Chaque coach garde ses élèves ; l'équipe ne lit que ceux qui l'ont accepté."),
-                     ("API et webhooks", "Relie ton espace à un tableur, à ta comptabilité ou à Zapier. Aucune donnée de santé ne sort."),
-                     ("Console web", "Prépare tes programmes sur grand écran, retrouve-les sur ton téléphone.")],
-        "consent_b": "Ton élève garde la main.", "consent": "Il choisit ce qu'il partage avec toi et peut te retirer l'accès à tout moment.",
-        "api": "Tu relies tes propres outils ?", "api_link": "Lis la documentation de l'API.", "api_href": "/api-coachs.html",
-        "o_label": "Les offres",
-        "offers": [("Starter · 24,99 €", "Jusqu'à 10 élèves."),
-                   ("Solo · 32,99 €", "Jusqu'à 20 élèves."),
-                   ("Pro · 39,99 €", "Jusqu'à 40 élèves."),
-                   ("Studio · 44,99 €", "Élèves sans plafond, dans un usage raisonnable par un seul coach."),
-                   ("Équipe · 44,99 € + 14,99 € par coach", "Le Studio du gérant, plus 14,99 € pour chaque coach couvert par l'équipe. Assistants gratuits, 2 par coach.")],
-        "o_note": "Prix par mois, sans supplément par élève. TVA non applicable, art. 293 B du CGI. Essai de 14 jours sans carte bancaire. Sur les paiements que tu reçois de tes élèves, un frais de service de 1 %, en plus des frais de Stripe.",
-        "o_terms": "Conditions de vente des coachs", "o_href": "/cgv-coachs.html",
+        "cta_article": "Commencer mon essai",
         "g_label": "Les guides", "g_h2": "Ce qu'un coach indépendant<br>doit savoir<span class=\"gold\">.</span>",
         "g_p": "Statut, clients, tarifs, suivi : des réponses directes, avec leurs sources officielles.",
         "g_more": " De nouveaux guides chaque jour.", "all": "Tout",
-        "e_label": "Ouverture", "e_h2": "Sois prévenu le jour où ça ouvre.",
-        "e_p": "On t'écrit une seule fois, à l'ouverture de l'espace coach.",
-        "e_label_live": "Espace coach", "e_h2_live": "Suis tes élèves entre deux séances.",
-        "e_p_live": "Programmes, fiche élève, agenda et messages au même endroit.",
         "seo": "Coach sportif indépendant : guides et outils",
         "desc": "Statut, clients, tarifs, suivi : des guides sourcés pour les coachs sportifs indépendants, et un espace pour suivre tes élèves entre deux séances.",
         "reward_label": "Pour les coachs", "reward_h2": "Suis tes élèves<br>entre deux séances.",
-        "reward_p_wait": "Programmes, fiche élève, agenda et messages au même endroit. L'espace coach d'Ecleptic ouvre bientôt.",
-        "reward_p_live": "Programmes, fiche élève, agenda et messages au même endroit, dans l'espace coach d'Ecleptic.",
-        "notice_wait": "À savoir : ce guide est publié par Ecleptic, qui développe aussi un espace pour les coachs. Il n'est pas évalué ici.",
+        "reward_p_live": "Programmes, nutrition, agenda, paiements. Essaie Ecleptic Coach pendant 15 jours, sans carte bancaire.",
         "notice_live": "À savoir : ce guide est publié par Ecleptic, qui propose aussi un espace pour les coachs. Il n'est pas évalué ici.",
-        "mail_s": "Espace coach : préviens-moi à l'ouverture",
-        "mail_b": "Bonjour,\n\nJe suis coach et je veux être prévenu à l'ouverture de l'espace coach.\n\nMerci",
     },
     "en": {
         "nav": "Coaches", "label": "For fitness coaches",
         "h1": "Your clients,<br><span class=\"gold\">between sessions</span>.",
         "lead": "You see them one hour a week. The rest happens without you: sleep, fatigue, the skipped session. Ecleptic's coach space gives you that view, with their consent.",
         "soon": " It opens soon.", "cta_wait": "Tell me when it opens", "cta_live": "Sign in",
-        "cta_article": "Try the coach space",
+        "cta_article": "Start my trial",
         "hint": "An email ready to go, you just hit send.",
         "f_label": "What you'll find",
         "features": [("Programs", "Build a session and send it as a message. Your client starts it in the app, with your sets and rest times."),
@@ -1785,8 +1746,8 @@ COACH_UI = {
                    ("Pro · €39.99", "Up to 40 clients."),
                    ("Studio · €44.99", "No cap on clients, within reasonable use by a single coach."),
                    ("Team · €44.99 + €14.99 per coach", "The manager's Studio, plus €14.99 for each coach covered by the team. Assistants are free, 2 per coach.")],
-        "o_note": "Per month, with no extra charge per client. Prices in euros, before tax: the price that applies to you is shown before you pay. 14-day trial, no card needed. On payments you receive from your clients, a 1% service fee, on top of Stripe's fees.",
-        "o_terms": "Coach terms of sale (in French)", "o_href": "/cgv-coachs.html",
+        "o_note": "Per month, with no extra charge per client. Prices in euros, before tax: the price that applies to you is shown before you pay. Free trial, no card needed. In France, the trial lasts 15 days. On payments you receive from your clients, a 1% service fee, on top of Stripe's fees.",
+        "o_terms": "International coach terms of sale", "o_href": "/cgv-coachs-international-en.html",
         "g_label": "Guides", "g_h2": "What an independent coach<br>needs to know<span class=\"gold\">.</span>",
         "g_p": "Clients, pricing, follow-up: direct answers with their sources.",
         "g_more": " A new guide every few days.", "all": "All",
@@ -1798,7 +1759,7 @@ COACH_UI = {
         "desc": "Clients, pricing, follow-up: sourced guides for independent fitness coaches, and a space to follow your clients between sessions.",
         "reward_label": "For coaches", "reward_h2": "Follow your clients<br>between sessions.",
         "reward_p_wait": "Programs, client files, calendar and messages in one place. Ecleptic's coach space opens soon.",
-        "reward_p_live": "Programs, client files, calendar and messages in one place, in Ecleptic's coach space.",
+        "reward_p_live": "Programs, client files, calendar and messages in one place. Try Ecleptic Coach for free, with no card.",
         "notice_wait": "Good to know: this guide is published by Ecleptic, which is also building a space for coaches. It is not assessed here.",
         "notice_live": "Good to know: this guide is published by Ecleptic, which also offers a space for coaches. It is not assessed here.",
         "mail_s": "Coach space: tell me when it opens",
@@ -2053,8 +2014,7 @@ def coach_notice(a, lang):
 
 
 def coach_cta_text(lang, place="hub"):
-    """Avant l'ouverture : « Me prévenir », partout. Après : « Se connecter » sur la page
-    coachs, et un bouton qui mène à cette page en bas des guides."""
+    """Inscription depuis un guide, connexion depuis un index international ouvert."""
     if not coach_open(lang):
         return COACH_UI[lang]["cta_wait"]
     return COACH_UI[lang]["cta_article" if place == "article" else "cta_live"]
@@ -2062,10 +2022,54 @@ def coach_cta_text(lang, place="hub"):
 
 def coach_cta_href(lang, place="hub"):
     if coach_open(lang):
-        return coach_hub_path(lang) if place == "article" else COACH_LOGIN_URL
+        return C.TRIAL if place == "article" else C.LOGIN
     from urllib.parse import quote
     u = COACH_UI[lang]
     return "mailto:contact@ecleptic.app?subject=%s&amp;body=%s" % (quote(u["mail_s"]), quote(u["mail_b"]))
+
+
+def coach_posthog():
+    # L'aperçu du site ne doit envoyer aucun événement de visite.
+    return POSTHOG.replace("<script>", """<script>
+if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+  window.track = function () {};
+} else {""", 1).replace("</script>", "}\n</script>")
+
+
+def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
+    """Gabarit du site coachs. Seuls les guides ont déjà des traductions."""
+    url = SITE + path
+    seo = html.escape(title + " — Ecleptic Coach")
+    graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
+    languages = head_i18n_alts(alts, auto=False) if alts else I.alt_links_multi({"fr": path}, SITE)
+    return f"""<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+{CSP}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{HEAD_ICONS}
+{META_ROBOTS}
+<title>{seo}</title>
+<meta name="description" content="{html.escape(description)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{seo}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+{og_image_tags("/assets/coachs/console-accueil-1812.webp")}
+{ld(graph)}
+{languages}
+<link rel="stylesheet" href="/assets/coachs/site.css">
+<script src="/assets/coachs/site.js" defer></script>
+</head>
+<body class="{'home' if path == C.HOME else 'interior'}">
+{C.nav(path)}
+<main id="contenu">{body}</main>
+{C.footer()}
+{coach_posthog()}
+</body></html>
+"""
 
 
 def coach_hub(lang="fr"):
@@ -2086,19 +2090,36 @@ def coach_hub(lang="fr"):
     more_soon = (COACH_MORE_SOON if lang in ("fr", "en")
                  else any(s not in {a["slug"] for a in arts} for s in INTL_COACH_DATE[lang]))
     topics = [d for d in COACH_TOPICS if any(cat(a) == d for a in arts)]
-    chips = "\n".join(['<a class="on" href="#" data-topic="">%s</a>' % u["all"]] +
-                      ['<a href="#" data-topic="%s">%s</a>' % (html.escape(d, quote=True), html.escape(theme_name(d, lang)))
-                       for d in topics])
     cards = "\n".join(entry_card(a, lang).replace('data-cat="%s"' % html.escape(article_view(a, lang)["cat_name"]),
                                                   'data-cat="%s"' % html.escape(cat(a), quote=True)) for a in arts)
-    features = "\n".join('    <div><h2>%s</h2><p>%s</p></div>' % (html.escape(t), html.escape(d)) for t, d in u["features"])
-    offers = "\n".join('    <div><h2>%s</h2><p>%s</p></div>' % (html.escape(t), html.escape(d)) for t, d in u["offers"])
     jsonld = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": u["seo"], "description": u["desc"],
          "url": url, "inLanguage": html_lang(lang), "publisher": PUBLISHER_LD,
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": SITE + article_path(a, lang)} for i, a in enumerate(arts)]}},
     ]
+    if lang == "fr":
+        intro = u["g_p"] + (u["g_more"] if more_soon else "")
+        filters = [("", u["all"])] + [(d, theme_name(d, lang)) for d in topics]
+        buttons = "\n".join(
+            f'<button type="button" data-topic="{html.escape(topic)}" aria-pressed="{str(not topic).lower()}">{html.escape(label)}</button>'
+            for topic, label in filters)
+        body = f"""<section class="wrap intro">
+<p class="label">{u['g_label']}</p><h1>{u['g_h2']}</h1>
+<p class="lead">{intro}</p>{I.switcher_multi(lang, alts)}
+<div class="chips" role="group" aria-label="Filtrer par sujet">{buttons}</div>
+<div class="journal">{cards}</div></section>
+<section class="wrap section center"><h2>Suis tes élèves entre deux séances.</h2>{C.cta("bas")}</section>"""
+        return coach_page(path, u["seo"], u["desc"], body, extra=jsonld, alts=alts)
+    chips = "\n".join(['<a class="on" href="#" data-topic="">%s</a>' % u["all"]] +
+                      ['<a href="#" data-topic="%s">%s</a>' % (html.escape(d, quote=True), html.escape(theme_name(d, lang)))
+                       for d in topics])
+    trial = f'<a class="btn" data-essai="haut" href="{C.TRIAL}">Start my trial</a>' if lang == "en" else ""
+    scripts = '<script src="/assets/coachs/site.js" defer></script>' if lang == "en" else ""
+    # Les invitations anglaises doivent rester sur la page qui propose l'inscription.
+    languages = head_i18n_alts(alts, auto=lang != "en")
+    features = "\n".join('    <div><h2>%s</h2><p>%s</p></div>' % (html.escape(t), html.escape(d)) for t, d in u["features"])
+    offers = "\n".join('    <div><h2>%s</h2><p>%s</p></div>' % (html.escape(t), html.escape(d)) for t, d in u["offers"])
     return """<!doctype html>
 <html lang="%(htmllang)s">
 <head>
@@ -2128,7 +2149,7 @@ def coach_hub(lang="fr"):
     <h1 class="display">%(h1)s</h1>
     <p>%(lead)s</p>
     <div class="crow">
-      <a class="btn gold" href="%(href)s" onclick="track('coach_cta_click',{place:'hero',lang:'%(lang)s'})">%(cta)s</a>%(hint)s
+      <a class="btn gold" href="%(href)s" onclick="track('coach_cta_click',{place:'hero',lang:'%(lang)s'})">%(cta)s</a>%(trial)s%(hint)s
     </div>
   </section>
   <div class="crule"></div>
@@ -2181,7 +2202,7 @@ document.querySelectorAll('.chips a').forEach(function(c){c.addEventListener('cl
 """ % {"lang": lang, "htmllang": html_lang(lang), "csp": CSP, "metarobots": META_ROBOTS, "icons": HEAD_ICONS,
        "seo": html.escape(title_tag(u["seo"])),
        "desc": html.escape(u["desc"], quote=True), "url": url, "ogimg": og_image_tags("/assets/og/journal.jpg"),
-       "jsonld": ld(jsonld), "i18n": head_i18n_alts(alts), "nav": nav("coachs", lang, alt_fr, alt_en, alts),
+       "jsonld": ld(jsonld), "i18n": languages, "nav": nav("coachs", lang, alt_fr, alt_en, alts),
        "label": u["label"], "h1": u["h1"], "lead": html.escape(u["lead"] + ("" if open_ else u["soon"])),
        "href": coach_cta_href(lang), "cta": coach_cta_text(lang),
        "hint": "" if open_ else '\n      <span class="chint">%s</span>' % html.escape(u["hint"]),
@@ -2193,7 +2214,7 @@ document.querySelectorAll('.chips a').forEach(function(c){c.addEventListener('cl
        "chips": chips, "cards": cards,
        "e_label": u["e_label_live" if open_ else "e_label"], "e_h2": html.escape(u["e_h2_live" if open_ else "e_h2"]),
        "e_p": html.escape(u["e_p_live" if open_ else "e_p"]),
-       "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang)}
+       "footer": footer(lang), "posthog": coach_posthog() if lang == "en" else POSTHOG, "trial": trial, "navscripts": nav_scripts(lang) + scripts}
 
 
 def theme_page(d, lang="fr"):
@@ -3385,9 +3406,10 @@ def llms_txt():
         out.append("\n## Comparatifs (informations publiques de chaque marque, sources liées)\n")
         out += ["- [%s](%s%s): %s" % (c["fr"]["title"], SITE, compare_path(c, "fr"), c["fr"]["description"]) for c in COMPARE]
     out.append("\n## Pour les coachs sportifs\n")
-    out.append("- [Ecleptic pour les coachs](%s/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027." % SITE)
+    out.append("- [Ecleptic Coach](%s/coachs/): logiciel pour coachs sportifs, essai de 15 jours sans carte en France." % SITE)
+    out.append("- [Tarifs](%s/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves." % SITE)
     if COACHS:
-        out.append("- [Tous les guides](%s/coachs/): guides sourcés pour les coachs sportifs indépendants." % SITE)
+        out.append("- [Tous les guides](%s/coachs/guides/): guides sourcés pour les coachs sportifs indépendants." % SITE)
         out += ["- [%s](%s/coachs/%s.html): %s" % (a["title"], SITE, a["slug"], a["description"]) for a in COACHS]
     out.append("\n## À propos\n")
     out.append("- [À propos](%s/a-propos.html): qui écrit, comment les articles sont sourcés et mis à jour." % SITE)
@@ -3398,7 +3420,7 @@ def llms_txt():
         out.append("The whole site is also available in English (visitors outside French-speaking countries see it by default).")
         out.append("- [Home](%s/en/): Ecleptic in English." % SITE)
         out.append("- [Science-Based](%s/en/science.html): the method and its sources." % SITE)
-        out.append("- [Ecleptic for coaches](%s/en/coaches.html): the coach console, its 4 tiers (from €24.99 to €44.99 a month), the 15-day trial with no card and the Founders offer until 31 January 2027." % SITE)
+        out.append("- [Ecleptic for coaches](%s/en/coaches/): coaching software, plans and guides for fitness coaches." % SITE)
         out += ["- [%s](%s%s): %s" % (methode_view(p, "en")["title"], SITE, methode_path(p, "en"), methode_view(p, "en")["description"])
                 for p in METHODE if methode_path(p, "en")]
         out.append("- [The Journal](%s/en/journal/): short, sourced articles by theme." % SITE)
@@ -3480,12 +3502,12 @@ def sitemap():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     entries = [("%s/" % SITE, git_lastmod("index.html")),
                ("%s/science.html" % SITE, git_lastmod("science.html")),
-               ("%s/coachs.html" % SITE, git_lastmod("coachs.html")),
+               (SITE + C.HOME, git_lastmod("coachs/index.html")),
+               (SITE + C.PRICING, git_lastmod("coachs/tarifs/index.html") or git_lastmod("coachs/index.html")),
                ("%s/articles/" % SITE, git_lastmod("articles/index.html"))]
     for lang in LANGS_BUILT():
         if lang == "en":
             for rel, path in (("en/index.html", "/en/"), ("en/science.html", "/en/science.html"),
-                              ("en/coaches.html", "/en/coaches.html"),
                               ("en/journal/index.html", "/en/journal/")):
                 if os.path.exists(os.path.join(root, rel)):
                     entries.append((SITE + path, git_lastmod(rel)))
@@ -3582,8 +3604,17 @@ def main():
         for p in mps:
             _write(root, methode_path(p, lang).lstrip("/"), methode_page(p, lang))
         cs = coach_live(lang)
-        cdir = os.path.join(root, coach_hub_path(lang).strip("/"))
-        _purge(cdir, {os.path.basename(article_path(a, lang)) for a in cs} | ({"index.html"} if cs else set()))
+        _write(root, COACH_REDIRECTS[lang][1:], C.redirect(lang, COACH_HOME[lang], SITE, CSP))
+        cdir = os.path.join(root, COACH_HOME[lang].strip("/"))
+        _purge(cdir, {os.path.basename(article_path(a, lang)) for a in cs} | {"index.html"})
+        if lang == "fr":
+            founders = TODAY <= C.END
+            _write(root, "coachs/index.html", coach_page(
+                C.HOME, "Logiciel pour coach sportif", "Programmes, nutrition, agenda, paiements. Suis tes élèves entre deux séances et relie Claude, ChatGPT ou Gemini à ta console. 15 jours sans carte.",
+                C.home(founders), C.FAQ_HOME))
+            _write(root, "coachs/tarifs/index.html", coach_page(
+                C.PRICING, "Tarifs", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
+                C.pricing(founders), C.FAQ_PRICING))
         for i, a in enumerate(cs):
             _write(root, article_path(a, lang).lstrip("/"), article_page(a, cs[i + 1:] + cs[:i], lang))
         if cs:

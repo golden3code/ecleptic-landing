@@ -2,8 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ecleptic.health/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/science.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ecleptic.health/coachs.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ecleptic.health/articles/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/tarifs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/articles/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/articles/sommeil-profond-comment-augmenter.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/articles/courbatures-que-faire.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/articles/sieste-ideale-duree.html</loc><lastmod>2026-09-30</lastmod></url>
@@ -86,7 +87,7 @@
   <url><loc>https://ecleptic.health/articles/humeur/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/articles/contexte/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/articles/energie/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ecleptic.health/coachs/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/guides/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/coach-sportif-nutrition-droit.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/coaching-sportif-en-entreprise.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/bpjeps-af-ou-cqp.html</loc><lastmod>2026-12-18</lastmod></url>
@@ -155,8 +156,7 @@
   <url><loc>https://ecleptic.health/comparatifs/application-sommeil-iphone.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/en/science.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ecleptic.health/en/coaches.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ecleptic.health/en/journal/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/en/journal/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/how-to-get-more-deep-sleep.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/sore-muscles-how-to-recover-faster.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/ideal-nap-length.html</loc><lastmod>2026-09-30</lastmod></url>

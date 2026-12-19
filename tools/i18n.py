@@ -397,7 +397,7 @@ def switcher_multi(lang, alts):
 # langue quand elle existe, sinon à l'anglais.
 # Le choix fait au sélecteur reste lisible par l'ancien routeur des pages écrites à la main :
 # « ecleptic.lang » vaut alors « en » et « ecleptic.lang2 » garde la langue choisie.
-ROUTER_JS_MULTI = r"""<script>
+_CHOICE_JS_MULTI = r"""<script>
 (function(){try{
   var d=document.documentElement,page=(d.lang||'').slice(0,2),ls=window.localStorage,ua=navigator.userAgent||'';
   var X=['es','de','it','nl','pt'];
@@ -407,7 +407,11 @@ ROUTER_JS_MULTI = r"""<script>
   function alt(l){return document.querySelector('link[rel="alternate"][hreflang="'+l+'"]')}
   var m=location.search.match(/[?&]lang=(fr|en|es|de|it|nl|pt)\b/),want=m?m[1]:null;
   if(want)setLang(want);
-  if(!want){try{var s=ls.getItem('ecleptic.lang'),s2=ls.getItem('ecleptic.lang2');want=(s==='en'&&s2)?s2:s}catch(_){}}
+"""
+# Même sélecteur pour les index dont la destination est imposée par un lien d'invitation.
+ROUTER_JS_MULTI_MANUAL = _CHOICE_JS_MULTI + """}catch(e){}})();
+</script>"""
+ROUTER_JS_MULTI = _CHOICE_JS_MULTI + r"""  if(!want){try{var s=ls.getItem('ecleptic.lang'),s2=ls.getItem('ecleptic.lang2');want=(s==='en'&&s2)?s2:s}catch(_){}}
   if(!want){
     var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
     var l0=(langs[0]||'').slice(0,2).toLowerCase();

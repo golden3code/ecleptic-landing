@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ecleptic.health/assets/og/journal.jpg">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Independent fitness coach: guides and tools", "description": "Clients, pricing, follow-up: sourced guides for independent fitness coaches, and a space to follow your clients between sessions.", "url": "https://ecleptic.health/en/coaches/", "inLanguage": "en", "publisher": {"@type": "Organization", "@id": "https://ecleptic.health/#organization", "name": "Ecleptic", "url": "https://ecleptic.health/", "alternateName": ["Ecleptic app", "Ecleptic Health", "ecleptic.health"], "logo": {"@type": "ImageObject", "url": "https://ecleptic.health/assets/icons/icon-512.png", "width": 512, "height": 512}}, "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://ecleptic.health/en/coaches/corporate-fitness-coaching.html"}, {"@type": "ListItem", "position": 2, "url": "https://ecleptic.health/en/coaches/monthly-client-progress-report.html"}, {"@type": "ListItem", "position": 3, "url": "https://ecleptic.health/en/coaches/how-to-raise-your-personal-training-rates.html"}, {"@type": "ListItem", "position": 4, "url": "https://ecleptic.health/en/coaches/how-to-coach-clients-remotely.html"}, {"@type": "ListItem", "position": 5, "url": "https://ecleptic.health/en/coaches/free-or-paid-trial-session.html"}, {"@type": "ListItem", "position": 6, "url": "https://ecleptic.health/en/coaches/personal-training-packages-or-monthly-plans.html"}, {"@type": "ListItem", "position": 7, "url": "https://ecleptic.health/en/coaches/client-retention-for-personal-trainers.html"}, {"@type": "ListItem", "position": 8, "url": "https://ecleptic.health/en/coaches/how-to-write-a-client-training-program.html"}, {"@type": "ListItem", "position": 9, "url": "https://ecleptic.health/en/coaches/online-coaching-pricing.html"}, {"@type": "ListItem", "position": 10, "url": "https://ecleptic.health/en/coaches/fitness-tests-for-new-clients.html"}, {"@type": "ListItem", "position": 11, "url": "https://ecleptic.health/en/coaches/instagram-for-personal-trainers.html"}, {"@type": "ListItem", "position": 12, "url": "https://ecleptic.health/en/coaches/pre-exercise-health-questionnaire.html"}, {"@type": "ListItem", "position": 13, "url": "https://ecleptic.health/en/coaches/google-business-profile-for-personal-trainers.html"}, {"@type": "ListItem", "position": 14, "url": "https://ecleptic.health/en/coaches/how-to-start-online-coaching.html"}, {"@type": "ListItem", "position": 15, "url": "https://ecleptic.health/en/coaches/first-session-fitness-assessment.html"}, {"@type": "ListItem", "position": 16, "url": "https://ecleptic.health/en/coaches/how-to-get-personal-training-clients.html"}, {"@type": "ListItem", "position": 17, "url": "https://ecleptic.health/en/coaches/how-much-to-charge-as-a-personal-trainer.html"}, {"@type": "ListItem", "position": 18, "url": "https://ecleptic.health/en/coaches/client-intake-form-personal-trainer.html"}]}}]</script>
-<link rel="alternate" hreflang="fr" href="https://ecleptic.health/coachs/">
+<link rel="alternate" hreflang="fr" href="https://ecleptic.health/coachs/guides/">
 <link rel="alternate" hreflang="en" href="https://ecleptic.health/en/coaches/">
 <link rel="alternate" hreflang="es" href="https://ecleptic.health/es/entrenadores/">
 <link rel="alternate" hreflang="de" href="https://ecleptic.health/de/personal-trainer/">
@@ -38,20 +38,6 @@
   function alt(l){return document.querySelector('link[rel="alternate"][hreflang="'+l+'"]')}
   var m=location.search.match(/[?&]lang=(fr|en|es|de|it|nl|pt)\b/),want=m?m[1]:null;
   if(want)setLang(want);
-  if(!want){try{var s=ls.getItem('ecleptic.lang'),s2=ls.getItem('ecleptic.lang2');want=(s==='en'&&s2)?s2:s}catch(_){}}
-  if(!want){
-    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
-    var l0=(langs[0]||'').slice(0,2).toLowerCase();
-    for(var i=0;i<langs.length;i++){var li=(langs[i]||'').slice(0,2).toLowerCase();if(li==='fr'||li==='en')break;if(X.indexOf(li)>=0){want=li;break}}
-    if(!want){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
-    want=(l0==='fr'||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en'}
-  }
-  if(X.indexOf(want)>=0&&!alt(want))want='en';
-  if(want===page)return;
-  var a=alt(want);
-  if(!a)return;
-  var q=location.search.replace(/([?&])lang=(fr|en|es|de|it|nl|pt)\b&?/,'$1').replace(/[?&]$/,'');
-  location.replace(a.href+q+location.hash);
 }catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/site.css">
@@ -66,18 +52,17 @@
     </span>
     <a href="/en/science.html" data-mega="science" >Science-Based</a>
     <a href="/en/tools/" data-mega="formules">Formulas</a>
-    <a href="/en/coaches.html" class="on">Coaches</a>
-    <span class="langsw"><a href="/coachs/" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/coaches/" hreflang="en" lang="en" data-setlang="en" class="on" aria-current="true">EN</a><a href="/es/entrenadores/" hreflang="es" lang="es" data-setlang="es">ES</a><a href="/de/personal-trainer/" hreflang="de" lang="de" data-setlang="de">DE</a><a href="/it/personal-trainer/" hreflang="it" lang="it" data-setlang="it">IT</a><a href="/nl/personal-trainer/" hreflang="nl" lang="nl" data-setlang="nl">NL</a><a href="/pt/personal-trainer/" hreflang="pt" lang="pt-BR" data-setlang="pt">PT</a></span>
+    <a href="/en/coaches/" class="on">Coaches</a>
+    <span class="langsw"><a href="/coachs/guides/" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/coaches/" hreflang="en" lang="en" data-setlang="en" class="on" aria-current="true">EN</a><a href="/es/entrenadores/" hreflang="es" lang="es" data-setlang="es">ES</a><a href="/de/personal-trainer/" hreflang="de" lang="de" data-setlang="de">DE</a><a href="/it/personal-trainer/" hreflang="it" lang="it" data-setlang="it">IT</a><a href="/nl/personal-trainer/" hreflang="nl" lang="nl" data-setlang="nl">NL</a><a href="/pt/personal-trainer/" hreflang="pt" lang="pt-BR" data-setlang="pt">PT</a></span>
   </div>
 </nav>
 <main class="wrap-wide">
   <section class="chero">
     <span class="label">For fitness coaches</span>
     <h1 class="display">Your clients,<br><span class="gold">between sessions</span>.</h1>
-    <p>You see them one hour a week. The rest happens without you: sleep, fatigue, the skipped session. Ecleptic&#x27;s coach space gives you that view, with their consent. It opens soon.</p>
+    <p>You see them one hour a week. The rest happens without you: sleep, fatigue, the skipped session. Ecleptic&#x27;s coach space gives you that view, with their consent.</p>
     <div class="crow">
-      <a class="btn gold" href="mailto:contact@ecleptic.app?subject=Coach%20space%3A%20tell%20me%20when%20it%20opens&amp;body=Hello%2C%0A%0AI%27m%20a%20coach%20and%20I%27d%20like%20to%20hear%20when%20the%20coach%20space%20opens.%0A%0AThanks" onclick="track('coach_cta_click',{place:'hero',lang:'en'})">Tell me when it opens</a>
-      <span class="chint">An email ready to go, you just hit send.</span>
+      <a class="btn gold" href="https://coach.ecleptic.health/connexion" onclick="track('coach_cta_click',{place:'hero',lang:'en'})">Sign in</a><a class="btn" data-essai="haut" href="https://coach.ecleptic.health/connexion?inscription=1">Start my trial</a>
     </div>
   </section>
   <div class="crule"></div>
@@ -110,7 +95,7 @@
     <div><h2>Studio · €44.99</h2><p>No cap on clients, within reasonable use by a single coach.</p></div>
     <div><h2>Team · €44.99 + €14.99 per coach</h2><p>The manager&#x27;s Studio, plus €14.99 for each coach covered by the team. Assistants are free, 2 per coach.</p></div>
     </div>
-    <p class="cconsent">Per month, with no extra charge per client. Prices in euros, before tax: the price that applies to you is shown before you pay. 14-day trial, no card needed. On payments you receive from your clients, a 1% service fee, on top of Stripe&#x27;s fees. <a href="/cgv-coachs.html">Coach terms of sale (in French)</a></p>
+    <p class="cconsent">Per month, with no extra charge per client. Prices in euros, before tax: the price that applies to you is shown before you pay. Free trial, no card needed. In France, the trial lasts 15 days. On payments you receive from your clients, a 1% service fee, on top of Stripe&#x27;s fees. <a href="/cgv-coachs-international-en.html">International coach terms of sale</a></p>
   </section>
   <div class="crule"></div>
   <section class="csec cguides">
@@ -290,10 +275,10 @@
     </div>
   </section>
   <div class="reward noafter">
-    <span class="label">Opening</span>
-    <h2>Hear about it the day it opens.</h2>
-    <p>We&#x27;ll write to you once, when the coach space opens.</p>
-    <a class="btn gold" href="mailto:contact@ecleptic.app?subject=Coach%20space%3A%20tell%20me%20when%20it%20opens&amp;body=Hello%2C%0A%0AI%27m%20a%20coach%20and%20I%27d%20like%20to%20hear%20when%20the%20coach%20space%20opens.%0A%0AThanks" onclick="track('coach_cta_click',{place:'end',lang:'en'})">Tell me when it opens</a>
+    <span class="label">Coach space</span>
+    <h2>Follow your clients between sessions.</h2>
+    <p>Programs, client files, calendar and messages in one place.</p>
+    <a class="btn gold" href="https://coach.ecleptic.health/connexion" onclick="track('coach_cta_click',{place:'end',lang:'en'})">Sign in</a>
   </div>
 </main>
 <footer class="site">
@@ -303,10 +288,14 @@
   </div>
 </footer>
 <script>
+if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+  window.track = function () {};
+} else {
   var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
   if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
   function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+}
 </script>
 <script>track('coach_hub_view',{lang:'en'});
 document.querySelectorAll('.chips a').forEach(function(c){c.addEventListener('click',function(e){
@@ -316,6 +305,6 @@ document.querySelectorAll('.chips a').forEach(function(c){c.addEventListener('cl
 })});</script>
 <script src="/assets/stores.js" defer></script>
 <script src="/assets/nav-data-en.js" defer></script>
-<script src="/assets/nav.js" defer></script>
+<script src="/assets/nav.js" defer></script><script src="/assets/coachs/site.js" defer></script>
 </body>
 </html>
