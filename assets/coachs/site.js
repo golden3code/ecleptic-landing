@@ -158,28 +158,6 @@
     document.querySelectorAll(".motion").forEach(element => observer.observe(element));
   }
 
-  // Démonstration locale, sans écriture ni envoi.
-  const simulation = document.querySelector(".simulation");
-  if (simulation) {
-    const choices = simulation.querySelector("fieldset");
-    const result = simulation.querySelector("[role=status]");
-    const button = simulation.querySelector("button");
-    simulation.hidden = false;
-    button.addEventListener("click", () => {
-      if (choices.hidden) {
-        choices.hidden = false;
-        result.textContent = "";
-        button.textContent = "Simuler l’envoi";
-        choices.querySelector("input:checked").focus();
-      } else {
-        const minutes = choices.querySelector("input:checked").value;
-        choices.hidden = true;
-        result.textContent = `Dans l’appli de Léa · Course à pied ce soir, ${minutes} min. Séance reçue après ta confirmation.`;
-        button.textContent = "Recommencer";
-      }
-    });
-  }
-
   // Conserver l'invitation dans le parcours coach, sans la joindre au rendez-vous.
   const value = new URLSearchParams(location.search).get("invite");
   const invite = value && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : null;

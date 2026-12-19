@@ -21,9 +21,9 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ecleptic", "item": "https://ecleptic.health/"}, {"@type": "ListItem", "position": 2, "name": "Ecleptic Coach", "item": "https://ecleptic.health/coachs/"}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment fonctionne l’essai gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu as 15 jours sans carte bancaire dès l’envoi de ton dossier. Tu peux suivre 5 élèves avant le contrôle de ta carte professionnelle, puis 10."}}, {"@type": "Question", "name": "Mes élèves doivent-ils payer ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment."}}, {"@type": "Question", "name": "Faut-il déjà avoir un compte chez un assistant IA ?", "acceptedAnswer": {"@type": "Answer", "text": "Tu peux utiliser Ecleptic sans IA. Pour relier un assistant, utilise ton propre compte Claude, ChatGPT ou Gemini. Le connecteur est inclus dès l’essai."}}, {"@type": "Question", "name": "Que puis-je reprendre de mon ancien logiciel ?", "acceptedAnswer": {"@type": "Answer", "text": "Commence par vérifier si tu peux exporter tes contacts au format CSV. Garde une copie de tes programmes et de tes historiques. Leur transfert automatique n’est pas garanti."}}, {"@type": "Question", "name": "Puis-je partager un abonnement Studio ?", "acceptedAnswer": {"@type": "Answer", "text": "Studio couvre un seul coach, sans plafond d’élèves dans les limites d’un usage raisonnable. Pour travailler à plusieurs, chaque coach a son abonnement ou un siège de l’offre Équipe."}}, {"@type": "Question", "name": "Quels frais s’ajoutent à l’abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne."}}, {"@type": "Question", "name": "Y a-t-il un engagement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée."}}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ecleptic Coach", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://ecleptic.health/coachs/", "offers": [{"@type": "Offer", "name": "Starter Fondateur", "url": "https://ecleptic.health/coachs/tarifs/", "priceCurrency": "EUR", "price": "24.99", "priceValidUntil": "2027-01-31", "eligibleRegion": "FR"}, {"@type": "Offer", "name": "Solo Fondateur", "url": "https://ecleptic.health/coachs/tarifs/", "priceCurrency": "EUR", "price": "32.99", "priceValidUntil": "2027-01-31", "eligibleRegion": "FR"}, {"@type": "Offer", "name": "Pro Fondateur", "url": "https://ecleptic.health/coachs/tarifs/", "priceCurrency": "EUR", "price": "39.99", "priceValidUntil": "2027-01-31", "eligibleRegion": "FR"}, {"@type": "Offer", "name": "Studio Fondateur", "url": "https://ecleptic.health/coachs/tarifs/", "priceCurrency": "EUR", "price": "44.99", "priceValidUntil": "2027-01-31", "eligibleRegion": "FR"}]}]</script>
 <link rel="alternate" hreflang="fr" href="https://ecleptic.health/coachs/">
 <link rel="alternate" hreflang="x-default" href="https://ecleptic.health/coachs/">
-<link rel="stylesheet" href="/assets/coachs/site.css">
+<link rel="stylesheet" href="/assets/coachs/site.css"><link rel="stylesheet" href="/assets/coachs/demo.css">
 
-<script src="/assets/coachs/site.js" defer></script>
+<script src="/assets/coachs/site.js" defer></script><script src="/assets/coachs/demo.js" defer></script>
 
 </head>
 <body class="home">
@@ -49,12 +49,83 @@
 <h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>les<span class="mobile-break"> </span>coachs sportifs,<br>piloté par <span class="eclipse" role="img" aria-label="Claude, ChatGPT ou Gemini">
 <span class="disc" aria-hidden="true"><span class="current"><img src="/assets/coachs/claude.svg" alt=""></span><span><img src="/assets/coachs/chatgpt.svg" alt=""></span><span><img src="/assets/coachs/gemini.svg" alt=""></span></span>
 <span class="names" aria-hidden="true"><span class="current"><i style="--delay:0.18s">C</i><i style="--delay:0.20s">l</i><i style="--delay:0.26s">a</i><i style="--delay:0.35s">u</i><i style="--delay:0.49s">d</i><i style="--delay:0.66s">e</i></span><span><i style="--delay:0.18s">C</i><i style="--delay:0.19s">h</i><i style="--delay:0.23s">a</i><i style="--delay:0.30s">t</i><i style="--delay:0.39s">G</i><i style="--delay:0.51s">P</i><i style="--delay:0.66s">T</i></span><span><i style="--delay:0.18s">G</i><i style="--delay:0.20s">e</i><i style="--delay:0.26s">m</i><i style="--delay:0.35s">i</i><i style="--delay:0.49s">n</i><i style="--delay:0.66s">i</i></span></span></span></h1>
-<div class="hero-foot"><p class="lead">Suis la récupération de tes élèves.<br> Adapte leur prochaine séance avec ton IA.</p>
+<div class="hero-foot"><p class="lead">Tu vois comment ton élève récupère.<br> Tu adaptes sa séance avant qu’il arrive.</p>
 <div class="cta"><div>
 <a class="btn filled" data-essai="haut" href="https://coach.ecleptic.health/connexion?inscription=1">Commencer mon essai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-<a class="btn" href="https://calendar.app.google/8Qans2NdSGmFuLDa8"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3v10l-6-3"/></svg>Je veux une démo&nbsp;!</a>
-</div><small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small></div></div></section>
+<a class="btn" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8L6 20z"/></svg>Je veux une démo&nbsp;!</a>
+</div><small>15 jours sans carte <span>·</span> Démo interactive de 30 s</small></div></div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
+<section class="wrap section" id="entre-deux" aria-label="Entre deux séances">
+<div class="walk motion" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
+<div class="transport" hidden>
+<button type="button" class="play" aria-label="Lire la démo"></button>
+<p class="label">Démo interactive</p>
+<div class="chapters" role="group" aria-label="Étapes de la démo"><button type="button" aria-label="Étape 1, Fiche" aria-controls="scene-0"><span>Fiche</span></button><button type="button" aria-label="Étape 2, Message" aria-controls="scene-1"><span>Message</span></button><button type="button" aria-label="Étape 3, Durée" aria-controls="scene-2"><span>Durée</span></button><button type="button" aria-label="Étape 4, Validation" aria-controls="scene-3"><span>Validation</span></button><button type="button" aria-label="Étape 5, Appli" aria-controls="scene-4"><span>Appli</span></button></div>
+<span class="elapsed" aria-hidden="true"><span>0:00</span> / 0:30</span></div>
+<div class="frames"><div class="scene" id="scene-0" data-start="0">
+<div class="narration"><h2 tabindex="-1">Léa a dormi<br><em>4 h 10.</em></h2><div class="scenario">Léa partage ses nuits avec toi. Tu gardes les 45 minutes de course prévues ce soir&nbsp;?</div></div>
+<div class="art" aria-hidden="true"><div class="props student">
+<div class="slab record lift">
+<div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
+<div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
+<circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>78</strong></div></div>
+<div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11z"/></svg><span>Sommeil</span><b>4 h 10</b></div><div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Repas</span><b>3 sur 3</b></div><div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Course</span><b>45 min</b></div></div>
+<span class="badge lift copper"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span>Repas ajouté</span>
+<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></span>Ce soir à 18 h</span>
+</div></div>
+<div class="cta scene-actions" hidden><button type="button" class="btn filled" data-next>Demander son ressenti →</button></div></div><div class="scene" id="scene-1" data-start="5">
+<div class="narration"><h2 tabindex="-1">Elle veut courir.<br><em>Mais moins longtemps.</em></h2><div class="scenario">Léa a 30 minutes ce soir ou 45 demain. Elle autorise ton IA à lire ses messages et peut retirer cet accord à tout moment.</div></div>
+<div class="art" aria-hidden="true"><div class="props exchange">
+<div class="quote question lift"><b>Toi</b>Comment tu te sens pour la course de ce soir&nbsp;?</div>
+<div class="quote answer lift"><b>Léa</b>Un peu fatiguée. J’ai 30 min ce soir, sinon on peut faire les 45 min demain&nbsp;!</div>
+<span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span><span aria-hidden="true" class="cube lift ivory"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg></span></div></div>
+<div class="cta scene-actions" hidden><button type="button" class="btn filled" data-next>Adapter avec mon IA →</button></div></div><div class="scene" id="scene-2" data-start="12">
+<div class="narration"><h2 tabindex="-1"><span data-auteur>Ton IA propose</span><br><em><span data-minutes>30</span> minutes.</em></h2><div class="scenario"><fieldset hidden><legend>45 minutes prévues. Tu choisis combien&nbsp;?</legend>
+<div class="choices"><label><input type="radio" name="duree" value="25"><span>25 min<small>ce soir</small></span></label><label><input type="radio" name="duree" value="30" checked><span>30 min<small>ce soir</small></span></label><label><input type="radio" name="duree" value="45"><span>45 min<small>demain</small></span></label></div></fieldset><noscript>Tu peux garder les 30 minutes proposées ou modifier la durée.</noscript></div></div>
+<div class="art" aria-hidden="true"><div class="props clock-face">
+<div class="slab dial lift">
+<svg viewBox="0 0 120 120" fill="none" stroke-width="8">
+<circle cx="60" cy="60" r="52" stroke="#151310"/>
+<circle class="arc" cx="60" cy="60" r="52" pathLength="45" stroke="#ffc65d" stroke-linecap="round"/>
+<circle cx="60" cy="60" r="42" stroke="#af9e82" stroke-width="2.5" pathLength="180" stroke-dasharray=".65 3.35"/>
+</svg><div><strong data-minutes>30</strong><small>minutes</small></div></div>
+<span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg></span><span class="badge lift ivory"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg></span><span data-jour>Ce soir</span></span>
+</div></div>
+<div class="cta scene-actions" hidden><button type="button" class="btn filled" data-next>Vérifier la séance →</button></div></div><div class="scene" id="scene-3" data-start="20">
+<div class="narration"><h2 tabindex="-1">C’est toi<br><em>qui confirmes.</em></h2><div class="scenario"><span data-jour>Ce soir</span>, <span data-minutes>30</span> min pour Léa.
+<span class="announcement">5 min d’échauffement, <span data-course>20</span> min de course, 5 min de retour au calme.</span>
+Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.</div></div>
+<div class="art" aria-hidden="true"><div class="props workout">
+<div class="slab recap lift">
+<small>Course à pied</small><strong><span data-minutes>30</span> min</strong>
+<div class="intervals"><i></i><i></i><i></i></div>
+<div>Échauffement <b>5 min</b></div>
+<div>Course <b><span data-course>20</span> min</b></div>
+<div>Retour au calme <b>5 min</b></div></div>
+<span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg></span><span class="badge lift copper"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg></span>À confirmer</span>
+</div></div>
+<div class="cta scene-actions" hidden><button type="button" class="btn filled" data-next>Confirmer l’envoi →</button><button type="button" class="revise">Modifier</button></div></div><div class="scene" id="scene-4" data-start="26">
+<div class="narration"><h2 tabindex="-1">Sa séance,<br><em>dans son appli.</em></h2><div class="scenario">Léa retrouve sa course de <span data-minutes>30</span> min dans son planning. À toi de préparer la séance de ton premier élève.</div></div>
+<div class="art" aria-hidden="true"><div class="props reception">
+<div class="slab device lift">
+<div class="island"></div>
+<img loading="lazy" src="/assets/coachs/logo-ecleptic-transparent.png" alt="">
+<small>Bonsoir Léa</small>
+<div class="notification"><span>Ta prochaine séance</span><strong>Course à pied</strong>
+<b><span data-jour>Ce soir</span> · <span data-minutes>30</span> min</b></div>
+<svg viewBox="0 0 200 68" fill="none" stroke="#ffd277" stroke-width="3" stroke-linecap="round">
+<path pathLength="1" d="M4 36h23l10-17 13 30 9-12h14l12-29 20 53 16-35 9 10h12l11-19 14 31 9-12h20"/></svg>
+</div><span aria-hidden="true" class="cube lift honey"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span class="badge lift ivory"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg></span>Séance reçue</span>
+</div></div>
+<div class="cta scene-actions" hidden><a class="btn filled" data-essai="demo" href="https://coach.ecleptic.health/connexion?inscription=1">Commencer mon essai →</a><button type="button" class="replay">Rejouer</button></div></div></div><span class="announcement" role="status"></span>
+<div class="walk-foot"><span>Exemple fictif · Aucun envoi réel</span>
+<a href="https://calendar.app.google/8Qans2NdSGmFuLDa8">Réserver une démo de 25 min ↗</a></div>
+</div>
+<div class="after-demo center"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
+<p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
+<figure class="screen fiche motion">
+<a href="/assets/coachs/console-fiche-1812.webp"><span class="viewport"><img loading="lazy" width="2120" height="1800" src="/assets/coachs/console-fiche-1812.webp" alt="Sommeil, repas et entraînement de Léa dans la console"></span>
+<span class="expand">Agrandir la fiche de Léa <span aria-hidden="true">↗</span></span></a></figure></section>
 <section class="voice wrap section center" id="ia" aria-label="Ton assistant dans la console">
 <div class="takes motion"><div class="take hyrox">
 <div class="studio" aria-hidden="true"><span aria-hidden="true" class="cube lift ivory west"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg></span><span aria-hidden="true" class="cube lift mic"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span><span aria-hidden="true" class="cube lift copper east"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg></span></div>
@@ -79,33 +150,6 @@
 <p>Tu choisis ses accès. Ton élève majeur décide séparément si elle peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</p>
 <p>Tu peux enregistrer un programme dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</p>
 <a class="link" href="/assistant-ia-coachs.html#2-relier-ton-assistant">Comment relier ton IA →</a></details></section>
-<section class="wrap section" id="entre-deux">
-<div class="split story">
-<div class="copy motion"><p class="label">Entre deux séances</p>
-<h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
-<p>Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
-<div class="art motion" aria-hidden="true"><div class="props student">
-<div class="slab record lift">
-<div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
-<div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
-<circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>78</strong></div></div>
-<div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11z"/></svg><span>Sommeil</span><b>4 h 10</b></div><div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Repas</span><b>3 sur 3</b></div><div class="reading"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Séance</span><b>Faite</b></div></div>
-<span class="badge lift copper"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg></span>Repas ajouté</span>
-<span class="badge lift honey"><span><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span>Séance terminée</span>
-</div></div></div>
-<figure class="screen fiche motion">
-<a href="/assets/coachs/console-fiche-1812.webp"><span class="viewport"><img loading="lazy" width="2120" height="1800" src="/assets/coachs/console-fiche-1812.webp" alt="Sommeil, repas et entraînement de Léa dans la console"></span>
-<span class="expand">Agrandir la fiche de Léa <span aria-hidden="true">↗</span></span></a></figure>
-<div class="exercise split"><div><p class="label">Exemple avec une élève fictive</p>
-<h3>Léa a peu dormi.<br>Tu gardes la séance prévue&nbsp;?</h3>
-<p>Tu lui demandes comment elle se sent. Elle veut courir moins longtemps. Ton IA propose de passer de 45 à 30 minutes.</p></div>
-<div class="session">
-<p class="decision">Tu peux encore ajuster la durée. Léa reçoit la séance dans son appli quand tu confirmes l’envoi.</p>
-<div class="simulation" hidden>
-<fieldset><legend>Quelle durée enverrais-tu à Léa&nbsp;?</legend>
-<div class="choices"><label><input type="radio" name="duree" value="25"><span>25 min</span></label><label><input type="radio" name="duree" value="30" checked><span>30 min</span></label><label><input type="radio" name="duree" value="45"><span>45 min</span></label></div></fieldset>
-<p role="status"></p><button class="btn" type="button">Simuler l’envoi</button></div>
-</div></div></section>
 <section class="wrap section split" id="appli">
 <div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
 <img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">

@@ -140,11 +140,17 @@ def footer():
 </div></footer>"""
 
 
-def cta(place, hint=True):
+def cta(place, hint=True, interactive=False):
     note = "<small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small>" if hint else ""
+    destination = DEMO
+    pictogramme = '<rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3v10l-6-3"/>'
+    if interactive:
+        destination = "#demo"
+        pictogramme = '<path d="M6 4l13 8L6 20z"/>'
+        note = "<small>15 jours sans carte <span>·</span> Démo interactive de 30 s</small>"
     return f"""<div class="cta"><div>
 <a class="btn filled" data-essai="{place}" href="{TRIAL}">Commencer mon essai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-<a class="btn" href="{DEMO}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3v10l-6-3"/></svg>Je veux une démo&nbsp;!</a>
+<a class="btn" href="{destination}"><svg viewBox="0 0 24 24" aria-hidden="true">{pictogramme}</svg>Je veux une démo&nbsp;!</a>
 </div>{note}</div>"""
 
 
@@ -269,16 +275,16 @@ def voice():
 
 
 def student():
-    rows = (("nuit", "Sommeil", "4 h 10"), ("nutrition", "Repas", "3 sur 3"), ("programmes", "Séance", "Faite"))
-    return f"""<div class="art motion" aria-hidden="true"><div class="props student">
+    rows = (("nuit", "Sommeil", "4 h 10"), ("nutrition", "Repas", "3 sur 3"), ("programmes", "Course", "45 min"))
+    return f"""<div class="props student">
 <div class="slab record lift">
 <div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
 <div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
 <circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>78</strong></div></div>
 {"".join(f'<div class="reading">{icon(i)}<span>{label}</span><b>{value}</b></div>' for i, label, value in rows)}</div>
 {badge("nutrition", "Repas ajouté", "copper")}
-{badge("ok", "Séance terminée", "honey")}
-</div></div>"""
+{badge("agenda", "Ce soir à 18 h", "honey")}
+</div>"""
 
 
 def console_image(file, width, height, alt, label):
@@ -288,24 +294,102 @@ def console_image(file, width, height, alt, label):
 <span class="expand">Agrandir {label} <span aria-hidden="true">↗</span></span></a></figure>"""
 
 
+def conversation():
+    return f"""<div class="props exchange">
+<div class="quote question lift"><b>Toi</b>Comment tu te sens pour la course de ce soir&nbsp;?</div>
+<div class="quote answer lift"><b>Léa</b>Un peu fatiguée. J’ai 30 min ce soir, sinon on peut faire les 45 min demain&nbsp;!</div>
+{cube("messagerie", "honey")}{cube("chrono", "ivory")}</div>"""
+
+
+def clock_face():
+    return f"""<div class="props clock-face">
+<div class="slab dial lift">
+<svg viewBox="0 0 120 120" fill="none" stroke-width="8">
+<circle cx="60" cy="60" r="52" stroke="#151310"/>
+<circle class="arc" cx="60" cy="60" r="52" pathLength="45" stroke="#ffc65d" stroke-linecap="round"/>
+<circle cx="60" cy="60" r="42" stroke="#af9e82" stroke-width="2.5" pathLength="180" stroke-dasharray=".65 3.35"/>
+</svg><div><strong data-minutes>30</strong><small>minutes</small></div></div>
+{cube("chrono", "honey")}{badge("agenda", '<span data-jour>Ce soir</span>', "ivory")}
+</div>"""
+
+
+def workout():
+    return f"""<div class="props workout">
+<div class="slab recap lift">
+<small>Course à pied</small><strong><span data-minutes>30</span> min</strong>
+<div class="intervals"><i></i><i></i><i></i></div>
+<div>Échauffement <b>5 min</b></div>
+<div>Course <b><span data-course>20</span> min</b></div>
+<div>Retour au calme <b>5 min</b></div></div>
+{cube("programmes", "honey")}{badge("chrono", "À confirmer", "copper")}
+</div>"""
+
+
+def reception():
+    return f"""<div class="props reception">
+<div class="slab device lift">
+<div class="island"></div>
+<img loading="lazy" src="{LOGO}" alt="">
+<small>Bonsoir Léa</small>
+<div class="notification"><span>Ta prochaine séance</span><strong>Course à pied</strong>
+<b><span data-jour>Ce soir</span> · <span data-minutes>30</span> min</b></div>
+<svg viewBox="0 0 200 68" fill="none" stroke="#ffd277" stroke-width="3" stroke-linecap="round">
+<path pathLength="1" d="M4 36h23l10-17 13 30 9-12h14l12-29 20 53 16-35 9 10h12l11-19 14 31 9-12h20"/></svg>
+</div>{cube("ok", "honey")}{badge("messagerie", "Séance reçue", "ivory")}
+</div>"""
+
+
 def lesson():
-    return f"""<section class="wrap section" id="entre-deux">
-<div class="split story">
-<div class="copy motion"><p class="label">Entre deux séances</p>
-<h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
-<p>Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
-{student()}</div>
-{console_image("fiche", 2120, 1800, "Sommeil, repas et entraînement de Léa dans la console", "la fiche de Léa")}
-<div class="exercise split"><div><p class="label">Exemple avec une élève fictive</p>
-<h3>Léa a peu dormi.<br>Tu gardes la séance prévue&nbsp;?</h3>
-<p>Tu lui demandes comment elle se sent. Elle veut courir moins longtemps. Ton IA propose de passer de 45 à 30 minutes.</p></div>
-<div class="session">
-<p class="decision">Tu peux encore ajuster la durée. Léa reçoit la séance dans son appli quand tu confirmes l’envoi.</p>
-<div class="simulation" hidden>
-<fieldset><legend>Quelle durée enverrais-tu à Léa&nbsp;?</legend>
-<div class="choices">{"".join(f'<label><input type="radio" name="duree" value="{m}"{" checked" if m == 30 else ""}><span>{m} min</span></label>' for m in (25, 30, 45))}</div></fieldset>
-<p role="status"></p><button class="btn" type="button">Simuler l’envoi</button></div>
-</div></div></section>"""
+    # Scénario fictif. La version sans script se lit de haut en bas.
+    choices = "".join(
+        f'<label><input type="radio" name="duree" value="{n}"{" checked" if n == 30 else ""}>'
+        f'<span>{n} min<small>{"demain" if n == 45 else "ce soir"}</small></span></label>'
+        for n in (25, 30, 45))
+    slides = (
+        ("Fiche", 0, "Léa a dormi<br><em>4 h 10.</em>",
+         "Léa partage ses nuits avec toi. Tu gardes les 45 minutes de course prévues ce soir&nbsp;?",
+         student(), "Demander son ressenti"),
+        ("Message", 5, "Elle veut courir.<br><em>Mais moins longtemps.</em>",
+         "Léa a 30 minutes ce soir ou 45 demain. Elle autorise ton IA à lire ses messages et peut retirer cet accord à tout moment.",
+         conversation(), "Adapter avec mon IA"),
+        ("Durée", 12, '<span data-auteur>Ton IA propose</span><br><em><span data-minutes>30</span> minutes.</em>',
+         f"""<fieldset hidden><legend>45 minutes prévues. Tu choisis combien&nbsp;?</legend>
+<div class="choices">{choices}</div></fieldset><noscript>Tu peux garder les 30 minutes proposées ou modifier la durée.</noscript>""",
+         clock_face(), "Vérifier la séance"),
+        ("Validation", 20, "C’est toi<br><em>qui confirmes.</em>",
+         """<span data-jour>Ce soir</span>, <span data-minutes>30</span> min pour Léa.
+<span class="announcement">5 min d’échauffement, <span data-course>20</span> min de course, 5 min de retour au calme.</span>
+Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
+         workout(), "Confirmer l’envoi"),
+        ("Appli", 26, "Sa séance,<br><em>dans son appli.</em>",
+         """Léa retrouve sa course de <span data-minutes>30</span> min dans son planning. À toi de préparer la séance de ton premier élève.""",
+         reception(), "Commencer mon essai"),
+    )
+    chapters, frames = [], []
+    for i, (name, start, title, copy, picture, action) in enumerate(slides):
+        chapters.append(f'<button type="button" aria-label="Étape {i+1}, {name}" aria-controls="scene-{i}"><span>{name}</span></button>')
+        primary = (f'<a class="btn filled" data-essai="demo" href="{TRIAL}">{action} →</a>' if i == 4 else
+                   f'<button type="button" class="btn filled" data-next>{action} →</button>')
+        secondary = {3: '<button type="button" class="revise">Modifier</button>',
+                     4: '<button type="button" class="replay">Rejouer</button>'}.get(i, '')
+        frames.append(f"""<div class="scene" id="scene-{i}" data-start="{start}">
+<div class="narration"><h2 tabindex="-1">{title}</h2><div class="scenario">{copy}</div></div>
+<div class="art" aria-hidden="true">{picture}</div>
+<div class="cta scene-actions" hidden>{primary}{secondary}</div></div>""")
+    return f"""<section class="wrap section" id="entre-deux" aria-label="Entre deux séances">
+<div class="walk motion" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
+<div class="transport" hidden>
+<button type="button" class="play" aria-label="Lire la démo"></button>
+<p class="label">Démo interactive</p>
+<div class="chapters" role="group" aria-label="Étapes de la démo">{''.join(chapters)}</div>
+<span class="elapsed" aria-hidden="true"><span>0:00</span> / 0:30</span></div>
+<div class="frames">{''.join(frames)}</div><span class="announcement" role="status"></span>
+<div class="walk-foot"><span>Exemple fictif · Aucun envoi réel</span>
+<a href="{DEMO}">Réserver une démo de 25 min ↗</a></div>
+</div>
+<div class="after-demo center"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
+<p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
+{console_image("fiche", 2120, 1800, "Sommeil, repas et entraînement de Léa dans la console", "la fiche de Léa")}</section>"""
 
 
 def crossed_list():
@@ -382,11 +466,11 @@ def home(founders):
     return f"""<section class="hero wrap center motion">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
 <h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>les<span class="mobile-break"> </span>coachs sportifs,<br>piloté par {eclipse()}</h1>
-<div class="hero-foot"><p class="lead">Suis la récupération de tes élèves.<br> Adapte leur prochaine séance avec ton IA.</p>
-{cta("haut")}</div></section>
+<div class="hero-foot"><p class="lead">Tu vois comment ton élève récupère.<br> Tu adaptes sa séance avant qu’il arrive.</p>
+{cta("haut", interactive=True)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
-{voice()}
 {lesson()}
+{voice()}
 <section class="wrap section split" id="appli">
 <div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
 <img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">

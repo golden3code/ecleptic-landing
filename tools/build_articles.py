@@ -2061,9 +2061,9 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
 {og_image_tags("/assets/coachs/console-accueil-1812.webp")}
 {ld(graph)}
 {languages}
-<link rel="stylesheet" href="/assets/coachs/site.css">
+<link rel="stylesheet" href="/assets/coachs/site.css">{'<link rel="stylesheet" href="/assets/coachs/demo.css">' if path == C.HOME else ''}
 {'<link rel="stylesheet" href="/assets/coachs/comparatif.css">' if path.startswith(C.COMPARATIF) else ''}
-<script src="/assets/coachs/site.js" defer></script>
+<script src="/assets/coachs/site.js" defer></script>{'<script src="/assets/coachs/demo.js" defer></script>' if path == C.HOME else ''}
 {'<script src="/assets/coachs/comparatif.js" defer></script>' if path.startswith(C.COMPARATIF) else ''}
 </head>
 <body class="{'home' if path == C.HOME else 'interior'}">
