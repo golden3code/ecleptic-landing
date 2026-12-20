@@ -198,8 +198,8 @@
     const app = graph.find(item => item["@type"] === "SoftwareApplication");
     if (app) app.offers.forEach((offer, i) => {
       offer.price = prices[i];
-      offer.name = offer.name.replace(" Fondateur", "");
-      delete offer.eligibleRegion;
+      offer.name = offer.name.replace(en ? " Founder" : " Fondateur", "");
+      if (!en) delete offer.eligibleRegion;
       delete offer.priceValidUntil;
     });
     if (schema) schema.textContent = JSON.stringify(graph);
