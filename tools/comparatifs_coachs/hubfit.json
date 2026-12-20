@@ -1,6 +1,6 @@
 {
   "nom": "HubFit",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "introduction": "Tu utilises plusieurs assistants IA ? Vérifie les connexions disponibles, les crédits et les livres de recettes inclus dans chaque abonnement.",
   "sources": {
     "1": "https://hubfit.com/pricing",
@@ -11,7 +11,9 @@
     "6": "https://hubfit.com/blog/everfit-alternatives",
     "7": "https://hubfit.com/help/articles/automations/hubfit-ai",
     "8": "https://hubfit.com/help/articles/manage/packages",
-    "9": "https://hubfit.com/changelog/hubfit-mcp"
+    "9": "https://hubfit.com/changelog/hubfit-mcp",
+    "10": "https://hubfit.com/solutions/nutrition-coaching",
+    "11": "https://hubfit.com/help/articles/automations/mcp"
   },
   "tarif": {
     "sources": [
@@ -25,30 +27,33 @@
       "20": "Plus · 49 $",
       "40": "Plus · 49 $"
     },
-    "marche": "Site international"
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "Plus",
+    "date": "2026-12-20"
   },
   "criteres": {
-    "forme": {"sources":[1,2,3],"texte":null},
-    "age": {"sources":[1,2,3],"texte":null},
-    "recuperation": {"sources":[1,2,3],"texte":null},
-    "sommeil": {"sources":[3],"texte":"Données des appareils reliés à Apple Santé et Health Connect."},
-    "photo": {"sources":[5],"texte":"Photos et légendes dans le journal alimentaire."},
-    "croisements": {"sources":[3,2],"texte":"Historique des appareils et bilans périodiques."},
-    "exercices": {"sources":[1],"texte":"Plus de 5 000 exercices."},
-    "machines": {"sources":[4],"texte":"Filtres par équipement et groupe musculaire."},
-    "sports": {"sources":[1,2,3],"texte":null},
-    "recettes": {"sources":[1,5],"texte":"Plus de 5 000 recettes modifiables."},
-    "complements": {"sources":[6],"texte":"Plans de compléments."},
-    "assistants": {"sources":[1],"texte":"Claude, ChatGPT, Gemini, Grok, Muse et Perplexity dès Plus."},
-    "outils": {"sources":[1,7],"texte":"Bilans, séances et nutrition. Création assistée dans le navigateur."},
-    "plafond": {"sources":[7],"texte":"Système de crédits pour l’IA intégrée. Quota MCP non précisé."},
-    "agenda": {"sources":[9],"texte":"Google Agenda via un connecteur séparé dans ton assistant."},
-    "paiements": {"sources":[8],"texte":"Paiements Stripe et historique des factures."},
-    "profil": {"sources":[8],"texte":"Page publique des forfaits avec lien de paiement."},
-    "annuaire": {"sources":[1,2,3],"texte":null},
-    "essai": {"sources":[1],"texte":"Deux clients gratuits, sans limite de durée."},
-    "fonctions": {"sources":[1],"texte":"Connecteurs IA sur les forfaits payants. Livres de recettes selon le palier."},
-    "appli": {"sources":[1],"texte":"Gratuite sur iOS et Android."},
-    "effectifs": {"sources":[1],"texte":"2, 50, 100 puis jusqu’à 500 et plus en Ultra."}
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[3],"texte":"Données des appareils reliés à Apple Santé et Health Connect.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "photo": {"sources":[5],"texte":"Photos et légendes dans le journal alimentaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "croisements": {"sources":[3,2],"texte":"Historique des appareils et bilans périodiques.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "exercices": {"sources":[1],"texte":"Plus de 5 000 exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "machines": {"sources":[4],"texte":"Filtres par équipement et groupe musculaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[1,5],"texte":"Plus de 5 000 recettes modifiables.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "complements": {"sources":[1,10],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[1],"texte":"Claude, ChatGPT, Gemini, Grok, Muse et Perplexity dès Plus.","pays":"Non indiqué sur son site","palier":"Dès Plus","date":"2026-12-19"},
+    "outils": {"sources":[1,7],"texte":"Bilans, séances et nutrition. Création assistée dans le navigateur.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "plafond": {"sources":[7],"texte":"Système de crédits pour l’IA intégrée. Quota MCP non précisé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "agenda": {"sources":[11,9],"texte":"Google Agenda par un connecteur séparé dans l’assistant.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "paiements": {"sources":[8],"texte":"Paiements Stripe et historique des factures.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "profil": {"sources":[8],"texte":"Page publique des forfaits avec lien de paiement.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"Deux clients gratuits, sans limite de durée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "fonctions": {"sources":[1],"texte":"Connecteurs IA sur les forfaits payants. Livres de recettes selon le palier.","pays":"Non indiqué sur son site","palier":"Plus","date":"2026-12-19"},
+    "appli": {"sources":[1],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "effectifs": {"sources":[1],"texte":"2, 50, 100 puis jusqu’à 500 et plus en Ultra.","pays":"Non indiqué sur son site","palier":"Plus","date":"2026-12-19"}
   }
 }

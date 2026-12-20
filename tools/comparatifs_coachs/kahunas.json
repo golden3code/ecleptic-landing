@@ -1,6 +1,6 @@
 {
   "nom": "Kahunas",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "introduction": "Chez Kahunas, le prix par place baisse par tranche. Les recettes, l’assistant Whim et la marque blanche arrivent à des seuils différents.",
   "sources": {
     "1": "https://kahunas.io/pricing",
@@ -14,7 +14,8 @@
     "9": "https://kahunas.io/features/payments",
     "10": "https://kahunas.io/features/wearables",
     "11": "https://kahunas.io/blog/exercise-library-for-personal-trainers",
-    "12": "https://pipeline.kahunas.io/en/feature-requests/679c94c54375cef4d1ae433d"
+    "12": "https://pipeline.kahunas.io/en/feature-requests/679c94c54375cef4d1ae433d",
+    "13": "https://early-access.kahunas.io/legal/privacy-policy.html"
   },
   "tarif": {
     "sources": [
@@ -28,30 +29,33 @@
       "20": "25 places · 62,50 USD",
       "40": "50 places · 100 USD"
     },
-    "marche": "Site international"
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "5 places / 10 places / 25 places / 50 places",
+    "date": "2026-12-20"
   },
   "criteres": {
-    "forme": {"sources":[1,2,3],"texte":null},
-    "age": {"sources":[1,2,3],"texte":null},
-    "recuperation": {"sources":[1,2,3],"texte":null},
-    "sommeil": {"sources":[2,10],"texte":"Qualité dans les bilans et synchronisation via les applications de santé."},
-    "photo": {"sources":[12],"texte":"Journal par photo annoncé dans une évolution marquée comme terminée."},
-    "croisements": {"sources":[2],"texte":"Historique des mesures et des bilans."},
-    "exercices": {"sources":[4],"texte":"Plus de 1 700 vidéos d’exercices."},
-    "machines": {"sources":[11],"texte":"Recherche du matériel par étiquette dans la bibliothèque."},
-    "sports": {"sources":[1,2,3],"texte":null},
-    "recettes": {"sources":[5],"texte":"Bibliothèque avec portions et macros à partir de 25 places."},
-    "complements": {"sources":[6],"texte":"Plans de compléments dans l’appli."},
-    "assistants": {"sources":[7],"texte":"Whim intégré à partir de 50 places."},
-    "outils": {"sources":[7],"texte":"Synthèse de suivi, programmes et nutrition."},
-    "plafond": {"sources":[1],"texte":"250 crédits IA par mois par entreprise, packs en supplément."},
-    "agenda": {"sources":[8],"texte":"Calendrier interne. Pas de synchronisation Google Agenda selon la FAQ."},
-    "paiements": {"sources":[9],"texte":"Liens de paiement et vente de packs inclus."},
-    "profil": {"sources":[9],"texte":"Page de tarifs et offres."},
-    "annuaire": {"sources":[1,2,3],"texte":null},
-    "essai": {"sources":[1],"texte":"14 jours."},
-    "fonctions": {"sources":[1],"texte":"Automatisations à 25 places, Whim à 50 et marque blanche à 200."},
-    "appli": {"sources":[4,6],"texte":"Appli pour suivre ses séances et consulter ses plans."},
-    "effectifs": {"sources":[1],"texte":"À partir de 3 places. Tranches jusqu’à 1 000 et plus."}
+    "forme": {"sources":[13],"texte":"Score de préparation décrit dans la politique de confidentialité. Disponibilité à confirmer.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[2,10],"texte":"Qualité dans les bilans et synchronisation via les applications de santé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "photo": {"sources":[12],"texte":"Saisie de repas en photo annoncée comme terminée sur la feuille de route.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "croisements": {"sources":[2],"texte":"Historique des mesures et des bilans.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "exercices": {"sources":[4],"texte":"Plus de 1 700 vidéos d’exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "machines": {"sources":[11],"texte":"L’éditeur conseille de classer les exercices par matériel.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[5],"texte":"Bibliothèque avec portions et macros à partir de 25 places.","pays":"Non indiqué sur son site","palier":"Dès 25 places","date":"2026-12-20"},
+    "complements": {"sources":[6],"texte":"Plans de compléments dans l’appli.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-20"},
+    "assistants": {"sources":[7],"texte":"Whim intégré à partir de 50 places.","pays":"Non indiqué sur son site","palier":"Dès 50 places","date":"2026-12-19"},
+    "outils": {"sources":[7],"texte":"Synthèse de suivi, programmes et nutrition.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "plafond": {"sources":[1],"texte":"250 crédits IA par mois et par entreprise. Recharges payantes.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-20"},
+    "agenda": {"sources":[8],"texte":"Calendrier interne. Pas de synchronisation Google Agenda selon la FAQ.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-20"},
+    "paiements": {"sources":[9],"texte":"Liens de paiement et vente de packs inclus.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-20"},
+    "profil": {"sources":[9],"texte":"Page de tarifs et offres.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"14 jours.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "fonctions": {"sources":[1],"texte":"Automatisations à 25 places, Whim à 50 et marque blanche à 200.","pays":"Non indiqué sur son site","palier":"5 places / 10 places / 25 places / 50 places","date":"2026-12-19"},
+    "appli": {"sources":[4,6],"texte":"Appli pour suivre ses séances et consulter ses plans.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "effectifs": {"sources":[1],"texte":"À partir de 3 places. Tranches jusqu’à 1 000 et plus.","pays":"Non indiqué sur son site","palier":"5 places / 10 places / 25 places / 50 places","date":"2026-12-19"}
   }
 }

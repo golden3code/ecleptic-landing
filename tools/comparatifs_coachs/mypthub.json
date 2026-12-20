@@ -1,6 +1,6 @@
 {
   "nom": "My PT Hub",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "introduction": "Tu fais autant de cours collectifs que de séances individuelles ? Compare les réservations, les séances en direct et le forfait à clients illimités.",
   "sources": {
     "1": "https://www.mypthub.net/pricing/",
@@ -9,7 +9,8 @@
     "4": "https://www.mypthub.net/features/integrations/",
     "5": "https://www.mypthub.net/features/workout-features/",
     "6": "https://support.mypthub.net/hc/en-us/articles/52193465124113-Nutrition-AI",
-    "7": "https://www.mypthub.net/features/calendar-features/"
+    "7": "https://www.mypthub.net/features/calendar-features/",
+    "8": "https://support.mypthub.net/hc/en-us/articles/360030171674-Create-a-workout"
   },
   "tarif": {
     "sources": [
@@ -23,30 +24,33 @@
       "20": "Premium · 59 €",
       "40": "Premium · 59 €"
     },
-    "marche": "Site international"
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "Premium",
+    "date": "2026-12-20"
   },
   "criteres": {
-    "forme": {"sources":[1,2,3],"texte":null},
-    "age": {"sources":[1,2,3],"texte":null},
-    "recuperation": {"sources":[1,2,3],"texte":null},
-    "sommeil": {"sources":[4],"texte":"Données de sommeil via les intégrations compatibles."},
-    "photo": {"sources":[3],"texte":"Création de plans depuis une image. Journal de repas en photo non précisé."},
-    "croisements": {"sources":[4,3],"texte":"Données de santé et de nutrition centralisées."},
-    "exercices": {"sources":[5],"texte":"Plus de 8 000 vidéos HD et ajout de tes propres exercices."},
-    "machines": {"sources":[1,2,3],"texte":null},
-    "sports": {"sources":[1,2,3],"texte":null},
-    "recettes": {"sources":[3],"texte":"Création et attribution de recettes et de menus."},
-    "complements": {"sources":[1,2,3],"texte":null},
-    "assistants": {"sources":[1],"texte":"Workouts AI et Nutrition AI intégrés."},
-    "outils": {"sources":[1,6],"texte":"Génération de séances et de menus. Bilans assistés disponibles en option."},
-    "plafond": {"sources":[1,2,3],"texte":null},
-    "agenda": {"sources":[7],"texte":"Google Agenda et calendrier Apple."},
-    "paiements": {"sources":[1],"texte":"Encaissement dès Lite. Facturation détaillée non précisée."},
-    "profil": {"sources":[7],"texte":"Disponibilités publiques ou privées pour les réservations."},
-    "annuaire": {"sources":[1,2,3],"texte":null},
-    "essai": {"sources":[1],"texte":"30 jours sans carte et Lite gratuit pour un élève."},
-    "fonctions": {"sources":[1],"texte":"Groupes, directs et programmes illimités en Premium. Extensions payantes."},
-    "appli": {"sources":[1],"texte":"iOS et Android."},
-    "effectifs": {"sources":[1],"texte":"1 en Lite, 3 en Starter, sans plafond en Premium."}
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[4],"texte":"Données de sommeil via les intégrations compatibles.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "photo": {"sources":[3],"texte":"Création de plans depuis une image. Journal de repas en photo non précisé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "croisements": {"sources":[4,3],"texte":"Données de santé et de nutrition centralisées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "exercices": {"sources":[5],"texte":"Plus de 8 000 vidéos HD et ajout de tes propres exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "machines": {"sources":[8],"texte":"L’aide de l’éditeur indique que le filtre par matériel est indisponible.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[3],"texte":"Création et attribution de recettes et de menus.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[1],"texte":"Workouts AI et Nutrition AI intégrés.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "outils": {"sources":[1,6],"texte":"Génération de séances et de menus. Bilans assistés disponibles en option.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "agenda": {"sources":[7],"texte":"Google Agenda et calendrier Apple.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "paiements": {"sources":[1],"texte":"Encaissement dès Lite. Facturation détaillée non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "profil": {"sources":[7],"texte":"Disponibilités publiques ou privées pour les réservations.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"30 jours sans carte et Lite gratuit pour un élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "fonctions": {"sources":[1],"texte":"Groupes, directs et programmes illimités en Premium. Extensions payantes.","pays":"Non indiqué sur son site","palier":"Premium","date":"2026-12-19"},
+    "appli": {"sources":[1],"texte":"iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "effectifs": {"sources":[1],"texte":"1 en Lite, 3 en Starter, sans plafond en Premium.","pays":"Non indiqué sur son site","palier":"Premium","date":"2026-12-19"}
   }
 }

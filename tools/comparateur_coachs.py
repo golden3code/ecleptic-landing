@@ -32,7 +32,7 @@ GROUPES = (
         ("recettes", "Recettes", "1 000 recettes.", CATALOGUE),
         ("complements", "Compléments", "182 compléments référencés.", CATALOGUE))),
     ("ia", "Ton IA", (
-        ("assistants", "Assistants reliés", "Claude, ChatGPT et Gemini avec ton propre compte.", IA),
+        ("assistants", "Assistants reliés", "Claude, ChatGPT et Gemini selon le compte et le pays.", C.HOME + "ia/"),
         ("outils", "Outils accessibles", "Séances, nutrition, bilans et agenda. Tu choisis les droits.", IA),
         ("plafond", "Limites d’usage", "60 appels par minute et 5 000 par jour, dont 200 écritures au maximum. Limites communes aux assistants.", IA))),
     ("gestion", "Ton activité", (
@@ -55,7 +55,10 @@ def lire(slug):
     if set(fiche["criteres"]) != attendus or set(fiche["tarif"]["exemples"]) != set(map(str, EFFECTIFS)):
         raise ValueError(f"{slug} — critères ou paliers incomplets")
     for cle, valeur in {**fiche["criteres"], "tarif": fiche["tarif"]}.items():
-        if not valeur["sources"] or valeur["texte"] == "" or len(set(valeur["sources"])) != len(valeur["sources"]):
+        date.fromisoformat(valeur["date"])
+        if not valeur["pays"] or not valeur["palier"]:
+            raise ValueError(f"{slug} — périmètre absent pour {cle}")
+        if not valeur["sources"] or not valeur["texte"] or len(set(valeur["sources"])) != len(valeur["sources"]):
             raise ValueError(f"{slug} — donnée sans source ou texte vide pour {cle}")
         for numero in valeur["sources"]:
             url = urlsplit(fiche["sources"][str(numero)])
@@ -94,7 +97,11 @@ def references(fiche, valeur, libelle):
         hote = urlsplit(url).hostname
         label = f"{libelle}, source {numero} sur {hote}"
         liens.append(f'<a href="{escape(url)}" rel="noreferrer" aria-label="{label}" title="{label}">{numero}</a>')
-    return '<sup class="refs">' + "".join(liens) + '</sup>'
+    jour = date.fromisoformat(valeur["date"]).strftime("%d/%m/%Y")
+    pays, palier = (escape(valeur[k]) for k in ("pays", "palier"))
+    return (f'<details class="releve"><summary>Sources · {jour}</summary>'
+            f'<span>Pays de l’offre · {pays}<br>Palier · {palier}</span>'
+            f'<span class="refs">{"".join(liens)}</span></details>')
 
 
 def assistants(texte):
@@ -133,7 +140,7 @@ def apercu_prix(marques, fondateurs):
         fiche = FICHES[slug]
         tarif = fiche["tarif"]
         refs = references(fiche, tarif, "Prix " + escape(fiche["nom"]))
-        cellules.append(f'<td>{montants(fiche, fondateurs)}<small>{escape(tarif["base"])}{refs}</small></td>')
+        cellules.append(f'<td>{montants(fiche, fondateurs)}<small>{escape(tarif["base"])}</small>{refs}</td>')
     return f"""<tbody class="par-effectif extrait">
 <tr data-critere="prix"><th scope="row">{effectifs("effectif")}</th>{''.join(cellules)}</tr>
 <tr><td colspan="4" class="note">Par mois, hors options et frais de paiement. <a href="#prix">Détail des tarifs et conditions →</a></td></tr>
@@ -175,7 +182,7 @@ def prix(marques, fondateurs):
         fiche = FICHES[slug]
         nom, tarif = escape(fiche["nom"]), fiche["tarif"]
         entetes.append(f'<th scope="col">{nom}<small>{escape(tarif["marche"])} · {escape(tarif["base"])}</small></th>')
-        conditions.append(f'<div><h3>{nom}</h3><p class="note">{escape(tarif["texte"])}{references(fiche, tarif, "Tarifs " + nom)}</p></div>')
+        conditions.append(f'<div><h3>{nom}</h3><p class="note">{escape(tarif["texte"])}</p>{references(fiche, tarif, "Tarifs " + nom)}</div>')
     lignes = []
     for nombre in EFFECTIFS:
         montants = "".join(f'<td>{escape(FICHES[s]["tarif"]["exemples"][str(nombre)])}</td>' for s in marques)
@@ -200,7 +207,7 @@ def prix(marques, fondateurs):
 def reponse(slug, cle, question):
     fiche = FICHES[slug]
     valeur = fiche["criteres"][cle]
-    texte = (escape(valeur["texte"]) if valeur["texte"] else
+    texte = (escape(valeur["texte"]) if valeur["texte"] != "Non indiqué sur son site" else
              '<span class="inconnu">Non indiqué sur son site</span>')
     liens = references(fiche, valeur, question + " " + escape(fiche["nom"]))
     return f'<td>{assistants(texte) if cle == "assistants" else texte}{liens}</td>'
@@ -244,7 +251,6 @@ def page(slug, fondateurs):
              "Comparateur de consoles coach – 14 logiciels de coaching sportif")
     intro = (fiche["introduction"] if slug else
              "Choisis deux logiciels pour coach sportif parmi 14. Compare avec Ecleptic le suivi, les programmes et les tarifs pour 5, 10, 20 ou 40 élèves.")
-    date_releve = date.fromisoformat(fiche["date"]).strftime("%d/%m/%Y")
     lettres = "".join(f'<i style="--i:{i}">{escape(c)}</i>' for i, c in enumerate(fiche["nom"]))
     accroche = (f'<h1 aria-label="Ecleptic face à {nom}">Ecleptic face à <em aria-hidden="true">{lettres}</em></h1>'
                 if slug else '<h1>Comparateur de <em>consoles coach</em></h1>')
@@ -259,11 +265,11 @@ def page(slug, fondateurs):
 {accroche}
 <p class="lead">{escape(intro)}</p>
 <div class="raccourcis">{raccourcis}</div>
-<p class="note lecture">22 critères · Sources du {date_releve} · Une donnée manquante ne signifie pas que la fonction est absente.</p>
+<p class="note lecture">22 critères · Relevés des 19 et 20/12/2026 · Une donnée manquante ne signifie pas que la fonction est absente.</p>
 </section>
 <p class="hors-ecran" role="status"></p>
 {tableau(marques, fondateurs)}
-<p class="note methode">Relevé du {date_releve} sur les sites des éditeurs. Les numéros ouvrent leurs sources, les flèches celles d’Ecleptic. « Non indiqué sur son site » signifie que nous n’avons pas trouvé l’information dans les pages consultées. La fonction peut exister. <a href="mailto:contact@ecleptic.app">Signaler une correction</a></p>
+<p class="note methode">Consultations des 19 et 20/12/2026. La langue du site et la devise ne garantissent pas le pays de l’offre. Les numéros ouvrent leurs sources, les flèches celles d’Ecleptic. « Non indiqué sur son site » signifie que nous n’avons pas trouvé l’information dans les pages consultées. La fonction peut exister. <a href="mailto:contact@ecleptic.app">Signaler une correction</a></p>
 {prix(marques, fondateurs) if slug else panorama(fondateurs)}
 <section class="center section"><h2>Le mieux, c’est d’essayer.</h2>{C.cta("bas")}</section>
 </div>"""

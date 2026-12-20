@@ -1,6 +1,6 @@
 {
   "nom": "AZEOO",
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "introduction": "Compare le prix pour ton effectif et le contenu du forfait. La réservation et l’application à ta marque peuvent changer le niveau d’abonnement à retenir.",
   "sources": {
     "1": "https://azeoo.com/tarifs",
@@ -13,7 +13,8 @@
     "8": "https://azeoo.com/logiciel-reservation",
     "9": "https://azeoo.com/lp-vsl",
     "10": "https://support.azeoo.com/fr/article/ajouter-editer-supprimer-ou-dupliquer-un-programme-1scwp71/",
-    "11": "https://support.azeoo.com/fr/article/pages-web-dabonnements-z21qls/"
+    "11": "https://support.azeoo.com/fr/article/pages-web-dabonnements-z21qls/",
+    "12": "https://azeoo.com/azeoo-lp-quiz-branding"
   },
   "tarif": {
     "sources": [
@@ -27,30 +28,33 @@
       "20": "Essential 30 · 49 €",
       "40": "Essential 50 · 71 €"
     },
-    "marche": "Site francophone"
+    "marche": "Site francophone",
+    "pays": "Non indiqué sur son site",
+    "palier": "Essential 5 / Essential 15 / Essential 30 / Essential 50",
+    "date": "2026-12-20"
   },
   "criteres": {
-    "forme": {"sources":[1,2,3],"texte":null},
-    "age": {"sources":[1,2,3],"texte":null},
-    "recuperation": {"sources":[1,2,3],"texte":null},
-    "sommeil": {"sources":[3],"texte":"Suivi du sommeil sur la fiche client."},
-    "photo": {"sources":[1,2,3],"texte":null},
-    "croisements": {"sources":[3],"texte":"Suivi du sommeil, du stress, de l’activité et de la composition corporelle."},
-    "exercices": {"sources":[1],"texte":"Plus de 1 200 exercices personnalisables."},
-    "machines": {"sources":[4],"texte":"Séances avec ou sans matériel."},
-    "sports": {"sources":[10],"texte":"Programmes multisports, dont badminton, football, natation et yoga."},
-    "recettes": {"sources":[1,5],"texte":"Plus de 2 000 recettes selon les tarifs. L’aide en indique plus de 1 800."},
-    "complements": {"sources":[6],"texte":"Ajout de compléments dans les aliments."},
-    "assistants": {"sources":[7],"texte":"Assistant intégré à la création des plans alimentaires."},
-    "outils": {"sources":[7],"texte":"Modification des menus et génération d’une semaine de repas."},
-    "plafond": {"sources":[1,2,3],"texte":null},
-    "agenda": {"sources":[8],"texte":"Planning de réservation dans l’appli. Synchronisation externe non précisée."},
-    "paiements": {"sources":[1],"texte":"Stripe, carte et prélèvement SEPA."},
-    "profil": {"sources":[11],"texte":"Pages web générées pour les abonnements publics."},
-    "annuaire": {"sources":[8],"texte":"Choix d’un coach dans la structure. Annuaire public non précisé."},
-    "essai": {"sources":[9],"texte":"Essai de 14 jours annoncé."},
-    "fonctions": {"sources":[1],"texte":"Réservation en Professional. Application à ta marque dans l’offre supérieure."},
-    "appli": {"sources":[1],"texte":"Disponible sur les boutiques Apple et Google."},
-    "effectifs": {"sources":[1],"texte":"5, 15, 30 ou 50 en Essential. Professional sans plafond."}
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[3],"texte":"Suivi du sommeil sur la fiche client.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "photo": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "croisements": {"sources":[3],"texte":"Suivi du sommeil, du stress, de l’activité et de la composition corporelle.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "exercices": {"sources":[1],"texte":"Plus de 1 200 exercices personnalisables.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "machines": {"sources":[4],"texte":"Séances avec ou sans matériel.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "sports": {"sources":[10],"texte":"Programmes multisports, dont badminton, football, natation et yoga.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[1,5],"texte":"Plus de 2 000 recettes selon les tarifs. L’aide en indique plus de 1 800.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "complements": {"sources":[6],"texte":"Ajout de compléments dans les aliments.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[7],"texte":"Assistant intégré à la création des plans alimentaires.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "outils": {"sources":[7],"texte":"Modification des menus et génération d’une semaine de repas.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "agenda": {"sources":[8],"texte":"Planning de réservation dans l’appli. Synchronisation externe non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "paiements": {"sources":[1],"texte":"Stripe, carte et prélèvement SEPA.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "profil": {"sources":[11],"texte":"Pages web générées pour les abonnements publics.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "annuaire": {"sources":[8],"texte":"Choix d’un coach dans la structure. Annuaire public non précisé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "essai": {"sources":[9,12],"texte":"Essai sans carte. 14 jours annoncés sur la page Branding.","pays":"Non indiqué sur son site","palier":"Branding pour la durée","date":"2026-12-20"},
+    "fonctions": {"sources":[1],"texte":"Réservation en Professional. Application à ta marque dans l’offre supérieure.","pays":"Non indiqué sur son site","palier":"Essential 5 / Essential 15 / Essential 30 / Essential 50","date":"2026-12-19"},
+    "appli": {"sources":[1],"texte":"Disponible sur les boutiques Apple et Google.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "effectifs": {"sources":[1],"texte":"5, 15, 30 ou 50 en Essential. Professional sans plafond.","pays":"Non indiqué sur son site","palier":"Essential 5 / Essential 15 / Essential 30 / Essential 50","date":"2026-12-19"}
   }
 }
