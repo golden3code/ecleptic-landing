@@ -17,18 +17,31 @@ function calculCoach(type, values, plans, founder) {
 }
 
 if (typeof document !== "undefined") document.querySelectorAll("[data-calcul]").forEach(box => {
+  const en = document.documentElement.lang === "en";
   const type = box.dataset.calcul;
   const plans = JSON.parse(box.dataset.plans || "[]");
   const fields = [...box.querySelectorAll("input[type=number]")];
   const output = box.querySelector("output");
-  const euros = number => number.toLocaleString("fr-FR", {style:"currency",currency:"EUR"});
+  const euros = number => number.toLocaleString(en ? "en-GB" : "fr-FR", {style:"currency",currency:"EUR"});
   function update() {
     if (fields.some(input => !input.validity.valid)) {
-      output.textContent = "Vérifie les montants, le taux ou le nombre de semaines et d’heures.";
+      output.textContent = en ? "Check the amounts, rate, weeks and hours." : "Vérifie les montants, le taux ou le nombre de semaines et d’heures.";
       return;
     }
     const founder = !!box.querySelector("input[type=checkbox]:checked");
     const [a,b,c,d] = calculCoach(type, fields.map(f => f.valueAsNumber), plans, founder);
+    if (en) {
+      const vat = ["At or below the VAT thresholds.", "Review VAT exemption on 1 January 2027.", "VAT exemption ends on the day revenue exceeds €41,250.", "2025 threshold exceeded. Check VAT from the start of 2026."];
+      if (type === "abonnement") {
+        output.textContent = a + (founder ? " · Founder" : " · Standard") + "\n" + euros(b) + " per month\n" + euros(c) + " subscription + " + euros(d) + " service fees";
+      } else if (type === "seuils-tva-urssaf") {
+        output.textContent = euros(a) + " estimated contributions\n" + vat[b] + "\n" + euros(Math.abs(c)) + (c >= 0 ? " below the micro-business ceiling." : " over the micro-business ceiling.");
+      } else {
+        output.textContent = euros(a) + (type === "revenus" ? " per month before income tax" : " per hour before tax") +
+          "\n" + euros(b) + " monthly revenue\n" + euros(c) + " monthly contributions\n" + d + " hours billed per year";
+      }
+      return;
+    }
     if (type === "abonnement") {
       output.textContent = a + (founder ? " · Fondateur" : " · Public") + "\n" + euros(b) + " par mois\n" + euros(c) + " d’abonnement + " + euros(d) + " de frais de service";
     } else if (type === "seuils-tva-urssaf") {

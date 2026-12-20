@@ -12,6 +12,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_coachs as C
 import parcours_coachs as parcours
+import anglais_coachs as anglais
 import comparateur_coachs as comparateur
 import i18n as I  # noqa: E402  (site bilingue : textes, chemins, routage)
 
@@ -838,7 +839,7 @@ def article_path(a, lang):
 def coach_hub_path(lang):
     if lang in I.INTL_LANGS:
         return "/%s/%s/" % (lang, I.INTL_HUB[lang])
-    return C.GUIDES if lang == "fr" else "/en/coaches/"
+    return C.GUIDES if lang == "fr" else anglais.chemin(C.GUIDES)
 
 
 def coach_live(lang):
@@ -2038,14 +2039,30 @@ if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
 } else {""", 1).replace("</script>", "}\n</script>")
 
 
-def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
-    """Gabarit du site coachs. Seuls les guides ont déjà des traductions."""
-    url = SITE + path
+def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang="fr"):
+    en = lang == "en"
+    url = SITE + (anglais.chemin(path) if en else path)
+    header = C.nav(path)
+    footer = C.footer()
+    if en:
+        header = anglais.traduire(header)
+        footer = anglais.traduire(footer).replace('/en/coaches/?lang=en" lang="en"', path + '?lang=fr" lang="fr"')
+        if path != C.GUIDES:
+            body = anglais.traduire(body)
+            title, description = anglais.meta(path, title, description, body)
+            faq = [(anglais.texte(q), anglais.texte(a)) for q, a in faq]
+        if path == C.COMPARATIF:
+            extra = (comparateur.collection(SITE, title, description, PUBLISHER_LD),)
+    else:
+        footer = footer.replace('/en/coaches/?lang=en', anglais.chemin(path) + '?lang=en')
     seo = html.escape(title if path.startswith(C.COMPARATIF) else title + " — Ecleptic Coach")
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
-    languages = head_i18n_alts(alts, auto=False) if alts else I.alt_links_multi({"fr": path}, SITE)
+    if en:
+        anglais.structure(graph, SITE)
+    languages = head_i18n_alts(alts, auto=False) if alts else I.alt_links_multi(
+        {"fr": path, "en": anglais.chemin(path)} if "en" in LANGS_BUILT() else {"fr": path}, SITE)
     return f"""<!doctype html>
-<html lang="fr"><head>
+<html lang="{lang}"><head>
 <meta charset="utf-8">
 {CSP}
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -2068,9 +2085,9 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None):
 {'<script src="/assets/coachs/comparatif.js" defer></script>' if path.startswith(C.COMPARATIF) else ''}
 </head>
 <body class="{'home' if path == C.HOME else 'interior'}">
-{C.nav(path)}
+{header}
 <main id="contenu">{body}</main>
-{C.footer()}
+{footer}
 {coach_posthog()}
 </body></html>
 """
@@ -2102,19 +2119,22 @@ def coach_hub(lang="fr"):
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": SITE + article_path(a, lang)} for i, a in enumerate(arts)]}},
     ]
-    if lang == "fr":
+    if lang in ("fr", "en"):
         intro = u["g_p"] + (u["g_more"] if more_soon else "")
         filters = [("", u["all"])] + [(d, theme_name(d, lang)) for d in topics]
         buttons = "\n".join(
             f'<button type="button" data-topic="{html.escape(topic)}" aria-pressed="{str(not topic).lower()}">{html.escape(label)}</button>'
             for topic, label in filters)
+        filter_label = "Filtrer par sujet" if lang == "fr" else "Filter by topic"
+        closing = "Suis tes élèves entre deux séances." if lang == "fr" else "Follow clients between sessions."
+        cta = C.cta("bas") if lang == "fr" else anglais.traduire(C.cta("bas"))
         body = f"""<section class="wrap intro">
 <p class="label">{u['g_label']}</p><h1>{u['g_h2']}</h1>
 <p class="lead">{intro}</p>{I.switcher_multi(lang, alts)}
-<div class="chips" role="group" aria-label="Filtrer par sujet">{buttons}</div>
+<div class="chips" role="group" aria-label="{filter_label}">{buttons}</div>
 <div class="journal">{cards}</div></section>
-<section class="wrap section center"><h2>Suis tes élèves entre deux séances.</h2>{C.cta("bas")}</section>"""
-        return coach_page(path, u["seo"], u["desc"], body, extra=jsonld, alts=alts)
+<section class="wrap section center"><h2>{closing}</h2>{cta}</section>"""
+        return coach_page(C.GUIDES, u["seo"], u["desc"], body, extra=jsonld, alts=alts, lang=lang)
     chips = "\n".join(['<a class="on" href="#" data-topic="">%s</a>' % u["all"]] +
                       ['<a href="#" data-topic="%s">%s</a>' % (html.escape(d, quote=True), html.escape(theme_name(d, lang)))
                        for d in topics])
@@ -3510,6 +3530,8 @@ def sitemap():
                (SITE + C.HOME, git_lastmod("coachs/index.html")),
                (SITE + C.PRICING, git_lastmod("coachs/tarifs/index.html") or git_lastmod("coachs/index.html")),
                ("%s/articles/" % SITE, git_lastmod("articles/index.html"))]
+    if "en" in LANGS_BUILT():
+        entries.append((SITE + anglais.RACINE, git_lastmod("coachs/index.html")))
     for slug in ("", *comparateur.MARQUES):
         path = comparateur.chemin(slug)
         entries.append((SITE + path, git_lastmod(path[1:] + "index.html") or TODAY.isoformat()))
@@ -3615,21 +3637,24 @@ def main():
         _write(root, COACH_REDIRECTS[lang][1:], C.redirect(lang, COACH_HOME[lang], SITE, CSP))
         cdir = os.path.join(root, COACH_HOME[lang].strip("/"))
         _purge(cdir, {os.path.basename(article_path(a, lang)) for a in cs} | {"index.html"})
-        if lang == "fr":
+        if lang in ("fr", "en"):
             founders = TODAY <= C.END
-            _write(root, "coachs/index.html", coach_page(
-                C.HOME, "Logiciel pour coach sportif", "Suis la récupération de tes élèves et adapte leur prochaine séance. Relie Claude, ChatGPT ou Gemini à ta console. 15 jours d’essai sans carte.",
-                C.home(founders), C.FAQ_HOME))
-            _write(root, "coachs/tarifs/index.html", coach_page(
-                C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
-                C.pricing(founders), C.FAQ_PRICING))
-            for path, titre, description, contenu in parcours.pages():
-                _write(root, path[1:] + "index.html", coach_page(path, titre, description, contenu))
+            def write_coach(path, title, desc, body, faq=(), extra=()):
+                target = path if lang == "fr" else anglais.chemin(path)
+                _write(root, target[1:] + "index.html", coach_page(path, title, desc, body, faq, extra, lang=lang))
+            if lang == "en":
+                anglais.EXTERNES.update({article_path(a, "fr"): article_path(a, "en") for a in cs})
+            write_coach(C.HOME, "Logiciel pour coach sportif", "Suis la récupération de tes élèves et adapte leur prochaine séance. Relie Claude, ChatGPT ou Gemini à ta console. 15 jours d’essai sans carte.",
+                        C.home(founders), C.FAQ_HOME)
+            write_coach(C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
+                        C.pricing(founders), C.FAQ_PRICING)
+            for entry in parcours.pages():
+                write_coach(*entry)
             for slug in ("", *comparateur.MARQUES):
                 path = comparateur.chemin(slug)
                 titre, description, contenu = comparateur.page(slug, founders)
                 extra = () if slug else (comparateur.collection(SITE, titre, description, PUBLISHER_LD),)
-                _write(root, path[1:] + "index.html", coach_page(path, titre, description, contenu, extra=extra))
+                write_coach(path, titre, description, contenu, extra=extra)
         for i, a in enumerate(cs):
             _write(root, article_path(a, lang).lstrip("/"), article_page(a, cs[i + 1:] + cs[:i], lang))
         if cs:

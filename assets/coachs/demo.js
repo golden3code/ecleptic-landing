@@ -1,5 +1,6 @@
 /* Parcours fictif, entièrement local. Le dernier écran exige une confirmation. */
 (() => {
+  const en = document.documentElement.lang === "en";
   const demo = document.querySelector("#demo");
   const scenes = [...demo.querySelectorAll(".scene")];
   const chapters = [...demo.querySelectorAll(".chapters button")];
@@ -20,11 +21,11 @@
 
   function setDuration(value) {
     const minutes = Number(value);
-    demo.querySelector("[data-auteur]").textContent = minutes === 30 ? "Ton IA propose" : "Tu choisis";
+    demo.querySelector("[data-auteur]").textContent = minutes === 30 ? (en ? "Your AI suggests" : "Ton IA propose") : (en ? "You choose" : "Tu choisis");
     demo.querySelectorAll("[data-minutes]").forEach(node => { node.textContent = minutes; });
     demo.querySelectorAll("[data-course]").forEach(node => { node.textContent = minutes - 10; });
     demo.querySelectorAll("[data-jour]").forEach(node => {
-      node.textContent = minutes === 45 ? "Demain" : "Ce soir";
+      node.textContent = minutes === 45 ? (en ? "Tomorrow" : "Demain") : (en ? "Tonight" : "Ce soir");
     });
     demo.style.setProperty("--minutes", minutes);
   }
@@ -60,7 +61,8 @@
     const finished = elapsed === 30;
     play.disabled = waiting || (manual && !finished);
     play.classList.toggle("running", !paused && !editing && !finished && !play.disabled);
-    play.setAttribute("aria-label", finished ? "Rejouer la démo" : waiting ? "En attente de ta confirmation"
+    play.setAttribute("aria-label", en ? (finished ? "Replay demo" : waiting ? "Waiting for your confirmation"
+      : manual ? "Manual demo" : paused || editing ? "Resume demo" : "Pause demo") : finished ? "Rejouer la démo" : waiting ? "En attente de ta confirmation"
       : manual ? "Démo en mode manuel" : paused || editing ? "Reprendre la démo" : "Suspendre la démo");
     demo.classList.toggle("frozen", manual || paused || waiting || finished);
     if (!visible || document.hidden || manual || paused || editing || waiting || finished) return;

@@ -1,6 +1,7 @@
 /* Ecleptic Coach. Le contenu et les liens restent disponibles sans JavaScript. */
 (() => {
   const page = document.body;
+  const english = document.documentElement.lang === "en";
   const toggle = document.querySelector("header .toggle");
   if (toggle) {
     document.documentElement.classList.add("js");
@@ -109,7 +110,7 @@
     control.addEventListener("click", () => {
       const paused = page.classList.toggle("still");
       if (!paused) manual = false;
-      control.title = paused ? "Reprendre les animations" : "Suspendre les animations";
+      control.title = english ? (paused ? "Resume motion" : "Pause motion") : paused ? "Reprendre les animations" : "Suspendre les animations";
       control.setAttribute("aria-label", control.title);
       refresh();
     });
@@ -198,7 +199,7 @@
   const props = {founders:!!months, invite:!!invite};
   if (en) props.lang = "en";
   if (typeof window.track !== "function") return;
-  if (page.classList.contains("home") || en) {
+  if (page.classList.contains("home")) {
     window.track("coach_offer_view", {...props, months_left:months});
   }
   const guides = !en && document.querySelector(".journal");

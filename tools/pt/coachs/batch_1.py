@@ -102,7 +102,7 @@ ENTRIES = [
 <li><strong>20 minutos, o movimento.</strong> Dois ou três testes simples, com aquecimento se o protocolo pedir.</li>
 <li><strong>10 minutos, os próximos passos.</strong> Você resume e faz a sua proposta.</li>
 </ol>
-<p>Os <a href="/coachs/tests-physiques-nouveau-client.html">testes físicos</a> definem um ponto de partida. Eles esperam se o questionário ou a conversa levantar uma questão de saúde. Na primeira avaliação, deixe margem: nada máximo com alguém que você acabou de conhecer, e nenhum teste que caiba a um médico. A Haute Autorité de Santé (HAS), autoridade nacional de saúde da França, lembra que o teste de esforço com análise de gases (ergoespirometria) é feito em estruturas especializadas, com médicos capacitados.</p>
+<p>Os <a href="/coachs/tests-physiques-nouveau-client.html">testes físicos</a> definem um ponto de partida. Eles esperam se o questionário ou a conversa levantar uma questão de saúde. Na primeira avaliação, deixe margem: nada máximo com alguém que você acabou de conhecer, e nenhum teste que caiba a um médico. A Haute Autorité de Santé (HAS), Haute Autorité de Santé, lembra que o teste de esforço com análise de gases (ergoespirometria) é feito em estruturas especializadas, com médicos capacitados.</p>
 
 <h2>O que perguntar a um aluno novo?</h2>
 <p>Perguntas abertas, e um aluno que fala mais do que você:</p>
@@ -159,7 +159,7 @@ ENTRIES = [
         "seo_title": "Questionário de saúde (PAR-Q): o que perguntar ao aluno",
         "description": "Questionário de saúde antes do treino: o que o personal pode perguntar, a lei do PAR-Q em São Paulo, o uso do PAR-Q+ e o que fazer quando o aluno diz sim.",
         "body": """
-<p>A resposta curta: um <strong>questionário de saúde antes do treino</strong> pergunta sobre a atividade atual, as doenças conhecidas, os sintomas novos e a intensidade desejada. Ser obrigatório ou não depende do lugar onde você trabalha, mas a ferramenta é útil de qualquer forma. A Haute Autorité de Santé (HAS), autoridade nacional de saúde da França, recomenda um questionário de autoavaliação para quem quer começar ou aumentar uma atividade de intensidade pelo menos moderada, e diz que um profissional do exercício pode aplicá-lo. Se o aluno responder «sim», você não interpreta: encaminha ao médico antes de começar.</p>
+<p>A resposta curta: um <strong>questionário de saúde antes do treino</strong> pergunta sobre a atividade atual, as doenças conhecidas, os sintomas novos e a intensidade desejada. Ser obrigatório ou não depende do lugar onde você trabalha, mas a ferramenta é útil de qualquer forma. A Haute Autorité de Santé (HAS), Haute Autorité de Santé, recomenda um questionário de autoavaliação para quem quer começar ou aumentar uma atividade de intensidade pelo menos moderada, e diz que um profissional do exercício pode aplicá-lo. Se o aluno responder «sim», você não interpreta: encaminha ao médico antes de começar.</p>
 
 <h2>O personal trainer precisa aplicar questionário ou pedir atestado médico?</h2>
 <p>A resposta muda de um lugar para outro. No Brasil, não encontrei lei federal sobre isso. No estado de São Paulo, a Lei estadual 10.848/2001, alterada pela Lei 16.724/2018, exige que alunos de 15 a 69 anos respondam ao PAR-Q na matrícula da academia; quem responder «sim» a alguma pergunta assina um termo de responsabilidade. Essa lei trata das academias e de outros estabelecimentos de prática esportiva, não do treino na casa do aluno nem online, e não verifiquei os outros estados. Em Portugal, a Lei 39/2012, que regula as academias, não fala de questionário, e não verifiquei outros textos. Onde nada obriga, em geral você ainda pode incluir um questionário ou um atestado médico no seu contrato com o aluno.</p>
@@ -227,7 +227,7 @@ ENTRIES = [
 <p>A resposta curta: não encontrei nenhuma bateria oficial de <strong>testes físicos para aluno novo</strong>. Escolha três ou quatro testes ligados ao objetivo: um de resistência aeróbia, um de membros inferiores, um de membros superiores e um de equilíbrio, se o perfil pedir. Eles comparam o aluno com ele mesmo. Não fazem diagnóstico.</p>
 
 <h2>Quais testes físicos escolher para cada aluno?</h2>
-<p>A Haute Autorité de Santé (HAS), autoridade nacional de saúde da França, detalha os testes de campo mais comuns e lembra que nenhum teste sozinho mede a força ou a flexibilidade do corpo inteiro. A tabela combina as referências dela com alguns estudos.</p>
+<p>A Haute Autorité de Santé (HAS), Haute Autorité de Santé, detalha os testes de campo mais comuns e lembra que nenhum teste sozinho mede a força ou a flexibilidade do corpo inteiro. A tabela combina as referências dela com alguns estudos.</p>
 <div class="tablewrap"><table>
 <caption>Fonte: HAS 2022; Holland 2014; Jones 1999; Penry 2011.</caption>
 <thead><tr><th>Capacidade</th><th>Teste</th><th>Perfil</th><th>O que saber</th></tr></thead>
@@ -275,7 +275,7 @@ ENTRIES = [
 """,
         "faq": [
             {"q": "Qual teste físico fazer com um aluno iniciante?", "a": "A caminhada de 6 minutos para a resistência aeróbia, o teste de sentar e levantar da cadeira em 30 segundos para as pernas e, se precisar, um teste de 10 a 15 repetições máximas. Esses testes são fáceis de dosar. Releia sempre o questionário de saúde antes de começar."},
-            {"q": "O teste de Ruffier é confiável?", "a": "É um marcador simples, pouco preciso para estimar a aptidão cardiorrespiratória. Num estudo com 81 adultos saudáveis, ele explicou 15% da variabilidade. Ele não aparece na tabela de testes da HAS, a autoridade nacional de saúde da França."},
+            {"q": "O teste de Ruffier é confiável?", "a": "É um marcador simples, pouco preciso para estimar a aptidão cardiorrespiratória. Num estudo com 81 adultos saudáveis, ele explicou 15% da variabilidade. Ele não aparece na tabela de testes da HAS, a Haute Autorité de Santé."},
             {"q": "De quanto em quanto tempo refazer a avaliação física do aluno?", "a": "Não encontrei nenhuma frequência oficial. O mais lógico é refazer os testes ao fim de um bloco de treino, nas mesmas condições, para comparar o aluno com ele mesmo."},
         ],
         "sources": [

@@ -102,7 +102,7 @@ ENTRIES = [
 <li><strong>20 minuten, bewegen.</strong> Twee of drie eenvoudige testen, met een warming-up als het protocol daarom vraagt.</li>
 <li><strong>10 minuten, het vervolg.</strong> Je vat samen en doet je voorstel.</li>
 </ol>
-<p><a href="/coachs/tests-physiques-nouveau-client.html">Fysieke testen</a> leggen een startpunt vast. Ze wachten als de vragenlijst of het gesprek een gezondheidsvraag oproept. Houd bij een eerste afspraak marge: niets maximaals met iemand die je net leert kennen, en geen test die bij een arts hoort. De HAS, de Franse nationale gezondheidsautoriteit, merkt op dat een inspanningstest met gasanalyse plaatsvindt in gespecialiseerde centra, met daarvoor opgeleide artsen.</p>
+<p><a href="/coachs/tests-physiques-nouveau-client.html">Fysieke testen</a> leggen een startpunt vast. Ze wachten als de vragenlijst of het gesprek een gezondheidsvraag oproept. Houd bij een eerste afspraak marge: niets maximaals met iemand die je net leert kennen, en geen test die bij een arts hoort. De HAS, de Haute Autorité de Santé, merkt op dat een inspanningstest met gasanalyse plaatsvindt in gespecialiseerde centra, met daarvoor opgeleide artsen.</p>
 
 <h2>Welke vragen stel je een nieuwe klant?</h2>
 <p>Open vragen, en een klant die meer praat dan jij:</p>
@@ -159,7 +159,7 @@ ENTRIES = [
         "seo_title": "Gezondheidsvragenlijst vóór het sporten: wat vraag je?",
         "description": "Gezondheidsvragenlijst vóór het sporten: wat je als personal trainer een klant vraagt, hoe het auteursrecht op de PAR-Q+ werkt en wat je doet bij een ja.",
         "body": """
-<p>Het korte antwoord: een <strong>gezondheidsvragenlijst vóór het sporten</strong> vraagt naar de huidige activiteit, bekende aandoeningen, nieuwe klachten en de beoogde intensiteit. Of je er een moet gebruiken, hangt af van de regels die voor jou gelden, maar het instrument helpt hoe dan ook. De HAS, de Franse nationale gezondheidsautoriteit, raadt een zelf in te vullen vragenlijst aan voor iedereen die wil beginnen of zijn activiteit wil opvoeren vanaf matige intensiteit, en zegt dat een bewegingsprofessional die kan aanbieden. Antwoordt een klant ja, dan interpreteer je niet: je verwijst hem naar een arts voordat hij begint.</p>
+<p>Het korte antwoord: een <strong>gezondheidsvragenlijst vóór het sporten</strong> vraagt naar de huidige activiteit, bekende aandoeningen, nieuwe klachten en de beoogde intensiteit. Of je er een moet gebruiken, hangt af van de regels die voor jou gelden, maar het instrument helpt hoe dan ook. De HAS, de Haute Autorité de Santé, raadt een zelf in te vullen vragenlijst aan voor iedereen die wil beginnen of zijn activiteit wil opvoeren vanaf matige intensiteit, en zegt dat een bewegingsprofessional die kan aanbieden. Antwoordt een klant ja, dan interpreteer je niet: je verwijst hem naar een arts voordat hij begint.</p>
 
 <h2>Moet je als personal trainer een gezondheidsvragenlijst of doktersverklaring vragen?</h2>
 <p>Eén antwoord dat in elke situatie klopt, bestaat niet. In Nederland mag je zonder diploma als personal trainer beginnen en verplicht de wet je niet tot een beroepsaansprakelijkheidsverzekering, al kan een verzekeraar wel om een diploma vragen. Waar niets het voorschrijft, kun je een vragenlijst of doktersverklaring meestal wel opnemen in je afspraken met de klant.</p>
@@ -204,7 +204,7 @@ ENTRIES = [
 </ul>
 """,
         "faq": [
-            {"q": "Is de PAR-Q+ verplicht?", "a": "Dat hangt af van de regels die voor jou gelden. De HAS, de Franse nationale gezondheidsautoriteit, raadt zo'n zelf in te vullen vragenlijst aan voordat iemand begint of zijn activiteit opvoert vanaf matige intensiteit. De voorwaarden van de PAR-Q+ verbieden aanpassen of inbouwen in een online tool zonder schriftelijke toestemming."},
+            {"q": "Is de PAR-Q+ verplicht?", "a": "Dat hangt af van de regels die voor jou gelden. De HAS, de Haute Autorité de Santé, raadt zo'n zelf in te vullen vragenlijst aan voordat iemand begint of zijn activiteit opvoert vanaf matige intensiteit. De voorwaarden van de PAR-Q+ verbieden aanpassen of inbouwen in een online tool zonder schriftelijke toestemming."},
             {"q": "Mag een personal trainer om een doktersverklaring vragen?", "a": "Ja, je kunt er meestal een voorwaarde van maken in je afspraken met de klant. Of een regel het voorschrijft, hangt af van je situatie. Vragen de antwoorden van je klant om medisch advies, wacht dan op dat advies voordat je begint."},
             {"q": "Wat doe je als een klant ja antwoordt op een gezondheidsvragenlijst?", "a": "Interpreteer het antwoord niet en stel niet gerust. Medisch advies wordt aanbevolen vóór de start, en een klant met signalen of klachten die op een ziekte wijzen, wacht en gaat naar de huisarts. Noteer de datum en pas aan zodra je klant het advies en eventuele grenzen bevestigt."},
         ],
@@ -228,7 +228,7 @@ ENTRIES = [
 <p>Het korte antwoord: een officiële testbatterij heb ik niet gevonden. Kies voor een <strong>nulmeting bij een nieuwe klant</strong> drie of vier testen die bij het doel van je klant passen: een voor het uithoudingsvermogen, een voor het onderlichaam, een voor het bovenlichaam, en een balanstest als zijn profiel daarom vraagt. Ze vergelijken je klant met zichzelf. Ze stellen geen diagnose.</p>
 
 <h2>Welke fysieke testen kies je voor welke klant?</h2>
-<p>De HAS, de Franse nationale gezondheidsautoriteit, beschrijft de meest gebruikte veldtesten en wijst erop dat geen enkele test de kracht of lenigheid van het hele lichaam meet. De tabel combineert haar richtwaarden met enkele studies.</p>
+<p>De HAS, de Haute Autorité de Santé, beschrijft de meest gebruikte veldtesten en wijst erop dat geen enkele test de kracht of lenigheid van het hele lichaam meet. De tabel combineert haar richtwaarden met enkele studies.</p>
 <div class="tablewrap"><table>
 <caption>Bron: HAS 2022; Holland 2014; Jones 1999; Penry 2011.</caption>
 <thead><tr><th>Vermogen</th><th>Test</th><th>Profiel</th><th>Goed om te weten</th></tr></thead>
@@ -277,7 +277,7 @@ ENTRIES = [
 """,
         "faq": [
             {"q": "Welke fysieke test doe je met een beginner?", "a": "De 6-minuten-wandeltest voor het uithoudingsvermogen, 30 seconden opstaan van een stoel voor de benen, en zo nodig een test met 10 tot 15 herhalingen. Deze testen zijn makkelijk te doseren. Lees vóór de start altijd de gezondheidsvragenlijst opnieuw."},
-            {"q": "Is de Ruffiertest betrouwbaar?", "a": "De Ruffiertest blijft een eenvoudige indicator, weinig nauwkeurig om het cardiorespiratoire uithoudingsvermogen te schatten. In een studie bij 81 gezonde volwassenen verklaarde hij 15% van de variabiliteit. Hij staat niet in de testtabel van de HAS, de Franse nationale gezondheidsautoriteit."},
+            {"q": "Is de Ruffiertest betrouwbaar?", "a": "De Ruffiertest blijft een eenvoudige indicator, weinig nauwkeurig om het cardiorespiratoire uithoudingsvermogen te schatten. In een studie bij 81 gezonde volwassenen verklaarde hij 15% van de variabiliteit. Hij staat niet in de testtabel van de HAS, de Haute Autorité de Santé."},
             {"q": "Hoe vaak test je een klant opnieuw?", "a": "Een officiële frequentie heb ik niet gevonden. Het meest logisch: opnieuw testen aan het eind van een trainingsblok, onder dezelfde omstandigheden, om je klant met zichzelf te vergelijken."},
         ],
         "sources": [

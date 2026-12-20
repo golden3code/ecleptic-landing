@@ -309,7 +309,7 @@ ENTRIES = [
 <p>Guarda anche il tuo piano. Se paghi all'anno, o se hai ancora un vincolo in corso, disdire troppo presto non ti farà per forza risparmiare. Spesso la mossa migliore è far coincidere il passaggio con la data di rinnovo.</p>
 
 <h2>Quali dati esportare, e in che formato?</h2>
-<p>Prima elenca quello che usi davvero: schede clienti, schede di allenamento in corso, storico dei carichi, misure, report, fatture. Poi cerca cosa dice il tuo contratto sull'uscita. Ecco tre esempi tratti da contratti pubblicati, uno di My PT Hub e due di fornitori francesi:</p>
+<p>Prima elenca quello che usi davvero: schede clienti, schede di allenamento in corso, storico dei carichi, misure, report, fatture. Poi cerca cosa dice il tuo contratto sull'uscita. Ecco tre esempi tratti da contratti pubblicati, uno di My PT Hub e due di altri fornitori di software:</p>
 
 <div class="tablewrap"><table>
 <caption>Fonte: condizioni pubblicate, controllate il 31 ottobre 2026. Versioni dell'8 luglio 2026 (AZEOO), del 23 marzo 2026 (Gymkee) e del 19 novembre 2025 (My PT Hub).</caption>
@@ -397,7 +397,7 @@ ENTRIES = [
 <p>Annota i tempi di risposta, la lingua e soprattutto la qualità: hanno capito la tua situazione, o hai ricevuto un link generico? Controlla anche che questo canale resti aperto dopo che ti sei abbonato. Un tempo di risposta indicato su un sito è un numero del fornitore: conta solo il tuo test.</p>
 
 <h2>Cosa leggere nel contratto prima di impegnarti?</h2>
-<p>Leggi le FAQ, poi il contratto. Quattro esempi mostrano quanto cambiano le condizioni, e nessuno di loro fa da regola. Uno viene da My PT Hub, gli altri tre da fornitori francesi:</p>
+<p>Leggi le FAQ, poi il contratto. Quattro esempi mostrano quanto cambiano le condizioni, e nessuno di loro fa da regola. Uno viene da My PT Hub, gli altri tre da altri fornitori di software:</p>
 
 <div class="tablewrap"><table>
 <caption>Fonte: condizioni e FAQ pubblicate, controllate il 31 ottobre 2026. Versioni dell'8 luglio 2026 (AZEOO), del 7 dicembre 2025 (Ekklo), del 23 marzo 2026 (Gymkee) e del 19 novembre 2025 (My PT Hub).</caption>

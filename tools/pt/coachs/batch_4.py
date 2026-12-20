@@ -312,7 +312,7 @@ ENTRIES = [
 <p>Olhe também o seu plano. Se você paga por ano, ou se ainda há uma fidelidade em curso, cancelar cedo demais não vai necessariamente economizar dinheiro. Muitas vezes, o melhor é fazer a troca coincidir com a data de renovação.</p>
 
 <h2>Quais dados exportar, e em qual formato?</h2>
-<p>Liste primeiro o que você realmente usa: fichas dos alunos, planilhas de treino em andamento, histórico de cargas, medidas, relatórios, faturas. Depois procure o que o seu contrato diz sobre a saída. Veja três exemplos de contratos publicados, um do My PT Hub e dois de fornecedores franceses:</p>
+<p>Liste primeiro o que você realmente usa: fichas dos alunos, planilhas de treino em andamento, histórico de cargas, medidas, relatórios, faturas. Depois procure o que o seu contrato diz sobre a saída. Veja três exemplos de contratos publicados, um do My PT Hub e dois de outros fornecedores de software:</p>
 
 <div class="tablewrap"><table>
 <caption>Fonte: condições publicadas, consultadas em 31/10/2026. Versões de 08/07/2026 (AZEOO), 23/03/2026 (Gymkee) e 19/11/2025 (My PT Hub).</caption>
@@ -400,7 +400,7 @@ ENTRIES = [
 <p>Anote o tempo de resposta, o idioma e, principalmente, a qualidade: entenderam a sua situação, ou você recebeu um link genérico? Confira também se esse canal continua aberto depois da assinatura. Um tempo de resposta anunciado em um site é um número do fornecedor: só o seu teste conta.</p>
 
 <h2>O que ler no contrato antes de assinar?</h2>
-<p>Leia a FAQ e depois o contrato. Quatro exemplos mostram o quanto as condições variam, e nenhum deles é a regra. Um vem do My PT Hub, os outros três de fornecedores franceses:</p>
+<p>Leia a FAQ e depois o contrato. Quatro exemplos mostram o quanto as condições variam, e nenhum deles é a regra. Um vem do My PT Hub, os outros três de outros fornecedores de software:</p>
 
 <div class="tablewrap"><table>
 <caption>Fonte: condições e FAQs publicadas, consultadas em 31/10/2026. Versões de 08/07/2026 (AZEOO), 07/12/2025 (Ekklo), 23/03/2026 (Gymkee) e 19/11/2025 (My PT Hub).</caption>

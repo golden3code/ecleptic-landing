@@ -1,6 +1,7 @@
 /* Les 15 pages restent utilisables sans script. Pour changer de colonne, on
    relit la fiche HTML locale de la marque, seule source des valeurs affichées. */
 (() => {
+  const en = document.documentElement.lang === "en";
   const tableau = document.querySelector(".consoles");
   const menus = [...tableau.querySelectorAll(".choix-marque")];
   const accueil = !!document.querySelector(".panorama");
@@ -68,7 +69,7 @@
       choix = demande;
       actualiser();
       statut.classList.add("hors-ecran");
-      statut.textContent = "Ecleptic, " + menus.map(m => m.querySelector("[aria-current]").textContent).join(" et ");
+      statut.textContent = "Ecleptic, " + menus.map(m => m.querySelector("[aria-current]").textContent).join(en ? " and " : " et ");
       const url = new URL(location.href);
       parametres.forEach((nom, i) => {
         if (choix[i] === defaut[i]) url.searchParams.delete(nom);
@@ -78,7 +79,7 @@
     } catch {
       if (id !== operation) return;
       statut.classList.remove("hors-ecran");
-      statut.textContent = "Chargement impossible. Vérifie ta connexion et réessaie.";
+      statut.textContent = en ? "Could not load. Check your connection and try again." : "Chargement impossible. Vérifie ta connexion et réessaie.";
     }
   }
 
