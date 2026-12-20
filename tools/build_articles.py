@@ -1034,7 +1034,7 @@ def nav(section, lang="fr", fr_path=None, en_path=None, alts=None):
         "on_articles": 'class="on"' if section == "articles" else "",
         "on_science": 'class="on"' if section == "science" else "",
         "formules": formules_nav_link(lang, section),
-        "coachs": coach_nav_link(lang, section),
+        "coachs": coach_nav_link(lang, section, fr_path == ALT_LEGAL[0]),
         "l_home": U(lang, "nav_home"), "l_journal": U(lang, "nav_journal"),
         "switch": (I.switcher_multi(lang, alts) if multi else I.switcher(lang, fr_path, en_path)) if "en" in LANGS_BUILT() else "",
     }
@@ -1080,10 +1080,10 @@ def formules_panel(lang):
     return {"formules": {"t": FORMULES_NAV[lang], "u": tools_hub_path(lang), "cols": cols}}
 
 
-def coach_nav_link(lang, section):
+def coach_nav_link(lang, section, legal=False):
     on = ' class="on"' if section == "coachs" else ""
     if lang in COACH_HOME:
-        links = COACH_HOME if section == "coachs" else COACH_REDIRECTS
+        links = COACH_REDIRECTS if legal else COACH_HOME
         return '<a href="%s"%s>%s</a>\n    ' % (links[lang], on, COACH_UI[lang]["nav"])
     if coach_live(lang):
         return '<a href="%s"%s>%s</a>\n    ' % (coach_hub_path(lang), on, COACH_UI[lang]["nav"])
@@ -1379,6 +1379,16 @@ def article_page(a, others, lang="fr"):
     if coach:
         catlink = '<a class="gold" href="%s">%s</a>' % (coach_hub_path(lang), html.escape(v["cat_name"]))
     CU = COACH_UI[lang]
+    heading = CU["reward_h2"] if coach else U(lang, "reward_h2")
+    pitch = (CU["reward_p_live"] if coach_open(lang) else CU["reward_p_wait"]) if coach else U(lang, "reward_p")
+    if coach and lang in ("fr", "en"):
+        task, fr, en = parcours.famille(a["slug"])
+        heading = en if lang == "en" else fr
+        links = [(task, "Voir le parcours", "Explore the workflow"),
+                 (parcours.F + "appli/", "Partage côté élève", "Client sharing settings"),
+                 (C.PRICING + "#estimation", "Estimer les frais", "Estimate fees")]
+        pitch = " · ".join(f'<a class="gold" href="{anglais.chemin(url) if lang == "en" else url}">{en if lang == "en" else fr}</a>'
+                           for url, fr, en in links)
     return """<!doctype html>
 <html lang="%(htmllang)s">
 <head>
@@ -1440,8 +1450,8 @@ def article_page(a, others, lang="fr"):
         "mins": read_min(v), "min": U(lang, "min"),
         "body": coach_notice(a, lang) + v["body"] + tool_callout(a["slug"], lang), "slug": a["slug"], "more": more,
         "u_rl": CU["reward_label"] if coach else U(lang, "reward_label"),
-        "u_rh": CU["reward_h2"] if coach else U(lang, "reward_h2"),
-        "u_rp": (CU["reward_p_live"] if coach_open(lang) else CU["reward_p_wait"]) if coach else U(lang, "reward_p"),
+        "u_rh": heading,
+        "u_rp": pitch,
         "u_cta": coach_cta_text(lang, "article") if coach else U(lang, "cta"), "u_next": U(lang, "next"),
         "r_cta": ('<a class="btn gold" href="%s" onclick="track(\'article_cta_click\',{article:\'%s\',lang:\'%s\'})">%s</a>'
                   % (coach_cta_href(lang, "article"), a["slug"], lang, coach_cta_text(lang, "article"))) if coach
@@ -2059,6 +2069,12 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
     if en:
         anglais.structure(graph, SITE)
+    if path != C.GUIDES:
+        related = [a for a in coach_live(lang) if parcours.famille(a["slug"])[0] == path]
+        if related:
+            heading = "Related guides" if en else "Guides associés"
+            items = "".join(f'<li><a href="{article_path(a, lang)}">{html.escape(article_view(a, lang)["title"])} →</a></li>' for a in related)
+            body += f'<section class="wrap section"><h2 class="label">{heading}</h2><ul class="lines">{items}</ul></section>'
     languages = head_i18n_alts(alts, auto=False) if alts else I.alt_links_multi(
         {"fr": path, "en": anglais.chemin(path)} if "en" in LANGS_BUILT() else {"fr": path}, SITE)
     return f"""<!doctype html>
@@ -3436,6 +3452,10 @@ def llms_txt():
     if COACHS:
         out.append("- [Tous les guides](%s/coachs/guides/): guides sourcés pour les coachs sportifs indépendants." % SITE)
         out += ["- [%s](%s/coachs/%s.html): %s" % (a["title"], SITE, a["slug"], a["description"]) for a in COACHS]
+    for path, title, _, _ in parcours.pages():
+        out.append(f"- [{title}]({SITE}{path})")
+    for slug, fiche in comparateur.FICHES.items():
+        out.append(f"- [Ecleptic vs {fiche['nom']}]({SITE}{comparateur.chemin(slug)})")
     out.append("\n## À propos\n")
     out.append("- [À propos](%s/a-propos.html): qui écrit, comment les articles sont sourcés et mis à jour." % SITE)
     out.append("- [Science-Based](%s/science.html): vue d'ensemble de la méthode et des sources." % SITE)
@@ -3446,6 +3466,15 @@ def llms_txt():
         out.append("- [Home](%s/en/): Ecleptic in English." % SITE)
         out.append("- [Science-Based](%s/en/science.html): the method and its sources." % SITE)
         out.append("- [Ecleptic for coaches](%s/en/coaches/): coaching software, plans and guides for fitness coaches." % SITE)
+        for path, title, body in parcours.ressources():
+            if path == C.HOME:
+                continue
+            label = anglais.texte(title) if not body else anglais.meta(path, title, "", anglais.traduire(body))[0]
+            out.append(f"- [{label}]({SITE}{anglais.chemin(path)})")
+        for slug, fiche in comparateur.FICHES.items():
+            out.append(f"- [Ecleptic vs {fiche['nom']}]({SITE}{anglais.chemin(comparateur.chemin(slug))})")
+        for a in coach_live("en"):
+            out.append(f"- [{article_view(a, 'en')['title']}]({SITE}{article_path(a, 'en')})")
         out += ["- [%s](%s%s): %s" % (methode_view(p, "en")["title"], SITE, methode_path(p, "en"), methode_view(p, "en")["description"])
                 for p in METHODE if methode_path(p, "en")]
         out.append("- [The Journal](%s/en/journal/): short, sourced articles by theme." % SITE)
@@ -3530,11 +3559,12 @@ def sitemap():
                (SITE + C.HOME, git_lastmod("coachs/index.html")),
                (SITE + C.PRICING, git_lastmod("coachs/tarifs/index.html") or git_lastmod("coachs/index.html")),
                ("%s/articles/" % SITE, git_lastmod("articles/index.html"))]
+    paths = [path for path, _, _, _ in parcours.pages()]
+    paths += [comparateur.chemin(slug) for slug in ("", *comparateur.MARQUES)]
     if "en" in LANGS_BUILT():
-        entries.append((SITE + anglais.RACINE, git_lastmod("coachs/index.html")))
-    for slug in ("", *comparateur.MARQUES):
-        path = comparateur.chemin(slug)
-        entries.append((SITE + path, git_lastmod(path[1:] + "index.html") or TODAY.isoformat()))
+        paths += [anglais.chemin(path) for path in [C.HOME, C.PRICING] + paths]
+    for path in paths:
+        entries.append((SITE + path, git_lastmod(path[1:] + "index.html") or git_lastmod("coachs/index.html")))
     for lang in LANGS_BUILT():
         if lang == "en":
             for rel, path in (("en/index.html", "/en/"), ("en/science.html", "/en/science.html"),

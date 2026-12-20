@@ -213,3 +213,37 @@ def metiers():
     yield C.HOME + "nouveautes/", "Nouveautés de la console et de l’appli", desc, (
         intro("Journal", "", "Les nouveautés", desc)
         + index(((F + "appli/", "17 décembre 2026 · L’appli élève", "Ecleptic est disponible sur l’App Store et Google Play. Ton élève retrouve sa séance sur son téléphone."),)))
+
+
+# Une tâche par famille. Les guides programmés entrent dans la liste à leur sortie.
+FAMILLES = (
+    ("facture|packs-|contrat-|cgv-|reglementation-vente|assurance-", "paiements", "Du règlement à la facture", "From payment to invoice"),
+    ("tarif|combien-gagne|tva|bic-ou-bnc|auto-entrepreneur", "outils", "Calcule ce qu’il te reste", "Estimate your income"),
+    ("questionnaire|bilan-|tests-physiques", "bilans", "Prépare le prochain bilan", "Prepare a check-in"),
+    ("nutrition", "nutrition", "Prépare une semaine de repas", "Plan a week of meals"),
+    ("programme", "programmes", "Construis une semaine de séances", "Build a training week"),
+    ("fideliser|visio", "messagerie", "Garde le contact entre les séances", "Stay in touch between sessions"),
+    ("suivre|distance|en-ligne|rgpd|fiche-client|etat-de-forme", "suivi", "Décide avec ton élève quoi partager", "Agree on what to share"),
+    ("instagram|site-internet|avis-recommandations", "page-publique", "Présente tes formules", "Show your services"),
+    ("trouver-des-clients|google-fiche", "sport-map", "Rends ta salle visible", "Put your gym on the map"),
+    ("seance-", "agenda", "Ouvre tes créneaux", "Open booking slots"),
+    ("entreprise|en-salle", "equipe", "Organise les accès de ton équipe", "Plan team access"),
+    ("logiciel|application|trainerize|hexfit", "comparatifs", "Compare les consoles", "Compare platforms"),
+    ("", "pour/independants", "Prépare ta première séance", "Prepare your first session"),
+)
+
+
+def famille(slug):
+    import re
+    for motif, key, fr, en in FAMILLES:
+        if re.search(motif, slug):
+            path = (F if key in FONCTIONS else C.HOME) + key + "/"
+            return path, fr, en
+
+
+def ressources():
+    for path, title, _, body in pages():
+        yield path, title, body
+    for slug in ("", "tarifs", "guides", "comparatifs"):
+        title = {"": "Ecleptic Coach", "tarifs": "Tarifs", "guides": "Guides", "comparatifs": "Comparatif"}[slug]
+        yield C.HOME + (slug + "/" if slug else ""), title, ""

@@ -67,6 +67,10 @@ def schema(site, path, title, faq, founders):
     crumbs = [("Ecleptic", "/"), ("Ecleptic Coach", HOME)]
     if path.startswith(COMPARATIF) and path != COMPARATIF:
         crumbs.append(("Comparatif", COMPARATIF))
+    for folder, label in (("fonctionnalites", "Fonctions"), ("ia", "Ton IA"), ("pour", "Métiers"), ("outils", "Outils")):
+        parent = HOME + folder + "/"
+        if path.startswith(parent) and path != parent:
+            crumbs.append((label, parent))
     if path != HOME:
         crumbs.append((title, path))
     items = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
