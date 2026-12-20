@@ -624,3 +624,13 @@ html:not(.js) .chips { display:none }
   .etapes { grid-template-columns:1fr; gap:24px }
   .parcours .split { gap:36px }
 }
+.calcul,.hypotheses { max-width:860px; padding-block:32px; border-block:1px solid var(--line); margin-top:44px; text-align:left }
+.calcul { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center }
+.calcul label { display:block; font-size:15px; color:var(--text); margin:14px 0 }
+.calcul input { accent-color:var(--gold); font:inherit; font-size:18px }
+.calcul input[type=number] { width:100%; min-width:0; display:block; margin-top:4px; background:#15130e; border:1px solid var(--line); border-radius:6px; padding:10px 14px; color:var(--ink) }
+.calcul output { line-height:2; white-space:pre-line; overflow-wrap:anywhere; color:var(--text) }
+.calcul output::first-line { color:var(--gold); font-weight:300; font-size:clamp(23px,2.4vw,36px); line-height:1.55 }
+.hypotheses p { margin-top:22px; color:var(--text) }
+.hypotheses a { text-decoration:underline }
+@media(max-width:720px) { .calcul { grid-template-columns:1fr; gap:18px } }

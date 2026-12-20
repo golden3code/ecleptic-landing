@@ -1,6 +1,7 @@
 """Parcours du site coachs. Les illustrations ne sont chargées qu’une fois disponibles."""
 from pathlib import Path
 import site_coachs as C
+import outils_coachs
 
 F = C.HOME + "fonctionnalites/"
 # Intitulé, promesse, exemple, trois étapes, condition, guide, écran à illustrer.
@@ -110,6 +111,7 @@ def pages():
     yield from fonctions()
     yield from assistants()
     yield from metiers()
+    yield from outils_coachs.pages(intro, index)
 
 
 IA = C.HOME + "ia/"

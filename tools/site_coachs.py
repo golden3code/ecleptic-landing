@@ -133,7 +133,7 @@ def footer():
 <div><h2 class="label">Ressources</h2><ul>
 <li><a href="{COMPARATIF}">Comparatif</a></li>
 <li><a href="{PRICING}">Tarifs</a></li><li><a href="{GUIDES}">Guides</a></li>
-<li><a href="{HOME}pour/">Métiers</a></li><li><a href="{HOME}nouveautes/">Nouveautés</a></li>
+<li><a href="{HOME}outils/">Outils</a></li><li><a href="{HOME}pour/">Métiers</a></li><li><a href="{HOME}nouveautes/">Nouveautés</a></li>
 <li><a href="{DEMO}">Démo</a></li><li><a href="/api-coachs.html">API</a></li>
 <li><a href="/">L'appli Ecleptic</a></li></ul></div></div>
 <div class="fine"><div><a href="/a-propos.html">À propos</a> · <a href="/mentions-legales.html">Mentions légales</a> ·
@@ -184,6 +184,7 @@ et abonne-toi sur le site avant la fin de ton essai. <a href="/cgv-coachs.html#4
 
 
 def pricing(founders):
+    from outils_coachs import estimation
     note = """<span data-founder>Prix fondateur jusqu’au 31 janvier 2027. Le prix public est barré.<br></span>""" if founders else ""
     perks = facts((("Prix bloqué", "À vie"), ("Offerts au départ", "45 jours"), ("Un parrainage", "1 mois offert en plus")))
     offer = f"""<section class="wrap section" data-founder><p class="label">Le réseau des Fondateurs · jusqu'au 31 janvier 2027</p>
@@ -199,6 +200,7 @@ La remise de parrainage s'applique au premier paiement du filleul, selon
 <p class="lead">Toutes les fonctions dans chaque palier.<br>Choisis selon le nombre d'élèves que tu suis.</p>
 {prices(founders)}<p class="note">{note} Prix TTC. TVA non applicable, art. 293 B du CGI.</p>
 {CONDITIONS if founders else ""}{cta("haut", hint=False)}{GUARANTEES}</section>
+{estimation(founders)}
 <section id="inclus" class="wrap section"><p class="label">Dans chaque palier</p>
 <div class="split"><h2>Tu ne choisis pas<br>tes fonctions. <em>Tu&nbsp;les&nbsp;as.</em></h2>
 <p>Le connecteur est inclus dès l’essai. Tu utilises ton propre compte. Les accès varient selon le forfait. Google réserve l’ajout personnalisé à Gemini aux États-Unis. <a href="{HOME}ia/">Voir les conditions →</a></p></div>
