@@ -514,6 +514,11 @@ def raccourcis_ia():
 <p class="note">Le lien transmet uniquement cette question au service choisi. Si elle ne s’affiche pas, copie le texte ci-dessus.</p></div></section>"""
 
 
+def visite():
+    return """<div class="center visite" data-visite hidden><a class="btn" target="_blank" rel="noopener noreferrer">Explorer la console sans compte ↗</a>
+<p class="note">Visite simplifiée · Données fictives · Rien ne s’enregistre</p></div>"""
+
+
 def home(founders):
     return f"""<section class="hero wrap center motion">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
@@ -522,6 +527,7 @@ def home(founders):
 {cta("haut", interactive=True)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {lesson()}
+{visite()}
 {voice()}
 {raccourcis_ia()}
 <section class="wrap section split" id="appli">

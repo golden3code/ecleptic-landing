@@ -2,6 +2,14 @@
 (() => {
   const page = document.body;
   const english = document.documentElement.lang === "en";
+  // Claude renseignera l’adresse publique une fois la visite séparée disponible.
+  const visite = location.hostname === "127.0.0.1" ? "/tools/visite/" : "";
+  if (visite) {
+    for (const bloc of document.querySelectorAll("[data-visite]")) {
+      bloc.querySelector("a").href = visite + (english ? "#en" : "");
+      bloc.hidden = false;
+    }
+  }
   const toggle = document.querySelector("header .toggle");
   if (toggle) {
     document.documentElement.classList.add("js");

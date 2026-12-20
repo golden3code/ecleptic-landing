@@ -644,3 +644,4 @@ html:not(.js) .chips { display:none }
 @media(max-width:780px) {
   .raccourcis { grid-template-columns:1fr; gap:38px; padding-block:32px }
 }
+.visite { margin:42px auto; padding:0 20px }
