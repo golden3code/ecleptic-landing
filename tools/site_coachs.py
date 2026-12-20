@@ -1,5 +1,6 @@
 """Pages publiques d'Ecleptic Coach, générées avec le Journal."""
 from datetime import date
+from urllib.parse import quote
 
 HOME = "/coachs/"
 PRICING = "/coachs/tarifs/"
@@ -495,6 +496,24 @@ def home_prices(founders):
 <p class="note"><a href="{COMPARATIF}">Comparer Ecleptic à 14 logiciels pour coach sportif →</a></p></div></section>"""
 
 
+QUESTION_IA = "Compare Ecleptic Coach aux autres consoles de coaching sportif : suivi de l'élève entre deux séances, programmes, nutrition, IA reliée, prix. Appuie-toi sur les sites officiels et dis-moi ce qui manque à chacune."
+
+
+def raccourcis_ia():
+    choix = (("Claude", "https://claude.ai/new"), ("ChatGPT", "https://chatgpt.com/"),
+             ("Perplexity", "https://www.perplexity.ai/search"))
+    liens = "".join(f'<a class="btn" href="{adresse}?q={quote(QUESTION_IA)}" rel="noopener noreferrer" target="_blank">{nom} ↗</a>'
+                    for nom, adresse in choix)
+    return f"""<section class="wrap raccourcis" aria-label="Accès aux assistants">
+<div><h2>Relie ta console à Claude</h2>
+<a class="link" rel="noopener noreferrer" target="_blank" href="https://claude.ai/directory/ecleptic-coach">Voir la fiche du répertoire Claude ↗</a>
+<p><a class="btn" rel="noopener noreferrer" target="_blank" href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=Ecleptic&amp;connectorUrl=https%3A%2F%2Fmcp.ecleptic.health"><img src="/assets/coachs/claude.svg" width="22" height="22" alt="">Ajouter à Claude</a></p></div>
+<div><h2>Demande à ton IA de nous comparer</h2>
+<p class="question-ia">{QUESTION_IA}</p>
+<div class="choix-ia">{liens}</div>
+<p class="note">Le lien transmet uniquement cette question au service choisi. Si elle ne s’affiche pas, copie le texte ci-dessus.</p></div></section>"""
+
+
 def home(founders):
     return f"""<section class="hero wrap center motion">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
@@ -504,6 +523,7 @@ def home(founders):
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {lesson()}
 {voice()}
+{raccourcis_ia()}
 <section class="wrap section split" id="appli">
 <div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
 <img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">

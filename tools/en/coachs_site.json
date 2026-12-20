@@ -900,5 +900,12 @@
   "Élève fictif": "Fictional client",
   "Fiche de suivi · Exemple fictif": "Client profile · Fictional example",
   "Récupération": "Recovery",
-  "Les contours en pointillés signalent les repas non notés. Les durées de récupération sont fictives.": "Dashed outlines show meals that were not logged. Recovery times are fictional."
+  "Les contours en pointillés signalent les repas non notés. Les durées de récupération sont fictives.": "Dashed outlines show meals that were not logged. Recovery times are fictional.",
+  "Compare Ecleptic Coach aux autres consoles de coaching sportif : suivi de l'élève entre deux séances, programmes, nutrition, IA reliée, prix. Appuie-toi sur les sites officiels et dis-moi ce qui manque à chacune.": "Compare Ecleptic Coach with other personal training platforms on between-session tracking, programs, nutrition, AI connections and pricing. Use official websites and tell me what each platform lacks.",
+  "Accès aux assistants": "Assistant shortcuts",
+  "Relie ta console à Claude": "Connect your account to Claude",
+  "Voir la fiche du répertoire Claude ↗": "View the Claude directory listing ↗",
+  "Ajouter à Claude": "Add to Claude",
+  "Demande à ton IA de nous comparer": "Ask your AI to compare us",
+  "Le lien transmet uniquement cette question au service choisi. Si elle ne s’affiche pas, copie le texte ci-dessus.": "The link sends just this question to your chosen service. If it does not appear, copy the text above."
 }

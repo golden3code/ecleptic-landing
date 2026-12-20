@@ -139,7 +139,7 @@ def assistants():
     droits = index_droits()
     yield IA, "Assistants IA pour coach sportif", description, (
         intro("Ton IA", "", "Ecleptic Coach se relie à<br><em>Claude, ChatGPT ou Gemini.</em>", description)
-        + index((IA + name.lower() + "/", name, data[1]) for name, data in ASSISTANTS.items()) + droits)
+        + index((IA + name.lower() + "/", name, data[1]) for name, data in ASSISTANTS.items()) + C.raccourcis_ia() + droits)
     for name, (hook, condition, setup, prompt, source) in ASSISTANTS.items():
         slug = name.lower()
         body = intro("Ton IA", IA, f'Ecleptic Coach se relie à <em>{name}</em>', condition)
@@ -148,6 +148,8 @@ def assistants():
 <a class="link" href="{source}" rel="noreferrer">Conditions de {name} →</a></div>
 <div><img width="54" height="54" src="/assets/coachs/{slug}.svg" alt=""><p class="lead">« {prompt} »</p><p class="note">Exemple fictif. {description}</p>
 <a class="link" href="/assistant-ia-coachs.html#{slug}">Connexion pas à pas →</a></div></div></section>"""
+        if slug == "claude":
+            body += C.raccourcis_ia()
         yield IA + slug + "/", "Relier " + name + " à ta console de coach", hook + " " + condition, body + droits
 
 

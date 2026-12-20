@@ -2,6 +2,7 @@
 import html
 import json
 import re
+from urllib.parse import quote
 from pathlib import Path
 import site_coachs as C
 
@@ -68,6 +69,8 @@ def texte(value):
 def traduire(body):
     def lien(m):
         url = html.unescape(m[1])
+        if url.endswith("?q=" + quote(C.QUESTION_IA)):
+            url = url.replace(quote(C.QUESTION_IA), quote(TEXTES[C.QUESTION_IA]))
         base, sep, ancre = url.partition("#")
         if base == "/cgv-coachs.html" and sep:
             return m[0]
