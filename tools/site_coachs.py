@@ -7,7 +7,8 @@ COMPARATIF = "/coachs/comparatifs/"
 GUIDES = "/coachs/guides/"
 LOGIN = "https://coach.ecleptic.health/connexion"
 TRIAL = LOGIN + "?inscription=1"
-DEMO = "https://calendar.app.google/8Qans2NdSGmFuLDa8"
+DEMO = HOME + "demo/"
+CALENDRIER = "https://calendar.app.google/8Qans2NdSGmFuLDa8"
 LOGO = "/assets/coachs/logo-ecleptic-transparent.png"
 ASSISTANTS = ("Claude", "ChatGPT", "Gemini")
 END = date(2027, 1, 31)
@@ -132,6 +133,7 @@ def footer():
 <div><h2 class="label">Ressources</h2><ul>
 <li><a href="{COMPARATIF}">Comparatif</a></li>
 <li><a href="{PRICING}">Tarifs</a></li><li><a href="{GUIDES}">Guides</a></li>
+<li><a href="{HOME}pour/">Métiers</a></li><li><a href="{HOME}nouveautes/">Nouveautés</a></li>
 <li><a href="{DEMO}">Démo</a></li><li><a href="/api-coachs.html">API</a></li>
 <li><a href="/">L'appli Ecleptic</a></li></ul></div></div>
 <div class="fine"><div><a href="/a-propos.html">À propos</a> · <a href="/mentions-legales.html">Mentions légales</a> ·

@@ -109,6 +109,7 @@ def fonctions():
 def pages():
     yield from fonctions()
     yield from assistants()
+    yield from metiers()
 
 
 IA = C.HOME + "ia/"
@@ -158,3 +159,55 @@ def index_droits():
 <div><p class="label">Limites partagées</p><p>Tes assistants se partagent 60 appels par minute et 5 000 par jour. Par jour, la limite est de 200 écritures, 30 messages aux élèves et 50 changements d’agenda.</p>
 <p>L’assistant ne peut ni encaisser ni rembourser un paiement.</p><a class="link" href="/assistant-ia-coachs.html">Tous les droits et limites →</a></div></div>
 <div class="suite"><a class="link" href="{C.HOME}#demo">Adapter la séance de Léa →</a><a class="link" href="{F}integrations/">Autres intégrations →</a></div></section>"""
+
+
+POUR = C.HOME + "pour/"
+METIERS = {
+    "independants": ("Coach indépendant", "Passe du cours d’essai au premier pack.",
+        "Entre deux séances en salle, vérifie la réservation de jeudi, propose ton pack et retrouve le règlement dans tes factures.",
+        "Je facture déjà ailleurs. Dois-je tout déplacer ?",
+        "Tu peux commencer par l’agenda. Les frais de service s’appliquent aux paiements que tu encaisses dans Ecleptic.",
+        ("agenda", "paiements"), "coach-independant-en-salle"),
+    "en-ligne": ("Coach en ligne", "Suis les séances même quand tu n’es pas là.",
+        "Le vendredi, demande à Léa quelles séances elle a pu terminer. Relis son bilan avant d’ajuster le programme de lundi.",
+        "Mon élève ne porte pas de montre. Que puis-je suivre ?",
+        "Partez des séances réalisées et du ressenti. L’élève peut saisir sa nuit et choisit les informations qu’il partage.",
+        ("suivi", "bilans"), "coaching-sportif-en-ligne-comment-faire"),
+    "salles-et-studios": ("Salles et studios", "Organise les passages de relais.",
+        "La coach du matin prépare une séance type. Avant la relève, précisez qui confirme la réservation du soir et qui suit le bilan.",
+        "Studio donne-t-il accès à toute mon équipe ?", C.TEAM_FAQ[1],
+        ("equipe", "agenda"), "packs-abonnement-seance-coach-sportif"),
+    "preparation-physique": ("Préparateur physique", "Adapte la semaine au calendrier des matchs.",
+        "Le match passe du samedi au vendredi. Duplique la semaine, replace les séances et valide les changements avec chaque athlète.",
+        "Un score peut-il décider de l’entraînement ?",
+        "Garde la décision avec l’athlète. Confronte son ressenti, la charge prévue et ce qu’il a choisi de partager avant de modifier la séance.",
+        ("programmes", "suivi"), "tests-physiques-nouveau-client"),
+    "ecoles": ("Écoles de coaching", "Fais travailler une promotion sur un cas fictif.",
+        "Projette la séance de Léa. Chaque stagiaire justifie sa variante, puis le groupe vérifie le destinataire et discute du partage.",
+        "Faut-il ouvrir le dossier d’un vrai élève ?",
+        "La démo de 30 secondes fonctionne sans compte. Utilise ses données fictives et ne projette aucun dossier personnel.",
+        ("programmes", "bilans"), "bilan-forme-premier-rendez-vous"),
+}
+
+
+def metiers():
+    lead = "En salle, à distance ou en formation, pars d’une journée de travail et retrouve les fonctions utiles."
+    yield POUR, "Le coaching sportif par métier", lead, intro("Métiers", "", "Comment travailles-tu ?", lead) + index(
+        (POUR + slug + "/", data[0], data[1]) for slug, data in METIERS.items())
+    for slug, (name, hook, case, q, answer, tasks, guide) in METIERS.items():
+        body = intro("Métiers", POUR, f"{name}<br><em>{hook}</em>", case)
+        body += index((F + k + "/", *FONCTIONS[k][:2]) for k in tasks)
+        body += f"""<section class="wrap parcours"><div class="split"><h2>{q}</h2><div><p>{answer}</p>
+<a class="link" href="/coachs/{guide}.html">Lire le guide →</a></div></div>
+<div class="suite"><a class="link" href="{C.HOME}#demo">Essayer avec Léa →</a><a class="link" href="{C.DEMO}">Réserver une démo →</a></div></section>"""
+        yield POUR + slug + "/", "Logiciel de coaching · " + name, case, body
+    desc = "Choisis une tâche à voir ensemble pendant 25 minutes. Prépare tes questions et garde les dossiers de tes élèves confidentiels."
+    yield C.DEMO, "Réserver une démo de 25 minutes", desc, (
+        intro("Démo", "", "Découvre la console<br><em>en 25 minutes.</em>", desc,
+              f'<div class="cta"><a class="btn filled" rel="noreferrer" href="{C.CALENDRIER}">Choisir mon créneau ↗</a></div>')
+        + index(((C.HOME + "#demo", "30 secondes avec Léa", "Adapte la séance d’une élève fictive sans rendez-vous."),
+                 (C.PRICING, "Préparer mon essai", "Consulte les conditions et les frais selon ton effectif."))))
+    desc = "Retrouve les dernières sorties d’Ecleptic et ce qu’elles changent dans le suivi de tes élèves."
+    yield C.HOME + "nouveautes/", "Nouveautés de la console et de l’appli", desc, (
+        intro("Journal", "", "Les nouveautés", desc)
+        + index(((F + "appli/", "17 décembre 2026 · L’appli élève", "Ecleptic est disponible sur l’App Store et Google Play. Ton élève retrouve sa séance sur son téléphone."),)))
