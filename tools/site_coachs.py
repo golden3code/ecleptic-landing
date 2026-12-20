@@ -24,6 +24,7 @@ FEATURES = (
     ("bilans", "Bilans et questionnaires", "Le bilan de la semaine, rempli par ton élève.", "M5 5h14v16H5zM9 5V3h6v2M9 13l2 2 4-5"),
     ("page-publique", "Page publique", "Ta page, tes formules, ta prise de rendez-vous.", "M3 12h18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 3q7 9 0 18-7-9 0-18"),
 )
+FEATURES_BY_NAME = {s: desc for s, _, desc, _ in FEATURES}
 TRIAL_FAQ = ("Comment fonctionne l’essai gratuit ?",
              "Tu as 15 jours sans carte bancaire dès l’envoi de ton dossier. Tu peux suivre 5 élèves avant le contrôle de ta carte professionnelle, puis 10.")
 FEES_FAQ = ("Quels frais s’ajoutent à l’abonnement ?",
@@ -98,7 +99,7 @@ def nav(path):
         return f'<a href="{url}"{current}>{label}</a>'
 
     def group(title, indices):
-        links = "".join(f'<a href="{HOME}#{slug}">{label}<small>{desc}</small></a>'
+        links = "".join(f'<a href="{HOME}fonctionnalites/{slug}/">{label}<small>{desc}</small></a>'
                         for slug, label, desc, _ in (FEATURES[i] for i in indices))
         return f'<div><p class="label">{title}</p>{links}</div>'
 
@@ -111,9 +112,9 @@ def nav(path):
 {group("Entraîner et suivre", (0, 1, 2, 6))}
 {group("Gérer ton activité", (3, 4, 5, 7))}
 <div><p class="label">Autour de la console</p>
-<a href="{HOME}#sport-map">Sport Map</a><a href="{HOME}#appli">L'appli de l'élève</a>
-<a href="{PRICING}#inclus">Équipe et studios</a><a href="/api-coachs.html">Intégrations</a>
-<a class="link" href="{HOME}#fonctions">Toutes les fonctions →</a></div>
+<a href="{HOME}fonctionnalites/sport-map/">Sport Map</a><a href="{HOME}fonctionnalites/appli/">L'appli de l'élève</a>
+<a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
+<a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
 </div></div></details>
 {link(COMPARATIF, "Comparatif")}{link(PRICING, "Tarifs")}{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
@@ -122,7 +123,7 @@ def nav(path):
 
 
 def footer():
-    features = "".join(f'<li><a href="{HOME}#{s}">{n}</a></li>' for s, n, _, _ in FEATURES[:6])
+    features = "".join(f'<li><a href="{HOME}fonctionnalites/{s}/">{n}</a></li>' for s, n, _, _ in FEATURES[:6])
     ai = "".join(f'<li><a href="/assistant-ia-coachs.html#{n.lower()}">{n}</a></li>' for n in ASSISTANTS)
     return f"""<footer><div class="wrap">
 <div class="cols"><div>{brand()}<p>La console des coachs sportifs.<br>L'appli de leurs élèves.</p></div>
@@ -200,7 +201,7 @@ La remise de parrainage s'applique au premier paiement du filleul, selon
 <div class="split"><h2>Tu ne choisis pas<br>tes fonctions. <em>Tu&nbsp;les&nbsp;as.</em></h2>
 <p>Le connecteur est inclus dès l’essai. Tu utilises ton propre compte Claude, ChatGPT ou Gemini.</p></div>
 <ul class="lines included">{"".join(f"<li>{n}</li>" for n in included)}</ul>
-<a class="link" href="{HOME}#fonctions">Voir les fonctions →</a>
+<a class="link" href="{HOME}fonctionnalites/">Voir les fonctions →</a>
 <p class="note">Les plafonds de <a href="/cgv-coachs.html#9-septies-bibliotheque-videos-d-exercice-et-stockage">vidéos et de stockage</a> varient selon le palier.
 Studio couvre un seul coach. Pour plusieurs coachs, consulte <a href="/cgv-coachs.html#3-ter-equipe-et-offre-equipe">l’offre Équipe</a>.</p>
 <p class="note"><a href="{COMPARATIF}#prix">Comparer les tarifs de 14 logiciels de coaching sportif →</a></p></section>
@@ -433,7 +434,7 @@ def management():
     tones = ("honey", "copper", "ivory", "amber")
     for i, (slug, label, _, _) in enumerate(FEATURES):
         article, task = examples[slug]
-        links.append(f"""<li id="{slug}" style="--i:{i}"><a href="{HOME}{article}.html">
+        links.append(f"""<li id="{slug}" style="--i:{i}"><a href="{HOME}fonctionnalites/{slug}/">
 {cube(slug, tones[(i + i // 4) % 4])}<h3>{label}</h3><span>{task} →</span></a></li>""")
     return f"""<section class="wrap section" id="fonctions">
 <div class="split story">{crossed_list()}
@@ -441,7 +442,7 @@ def management():
 <h2>Ta journée,<br>dans ta console.</h2>
 <p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler.</p></div></div>
 {console_image("accueil", 2560, 1604, "Séances du jour et élèves à relancer dans la console", "le tableau de bord")}
-<ul class="features motion" aria-label="Guides par fonction">{"".join(links)}</ul>
+<ul class="features motion" aria-label="Fonctions">{"".join(links)}</ul>
 <ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>
 <li>65<small>Sports</small></li><li>182<small>Compléments</small></li></ul></section>"""
 
@@ -479,12 +480,12 @@ def home(founders):
 <h2>Sa séance en poche.<br><em>L’appli gratuite.</em></h2>
 <p>Ton élève retrouve sa séance, ajoute ses repas en photo et voit les muscles sollicités sur son corps en 3D.</p>
 <p>Il veut suivre sa récupération, comme avec Whoop ou Bevel&nbsp;? Il peut saisir sa nuit sans bracelet. Pour voir ses phases de sommeil, il lui faut une montre qui les mesure.</p>
-<a class="link" href="/">Découvrir l’appli →</a></div></section>
+<a class="link" href="{HOME}fonctionnalites/appli/">Découvrir l’appli →</a></div></section>
 {management()}
 <section class="wrap section split" id="sport-map"><div><p class="label">Sport Map</p>
 <h2>Du premier contact<br><em>à la séance d’essai.</em></h2>
 <p>Une personne cherche un coach près de chez elle. Elle découvre tes spécialités, consulte ta page et te demande une séance d’essai.</p>
-<p>Tu choisis ce qui apparaît sur la carte, de ta ville à ta salle.</p></div>
+<p>Tu choisis ce qui apparaît sur la carte, de ta ville à ta salle.</p><a class="link" href="{HOME}fonctionnalites/sport-map/">Explorer Sport Map →</a></div>
 <div class="map motion"><img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map">
 {cube("lieu", "honey")}{cube("loupe", "ivory")}</div></section>
 {home_prices(founders)}

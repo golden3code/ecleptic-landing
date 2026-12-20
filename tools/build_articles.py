@@ -11,6 +11,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_coachs as C
+import parcours_coachs as parcours
 import comparateur_coachs as comparateur
 import i18n as I  # noqa: E402  (site bilingue : textes, chemins, routage)
 
@@ -3622,6 +3623,8 @@ def main():
             _write(root, "coachs/tarifs/index.html", coach_page(
                 C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
                 C.pricing(founders), C.FAQ_PRICING))
+            for path, titre, description, contenu in parcours.pages():
+                _write(root, path[1:] + "index.html", coach_page(path, titre, description, contenu))
             for slug in ("", *comparateur.MARQUES):
                 path = comparateur.chemin(slug)
                 titre, description, contenu = comparateur.page(slug, founders)
