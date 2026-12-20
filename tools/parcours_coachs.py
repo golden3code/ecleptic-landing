@@ -108,3 +108,53 @@ def fonctions():
 
 def pages():
     yield from fonctions()
+    yield from assistants()
+
+
+IA = C.HOME + "ia/"
+ASSISTANTS = {
+    "Claude": ("Ajoute le connecteur depuis ta console.",
+        "Avec un compte gratuit, Claude permet un seul connecteur personnalisé. En équipe, vérifie les droits de ton organisation.",
+        "Dans Assistants IA, choisis Ajouter à Claude. Vérifie l’adresse proposée, puis connecte-toi à Ecleptic.",
+        "Prépare trois semaines de programme pour une course Hyrox. Garde la première semaine dans ma bibliothèque.",
+        "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp"),
+    "ChatGPT": ("Autorise un serveur MCP personnalisé.",
+        "Sur le web, OpenAI documente la prise en charge complète pour Business, Enterprise et Edu. Vérifie ton abonnement et les autorisations de l’espace.",
+        "Copie l’adresse dans Assistants IA. Ajoute le serveur MCP dans ChatGPT avec OAuth et connecte-toi à Ecleptic.",
+        "Prépare deux recettes froides à emporter pour le déjeuner. Montre-moi les ingrédients avant de les enregistrer.",
+        "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt"),
+    "Gemini": ("Vérifie d’abord ton pays et ton compte.",
+        "Google réserve les applications personnalisées aux personnes majeures aux États-Unis, en anglais, avec un compte personnel et l’historique activé.",
+        "Depuis un ordinateur, copie l’adresse dans Assistants IA. Crée une application personnalisée dans Gemini, puis relie ton compte Ecleptic.",
+        "Trouve trois créneaux libres jeudi pour un bilan de 30 minutes. Attends mon choix avant de créer le rendez-vous.",
+        "https://support.google.com/gemini/answer/17209137"),
+}
+
+
+def assistants():
+    description = "Le connecteur est inclus dès l’essai. Tu utilises ton propre compte chez le fournisseur. Les accès dépendent de son offre et de ton pays."
+    droits = index_droits()
+    yield IA, "Assistants IA pour coach sportif", description, (
+        intro("Ton IA", "", "Ecleptic Coach se relie à<br><em>Claude, ChatGPT ou Gemini.</em>", description)
+        + index((IA + name.lower() + "/", name, data[1]) for name, data in ASSISTANTS.items()) + droits)
+    for name, (hook, condition, setup, prompt, source) in ASSISTANTS.items():
+        slug = name.lower()
+        body = intro("Ton IA", IA, f'Ecleptic Coach se relie à <em>{name}</em>', condition)
+        body += f"""<section class="wrap parcours"><div class="split">
+<div><p class="label">Connexion</p><h2>{hook}</h2><p>{setup}</p><p>Adresse du connecteur <code>https://mcp.ecleptic.health</code></p>
+<a class="link" href="{source}" rel="noreferrer">Conditions de {name} →</a></div>
+<div><img width="54" height="54" src="/assets/coachs/{slug}.svg" alt=""><p class="lead">« {prompt} »</p><p class="note">Exemple fictif. {description}</p>
+<a class="link" href="/assistant-ia-coachs.html#{slug}">Connexion pas à pas →</a></div></div></section>"""
+        yield IA + slug + "/", "Relier " + name + " à ta console de coach", hook + " " + condition, body + droits
+
+
+def index_droits():
+    return f"""<section class="wrap parcours"><h2>Tu choisis ce que ton IA peut faire.</h2>
+{steps(("Par domaine, choisis Coupé, Lecture ou Lecture et écriture. Les finances restent en lecture seule.",
+        "L’élève majeur peut refuser ou retirer l’accord distinct pour ses données de santé et ses messages. Sans cet accord, travaille sur un modèle générique.",
+        "Le modèle est enregistré en bibliothèque dès ton accord. Pour l’envoyer, relis le destinataire et le contenu. Confirme dans les 15 minutes ou laisse expirer."))}
+<div class="split"><div><h2>Retrouve chaque écriture.</h2>
+<p>Dans Réglages › Assistants IA, consulte l’action, l’objet, la date et l’assistant. Tu peux annuler une création pendant 30 jours et couper la connexion à tout moment.</p></div>
+<div><p class="label">Limites partagées</p><p>Tes assistants se partagent 60 appels par minute et 5 000 par jour. Par jour, la limite est de 200 écritures, 30 messages aux élèves et 50 changements d’agenda.</p>
+<p>L’assistant ne peut ni encaisser ni rembourser un paiement.</p><a class="link" href="/assistant-ia-coachs.html">Tous les droits et limites →</a></div></div>
+<div class="suite"><a class="link" href="{C.HOME}#demo">Adapter la séance de Léa →</a><a class="link" href="{F}integrations/">Autres intégrations →</a></div></section>"""

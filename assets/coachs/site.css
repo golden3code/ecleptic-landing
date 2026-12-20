@@ -600,7 +600,7 @@ html:not(.js) .chips { display:none }
 }
 
 /* Fiches de la console et répertoires */
-.passage nav { color:var(--muted); margin:24px 0 clamp(44px,6vw,86px) }
+.passage nav { flex-flow:row wrap; gap:12px; padding:0; color:var(--muted); margin:24px 0 clamp(44px,6vw,86px) }
 .passage h1 { font-size:clamp(28px,4vw,56px); overflow-wrap:anywhere }
 .passage h1 em { font-size:.8em }
 .routes,.parcours { margin-top:68px }

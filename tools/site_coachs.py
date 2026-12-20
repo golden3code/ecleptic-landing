@@ -124,7 +124,7 @@ def nav(path):
 
 def footer():
     features = "".join(f'<li><a href="{HOME}fonctionnalites/{s}/">{n}</a></li>' for s, n, _, _ in FEATURES[:6])
-    ai = "".join(f'<li><a href="/assistant-ia-coachs.html#{n.lower()}">{n}</a></li>' for n in ASSISTANTS)
+    ai = "".join(f'<li><a href="{HOME}ia/{n.lower()}/">{n}</a></li>' for n in ASSISTANTS)
     return f"""<footer><div class="wrap">
 <div class="cols"><div>{brand()}<p>La console des coachs sportifs.<br>L'appli de leurs élèves.</p></div>
 <div><h2 class="label">Fonctions</h2><ul>{features}</ul></div>
@@ -199,7 +199,7 @@ La remise de parrainage s'applique au premier paiement du filleul, selon
 {CONDITIONS if founders else ""}{cta("haut", hint=False)}{GUARANTEES}</section>
 <section id="inclus" class="wrap section"><p class="label">Dans chaque palier</p>
 <div class="split"><h2>Tu ne choisis pas<br>tes fonctions. <em>Tu&nbsp;les&nbsp;as.</em></h2>
-<p>Le connecteur est inclus dès l’essai. Tu utilises ton propre compte Claude, ChatGPT ou Gemini.</p></div>
+<p>Le connecteur est inclus dès l’essai. Tu utilises ton propre compte. Les accès varient selon le forfait. Google réserve l’ajout personnalisé à Gemini aux États-Unis. <a href="{HOME}ia/">Voir les conditions →</a></p></div>
 <ul class="lines included">{"".join(f"<li>{n}</li>" for n in included)}</ul>
 <a class="link" href="{HOME}fonctionnalites/">Voir les fonctions →</a>
 <p class="note">Les plafonds de <a href="/cgv-coachs.html#9-septies-bibliotheque-videos-d-exercice-et-stockage">vidéos et de stockage</a> varient selon le palier.
@@ -268,11 +268,11 @@ def voice():
 <div class="switcher" role="group" aria-label="Exemples fictifs de création de programme" hidden>
 <button type="button" aria-pressed="true">Hyrox avec Claude</button>
 <button type="button" aria-pressed="false">Nutrition avec ChatGPT</button></div>
-<p class="note">Exemples fictifs. Le connecteur est inclus dès l’essai. Tu utilises ton propre compte Claude, ChatGPT ou Gemini.</p>
+<p class="note">Exemples fictifs. Le connecteur est inclus dès l’essai. Tu utilises ton propre compte. Les accès varient selon le forfait. Google réserve l’ajout personnalisé à Gemini aux États-Unis. <a href="{HOME}ia/">Voir les conditions →</a></p>
 <details class="permissions"><summary>Que peut faire ton IA&nbsp;?</summary>
 <p>Tu choisis ses accès. Ton élève majeur décide séparément si elle peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</p>
 <p>Tu peux enregistrer un programme dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</p>
-<a class="link" href="/assistant-ia-coachs.html#2-relier-ton-assistant">Comment relier ton IA →</a></details></section>"""
+<a class="link" href="{HOME}ia/">Comment relier ton IA →</a></details></section>"""
 
 
 def student():
