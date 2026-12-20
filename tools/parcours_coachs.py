@@ -112,6 +112,7 @@ def pages():
     yield from assistants()
     yield from metiers()
     yield from outils_coachs.pages(intro, index)
+    yield changement()
 
 
 IA = C.HOME + "ia/"
@@ -250,3 +251,56 @@ def ressources():
     for slug in ("", "tarifs", "guides", "comparatifs"):
         title = {"": "Ecleptic Coach", "tarifs": "Tarifs", "guides": "Guides", "comparatifs": "Comparatif"}[slug]
         yield C.HOME + (slug + "/" if slug else ""), title, ""
+
+
+def changement():
+    import math
+    from comparateur_coachs import MARQUES
+    tuiles = []
+    for i, marque in enumerate(MARQUES):
+        angle = math.tau * (i + .5) / len(MARQUES)
+        x, y = 50 + 47 * math.sin(angle), 50 - 45 * math.cos(angle)
+        tuiles.append(f'<i style="left:{x:.2f}%;top:{y:.2f}%;--angle:{i % 5 * 6 - 12}deg">'
+                       f'<img src="/assets/coachs/marques/{marque}.png" alt=""></i>')
+    desc = "Vérifie les colonnes et les doublons de ton fichier CSV dans ton navigateur, avant de créer ton compte."
+    corps = f"""<section class="wrap passage transfert">
+<nav aria-label="Fil d’Ariane"><a href="{C.HOME}">Coachs</a> / Changer de console</nav>
+<div class="orbite center"><div aria-hidden="true">{''.join(tuiles)}</div>
+<div class="arrivee"><img src="{C.LOGO}" alt="Ecleptic Coach" width="56" height="56">
+<h1>Change de console.<br><em>Garde tes contacts.</em></h1>
+<p>{desc}</p><a class="link" href="#depot">Vérifier mon fichier ↓</a></div></div>
+<p class="note center">Les marques illustrent des logiciels de coaching. Aucun export de ces éditeurs n’a été testé.</p>
+<div id="depot"><h2>Quels contacts peux-tu reprendre ?</h2>
+<p>Garde uniquement les noms, e-mails et numéros de téléphone. Retire les notes et les données de santé avant de choisir le fichier.</p>
+<div id="local-csv" hidden>
+<label id="zone-csv">Dépose ton fichier CSV ici ou choisis-le sur ton appareil.
+<input type="file" id="fichier-csv" accept=".csv,text/csv">
+<span>2 Mo · 500 lignes de contacts · Virgule, point-virgule ou tabulation</span></label>
+<div class="actions-csv"><button id="exemple-csv" class="btn" type="button">Essayer avec 42 contacts fictifs</button>
+<a href="/assets/coachs/exemple-contacts.csv" download>Télécharger l’exemple ↓</a></div>
+<p role="status" id="etat-csv"></p>
+<div id="lecture-csv" hidden>
+<label><input type="checkbox" id="entetes-csv"> La première ligne contient les noms des colonnes</label>
+<div id="colonnes-csv"></div>
+<h3 id="bilan-csv" aria-live="polite"></h3>
+<p id="ecarts-csv"></p>
+<div id="apercu-csv"></div>
+<details id="exceptions-csv"><summary>Lignes à vérifier</summary><ul></ul></details>
+<button type="button" class="link" id="effacer-csv">Effacer cet aperçu</button>
+</div></div>
+<noscript>Active JavaScript pour vérifier le fichier dans ton navigateur.</noscript>
+<p class="note">Le fichier reste dans cet onglet. Si tu le fermes ou si ton téléphone le recharge, sélectionne à nouveau le fichier.</p>
+</div>
+<h2>Du contact à l’élève actif</h2>
+{steps(("Crée ton compte dans un autre onglet et termine ton dossier.",
+        "Dans la console, sélectionne de nouveau le fichier. Vérifie les contacts, confirme ton autorisation et valide l’import en prospects.",
+        "Choisis ensuite qui inviter. L’aperçu ne crée aucun élève et n’envoie aucune invitation."))}
+<p>Si les 42 contacts sont acceptés, tu obtiens 42 prospects. En France, l’essai permet de suivre 5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</p>
+<p>La console contrôle les places restantes, les personnes déjà inscrites et les désinscriptions. Les programmes, paiements et historiques ne sont pas repris.</p>
+<div id="reprise-csv" hidden>
+<label><input type="checkbox" id="accord-csv"> Je confirme que je peux transmettre les coordonnées sélectionnées à mon compte Ecleptic.</label>
+<button type="button" class="btn" id="transmettre-csv" disabled>Transmettre les contacts pour vérification</button></div>
+<p id="suivi-csv" role="status"></p>
+<div class="actions-csv"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a>
+<a href="{C.DEMO}">Réserver une démo de 25 min →</a></div></section>"""
+    return C.CHANGER, "Changer de console avec un fichier CSV", desc, corps

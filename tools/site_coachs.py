@@ -9,6 +9,7 @@ GUIDES = "/coachs/guides/"
 LOGIN = "https://coach.ecleptic.health/connexion"
 TRIAL = LOGIN + "?inscription=1"
 DEMO = HOME + "demo/"
+CHANGER = HOME + "changer-de-console/"
 CALENDRIER = "https://calendar.app.google/8Qans2NdSGmFuLDa8"
 LOGO = "/assets/coachs/logo-ecleptic-transparent.png"
 ASSISTANTS = ("Claude", "ChatGPT", "Gemini")
@@ -137,6 +138,7 @@ def footer():
 <div><h2 class="label">Ton IA</h2><ul>{ai}</ul></div>
 <div><h2 class="label">Ressources</h2><ul>
 <li><a href="{COMPARATIF}">Comparatif</a></li>
+<li><a href="{CHANGER}">Changer de console</a></li>
 <li><a href="{PRICING}">Tarifs</a></li><li><a href="{GUIDES}">Guides</a></li>
 <li><a href="{HOME}outils/">Outils</a></li><li><a href="{HOME}pour/">Métiers</a></li><li><a href="{HOME}nouveautes/">Nouveautés</a></li>
 <li><a href="{DEMO}">Démo</a></li><li><a href="/api-coachs.html">API</a></li>
@@ -547,6 +549,9 @@ def home(founders):
 <div class="map motion"><img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map">
 {cube("lieu", "honey")}{cube("loupe", "ivory")}</div></section>
 {home_prices(founders)}
+<div class="wrap center section"><h2>Tu changes de console ?</h2>
+<p class="lead">Vérifie les contacts de ton fichier CSV avant de les inviter.</p>
+<a class="link" href="{CHANGER}">Essayer avec 42 contacts fictifs →</a></div>
 <details class="faq wrap section"><summary>Questions fréquentes</summary>
 <ul class="rows">{"".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in FAQ_HOME)}</ul></details>
 <section class="wrap section closing">

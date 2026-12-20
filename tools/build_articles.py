@@ -2081,7 +2081,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 <html lang="{lang}"><head>
 <meta charset="utf-8">
 {CSP}
-<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="referrer" content="{'no-referrer' if path == C.CHANGER else 'strict-origin-when-cross-origin'}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {HEAD_ICONS}
 {META_ROBOTS}
@@ -2096,6 +2096,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 {ld(graph)}
 {languages}
 <link rel="stylesheet" href="/assets/coachs/site.css">{'<link rel="stylesheet" href="/assets/coachs/demo.css">' if path == C.HOME else ''}
+{'<link rel="stylesheet" href="/assets/coachs/import.css"><script defer src="/assets/coachs/import.js"></script>' if path == C.CHANGER else ''}
 {'<link rel="stylesheet" href="/assets/coachs/comparatif.css">' if path.startswith(C.COMPARATIF) else ''}
 <script src="/assets/coachs/site.js" defer></script>{'<script src="/assets/coachs/demo.js" defer></script>' if path == C.HOME else ''}
 {'<script src="/assets/coachs/comparatif.js" defer></script>' if path.startswith(C.COMPARATIF) else ''}
@@ -2104,7 +2105,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 {header}
 <main id="contenu">{body}</main>
 {footer}
-{coach_posthog()}
+{'' if path == C.CHANGER else coach_posthog()}
 </body></html>
 """
 
