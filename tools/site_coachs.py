@@ -348,6 +348,29 @@ def reception():
 </div>"""
 
 
+def semaine():
+    def couches(noms):
+        return "".join(f'<img src="/assets/coachs/corps-{nom}.webp" loading="lazy" alt="">' for nom in noms)
+    lignes = "".join(f'<div class="bilan">{nom}<span aria-hidden="true">{"<i></i>" * nombre}</span><b></b></div>'
+                     for nom, nombre in (("Dernière nuit", 7), ("Repas notés", 21), ("Score de forme", 7)))
+    jauges = "".join(f'<label class="jauge">{nom}<progress max="1"></progress><b aria-hidden="true"></b></label>'
+                     for nom in ("Pectoraux", "Deltoïdes", "Biceps"))
+    return f"""<div class="semaine" hidden>
+<label>Fais glisser le curseur<strong aria-hidden="true"></strong>
+<input type="range" min="0" max="167" step="1" value="60"></label>
+<div class="bornes"><span>Fin de séance · 19 h</span><span>Séance suivante · 18 h</span></div>
+<div class="semaine-profil"><div role="group" aria-label="Élève fictif">
+<button type="button" aria-pressed="true">Léa</button><button type="button" aria-pressed="false">Noé</button></div>
+<span>Fiche de suivi · Exemple fictif</span></div>
+<div class="semaine-fiche"><div aria-hidden="true">
+<div class="silhouette">{couches(["femme-" + x for x in ("repos","pecs","delts","biceps")])}</div>
+<div class="silhouette homme" hidden>{couches(["face"] * 4)}</div></div>
+<div>{lignes}<h3>Récupération</h3>{jauges}</div></div>
+<p class="lecture-semaine"></p>
+<p class="note">Les contours en pointillés signalent les repas non notés. Les durées de récupération sont fictives.</p>
+</div><script src="/assets/coachs/semaine.js" defer></script>"""
+
+
 def lesson():
     # Scénario fictif. La version sans script se lit de haut en bas.
     choices = "".join(
@@ -398,6 +421,7 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 </div>
 <div class="after-demo center"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
 <p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
+{semaine()}
 {console_image("fiche", 2120, 1800, "Sommeil, repas et entraînement de Léa dans la console", "la fiche de Léa")}</section>"""
 
 
