@@ -100,7 +100,7 @@ def schema(site, path, title, faq, founders):
 def asset(page, filename):
     """Éviter de mélanger l’ancien suivi et le nouveau HTML sur les pages remaniées."""
     url = "/assets/coachs/" + filename
-    if page not in (HOME, PRICING):
+    if page not in (HOME, PRICING) and filename not in ("site.css", "site.js", "bandeau.css", "bandeau.js"):
         return url
     source = Path(__file__).resolve().parent.parent / url.lstrip("/")
     return f"{url}?v={crc32(source.read_bytes()):08x}"
@@ -110,15 +110,23 @@ def brand():
     return f'<a class="brand" href="{HOME}"><img src="{LOGO}" alt="">Ecleptic <b>Coach</b></a>'
 
 
-def langues(lang):
+def langues(lang, chemins, guide=False):
     def drapeau(code):
+        if code not in ("fr", "en"):
+            return f'<span class="code-langue" aria-hidden="true">{code.upper()}</span>'
         return f'<span class="flag flag-{code}" aria-hidden="true"></span>'
 
     label = "EN, change language" if lang == "en" else "FR, changer de langue"
     liens = []
-    for code, nom, url in (("fr", "Français", HOME), ("en", "English", "/en/coaches/")):
+    noms = {"fr": "Français", "en": "English", "es": "Español", "de": "Deutsch",
+            "it": "Italiano", "nl": "Nederlands", "pt": "Português"}
+    for code, nom in noms.items():
+        if not chemins.get(code):
+            continue
+        url = chemins[code] if guide else f"{chemins[code]}?lang={code}"
+        langue = "pt-BR" if code == "pt" else code
         actif = ' aria-current="page"' if lang == code else ""
-        liens.append(f'<a lang="{code}" hreflang="{code}" href="{url}?lang={code}"{actif}>{drapeau(code)}{nom}</a>')
+        liens.append(f'<a lang="{langue}" hreflang="{code}" data-setlang="{code}" href="{url}"{actif}>{drapeau(code)}{nom}</a>')
     return f"""<details class="languages">
 <summary aria-label="{label}">{drapeau(lang)}{lang.upper()}</summary>
 <div>{"".join(liens)}</div></details>"""
@@ -138,15 +146,26 @@ def nav(path):
         return f'<div><p class="label">{title}</p>{links}</div>'
 
     trial = f'<a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>'
-    # Sur l'accueil, garder l'essai accessible quand le menu est replié.
-    end = f'</nav>{trial}' if path == HOME else f'{trial}\n</nav>'
-    # Insérer les deux noms de langue après la traduction du bandeau.
-    selector = "<!--langues-->" if path == HOME else ""
+    def rubrique(url, nom, titre, entrees):
+        liens = "".join(f'<a href="{url}{ancre}">{texte}<small>{aide}</small></a>'
+                        for ancre, texte, aide in entrees)
+        return f"""<div class="rubrique">{link(url, nom)}
+<details><summary aria-label="{titre}"></summary>
+<div class="panel"><div class="wrap">{liens}</div></div></details></div>"""
+
+    comparatif = rubrique(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", (
+        ("", "Comparer les logiciels", "Choisis les consoles à mettre côte à côte."),
+        ("#tableau", "Comparer les fonctions", "Suivi, programmes, nutrition et IA."),
+        ("#prix", "Comparer les tarifs", "Selon ton nombre d’élèves.")))
+    prix = rubrique(PRICING, "Tarifs", "Ouvrir le menu Tarifs", (
+        ("", "Voir les formules", "Starter, Solo, Pro et Studio."),
+        ("#estimation", "Estimer mon budget", "Calcule le coût mensuel de ta console."),
+        ("#inclus", "Ce qui est inclus", "Retrouve les fonctions de chaque formule.")))
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
-<header><div class="wrap top">{brand()}
+<header class="bandeau"><div class="top">{brand()}
 <button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
 <nav id="menu" aria-label="Site coachs">
-<details><summary>Fonctions</summary>
+<details class="fonctions"><summary>Fonctions</summary>
 <div class="panel"><div class="wrap">
 {group("Entraîner et suivre", (0, 1, 2, 6))}
 {group("Gérer ton activité", (3, 4, 5, 7))}
@@ -155,9 +174,9 @@ def nav(path):
 <a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
 <a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
 </div></div></details>
-{link(COMPARATIF, "Comparatif")}{link(PRICING, "Tarifs")}{selector}{link(GUIDES, "Guides")}
+{comparatif}{prix}<!--langues-->{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
-{end}</div></header>"""
+</nav>{trial}</div></header>"""
 
 
 def footer():
@@ -308,7 +327,7 @@ def voice():
 <span class="cube paper lift"><img loading="lazy" src="/assets/coachs/pub-{logo}.svg" alt=""></span>
 {badge("ok", title, "honey")}</div>
 <a class="capture-ia" href="/assets/coachs/pub-console-{screen}.webp" data-agrandir>
-<span class="preview"><img loading="lazy" width="2000" height="1301" src="/assets/coachs/pub-console-{screen}.webp" alt="Exemple de programme dans la console"></span>
+<span class="preview {screen}"><img loading="lazy" width="2000" height="1301" src="/assets/coachs/pub-console-{screen}.webp" alt="Exemple de programme dans la console"></span>
 <span class="expand">Agrandir le programme <span aria-hidden="true">↗</span></span></a>
 </div>""")
     return f"""<section class="voice wrap section center" id="ia" aria-label="Ton assistant dans la console">
@@ -334,13 +353,6 @@ def student():
 {badge("nutrition", "Repas ajouté", "copper")}
 {badge("agenda", "Ce soir à 18 h", "honey")}
 </div>"""
-
-
-def console_image(file, width, height, alt, label):
-    path = f"/assets/coachs/console-{file}-1812.webp"
-    return f"""<figure id="appli" class="screen {file} motion">
-<a href="{path}" data-agrandir><span class="viewport"><img loading="lazy" width="{width}" height="{height}" src="{path}" alt="{alt}"></span>
-<span class="expand">Agrandir {label} <span aria-hidden="true">↗</span></span></a></figure>"""
 
 
 def conversation():
@@ -403,7 +415,7 @@ def semaine():
     jauges = "".join(f'<label class="jauge"><span>{nom}</span><b aria-hidden="true"></b><progress max="1"></progress></label>'
                      for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
     repas = "".join('<i></i>' for _ in range(21))
-    return f"""<section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
+    return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
 <div class="temps">
 <div class="semaine-profil" role="group" aria-label="Élève fictif">
 <button type="button" aria-pressed="true"><span aria-hidden="true">L</span>Léa</button>
@@ -411,7 +423,7 @@ def semaine():
 <strong class="instant"></strong><span class="compteur"><b></b> / 167 h</span>
 </div>
 <div class="frise">
-<input aria-label="Fais glisser le curseur" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="84">
+<input aria-label="Fais glisser le curseur" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
 <div class="jours" aria-hidden="true"></div></div>
 <div class="semaine-fiche">
 <div class="recuperation">
@@ -429,7 +441,7 @@ def semaine():
 <div class="indicateur forme"><div><h3>Score de forme</h3><b></b><small></small></div>{courbe("forme")}</div>
 </div></div>
 <div class="legende-semaine"><p class="lecture-semaine" id="resume-semaine"></p><span>Exemple fictif</span></div>
-</section><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
+</section></div><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
 
 
 def lesson():
@@ -445,7 +457,7 @@ def lesson():
         ("Message", 5, "Elle veut s’entraîner.<br><em>Moins longtemps.</em>",
          "Léa a 30 minutes ce soir ou 45 demain. Elle autorise ton IA à lire ses messages et peut retirer cet accord à tout moment.",
          conversation(), "Adapter avec mon IA"),
-        ("Durée", 12, "45 min prévues.<br><em>30 min disponibles.</em>",
+        ("Durée", 12, "45 min prévues.<br><em>30 min dispo.</em>",
          f"""Léa n’a que 30 minutes ce soir. Ton IA propose de raccourcir la course.
 <fieldset hidden><legend>Quelle séance choisis-tu&nbsp;?</legend>
 <div class="choices">{choices}</div></fieldset><noscript>Tu peux garder les 30 minutes proposées ou modifier la durée.</noscript>""",
@@ -485,8 +497,7 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 </div>
 <div class="after-demo center" id="suivi-semaine"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
 <p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
-{semaine()}
-{console_image("fiche", 2120, 1800, "Sommeil, repas et entraînement de Léa dans la console", "la fiche de Léa")}</section>"""
+{semaine()}</section>"""
 
 
 def padlock():
@@ -521,7 +532,9 @@ def management():
     tones = ("honey", "copper", "ivory", "amber")
     for i, (slug, label, _, _) in enumerate(FEATURES):
         article, task = examples[slug]
-        links.append(f"""<li id="{slug}" style="--i:{i}"><a href="{HOME}fonctionnalites/{slug}/">
+        # Les comparatifs renvoient à la page publique avec l’ancienne ancre Sport Map.
+        ancre = ' id="sport-map"' if slug == "page-publique" else ""
+        links.append(f"""<li id="{slug}" style="--i:{i}"><a{ancre} href="{HOME}fonctionnalites/{slug}/">
 {cube(slug, tones[(i + i // 4) % 4])}<h3>{label}</h3><span>{task} →</span></a></li>""")
     return f"""<section class="wrap section" id="fonctions">
 <ul class="features motion" aria-label="Fonctions">{"".join(links)}</ul>
@@ -547,11 +560,6 @@ def raccourcis_ia():
 <p class="note">Le lien transmet uniquement cette question au service choisi. Si elle ne s’affiche pas, copie le texte ci-dessus.</p></div></section>"""
 
 
-def visite():
-    return """<div class="center visite" data-visite hidden><a class="btn" target="_blank" rel="noopener noreferrer">Explorer la console sans compte ↗</a>
-<p class="note">Visite simplifiée · Données fictives · Rien ne s’enregistre</p></div>"""
-
-
 def whatsapp(lang):
     # Lien direct vers un brouillon, sans script tiers ni adresse de provenance.
     if lang == "en":
@@ -573,21 +581,13 @@ def home(founders):
     # La grille vit dans Tarifs. Conserver la bascule des offres structurées sur l’accueil mis en cache.
     publics = " ".join(money(public, "en") for _, _, _, public in PLANS) if founders else ""
     return f"""<section class="hero wrap center motion" data-prix-publics="{publics}">
-<div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
-<h1>Logiciel n°&nbsp;1 <span class="mobile-break"></span>pour <span class="desktop-break"></span>les <span class="mobile-break"></span>coachs sportifs,<br>piloté par {eclipse()}</h1>
+<h1>Logiciel n°&nbsp;1 <span>pour</span><br>les <span>coachs sportifs,</span><br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">«&nbsp;Tu crées son programme. Il voit sa séance en direct dans l'appli Ecleptic.<br> Tu suis ses progrès et retrouve du temps pour toi séance après séance.&nbsp;»</p>
 {cta("haut", accueil=True, founders=founders)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {lesson()}
-{visite()}
 {voice()}
 {management()}
-<section class="wrap section split" id="sport-map"><div><p class="label">Sport Map</p>
-<h2>Du premier contact<br><em>à la séance d’essai.</em></h2>
-<p>Une personne cherche un coach près de chez elle. Elle découvre tes spécialités, consulte ta page et te demande une séance d’essai.</p>
-<p>Tu choisis ce qui apparaît sur la carte, de ta ville à ta salle.</p><a class="link" href="{HOME}fonctionnalites/sport-map/">Explorer Sport Map →</a></div>
-<div class="map motion"><img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map">
-{cube("lieu", "honey")}{cube("loupe", "ivory")}</div></section>
 <section class="wrap section closing">
 <div class="split story">{dashboard()}<div class="copy motion">
 <p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>

@@ -1,0 +1,98 @@
+/* Le menu reste utilisable au clavier et au toucher, même sans survol. */
+(() => {
+  const header = document.querySelector(".bandeau");
+  if (!header) return;
+  document.documentElement.classList.add("js");
+  const toggle = header.querySelector(".toggle");
+  const menus = [...header.querySelectorAll("details")];
+  const desktop = matchMedia("(min-width:1001px) and (hover:hover)");
+  let timer;
+
+  function closeOthers(target) {
+    clearTimeout(timer);
+    for (const menu of menus) {
+      if (!menu.contains(target)) menu.open = false;
+    }
+  }
+  function close() {
+    closeOthers(null);
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  toggle.addEventListener("click", () => {
+    if (toggle.getAttribute("aria-expanded") === "true") close();
+    else toggle.setAttribute("aria-expanded", "true");
+  });
+  desktop.addEventListener("change", close);
+
+  for (const item of header.querySelectorAll(".fonctions,.rubrique")) {
+    const menu = item.querySelector("details") || item;
+    const panel = menu.querySelector(".panel");
+    function open() {
+      closeOthers(menu);
+      menu.open = true;
+    }
+    item.addEventListener("pointerenter", event => {
+      if (!desktop.matches || event.pointerType !== "mouse") return;
+      clearTimeout(timer);
+      timer = setTimeout(open, 90);
+    });
+    item.addEventListener("pointerleave", () => {
+      clearTimeout(timer);
+      if (desktop.matches) timer = setTimeout(() => {
+        if (!menu.matches(":focus-within")) menu.open = false;
+      }, 180);
+    });
+    // Laisser le temps de rejoindre les colonnes du panneau en diagonale.
+    panel.addEventListener("pointerenter", () => clearTimeout(timer));
+    item.addEventListener("keydown", event => {
+      if (event.key !== "ArrowDown" || panel.contains(event.target)) return;
+      event.preventDefault();
+      open();
+      panel.querySelector("a").focus();
+    });
+  }
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target) || event.target.closest("a")) close();
+    else closeOthers(event.target);
+  });
+  document.addEventListener("focusin", event => {
+    if (!header.contains(event.target)) close();
+    // Au toucher, attendre le clic pour que le panneau précédent ne déplace pas la cible.
+    else if (event.target.matches(":focus-visible")) closeOthers(event.target);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    const current = menus.find(menu => menu.open);
+    if (current) {
+      closeOthers(null);
+      current.querySelector("summary").focus();
+    } else if (toggle.getAttribute("aria-expanded") === "true") {
+      close();
+      toggle.focus();
+    }
+  });
+
+  // Les anciennes ancres Tarifs de l’accueil restent accessibles sur téléphone.
+  const tarifs = header.querySelector("#tarifs");
+  if (tarifs) {
+    const montrerTarifs = () => {
+      if (location.hash !== "#tarifs") return;
+      if (toggle.offsetWidth) toggle.setAttribute("aria-expanded", "true");
+      tarifs.focus();
+    };
+    montrerTarifs();
+    window.addEventListener("hashchange", montrerTarifs);
+  }
+  // Conserver l’invitation entre guides, pages Coach et inscription.
+  const invite = new URLSearchParams(location.search).get("invite");
+  if (invite && /^[A-Za-z0-9_-]{1,128}$/.test(invite)) {
+    const trial = header.querySelector("[data-essai]").getAttribute("href");
+    for (const link of document.querySelectorAll("a[href]")) {
+      const url = new URL(link.href);
+      if (url.href !== trial && !(url.origin === location.origin && /^\/(coachs|en\/coaches)\//.test(url.pathname))) continue;
+      if (link.getAttribute("href").startsWith("#")) continue;
+      url.searchParams.set("invite", invite);
+      link.href = url.href;
+    }
+  }
+})();

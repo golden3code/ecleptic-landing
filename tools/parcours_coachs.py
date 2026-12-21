@@ -210,7 +210,6 @@ def metiers():
     yield C.DEMO, "Réserver une démo de 25 minutes", desc, (
         intro("Démo", "", "Découvre la console<br><em>en 25 minutes.</em>", desc,
               f'<div class="cta"><a class="btn filled" rel="noreferrer" href="{C.CALENDRIER}">Choisir mon créneau ↗</a></div>')
-        + C.visite()
         + index(((C.HOME + "#demo", "30 secondes avec Léa", "Adapte la séance d’une élève fictive sans rendez-vous."),
                  (C.PRICING, "Préparer mon essai", "Consulte les conditions et les frais selon ton effectif."))))
     desc = "Retrouve les dernières sorties d’Ecleptic et ce qu’elles changent dans le suivi de tes élèves."

@@ -14,24 +14,33 @@ function instantSemaine(heures, second) {
 }
 
 // Les jours à venir restent vides. Les écarts ne comparent que deux observations.
-function tracerSemaine(svg, valeurs, min, max) {
+function tracerSemaine(svg, valeurs, min, max, progression) {
   const trait = svg.querySelector('.trait');
   const surface = svg.querySelector('.surface');
   const point = svg.querySelector('circle');
-  svg.style.visibility = valeurs.length ? 'visible' : 'hidden';
-  if (!valeurs.length) return;
+  svg.style.visibility = progression ? 'visible' : 'hidden';
+  if (!progression) return;
   const x = i => 7 + i * 34;
   const y = v => 59 - 50 * (v - min) / (max - min);
-  let d = 'M7 ' + y(valeurs[0]);
-  for (let i = 1; i < valeurs.length; i++) {
+  let finX = 7, finY = y(valeurs[0]);
+  let d = 'M7 ' + finY;
+  for (let i = 1; i < progression; i++) {
+    // Révéler uniquement la portion parcourue de la courbe entre deux relevés.
+    const t = Math.min(1, progression - i);
     const milieu = x(i) - 17;
-    d += ' C' + milieu + ' ' + y(valeurs[i-1]) + ' ' + milieu + ' ' + y(valeurs[i]) + ' ' + x(i) + ' ' + y(valeurs[i]);
+    const depart = x(i-1), haut = y(valeurs[i-1]), bas = y(valeurs[i]);
+    const ax = depart + 17 * t;
+    const bx = ax + (milieu - ax) * t;
+    const by = haut + (bas - haut) * t * t;
+    finX = bx + (milieu + 17 * t * t - bx) * t;
+    finY = haut + (bas - haut) * t * t * (3 - 2 * t);
+    d += ' C' + ax + ' ' + haut + ' ' + bx + ' ' + by + ' ' + finX + ' ' + finY;
   }
-  const fin = valeurs.length - 1;
   trait.setAttribute('d', d);
   surface.setAttribute('d', d + ' V70 H7 Z');
-  point.setAttribute('cx', x(fin));
-  point.setAttribute('cy', y(valeurs[fin]));
+  point.setAttribute('cx', finX);
+  point.setAttribute('cy', finY);
+  point.setAttribute('opacity', Math.min(1, progression));
 }
 
 function afficherSemaine(fiche) {
@@ -56,6 +65,23 @@ function afficherSemaine(fiche) {
   const duree = minutes => Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0');
   const variation = n => (n > 0 ? '+' : '−') + Math.abs(n);
   let second = false;
+  const parcours = fiche.parentElement;
+  const separation = trouver('.semaine-fiche');
+  const reduire = matchMedia('(prefers-reduced-motion: reduce)');
+  const pause = () => reduire.matches || document.body.classList.contains('still');
+  const series = [instantSemaine(167, false), instantSemaine(167, true)];
+  let position = 0, cible = 0, dessin, precedent;
+
+  function courbes(temps) {
+    const ecart = cible - position;
+    const delta = Math.min(64, temps - precedent);
+    precedent = temps;
+    position = pause() || Math.abs(ecart) < .001 ? cible : position + ecart * (1 - Math.exp(-delta / 75));
+    const serie = series[Number(second)];
+    tracerSemaine(trouver('.nuit svg'), serie.sommeil, 180, 540, position);
+    tracerSemaine(trouver('.forme svg'), serie.forme, 40, 100, position);
+    dessin = position === cible ? null : requestAnimationFrame(courbes);
+  }
 
   function dessiner() {
     const {h, nuits, sommeil, forme, repas, muscles} = instantSemaine(curseur.valueAsNumber, second);
@@ -66,6 +92,7 @@ function afficherSemaine(fiche) {
     trouver('.compteur b').textContent = h + ' h';
     curseur.setAttribute('aria-valuetext', date + ' · +' + h + ' h');
     fiche.style.setProperty('--temps', h / 167 * 100 + '%');
+    fiche.style.setProperty('--or', .28 + .72 * h / 167);
     reperes.forEach((marque, i) => marque.classList.toggle('actuel', i === jour));
 
     const nombre = repas.filter(v => v === 1).length;
@@ -83,8 +110,11 @@ function afficherSemaine(fiche) {
       mesure.querySelector('b').textContent = valeurs[i];
       mesure.querySelector('small').textContent = details[i];
     });
-    tracerSemaine(trouver('.nuit svg'), sommeil, 180, 540);
-    tracerSemaine(trouver('.forme svg'), forme, 40, 100);
+    cible = nuits;
+    if (!dessin) {
+      precedent = performance.now();
+      courbes(precedent);
+    }
     points.forEach((point,i) => {
       point.className = repas[i] === 1 ? 'note-repas' : repas[i] === -1 ? 'absent' : '';
     });
@@ -119,8 +149,52 @@ function afficherSemaine(fiche) {
     });
     dessiner();
   }));
+  let seuil, distance, image, progression;
+  function defiler() {
+    image = null;
+    if (pause()) return;
+    const fraction = Math.max(0, Math.min(1, (seuil - parcours.getBoundingClientRect().top) / distance));
+    if (fraction === progression) return;
+    progression = fraction;
+    const heure = Math.round(fraction * 167);
+    if (heure !== curseur.valueAsNumber) {
+      curseur.value = heure;
+      dessiner();
+    }
+  }
+  function mesurer() {
+    const epinglee = parcours.classList.contains('epinglee');
+    const avant = fiche.getBoundingClientRect();
+    const hauteur = window.innerHeight;
+    const entete = document.querySelector('.bandeau');
+    const haut = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
+    const place = hauteur - haut;
+    const ligne = separation.getBoundingClientRect().top - avant.top;
+    const fixe = !pause() && fiche.offsetHeight + 20 <= place;
+    // La séparation sous les jours donne le départ. Aucun défilement n'est intercepté.
+    const repere = fixe ? haut + (place - fiche.offsetHeight) / 2 + ligne : haut + place * .42;
+    seuil = repere - ligne;
+    distance = fixe ? Math.round(place * 1.65) : Math.max(place * .5, separation.offsetHeight * .74);
+    parcours.style.setProperty('--depart', seuil + 'px');
+    parcours.style.setProperty('--defilement', distance + 'px');
+    parcours.classList.toggle('epinglee', fixe);
+    // Au changement de mode, garder à l'écran la fiche ou le contenu que l'on lisait.
+    if (fixe !== epinglee && avant.top <= seuil + 1) {
+      const position = avant.bottom <= haut ? 1 : curseur.valueAsNumber / 167;
+      const decalage = parcours.getBoundingClientRect().top - avant.top + (fixe ? position * distance : 0);
+      window.scrollBy(0, decalage);
+    }
+    defiler();
+  }
   curseur.addEventListener('input', dessiner);
-  dessiner();
+  window.addEventListener('scroll', () => {
+    if (!image && !pause()) image = requestAnimationFrame(defiler);
+  }, {passive:true});
+  window.addEventListener('resize', mesurer);
+  reduire.addEventListener('change', mesurer);
+  document.querySelector('.motion-switch').addEventListener('click', mesurer);
   fiche.hidden = false;
+  dessiner();
+  mesurer();
 }
 if (typeof document !== 'undefined') document.querySelectorAll('.semaine').forEach(afficherSemaine);

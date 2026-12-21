@@ -2,74 +2,17 @@
 (() => {
   const page = document.body;
   const english = document.documentElement.lang === "en";
-  // Claude renseignera l’adresse publique une fois la visite séparée disponible.
-  const visite = location.hostname === "127.0.0.1" ? "/tools/visite/" : "";
-  if (visite) {
-    for (const bloc of document.querySelectorAll("[data-visite]")) {
-      bloc.querySelector("a").href = visite + (english ? "#en" : "");
-      bloc.hidden = false;
-    }
-  }
-  const toggle = document.querySelector("header .toggle");
-  if (toggle) {
-    document.documentElement.classList.add("js");
-    const header = toggle.closest("header");
-    const menus = [...header.querySelectorAll("details")];
-    const closeOthers = target => {
-      for (const menu of menus) {
-        if (!menu.contains(target)) menu.open = false;
-      }
-    };
-    const close = () => {
-      closeOthers(null);
-      toggle.setAttribute("aria-expanded", "false");
-    };
-    toggle.addEventListener("click", () => {
-      if (toggle.getAttribute("aria-expanded") === "true") close();
-      else toggle.setAttribute("aria-expanded", "true");
+  const filters = document.querySelectorAll("[data-topic]");
+  filters.forEach(filter => filter.addEventListener("click", event => {
+    event.preventDefault();
+    const topic = filter.dataset.topic;
+    filters.forEach(item => {
+      item.setAttribute("aria-pressed", String(item === filter));
     });
-    // Les anciens liens vers la grille de l’accueil pointent désormais sur le lien Tarifs.
-    const tarifs = header.querySelector("#tarifs");
-    if (tarifs) {
-      const montrerTarifs = () => {
-        if (location.hash !== "#tarifs") return;
-        if (toggle.offsetWidth) toggle.setAttribute("aria-expanded", "true");
-        tarifs.focus();
-      };
-      montrerTarifs();
-      window.addEventListener("hashchange", montrerTarifs);
-    }
-    document.addEventListener("click", event => {
-      if (!header.contains(event.target) || event.target.closest("a")) close();
-      else closeOthers(event.target);
+    document.querySelectorAll(".entry").forEach(item => {
+      item.hidden = !!topic && item.dataset.cat !== topic;
     });
-    document.addEventListener("focusin", event => {
-      if (!header.contains(event.target)) close();
-      else closeOthers(event.target);
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key !== "Escape") return;
-      const current = menus.find(menu => menu.open);
-      if (current) {
-        current.open = false;
-        current.querySelector("summary").focus();
-      } else if (toggle.getAttribute("aria-expanded") === "true") {
-        close();
-        toggle.focus();
-      }
-    });
-    const filters = document.querySelectorAll("[data-topic]");
-    filters.forEach(filter => filter.addEventListener("click", event => {
-      event.preventDefault();
-      const topic = filter.dataset.topic;
-      filters.forEach(item => {
-        item.setAttribute("aria-pressed", String(item === filter));
-      });
-      document.querySelectorAll(".entry").forEach(item => {
-        item.hidden = !!topic && item.dataset.cat !== topic;
-      });
-    }));
-  }
+  }));
 
   const hero = document.querySelector(".home .hero");
   const dialogue = document.querySelector(".agrandissement");
@@ -195,17 +138,16 @@
     apparition.observe(serrure);
   }
 
-  // L’agrandissement garde le cadrage de la fiche et exclut le navigateur des captures IA.
+  // Le dialogue reprend exactement les lignes visibles du programme.
   if (dialogue && dialogue.showModal) {
     const cadre = dialogue.querySelector(".detail-ecran");
     for (const lien of document.querySelectorAll("[data-agrandir]")) {
       lien.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
-        const image = lien.querySelector("img").cloneNode();
-        image.loading = "eager";
-        cadre.classList.toggle("programme", lien.classList.contains("capture-ia"));
-        cadre.replaceChildren(image);
+        const apercu = lien.querySelector(".preview").cloneNode(true);
+        apercu.querySelector("img").loading = "eager";
+        cadre.replaceChildren(apercu);
         dialogue.showModal();
         cadre.scrollTo(0, 0);
       });
@@ -215,17 +157,6 @@
     });
     dialogue.addEventListener("close", () => {
       if (!dialogue.open) cadre.replaceChildren();
-    });
-  }
-
-  // Conserver l'invitation dans le parcours coach, sans la joindre au rendez-vous.
-  const value = new URLSearchParams(location.search).get("invite");
-  const invite = value && /^[A-Za-z0-9_-]{1,128}$/.test(value) ? value : null;
-  if (invite) {
-    document.querySelectorAll("a[data-essai],a[href^='/coachs/'],a[href^='/en/coaches/']").forEach(link => {
-      const url = new URL(link.href);
-      url.searchParams.set("invite", invite);
-      link.href = url.href;
     });
   }
 
@@ -255,7 +186,8 @@
     });
     if (schema) schema.textContent = JSON.stringify(graph);
   }
-  const props = {founders:!!months, invite:!!invite};
+  const essai = document.querySelector("[data-essai]");
+  const props = {founders:!!months, invite:!!essai && new URL(essai.href).searchParams.has("invite")};
   if (en) props.lang = "en";
   if (typeof window.track !== "function") return;
   if (page.classList.contains("home")) {

@@ -1381,7 +1381,8 @@ def article_page(a, others, lang="fr"):
     CU = COACH_UI[lang]
     heading = CU["reward_h2"] if coach else U(lang, "reward_h2")
     pitch = (CU["reward_p_live"] if coach_open(lang) else CU["reward_p_wait"]) if coach else U(lang, "reward_p")
-    if coach and lang in ("fr", "en"):
+    guide = coach and lang in ("fr", "en")
+    if guide:
         task, fr, en = parcours.famille(a["slug"])
         heading = en if lang == "en" else fr
         links = [(task, "Voir le parcours", "Explore the workflow"),
@@ -1407,11 +1408,11 @@ def article_page(a, others, lang="fr"):
 <meta property="og:url" content="%(url)s">%(og_image)s
 <script type="application/ld+json">%(jsonld)s</script>%(faqjsonld)s
 %(i18n)s
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css">%(bandeau)s
 </head>
 <body>
 %(nav)s
-<main class="wrap">
+<main class="wrap"%(contenu)s>
 <article>
   <header>
     <span class="label">%(catlink)s &nbsp;&middot;&nbsp; %(date)s &nbsp;&middot;&nbsp; %(mins)s %(min)s</span>
@@ -1446,7 +1447,10 @@ def article_page(a, others, lang="fr"):
         "byline": author_line(lang, v["date"], modified(v)), "sources": sources_block(v.get("sources"), lang),
         "url": url, "jsonld": jsonld, "faqjsonld": faqjsonld, "faqblock": faqblock,
         "og_image": og_image, "hero": hero, "reveal": reveal, "i18n": head_i18n_alts(alts),
-        "nav": nav("coachs" if coach else "articles", lang, alt_fr, alt_en, alts), "date": I.date_label(v["date"], lang),
+        "bandeau": coach_nav_assets() if guide else "",
+        "contenu": ' id="contenu"' if guide else "",
+        "nav": coach_nav(C.GUIDES, lang, alts, guide=True) if guide else nav("coachs" if coach else "articles", lang, alt_fr, alt_en, alts),
+        "date": I.date_label(v["date"], lang),
         "mins": read_min(v), "min": U(lang, "min"),
         "body": coach_notice(a, lang) + v["body"] + tool_callout(a["slug"], lang), "slug": a["slug"], "more": more,
         "u_rl": CU["reward_label"] if coach else U(lang, "reward_label"),
@@ -1456,7 +1460,8 @@ def article_page(a, others, lang="fr"):
         "r_cta": ('<a class="btn gold" href="%s" onclick="track(\'article_cta_click\',{article:\'%s\',lang:\'%s\'})">%s</a>'
                   % (coach_cta_href(lang, "article"), a["slug"], lang, coach_cta_text(lang, "article"))) if coach
                  else store_buttons(lang, "article_cta_click", "article:'%s',lang:'%s'" % (a["slug"], lang)),
-        "footer": footer(lang), "posthog": POSTHOG, "navscripts": nav_scripts(lang),
+        "footer": footer(lang), "posthog": coach_posthog() if guide else POSTHOG,
+        "navscripts": '<script src="/assets/stores.js" defer></script>' if guide else nav_scripts(lang),
     }
 
 
@@ -2049,15 +2054,32 @@ if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
 } else {""", 1).replace("</script>", "}\n</script>")
 
 
+def coach_nav_assets():
+    return f"""
+<link rel="stylesheet" href="{C.asset(C.HOME, "bandeau.css")}">
+<script src="{C.asset(C.HOME, "bandeau.js")}" defer></script>"""
+
+
+def coach_nav(path, lang, alts=None, guide=False):
+    header = C.nav(path)
+    if lang == "en":
+        header = anglais.traduire(header)
+    chemins = {"fr": path, "en": anglais.chemin(path)}
+    if guide:
+        # Conserver les destinations du Journal quand un guide n'a pas encore de traduction.
+        chemins = {"fr": "/", "en": "/en/"}
+    chemins.update(alts or {})
+    return header.replace("<!--langues-->", C.langues(lang, chemins, guide))
+
+
 def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang="fr"):
     en = lang == "en"
     url = SITE + (anglais.chemin(path) if en else path)
-    header = C.nav(path)
+    header = coach_nav(path, lang, alts)
     footer = C.footer()
     demo_css = f'<link rel="stylesheet" href="{C.asset(path, "demo.css")}">' if path == C.HOME else ""
     demo_js = f'<script src="{C.asset(path, "demo.js")}" defer></script>' if path == C.HOME else ""
     if en:
-        header = anglais.traduire(header)
         footer = anglais.traduire(footer).replace('/en/coaches/?lang=en" lang="en"', path + '?lang=fr" lang="fr"')
         if path != C.GUIDES:
             body = anglais.traduire(body)
@@ -2068,7 +2090,6 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
     else:
         footer = footer.replace('/en/coaches/?lang=en', anglais.chemin(path) + '?lang=en')
     if path == C.HOME:
-        header = header.replace("<!--langues-->", C.langues(lang))
         body += C.whatsapp(lang)
     seo = html.escape(title if path.startswith(C.COMPARATIF) else title + " — Ecleptic Coach")
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
@@ -2100,7 +2121,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 {og_image_tags("/assets/coachs/console-accueil-1812.webp")}
 {ld(graph)}
 {languages}
-<link rel="stylesheet" href="{C.asset(path, 'site.css')}">{demo_css}
+<link rel="stylesheet" href="{C.asset(path, 'site.css')}">{demo_css}{coach_nav_assets()}
 {'<link rel="stylesheet" href="/assets/coachs/import.css"><script defer src="/assets/coachs/import.js"></script>' if path == C.CHANGER else ''}
 {'<link rel="stylesheet" href="/assets/coachs/comparatif.css">' if path.startswith(C.COMPARATIF) else ''}
 <script src="{C.asset(path, 'site.js')}" defer></script>{demo_js}

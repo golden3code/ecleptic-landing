@@ -42,22 +42,33 @@
 }catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/coachs/bandeau.css?v=96dada2e">
+<script src="/assets/coachs/bandeau.js?v=861bb027" defer></script>
 </head>
 <body>
-<nav class="site">
-  <a class="logo" href="/">Ecleptic</a>
-  <div class="links">
-    <a href="/" data-mega="app" >Accueil</a>
-    <span class="navjournal">
-    <a href="/articles/" data-mega="journal" >Journal</a>
-    </span>
-    <a href="/science.html" data-mega="science" >Science-Based</a>
-    <a href="/outils/" data-mega="formules">Formules</a>
-    <a href="/coachs/" class="on">Coachs</a>
-    <span class="langsw"><a href="/coachs/coach-sportif-bic-ou-bnc.html" hreflang="fr" lang="fr" data-setlang="fr" class="on" aria-current="true">FR</a><a href="/en/" hreflang="en" lang="en" data-setlang="en">EN</a></span>
-  </div>
-</nav>
-<main class="wrap">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="bandeau"><div class="top"><a class="brand" href="/coachs/"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="">Ecleptic <b>Coach</b></a>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
+<nav id="menu" aria-label="Site coachs">
+<details class="fonctions"><summary>Fonctions</summary>
+<div class="panel"><div class="wrap">
+<div><p class="label">Entraîner et suivre</p><a href="/coachs/fonctionnalites/programmes/">Programmes<small>Construis une semaine de séances et adapte-la à chaque élève.</small></a><a href="/coachs/fonctionnalites/nutrition/">Nutrition<small>Prépare un plan alimentaire à partir de tes recettes.</small></a><a href="/coachs/fonctionnalites/suivi/">Suivi des élèves<small>Consulte les données que ton élève choisit de partager.</small></a><a href="/coachs/fonctionnalites/bilans/">Bilans et questionnaires<small>Le bilan de la semaine, rempli par ton élève.</small></a></div>
+<div><p class="label">Gérer ton activité</p><a href="/coachs/fonctionnalites/agenda/">Agenda et réservation<small>Ouvre des créneaux et choisis les demandes à valider.</small></a><a href="/coachs/fonctionnalites/messagerie/">Messagerie<small>Une messagerie pro, à part de ton WhatsApp perso.</small></a><a href="/coachs/fonctionnalites/paiements/">Paiements et factures<small>Encaisse un pack de séances et retrouve sa facture.</small></a><a href="/coachs/fonctionnalites/page-publique/">Page publique<small>Ta page, tes formules, ta prise de rendez-vous.</small></a></div>
+<div><p class="label">Autour de la console</p>
+<a href="/coachs/fonctionnalites/sport-map/">Sport Map</a><a href="/coachs/fonctionnalites/appli/">L'appli de l'élève</a>
+<a href="/coachs/fonctionnalites/equipe/">Équipe et studios</a><a href="/coachs/fonctionnalites/integrations/">Intégrations</a>
+<a class="link" href="/coachs/fonctionnalites/">Toutes les fonctions →</a></div>
+</div></div></details>
+<div class="rubrique"><a href="/coachs/comparatifs/">Comparatif</a>
+<details><summary aria-label="Ouvrir le menu Comparatif"></summary>
+<div class="panel"><div class="wrap"><a href="/coachs/comparatifs/">Comparer les logiciels<small>Choisis les consoles à mettre côte à côte.</small></a><a href="/coachs/comparatifs/#tableau">Comparer les fonctions<small>Suivi, programmes, nutrition et IA.</small></a><a href="/coachs/comparatifs/#prix">Comparer les tarifs<small>Selon ton nombre d’élèves.</small></a></div></div></details></div><div class="rubrique"><a href="/coachs/tarifs/">Tarifs</a>
+<details><summary aria-label="Ouvrir le menu Tarifs"></summary>
+<div class="panel"><div class="wrap"><a href="/coachs/tarifs/">Voir les formules<small>Starter, Solo, Pro et Studio.</small></a><a href="/coachs/tarifs/#estimation">Estimer mon budget<small>Calcule le coût mensuel de ta console.</small></a><a href="/coachs/tarifs/#inclus">Ce qui est inclus<small>Retrouve les fonctions de chaque formule.</small></a></div></div></details></div><details class="languages">
+<summary aria-label="FR, changer de langue"><span class="flag flag-fr" aria-hidden="true"></span>FR</summary>
+<div><a lang="fr" hreflang="fr" data-setlang="fr" href="/coachs/coach-sportif-bic-ou-bnc.html" aria-current="page"><span class="flag flag-fr" aria-hidden="true"></span>Français</a><a lang="en" hreflang="en" data-setlang="en" href="/en/"><span class="flag flag-en" aria-hidden="true"></span>English</a></div></details><a href="/coachs/guides/" aria-current="page">Guides</a>
+<a class="login" href="https://coach.ecleptic.health/connexion">Se connecter</a>
+</nav><a class="btn" data-essai="barre" href="https://coach.ecleptic.health/connexion?inscription=1">Essai gratuit</a></div></header>
+<main class="wrap" id="contenu">
 <article>
   <header>
     <span class="label"><a class="gold" href="/coachs/guides/">Statut et droit</a> &nbsp;&middot;&nbsp; 5 décembre 2026 &nbsp;&middot;&nbsp; 4 min</span>
@@ -185,14 +196,16 @@
   </div>
 </footer>
 <script>
+if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+  window.track = function () {};
+} else {
   var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
   if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
   function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+}
 </script>
 <script>track('article_view',{article:'coach-sportif-bic-ou-bnc',lang:'fr'});</script>
 <script src="/assets/stores.js" defer></script>
-<script src="/assets/nav-data.js" defer></script>
-<script src="/assets/nav.js" defer></script>
 </body>
 </html>
