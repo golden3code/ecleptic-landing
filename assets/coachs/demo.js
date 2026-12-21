@@ -143,7 +143,8 @@
     const reste = demo.offsetHeight - actions.offsetTop - actions.offsetHeight + margeFleche;
     suivi.style.setProperty("--espace-suivi", (espace - reste) + "px");
   }
-  espacerSuivi();
+  // Mesurer une fois la fiche affichée par semaine.js, avant l'accès par ancre.
+  document.addEventListener("DOMContentLoaded", espacerSuivi, {once:true});
   if ("ResizeObserver" in window) {
     const tailles = new ResizeObserver(espacerSuivi);
     tailles.observe(demo);

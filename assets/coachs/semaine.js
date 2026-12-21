@@ -242,13 +242,35 @@ function afficherSemaine(fiche) {
     }
   }
 
-  let seuil, distance, defilement, progression;
-  const fractionVisible = () => Math.max(0, Math.min(1, (seuil - fiche.getBoundingClientRect().top) / distance));
+  const parcours = fiche.closest('.parcours-semaine');
+  const demo = document.querySelector('#demo');
+  const assistant = document.querySelector('#ia');
+  let seuil, distance, rampe, rallonge, defilement, progression, dernierDecalage;
+
+  // La page défile librement. La fiche avance de 1 à 0,5 px par pixel
+  // défilé, puis reprend sa vitesse initiale avec la même rampe en sortie.
+  function ralentir() {
+    if (!distance) return 0;
+    const total = distance + rallonge;
+    const avance = Math.max(0, Math.min(total, seuil - parcours.getBoundingClientRect().top));
+    if (!rallonge) return avance / distance;
+    const bord = Math.min(avance, total - avance);
+    const frein = bord < rampe ? bord * bord / (4 * rampe) : bord / 2 - rampe / 4;
+    const decalage = avance <= total / 2 ? frein : rallonge - frein;
+    // Garder les mêmes espaces avec les flèches et le micro.
+    if (decalage !== dernierDecalage) {
+      dernierDecalage = decalage;
+      fiche.style.setProperty('--decalage', decalage + 'px');
+      demo.style.setProperty('--decalage', decalage + 'px');
+      assistant.style.setProperty('--decalage', (decalage - rallonge) + 'px');
+    }
+    return (avance - decalage) / distance;
+  }
   function defiler() {
     defilement = null;
-    if (pause()) return;
-    const fraction = fractionVisible();
-    if (fraction === progression) return;
+    if (reduire.matches) return;
+    const fraction = ralentir();
+    if (pause() || fraction === progression) return;
     progression = fraction;
     regler(fraction * 167);
   }
@@ -261,23 +283,49 @@ function afficherSemaine(fiche) {
     seuil = hauteur * 2 / 3;
     const cadrans = trouver('.forme').getBoundingClientRect().top - fiche.getBoundingClientRect().top;
     distance = seuil + cadrans - haut - 24;
+    dernierDecalage = undefined;
+    if (reduire.matches || !CSS.supports('translate', '0 1px')) {
+      rampe = rallonge = 0;
+      parcours.style.removeProperty('padding-bottom');
+      parcours.style.removeProperty('--avance');
+      demo.style.removeProperty('--avance');
+      for (const bloc of [fiche, demo, assistant]) bloc.style.removeProperty('--decalage');
+      if (!reduire.matches) defiler();
+      return;
+    }
+    // Sur chaque rampe, la vitesse moyenne vaut 75 % de la vitesse normale.
+    rampe = Math.min(160, hauteur * .16, distance / 5);
+    rallonge = distance - rampe;
+    parcours.style.paddingBottom = rallonge + 'px';
+    // Inverser le ralentissement pour retrouver la position des deux ancres.
+    // Sur une tablette haute, le suivi apparaît dès l'arrivée sur la démo.
+    const marge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    function calerAncre(bloc, cible) {
+      const trajet = Math.max(0, seuil - marge - cible);
+      const avance = trajet < .75 * rampe
+        ? rampe * (1 - Math.sqrt(1 - trajet / rampe)) ** 2
+        : trajet - rampe / 2;
+      bloc.style.setProperty('--avance', avance + 'px');
+    }
+    const suivi = getComputedStyle(parcours.parentElement);
+    calerAncre(parcours, parseFloat(suivi.scrollMarginTop));
+    const margeDemo = parseFloat(getComputedStyle(demo).getPropertyValue('--ancre-demo')) || 0;
+    calerAncre(demo, margeDemo + demo.offsetHeight + parseFloat(suivi.marginTop));
     defiler();
   }
   function changerAnimation() {
     chargerCorps();
     if (pause()) regler(etat.h);
-    else {
-      progression = undefined;
-      mesurer();
-    }
+    progression = undefined;
+    mesurer();
   }
   curseur.addEventListener('input', () => {
     // Le défilement provoqué par la prise de focus ne doit pas annuler le réglage manuel.
-    progression = fractionVisible();
+    if (!pause()) progression = ralentir();
     regler(curseur.valueAsNumber, true);
   });
   window.addEventListener('scroll', () => {
-    if (!defilement && !pause()) defilement = requestAnimationFrame(defiler);
+    if (!defilement && !reduire.matches) defilement = requestAnimationFrame(defiler);
   }, {passive:true});
   window.addEventListener('resize', mesurer);
   reduire.addEventListener('change', changerAnimation);
@@ -298,6 +346,6 @@ function afficherSemaine(fiche) {
   trouver('.age b').textContent = en ? '36 yrs' : '36 ans';
   trouver('.aiguille').setAttribute('transform', 'rotate(-115.2)');
   dessiner(performance.now(), true);
-  mesurer();
+  document.addEventListener('DOMContentLoaded', mesurer, {once:true});
 }
 if (typeof document !== 'undefined') document.querySelectorAll('.semaine').forEach(afficherSemaine);
