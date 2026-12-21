@@ -63,11 +63,26 @@ function afficherSemaine(fiche) {
     trouver('.jours').append(marque);
     return marque;
   });
+  // Les sept journées qui suivent la séance du mardi soir, du mercredi au mardi.
+  const seances = [
+    [[17, '🏃', 'Course à pied', 'Run'], [70, '🏊', 'Natation', 'Swim'],
+      [95, '🏃', 'Course à pied', 'Run'], [135, '🚴', 'Vélo', 'Cycling']],
+    [[23, '🎾', 'Tennis', 'Tennis'], [41, '🚴', 'Vélo', 'Cycling'],
+      [88, '🏃', 'Course à pied', 'Run'], [116, '🏊', 'Natation', 'Swim'],
+      [162, '🏋️', 'Musculation', 'Strength training']]
+  ];
+  const agenda = jours.slice(1).map(jour => {
+    const caseJour = document.createElement('li');
+    const sport = document.createElement('span');
+    caseJour.append(jour.slice(0, 2), sport);
+    trouver('.agenda-semaine').append(caseJour);
+    return sport;
+  });
   const duree = minutes => Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0');
   const variation = n => (n > 0 ? '+' : '−') + Math.abs(n);
   let second = false;
-  const separation = trouver('.semaine-fiche');
-  const bilan = trouver('.bilan');
+  const indicateurs = trouver('.semaine-fiche');
+  const seancesEnregistrees = trouver('.seances');
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
   const pause = () => reduire.matches || document.body.classList.contains('still');
   const series = [instantSemaine(167, false), instantSemaine(167, true)];
@@ -80,7 +95,6 @@ function afficherSemaine(fiche) {
     position = pause() || Math.abs(ecart) < .001 ? cible : position + ecart * (1 - Math.exp(-delta / 75));
     const serie = series[Number(second)];
     tracerSemaine(trouver('.nuit .courbe'), serie.sommeil, 180, 540, position);
-    tracerSemaine(trouver('.forme .courbe'), serie.forme, 40, 100, position);
     dessin = position === cible ? null : requestAnimationFrame(courbes);
   }
 
@@ -91,12 +105,34 @@ function afficherSemaine(fiche) {
     trouver('.aiguille').setAttribute('transform', 'rotate(' + (-180 * (age - 20) / 25) + ')');
   }
 
+  function afficherSeances(h) {
+    const passees = seances[Number(second)].filter(([debut]) => debut <= h);
+    trouver('.seances b').textContent = passees.length;
+    agenda.forEach((sport, i) => {
+      const seance = passees.find(([debut]) => Math.floor((19 + debut) / 24) === i + 1);
+      const emoji = seance ? seance[1] : '';
+      if (sport.textContent === emoji) return;
+      sport.textContent = emoji;
+      if (seance) {
+        const heure = (19 + seance[0]) % 24;
+        const detail = jours[i + 1] + ' · ' + (en ? heure + ':00 · ' + seance[3] : heure + ' h · ' + seance[2]);
+        sport.setAttribute('role', 'img');
+        sport.setAttribute('aria-label', detail);
+        sport.title = detail;
+      } else {
+        sport.removeAttribute('role');
+        sport.removeAttribute('aria-label');
+        sport.removeAttribute('title');
+      }
+    });
+  }
+
   function dessiner() {
     const {h, nuits, sommeil, forme, repas, muscles} = instantSemaine(curseur.valueAsNumber, second);
     const heure = (19 + h) % 24;
     const jour = Math.floor((19 + h) / 24);
     const date = jours[jour] + ' · ' + (en ? heure + ':00' : heure + ' h');
-    trouver('.instant').textContent = date;
+    afficherSeances(h);
     trouver('.compteur b').textContent = h + ' h';
     curseur.setAttribute('aria-valuetext', date + ' · +' + h + ' h');
     fiche.style.setProperty('--temps', h / 167 * 100 + '%');
@@ -166,7 +202,7 @@ function afficherSemaine(fiche) {
   function defiler() {
     image = null;
     if (pause()) return;
-    const fraction = Math.max(0, Math.min(1, (seuil - separation.getBoundingClientRect().top) / distance));
+    const fraction = Math.max(0, Math.min(1, (seuil - indicateurs.getBoundingClientRect().top) / distance));
     if (fraction === progression) return;
     progression = fraction;
     const heure = Math.round(fraction * 167);
@@ -181,10 +217,10 @@ function afficherSemaine(fiche) {
     const haut = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
     const place = hauteur - haut;
     // La semaine avance dès que les premiers indicateurs entrent dans la zone de lecture.
-    // Sur une colonne, prolonger le parcours jusqu'à ce que le bilan remonte sous la frise.
-    const ligne = separation.getBoundingClientRect().top;
+    // Quand l’agenda passe sous les repas, lui laisser le temps de défiler lui aussi.
+    const ligne = indicateurs.getBoundingClientRect().top;
     const frise = ligne - fiche.getBoundingClientRect().top;
-    const decalage = bilan.getBoundingClientRect().top - ligne;
+    const decalage = seancesEnregistrees.getBoundingClientRect().top - ligne;
     seuil = hauteur - place * .12;
     distance = seuil - haut - Math.min(frise, place * .3) + decalage;
     defiler();

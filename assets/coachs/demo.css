@@ -202,7 +202,6 @@
 .semaine-profil button + button span { background:#e9be78; color:#362208 }
 .semaine-profil button[aria-pressed=true] { color:white; background:#302d27; box-shadow:inset 0 1px 1px #ffffff14 }
 .semaine-profil button:hover { color:white }
-.instant { grid-column:2; font-size:clamp(18px,2vw,26px); line-height:1.15; font-weight:450; letter-spacing:-.035em }
 .compteur { color:var(--neutre); white-space:nowrap; font-size:16px }
 .compteur b { color:var(--ambre); font-weight:500; font-size:1.56em }
 .frise { margin:13px 0 clamp(36px,4vw,56px) }
@@ -219,32 +218,34 @@
 .jours { position:relative; height:20px; color:var(--neutre); font-size:13px; margin:-1px 10px 0 }
 .jours span { position:absolute; transform:translateX(-50%) }
 .jours .actuel { color:var(--ambre); font-weight:600 }
-.semaine-fiche { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:6% }
-.recuperation { display:grid; grid-template-columns:53% 47%; grid-template-rows:auto 1fr; align-items:center }
-.recuperation .anatomie { grid-area:1/1/3/2 }
+.semaine-fiche {
+  display:grid; grid-template-columns:24% repeat(3,minmax(0,1fr)); gap:clamp(32px,4vw,52px) 3%;
+  grid-template-areas:"corps nuit repas seances" "corps muscles forme age";
+}
+.recuperation,.bilan { display:contents }
+.anatomie { grid-area:corps }
+.nuit { grid-area:nuit }
+.repas { grid-area:repas }
+.seances { grid-area:seances }
+.muscles { grid-area:muscles }
+.forme { grid-area:forme }
+.age { grid-area:age }
 .anatomie { position:relative; height:100%; min-height:330px; overflow:hidden; mask-image:linear-gradient(#000 84%,transparent) }
-.palette { position:absolute }
 .silhouette { position:absolute; inset:6% 0 auto; margin:auto; width:100%; max-width:260px; height:110%; pointer-events:none }
 .silhouette img { position:absolute; inset:0; height:100%; width:100%; object-fit:contain; object-position:50% 0 }
 .silhouette img:nth-child(2) { opacity:var(--muscle0) }
 .silhouette img:nth-child(3) { opacity:var(--muscle1) }
 .silhouette img:nth-child(4) { opacity:var(--muscle2) }
-/* Le visuel masculin inclut déjà les muscles cuivrés. Les fondre dans l’or de base au repos. */
-.homme { aspect-ratio:693/1200; height:auto }
-.homme img:first-child { filter:url(#or-repos) }
-.homme img:nth-child(2) { mask-image:radial-gradient(ellipse 31% 12% at 47% 42%,black 73%,transparent) }
-.homme img:nth-child(3) { mask-image:radial-gradient(ellipse 13% 11% at 12% 39%,black 64%,transparent),radial-gradient(ellipse 9% 10% at 79% 39%,black 62%,transparent) }
-.homme img:nth-child(4) { mask-image:radial-gradient(ellipse 10% 12% at 12% 54%,black 62%,transparent),radial-gradient(ellipse 10% 11% at 78% 53%,black 65%,transparent) }
+
 .semaine h3 { font-weight:500; text-transform:uppercase; font-size:13px; letter-spacing:.13em; color:var(--neutre) }
-.muscles { padding-block:24px }
+.muscles h3 { text-align:center }
 .jauge { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:10px 6px; margin-top:26px; font-size:15px; color:#ded8ce }
 .jauge b { color:#ffd080; font-weight:500; white-space:nowrap }
 .jauge progress { appearance:none; width:100%; min-width:0; grid-column:1/-1; height:4px; border-radius:6px; overflow:hidden; background:#38342d; border:none }
 .jauge progress::-webkit-progress-bar { background:#38342d; border-radius:6px }
 .jauge progress::-webkit-progress-value { background:linear-gradient(90deg,#bd7428,#ffce65); border-radius:6px }
 .jauge progress::-moz-progress-bar { background:linear-gradient(90deg,#bd7428,#ffce65); border-radius:6px }
-.bilan { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,3vw,44px) 6%; text-align:center }
-.indicateur { display:flex; align-items:center; flex-direction:column }
+.indicateur { display:flex; align-items:center; flex-direction:column; text-align:center }
 .indicateur b { font-size:clamp(32px,3.3vw,44px); font-weight:300; line-height:1.1; letter-spacing:-.045em; white-space:nowrap }
 .indicateur>b { margin:12px 0 5px }
 .indicateur small { color:var(--neutre); font-size:13px; line-height:1.4; min-height:1.4em }
@@ -254,6 +255,13 @@
 .points i { background:#322f29; border-radius:3px }
 .points i.note-repas { background:linear-gradient(110deg,#edaf58,#d88a26) }
 .points i.absent { background:none; border:1px dashed #c9c1b0 }
+.agenda-semaine {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); width:100%; min-height:60px;
+  margin-top:14px; padding:6px 4px; background:#000; border-radius:10px;
+}
+.agenda-semaine li { display:grid; place-items:center; grid-template-rows:16px 1fr; font-size:11px; color:var(--neutre) }
+.agenda-semaine span { font-size:clamp(16px,1.65vw,21px); line-height:1 }
+.agenda-semaine span:empty { width:4px; height:4px; background:#433e36; border-radius:50% }
 
 /* Deux cadrans sans boîtier. Le score s’éclaire à chaque nuit, l’âge reste lié au profil. */
 .cadran { position:relative; width:min(96%,166px); aspect-ratio:1; margin:14px 0; display:flex; flex-direction:column; align-items:center; justify-content:center }
@@ -264,8 +272,6 @@
 .forme .graduations path:nth-of-type(5n+1) { stroke-width:1.6 }
 .forme .graduations path:nth-of-type(10n+1) { stroke-width:2.6 }
 .forme .graduations path.allume { opacity:1 }
-.forme .courbe { width:40%; margin-top:3px; color:var(--ambre) }
-.forme .courbe .trait { stroke-width:5 }
 .age .graduations { margin-top:4px }
 .age .graduations .piste { stroke-width:3; opacity:.1 }
 .age .graduations path:nth-of-type(5n+2) { stroke-width:1.5; opacity:.85 }
@@ -273,20 +279,23 @@
 .legende-semaine { display:flex; align-items:baseline; gap:20px; justify-content:space-between; margin-top:38px; color:var(--text); font-size:15px }
 .lecture-semaine { text-wrap:pretty; min-height:3.2em }
 .legende-semaine span { color:var(--muted); font-size:12px; white-space:nowrap }
-@media(max-width:1000px) {
-  .semaine-fiche { gap:4% }
-  .recuperation { grid-template-columns:49% 51% }
-  .semaine h3 { font-size:12px; letter-spacing:.09em }
+@media(max-width:1120px) {
+  .semaine-fiche { column-gap:2% }
+  .semaine h3 { font-size:clamp(11px,1.2vw,13px); letter-spacing:.065em }
   .jauge { font-size:14px }
   .indicateur small { font-size:12px }
 }
 @media(max-width:800px) {
   .frise { margin:6px 0 30px }
-  .semaine-fiche { grid-template-columns:1fr; gap:34px }
-  .recuperation { grid-template-columns:48% 52% }
-  .instant { font-size:clamp(16px,4.6vw,24px) }
+  .semaine-fiche {
+    grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 5%;
+    grid-template-areas:"corps muscles" "nuit repas" "seances seances" "forme age";
+  }
   .anatomie { min-height:clamp(246px,65vw,330px) }
-  .homme { max-width:186px }
+  .muscles { align-self:center }
+  .muscles h3 { text-align:left }
+  .agenda-semaine { max-width:440px; min-height:68px }
+  .agenda-semaine span { font-size:22px }
   .jauge { margin-top:18px; gap:7px }
   .compteur { font-size:13px }
   .jours { font-size:11px }
@@ -306,7 +315,6 @@
   .semaine-profil button { gap:4px; padding:4px 7px 4px 3px; font-size:14px }
   .semaine-profil button span { width:25px; height:25px }
   .jauge { font-size:12px }
-  .instant:lang(en) { font-size:14px }
   .semaine h3 { letter-spacing:.04em }
 }
 @media(forced-colors:active) {

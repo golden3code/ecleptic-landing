@@ -415,15 +415,15 @@ def reception():
 
 
 def semaine():
-    def couches(noms):
-        return "".join(f'<img src="/assets/coachs/corps-{nom}.webp" loading="lazy" alt="">' for nom in noms)
+    def couches(profil):
+        return "".join(f'<img src="/assets/coachs/corps-{profil}-{zone}.webp" loading="lazy" alt="">'
+                       for zone in ("repos", "pecs", "delts", "biceps"))
 
-    def courbe(cle):
-        return f"""<svg class="courbe" aria-hidden="true" viewBox="0 0 220 70">
-<defs><linearGradient id="fond-{cle}" x2="0" y2="1">
+    courbe = """<svg class="courbe" aria-hidden="true" viewBox="0 0 220 70">
+<defs><linearGradient id="fond-nuit" x2="0" y2="1">
 <stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
 </linearGradient></defs>
-<path class="surface" fill="url(#fond-{cle})"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path class="surface" fill="url(#fond-nuit)"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg>"""
 
     def graduations(age=False):
@@ -453,21 +453,18 @@ def semaine():
 <div class="jours" aria-hidden="true"></div></div>
 <div class="semaine-fiche">
 <div class="recuperation">
-<strong class="instant"></strong>
 <div class="anatomie" aria-hidden="true">
-<div class="silhouette">{couches(["femme-" + x for x in ("repos","pecs","delts","biceps")])}</div>
-<svg class="palette" width="0" height="0"><defs>
-<filter id="or-repos" color-interpolation-filters="sRGB">
-<feColorMatrix values="1.03 0 0 0 0  .58 .34 .08 0 0  0 .06 .91 0 0  0 0 0 1 0"/>
-</filter></defs></svg>
-<div class="silhouette homme" hidden>{couches(["face"] * 4)}</div></div>
+<div class="silhouette">{couches("femme")}</div>
+<div class="silhouette" hidden>{couches("homme")}</div></div>
 <div class="muscles"><h3>Récupération</h3>{jauges}</div></div>
 <div class="bilan">
-<div class="indicateur nuit"><h3>Dernière nuit</h3><b></b><small></small>{courbe("nuit")}</div>
+<div class="indicateur nuit"><h3>Dernière nuit</h3><b></b><small></small>{courbe}</div>
 <div class="indicateur repas"><h3>Repas notés</h3><b></b><small></small><div class="points" aria-hidden="true">{repas}</div></div>
+<div class="indicateur seances"><h3>Séances enregistrées</h3><b></b><small>Depuis la séance</small>
+<ul class="agenda-semaine"></ul></div>
 <div class="indicateur forme"><h3>Score de forme</h3>
 <div class="cadran"><svg class="graduations" aria-hidden="true" viewBox="-75 -75 150 150">{graduations()}</svg>
-<b></b>{courbe("forme")}</div><small></small></div>
+<b></b></div><small></small></div>
 <div class="indicateur age"><h3>Âge biologique</h3>
 <div class="cadran"><b></b>
 <svg class="graduations" aria-hidden="true" viewBox="-78 -10 156 90">
