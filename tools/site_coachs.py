@@ -110,6 +110,20 @@ def brand():
     return f'<a class="brand" href="{HOME}"><img src="{LOGO}" alt="">Ecleptic <b>Coach</b></a>'
 
 
+def langues(lang):
+    def drapeau(code):
+        return f'<span class="flag flag-{code}" aria-hidden="true"></span>'
+
+    label = "EN, change language" if lang == "en" else "FR, changer de langue"
+    liens = []
+    for code, nom, url in (("fr", "Français", HOME), ("en", "English", "/en/coaches/")):
+        actif = ' aria-current="page"' if lang == code else ""
+        liens.append(f'<a lang="{code}" hreflang="{code}" href="{url}?lang={code}"{actif}>{drapeau(code)}{nom}</a>')
+    return f"""<details class="languages">
+<summary aria-label="{label}">{drapeau(lang)}{lang.upper()}</summary>
+<div>{"".join(liens)}</div></details>"""
+
+
 def nav(path):
     def link(url, label):
         current = ' aria-current="page"' if path == url else (
@@ -126,6 +140,8 @@ def nav(path):
     trial = f'<a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>'
     # Sur l'accueil, garder l'essai accessible quand le menu est replié.
     end = f'</nav>{trial}' if path == HOME else f'{trial}\n</nav>'
+    # Insérer les deux noms de langue après la traduction du bandeau.
+    selector = "<!--langues-->" if path == HOME else ""
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header><div class="wrap top">{brand()}
 <button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
@@ -139,7 +155,7 @@ def nav(path):
 <a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
 <a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
 </div></div></details>
-{link(COMPARATIF, "Comparatif")}{link(PRICING, "Tarifs")}{link(GUIDES, "Guides")}
+{link(COMPARATIF, "Comparatif")}{link(PRICING, "Tarifs")}{selector}{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
 {end}</div></header>"""
 
@@ -165,13 +181,16 @@ def footer():
 </div></footer>"""
 
 
-def cta(place, hint=True, accueil=False):
+def cta(place, hint=True, accueil=False, founders=False):
     note = "<small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small>" if hint else ""
     destination = DEMO
     if accueil:
         if place == "haut":
             destination = "#demo"
-            note = "<small>15 jours sans carte <span>·</span> Démo interactive de 30 s</small>"
+            note = "<small>15 jours sans carte</small>"
+            if founders:
+                note = (f'<small data-founder><a href="{PRICING}" title="Offre Fondateurs en France, voir les conditions">'
+                        '45 jours offerts, seulement en ce moment&nbsp;!</a></small>' + note)
         return f"""<div class="cta actions-accueil"><div>
 <a data-essai="{place}" href="{TRIAL}">Commencer mon essai</a>
 <a href="{destination}">Je veux une démo&nbsp;!</a>
@@ -423,11 +442,12 @@ def lesson():
         ("Fiche", 0, "Léa a dormi<br><em>4 h 10.</em>",
          "Léa partage ses nuits avec toi. Tu gardes les 45 minutes de course prévues ce soir&nbsp;?",
          student(), "Demander son ressenti"),
-        ("Message", 5, "Elle veut courir.<br><em>Mais moins longtemps.</em>",
+        ("Message", 5, "Elle veut s’entraîner.<br><em>Moins longtemps.</em>",
          "Léa a 30 minutes ce soir ou 45 demain. Elle autorise ton IA à lire ses messages et peut retirer cet accord à tout moment.",
          conversation(), "Adapter avec mon IA"),
-        ("Durée", 12, '<span data-auteur>Ton IA propose</span><br><em><span data-minutes>30</span> minutes.</em>',
-         f"""<fieldset hidden><legend>45 minutes prévues. Tu choisis combien&nbsp;?</legend>
+        ("Durée", 12, "45 min prévues.<br><em>30 min disponibles.</em>",
+         f"""Léa n’a que 30 minutes ce soir. Ton IA propose de raccourcir la course.
+<fieldset hidden><legend>Quelle séance choisis-tu&nbsp;?</legend>
 <div class="choices">{choices}</div></fieldset><noscript>Tu peux garder les 30 minutes proposées ou modifier la durée.</noscript>""",
          clock_face(), "Vérifier la séance"),
         ("Validation", 20, "C’est toi<br><em>qui confirmes.</em>",
@@ -441,7 +461,7 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
     )
     chapters, frames = [], []
     for i, (name, start, title, copy, picture, action) in enumerate(slides):
-        chapters.append(f'<button type="button" aria-label="Étape {i+1}, {name}" aria-controls="scene-{i}"><span>{name}</span></button>')
+        chapters.append(f'<button type="button" aria-label="Étape {i+1}, {name}" aria-controls="scene-{i}"></button>')
         primary = (f'<a data-essai="demo" href="{TRIAL}">{action}</a>' if i == 4 else
                    f'<button type="button" data-next>{action}</button>')
         secondary = {3: '<button type="button" class="revise">Modifier</button>',
@@ -450,14 +470,16 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 <div class="narration"><h2 tabindex="-1">{title}</h2><div class="scenario">{copy}</div></div>
 <div class="art" aria-hidden="true">{picture}</div>
 <div class="scene-actions" hidden>{primary}{secondary}</div></div>""")
-    return f"""<section class="wrap section" id="entre-deux" aria-label="Entre deux séances">
+    return f"""<section class="wrap" id="entre-deux" aria-label="Entre deux séances">
 <div class="walk motion" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
-<div class="transport" hidden>
-<button type="button" class="play" aria-label="Lire la démo"></button>
-<p class="label">Démo interactive</p>
-<div class="chapters" role="group" aria-label="Étapes de la démo">{''.join(chapters)}</div>
-<span class="elapsed" aria-hidden="true"><span>0:00</span> / 0:30</span></div>
+<div class="chapters" role="group" aria-label="Étapes de la démo" hidden>{''.join(chapters)}</div>
 <div class="frames">{''.join(frames)}</div><span class="announcement" role="status"></span>
+<div class="walk-nav" hidden>
+<button type="button" class="previous" aria-label="Étape précédente">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+<button type="button" class="next" aria-label="Étape suivante">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+</div>
 <div class="walk-foot"><span>Exemple fictif · Aucun envoi réel</span>
 <a href="{DEMO}">Réserver une démo de 25 min ↗</a></div>
 </div>
@@ -553,8 +575,8 @@ def home(founders):
     return f"""<section class="hero wrap center motion" data-prix-publics="{publics}">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
 <h1>Logiciel n°&nbsp;1 <span class="mobile-break"></span>pour <span class="desktop-break"></span>les <span class="mobile-break"></span>coachs sportifs,<br>piloté par {eclipse()}</h1>
-<div class="hero-foot"><p class="lead">Tu vois comment ton élève récupère.<br> Tu adaptes sa séance avant qu’il arrive.</p>
-{cta("haut", accueil=True)}</div></section>
+<div class="hero-foot"><p class="lead">«&nbsp;Tu crées son programme. Il voit sa séance en direct dans l'appli Ecleptic.<br> Tu suis ses progrès et retrouve du temps pour toi séance après séance.&nbsp;»</p>
+{cta("haut", accueil=True, founders=founders)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {lesson()}
 {visite()}

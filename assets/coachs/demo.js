@@ -3,10 +3,12 @@
   const en = document.documentElement.lang === "en";
   const demo = document.querySelector("#demo");
   const scenes = [...demo.querySelectorAll(".scene")];
-  const chapters = [...demo.querySelectorAll(".chapters button")];
+  const steps = demo.querySelector(".chapters");
+  const chapters = [...steps.querySelectorAll("button")];
+  const arrows = demo.querySelector(".walk-nav");
+  const previous = arrows.querySelector(".previous");
+  const next = arrows.querySelector(".next");
   const starts = scenes.map(scene => Number(scene.dataset.start)).concat(30);
-  const play = demo.querySelector(".play");
-  const time = demo.querySelector(".elapsed span");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const choices = demo.querySelector("fieldset");
   const announcement = demo.querySelector("[role=status]");
@@ -14,14 +16,12 @@
   let index = 0;
   let elapsed = 0;
   let visible = false;
-  let paused = false;
   let editing = false;
   let lastTick;
   let timer;
 
   function setDuration(value) {
     const minutes = Number(value);
-    demo.querySelector("[data-auteur]").textContent = minutes === 30 ? (en ? "Your AI suggests" : "Ton IA propose") : (en ? "You choose" : "Tu choisis");
     demo.querySelectorAll("[data-minutes]").forEach(node => { node.textContent = minutes; });
     demo.querySelectorAll("[data-course]").forEach(node => { node.textContent = minutes - 10; });
     demo.querySelectorAll("[data-jour]").forEach(node => {
@@ -30,8 +30,7 @@
     demo.style.setProperty("--minutes", minutes);
   }
 
-  function paintTime() {
-    time.textContent = "0:" + String(Math.floor(elapsed)).padStart(2, "0");
+  function paintProgress() {
     const fraction = (elapsed - starts[index]) / (starts[index + 1] - starts[index]);
     chapters[index].style.setProperty("--progress", (100 * fraction) + "%");
   }
@@ -47,31 +46,31 @@
       chapters[i].style.setProperty("--progress", i < index ? "100%" : "0%");
     });
     chapters[validation + 1].disabled = index <= validation;
+    previous.disabled = index === 0;
+    next.disabled = index >= validation;
     const heading = scenes[index].querySelector("h2");
     if (focus) heading.focus({preventScroll:true});
     else if (visible) announcement.textContent = heading.innerText;
-    paintTime();
+    paintProgress();
   }
 
   function refresh() {
     clearInterval(timer);
     timer = null;
-    const manual = reduced.matches || document.body.classList.contains("still");
+    const manual = reduced.matches || document.body.classList.contains("still") || !("IntersectionObserver" in window);
     const waiting = index === validation && elapsed >= starts[validation + 1];
     const finished = elapsed === 30;
-    play.disabled = waiting || (manual && !finished);
-    play.classList.toggle("running", !paused && !editing && !finished && !play.disabled);
-    play.setAttribute("aria-label", en ? (finished ? "Replay demo" : waiting ? "Waiting for your confirmation"
-      : manual ? "Manual demo" : paused || editing ? "Resume demo" : "Pause demo") : finished ? "Rejouer la démo" : waiting ? "En attente de ta confirmation"
-      : manual ? "Démo en mode manuel" : paused || editing ? "Reprendre la démo" : "Suspendre la démo");
-    demo.classList.toggle("frozen", manual || paused || waiting || finished);
-    if (!visible || document.hidden || manual || paused || editing || waiting || finished) return;
+    const inView = visible && !document.hidden;
+    if (inView) demo.classList.add("active");
+    demo.classList.toggle("paused", !inView);
+    demo.classList.toggle("frozen", manual || waiting || finished);
+    if (!inView || manual || editing || waiting || finished) return;
     lastTick = performance.now();
     timer = setInterval(() => {
       const now = performance.now();
       elapsed = Math.min(starts[index + 1], elapsed + (now - lastTick) / 1000);
       lastTick = now;
-      paintTime();
+      paintProgress();
       if (elapsed < starts[index + 1]) return;
       if (index < validation) show(index + 1, scenes[index].contains(document.activeElement));
       else refresh();
@@ -79,21 +78,24 @@
   }
 
   function restart(focus) {
-    paused = false;
     choices.querySelector('[value="30"]').checked = true;
     setDuration(30);
     show(0, focus);
     refresh();
   }
 
-  chapters.forEach((button, i) => button.addEventListener("click", () => {
-    if (i > validation && index <= validation) return;
-    show(i, false);
+  // Seul le bouton de confirmation de la séance ouvre la dernière étape.
+  function navigate(step) {
+    if (step < 0 || step >= scenes.length || chapters[step].disabled) return;
+    show(step, false);
     refresh();
-  }));
+  }
+  chapters.forEach((button, i) => button.addEventListener("click", () => navigate(i)));
+  previous.addEventListener("click", () => navigate(index - 1));
+  next.addEventListener("click", () => navigate(index + 1));
   scenes.forEach((scene, i) => {
-    const next = scene.querySelector("[data-next]");
-    if (next) next.addEventListener("click", () => {
+    const action = scene.querySelector("[data-next]");
+    if (action) action.addEventListener("click", () => {
       if (i !== index) return;
       show(i + 1, true);
       refresh();
@@ -117,15 +119,9 @@
   document.querySelector('.hero a[href="#demo"]').addEventListener("click", event => {
     if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) restart(false);
   });
-  play.addEventListener("click", () => {
-    if (elapsed === 30) return restart(true);
-    paused = !(paused || editing);
-    editing = false;
-    refresh();
-  });
-
   demo.classList.add("ready");
-  demo.querySelector(".transport").hidden = false;
+  steps.hidden = false;
+  arrows.hidden = false;
   demo.querySelectorAll(".scene-actions").forEach(node => { node.hidden = false; });
   choices.hidden = false;
   restart(false);
@@ -140,7 +136,6 @@
     observer.observe(demo);
   } else {
     visible = true;
-    paused = true;
     refresh();
   }
 })();

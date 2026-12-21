@@ -1,32 +1,21 @@
 /* Un seul espace pour les cinq étapes, même quand les textes changent de hauteur. */
 .walk { --minutes:30; --accent:#ffc758; max-width:1100px; margin:auto }
 .walk .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-.transport:not([hidden]),.walk-foot { display:flex; align-items:center; gap:22px }
-.transport { min-height:58px }
-.transport .label { margin:0; color:var(--ink); letter-spacing:.2em }
-.play { flex:none; width:44px; height:44px; display:grid; place-items:center; border-radius:50%; background:var(--cuivre); color:var(--bg) }
-.play::before { content:""; border:7px solid transparent; border-right:0; border-left:11px solid; margin-left:3px }
-.play.running::before { border:0; border-inline:3px solid; margin:0; width:5px; height:14px }
-.play:disabled { opacity:.45; cursor:default }
 .walk :focus-visible { outline-color:white }
-@media (prefers-reduced-motion:no-preference) {
-  body:not(.still) :is(.play,.choices span) { transition:background-color 150ms ease-in-out }
-}
 @media (hover:hover) {
-  .play:hover:enabled,.choices label:hover input:checked+span { background:var(--cuivre-survol) }
+  .choices label:hover input:checked+span { background:var(--cuivre-survol) }
   .choices label:hover input:not(:checked)+span { background:#ffffff14 }
 }
-.play:enabled:active,.choices label input:active+span { background:var(--cuivre-appui); color:var(--bg) }
-.chapters { display:flex; flex:1; gap:10px; margin-inline:3% 1% }
-.chapters button { flex:1; height:46px; position:relative; font-size:14px; text-align:left; color:var(--muted); padding:0 0 12px }
+.choices label input:active+span { background:var(--cuivre-appui); color:var(--bg) }
+.chapters:not([hidden]) { display:flex; gap:10px }
+.chapters button { flex:1; min-width:0; height:44px; position:relative; padding:0 }
 .chapters button::before,.chapters button::after {
-  content:""; position:absolute; left:0; bottom:4px; background:#393329; height:3px; border-radius:2px; width:100%;
+  content:""; position:absolute; left:0; top:calc(50% - 1.5px); background:#393329; height:3px; border-radius:2px; width:100%;
 }
 .chapters button::after { width:var(--progress,0%); background:var(--cuivre) }
-.chapters button[aria-current=step],.chapters button:hover:enabled { color:white }
+.chapters button[aria-current=step]::before { background:#855737 }
+.chapters button:hover:enabled::before { background:var(--muted) }
 .chapters button:disabled { cursor:default }
-.elapsed { font-variant-numeric:tabular-nums; color:var(--muted); font-size:14px; white-space:nowrap }
-.elapsed span { color:var(--ink) }
 .ready .frames { display:grid }
 .scene {
   grid-area:1/1; display:grid; align-items:center; grid-template-columns:1fr 48%;
@@ -41,12 +30,22 @@
 .scene h2 em,.after-demo em { color:var(--accent) }
 .scenario { margin-top:22px; max-width:435px; color:var(--text); font-weight:350; font-size:clamp(16px,1.3vw,19px); line-height:1.55; text-wrap:pretty }
 .scenario fieldset,.scenario legend { border:0; padding:0; margin:0; min-width:0 }
+.scenario fieldset { margin-top:10px }
+.scenario legend { color:var(--ink); font-weight:550 }
 .choices span { line-height:1.25; border-radius:36px; color:white; font-weight:600; font-size:16px }
 .choices small { font-size:12px; font-weight:400; margin-top:4px; display:block }
 .choices input:checked+span { border-color:transparent; color:var(--bg); background:var(--cuivre) }
 .scene-actions:not([hidden]) { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-self:start; align-self:start; grid-area:action; margin:0 }
+.walk-nav:not([hidden]) { display:flex; justify-content:flex-end; margin-bottom:4px }
+.walk-nav button { display:grid; place-items:center; width:44px; height:44px; padding:0; color:var(--cuivre) }
+.walk-nav svg { width:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round }
+.walk-nav button:disabled { opacity:.35; cursor:default }
+.walk-nav button:enabled:hover { color:var(--ink) }
+@media (max-width:1279px) {
+  .walk-nav { padding-right:var(--contact-taille) }
+}
 .walk-foot a:hover { color:var(--accent) }
-.walk-foot { justify-content:space-between; padding-top:20px; border-top:1px solid var(--line); font-size:14px; color:var(--muted) }
+.walk-foot { display:flex; align-items:center; gap:22px; justify-content:space-between; padding-top:20px; border-top:1px solid var(--line); font-size:14px; color:var(--muted) }
 .walk-foot a { color:white; text-decoration:underline 1px; text-underline-offset:3px }
 .after-demo { margin:clamp(85px,10vw,148px) auto 0 }
 .after-demo h2 { text-transform:none; font-weight:650; letter-spacing:-.05em }
@@ -118,19 +117,10 @@
   .walk.frozen .scene * { animation:none; transition:none }
   .walk.frozen .device path { stroke-dasharray:none }
 }
-@media (max-width:950px) {
-  .chapters { margin:0 }
-  .transport:not([hidden]) { gap:14px }
-  .transport .label { font-size:10px; letter-spacing:.14em }
-}
 @media (max-width:760px) {
-  .walk { max-width:476px }
-  .transport:not([hidden]) { display:grid; grid-template-columns:auto 1fr auto; gap:0 12px; align-items:center }
-  .chapters { grid-column:1/-1; grid-row:2; gap:6px }
-  .chapters button { font-size:clamp(11px,3vw,13px); padding:0; text-align:center; height:42px }
-  .chapters button::after,.chapters button::before { bottom:0 }
-  .elapsed { font-size:13px; margin-right:25px }
-  .play { width:36px; height:36px }
+  /* L’ancre de la démo place les cinq étapes sous la pause générale. */
+  .walk { max-width:476px; scroll-margin-top:26px }
+  .chapters:not([hidden]) { gap:4px }
   .scene {
     grid-template-columns:1fr; grid-template-rows:auto 1fr auto; text-align:center; gap:18px;
     grid-template-areas:"copy" "art" "action"; padding:26px 0;
@@ -148,23 +138,36 @@
 @media (max-width:389px) {
   .scene-actions :is(a,button) { padding-inline:10px; font-size:14px }
 }
-@media (max-width:760px) and (max-height:740px) {
+@media (max-width:760px) and (max-height:780px) {
   .scene { padding:15px 0; gap:12px }
   .scene .art { max-width:32svh }
   .scene h2 { font-size:27px }
   .scenario { font-size:14px; margin-top:10px }
   .walk-foot { gap:4px; padding-top:10px }
 }
+/* Laisser les actions au-dessus du contact fixe à l’arrivée sur la démo. */
+@media (max-width:760px) and (max-height:690px) and (orientation:portrait) {
+  .walk { scroll-margin-top:20px }
+  .scene { padding-block:8px; gap:7px }
+  .scene .art { max-width:clamp(122px,100svh - 478px,32svh) }
+}
+@media (max-width:760px) and (max-height:600px) and (orientation:portrait) {
+  .scene h2 { font-size:25px }
+  .scenario { line-height:1.28; margin-top:6px }
+  .scenario fieldset,.choices { margin-top:5px }
+}
+@media (max-width:365px), (min-width:761px) and (max-width:1279px) {
+  .walk-foot { padding-right:var(--contact-taille) }
+}
 @media (max-width:760px) and (orientation:landscape) {
   .walk { max-width:none }
   .scene { grid-template-columns:1fr 38%; grid-template-areas:"copy art" "action art"; grid-template-rows:1fr auto; gap:14px; text-align:left }
   .scene .art { max-width:200px }
 }
-@media (max-height:510px) and (min-width:500px) {
+@media (max-height:510px) and (min-width:761px) {
   .walk { scroll-margin-top:-20px }
-  .transport:not([hidden]) { display:flex; gap:12px; min-height:40px }
-  .transport .label { display:none }
-  .chapters button { padding:0 0 8px; height:37px; font-size:12px; text-align:center }
+}
+@media (max-height:510px) and (min-width:500px) {
   .scene { padding:12px 0; gap:12px 4%; grid-template-rows:1fr auto }
   .scene .art { max-width:54svh }
   .scene h2 { font-size:clamp(23px,6.6svh,32px) }

@@ -14,9 +14,14 @@
   if (toggle) {
     document.documentElement.classList.add("js");
     const header = toggle.closest("header");
-    const functions = header.querySelector("details");
+    const menus = [...header.querySelectorAll("details")];
+    const closeOthers = target => {
+      for (const menu of menus) {
+        if (!menu.contains(target)) menu.open = false;
+      }
+    };
     const close = () => {
-      functions.open = false;
+      closeOthers(null);
       toggle.setAttribute("aria-expanded", "false");
     };
     toggle.addEventListener("click", () => {
@@ -36,16 +41,18 @@
     }
     document.addEventListener("click", event => {
       if (!header.contains(event.target) || event.target.closest("a")) close();
+      else closeOthers(event.target);
     });
     document.addEventListener("focusin", event => {
       if (!header.contains(event.target)) close();
-      else if (!functions.contains(event.target)) functions.open = false;
+      else closeOthers(event.target);
     });
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape") return;
-      if (functions.open) {
-        functions.open = false;
-        functions.querySelector("summary").focus();
+      const current = menus.find(menu => menu.open);
+      if (current) {
+        current.open = false;
+        current.querySelector("summary").focus();
       } else if (toggle.getAttribute("aria-expanded") === "true") {
         close();
         toggle.focus();
@@ -173,7 +180,8 @@
       }
       refresh();
     });
-    document.querySelectorAll(".motion").forEach(element => observer.observe(element));
+    // La démo synchronise ses animations et sa progression dans demo.js.
+    document.querySelectorAll(".motion:not(#demo)").forEach(element => observer.observe(element));
   }
 
   // Le cadenas de la page Tarifs ne se referme qu’une fois, à son entrée dans le champ.
