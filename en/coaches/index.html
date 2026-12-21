@@ -22,8 +22,8 @@
 <link rel="alternate" hreflang="fr" href="https://ecleptic.health/coachs/">
 <link rel="alternate" hreflang="en" href="https://ecleptic.health/en/coaches/">
 <link rel="alternate" hreflang="x-default" href="https://ecleptic.health/en/coaches/">
-<link rel="stylesheet" href="/assets/coachs/site.css?v=1c5f2cbc"><link rel="stylesheet" href="/assets/coachs/demo.css?v=27ac465c">
-<link rel="stylesheet" href="/assets/coachs/bandeau.css?v=db26a9ea">
+<link rel="stylesheet" href="/assets/coachs/site.css?v=99c7d85b"><link rel="stylesheet" href="/assets/coachs/demo.css?v=0d0856e1">
+<link rel="stylesheet" href="/assets/coachs/bandeau.css?v=98350ba1">
 <script src="/assets/coachs/bandeau.js?v=58255025" defer></script>
 
 
@@ -128,20 +128,17 @@
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
 </div>
 </div>
-<div class="after-demo center" id="suivi-semaine"><h2>You see them for one hour.<br>We show you <em>the other 167.</em></h2>
-<p class="lead">Sleep, meals, readiness and muscle recovery. Your client chooses what to share.</p></div>
-<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Client profile · Fictional example" hidden>
-<div class="temps">
-<div class="semaine-profil" role="group" aria-label="Fictional client">
+<div id="suivi-semaine"><div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Client profile · Fictional example" hidden>
+<div class="temps"><div class="semaine-profil" role="group" aria-label="Fictional client">
 <button type="button" aria-pressed="true"><span aria-hidden="true">L</span>Léa</button>
 <button type="button" aria-pressed="false"><span aria-hidden="true">N</span>Noé</button></div>
-<strong class="instant"></strong><span class="compteur"><b></b> / 167 h</span>
-</div>
+<span class="compteur"><b></b> / 167 h</span></div>
 <div class="frise">
 <input aria-label="Move the slider" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
 <div class="jours" aria-hidden="true"></div></div>
 <div class="semaine-fiche">
 <div class="recuperation">
+<strong class="instant"></strong>
 <div class="anatomie" aria-hidden="true">
 <div class="silhouette"><img src="/assets/coachs/corps-femme-repos.webp" loading="lazy" alt=""><img src="/assets/coachs/corps-femme-pecs.webp" loading="lazy" alt=""><img src="/assets/coachs/corps-femme-delts.webp" loading="lazy" alt=""><img src="/assets/coachs/corps-femme-biceps.webp" loading="lazy" alt=""></div>
 <svg class="palette" width="0" height="0"><defs>
@@ -151,22 +148,30 @@
 <div class="silhouette homme" hidden><img src="/assets/coachs/corps-face.webp" loading="lazy" alt=""><img src="/assets/coachs/corps-face.webp" loading="lazy" alt=""><img src="/assets/coachs/corps-face.webp" loading="lazy" alt=""><img src="/assets/coachs/corps-face.webp" loading="lazy" alt=""></div></div>
 <div class="muscles"><h3>Recovery</h3><label class="jauge"><span>Deltoids</span><b aria-hidden="true"></b><progress max="1"></progress></label><label class="jauge"><span>Chest</span><b aria-hidden="true"></b><progress max="1"></progress></label><label class="jauge"><span>Biceps</span><b aria-hidden="true"></b><progress max="1"></progress></label></div></div>
 <div class="bilan">
-<div class="indicateur nuit"><div><h3>Last night</h3><b></b><small></small></div><svg aria-hidden="true" viewBox="0 0 220 70">
+<div class="indicateur nuit"><h3>Last night</h3><b></b><small></small><svg class="courbe" aria-hidden="true" viewBox="0 0 220 70">
 <defs><linearGradient id="fond-nuit" x2="0" y2="1">
 <stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
 </linearGradient></defs>
 <path class="surface" fill="url(#fond-nuit)"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg></div>
-<div class="indicateur repas"><div><h3>Meals logged</h3><b></b><small></small></div><div class="points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="indicateur forme"><div><h3>Readiness score</h3><b></b><small></small></div><svg aria-hidden="true" viewBox="0 0 220 70">
+<div class="indicateur repas"><h3>Meals logged</h3><b></b><small></small><div class="points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="indicateur forme"><h3>Readiness score</h3>
+<div class="cadran"><svg class="graduations" aria-hidden="true" viewBox="-75 -75 150 150"><path transform="rotate(0)" d="M0 -72v14"/><text transform="rotate(0) translate(0 -48) rotate(-0)" y="3">100</text><path transform="rotate(7.2)" d="M0 -72v5"/><path transform="rotate(14.4)" d="M0 -72v5"/><path transform="rotate(21.6)" d="M0 -72v5"/><path transform="rotate(28.8)" d="M0 -72v5"/><path transform="rotate(36)" d="M0 -72v9"/><path transform="rotate(43.2)" d="M0 -72v5"/><path transform="rotate(50.4)" d="M0 -72v5"/><path transform="rotate(57.6)" d="M0 -72v5"/><path transform="rotate(64.8)" d="M0 -72v5"/><path transform="rotate(72)" d="M0 -72v14"/><text transform="rotate(72) translate(0 -48) rotate(-72)" y="3">20</text><path transform="rotate(79.2)" d="M0 -72v5"/><path transform="rotate(86.4)" d="M0 -72v5"/><path transform="rotate(93.6)" d="M0 -72v5"/><path transform="rotate(100.8)" d="M0 -72v5"/><path transform="rotate(108)" d="M0 -72v9"/><path transform="rotate(115.2)" d="M0 -72v5"/><path transform="rotate(122.4)" d="M0 -72v5"/><path transform="rotate(129.6)" d="M0 -72v5"/><path transform="rotate(136.8)" d="M0 -72v5"/><path transform="rotate(144)" d="M0 -72v14"/><text transform="rotate(144) translate(0 -48) rotate(-144)" y="3">40</text><path transform="rotate(151.2)" d="M0 -72v5"/><path transform="rotate(158.4)" d="M0 -72v5"/><path transform="rotate(165.6)" d="M0 -72v5"/><path transform="rotate(172.8)" d="M0 -72v5"/><path transform="rotate(180)" d="M0 -72v9"/><path transform="rotate(187.2)" d="M0 -72v5"/><path transform="rotate(194.4)" d="M0 -72v5"/><path transform="rotate(201.6)" d="M0 -72v5"/><path transform="rotate(208.8)" d="M0 -72v5"/><path transform="rotate(216)" d="M0 -72v14"/><text transform="rotate(216) translate(0 -48) rotate(-216)" y="3">60</text><path transform="rotate(223.2)" d="M0 -72v5"/><path transform="rotate(230.4)" d="M0 -72v5"/><path transform="rotate(237.6)" d="M0 -72v5"/><path transform="rotate(244.8)" d="M0 -72v5"/><path transform="rotate(252)" d="M0 -72v9"/><path transform="rotate(259.2)" d="M0 -72v5"/><path transform="rotate(266.4)" d="M0 -72v5"/><path transform="rotate(273.6)" d="M0 -72v5"/><path transform="rotate(280.8)" d="M0 -72v5"/><path transform="rotate(288)" d="M0 -72v14"/><text transform="rotate(288) translate(0 -48) rotate(-288)" y="3">80</text><path transform="rotate(295.2)" d="M0 -72v5"/><path transform="rotate(302.4)" d="M0 -72v5"/><path transform="rotate(309.6)" d="M0 -72v5"/><path transform="rotate(316.8)" d="M0 -72v5"/><path transform="rotate(324)" d="M0 -72v9"/><path transform="rotate(331.2)" d="M0 -72v5"/><path transform="rotate(338.4)" d="M0 -72v5"/><path transform="rotate(345.6)" d="M0 -72v5"/><path transform="rotate(352.8)" d="M0 -72v5"/></svg>
+<b></b><svg class="courbe" aria-hidden="true" viewBox="0 0 220 70">
 <defs><linearGradient id="fond-forme" x2="0" y2="1">
 <stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
 </linearGradient></defs>
 <path class="surface" fill="url(#fond-forme)"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
-<circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg></div>
+<circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg></div><small></small></div>
+<div class="indicateur age"><h3>Biological age</h3>
+<div class="cadran"><b></b>
+<svg class="graduations" aria-hidden="true" viewBox="-78 -10 156 90">
+<path class="piste" d="M-72 0a72 72 0 0 0 144 0"/><path transform="rotate(-90)" d="M0 -72v9"/><text transform="rotate(-90) translate(0 -51) rotate(90)" y="3">20</text><path transform="rotate(-97.2)" d="M0 -72v5"/><path transform="rotate(-104.4)" d="M0 -72v5"/><path transform="rotate(-111.6)" d="M0 -72v5"/><path transform="rotate(-118.8)" d="M0 -72v5"/><path transform="rotate(-126)" d="M0 -72v9"/><text transform="rotate(-126) translate(0 -51) rotate(126)" y="3">25</text><path transform="rotate(-133.2)" d="M0 -72v5"/><path transform="rotate(-140.4)" d="M0 -72v5"/><path transform="rotate(-147.6)" d="M0 -72v5"/><path transform="rotate(-154.8)" d="M0 -72v5"/><path transform="rotate(-162)" d="M0 -72v9"/><text transform="rotate(-162) translate(0 -51) rotate(162)" y="3">30</text><path transform="rotate(-169.2)" d="M0 -72v5"/><path transform="rotate(-176.4)" d="M0 -72v5"/><path transform="rotate(-183.6)" d="M0 -72v5"/><path transform="rotate(-190.8)" d="M0 -72v5"/><path transform="rotate(-198)" d="M0 -72v9"/><text transform="rotate(-198) translate(0 -51) rotate(198)" y="3">35</text><path transform="rotate(-205.2)" d="M0 -72v5"/><path transform="rotate(-212.4)" d="M0 -72v5"/><path transform="rotate(-219.6)" d="M0 -72v5"/><path transform="rotate(-226.8)" d="M0 -72v5"/><path transform="rotate(-234)" d="M0 -72v9"/><text transform="rotate(-234) translate(0 -51) rotate(234)" y="3">40</text><path transform="rotate(-241.2)" d="M0 -72v5"/><path transform="rotate(-248.4)" d="M0 -72v5"/><path transform="rotate(-255.6)" d="M0 -72v5"/><path transform="rotate(-262.8)" d="M0 -72v5"/><path transform="rotate(-270)" d="M0 -72v9"/><text transform="rotate(-270) translate(0 -51) rotate(270)" y="3">45</text>
+<g class="aiguille"><path d="M-70 0L0 -2.6L9 0L0 2.6Z"/><circle cx="-72" r="3.3"/></g>
+<circle r="4"/></svg></div><small>In the client’s app</small></div>
 </div></div>
 <div class="legende-semaine"><p class="lecture-semaine" id="resume-semaine"></p><span>Fictional example</span></div>
-</section></div><script src="/assets/coachs/semaine.js?v=0a1322de" defer></script></section>
+</section></div><script src="/assets/coachs/semaine.js?v=3bf4b7bb" defer></script></div></section>
 <section class="voice wrap section center" id="ia" aria-label="Your assistant in the dashboard">
 <div class="takes motion"><div class="take hyrox">
 <div class="studio" aria-hidden="true"><span aria-hidden="true" class="cube lift ivory west"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg></span><span aria-hidden="true" class="cube lift mic"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></span><span aria-hidden="true" class="cube lift copper east"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg></span></div>

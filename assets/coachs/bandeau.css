@@ -12,10 +12,10 @@
 .bandeau .top,.bandeau .panel .wrap { padding:0; width:min(1096px,100% - 64px); max-width:none; margin:auto }
 .bandeau .top { min-height:var(--bar) }
 .bandeau .brand {
-  gap:5px; font-size:21px; font-weight:750; text-transform:none; letter-spacing:-.05em;
+  gap:.52em; font-size:16px; font-weight:700; text-transform:uppercase; letter-spacing:.45em;
   margin-right:27px; white-space:nowrap;
 }
-.bandeau .brand b { font-weight:500; color:inherit }
+.bandeau .brand b { font-weight:300; color:inherit }
 .bandeau .brand img { width:28px; margin-right:2px }
 .bandeau nav {
   flex:1; gap:0; color:inherit; font-size:18px; font-weight:600; line-height:1.3;
@@ -106,7 +106,7 @@
 }
 @media (min-width:1001px) and (max-width:1100px) {
   .bandeau :is(nav>a,.rubrique>a,summary) { padding-inline:8px }
-  .bandeau .brand { margin-right:12px }
+  .bandeau .brand { margin-right:12px; letter-spacing:.3em }
 }
 @media (max-width:1000px), (hover:none) {
   .bandeau summary::after { content:"⌄"; display:block; margin-left:auto }
@@ -114,10 +114,18 @@
   .bandeau .rubrique summary { width:44px; height:44px; margin:0 }
   .bandeau .rubrique summary::after { margin:0 }
 }
+/* Laisser la place des trois chevrons tactiles sur les tablettes en paysage. */
+@media (hover:none) and (min-width:1001px) and (max-width:1360px) {
+  .bandeau .top { width:calc(100% - 32px) }
+  .bandeau .brand { margin-right:8px; font-size:clamp(13px,1.2vw,16px); letter-spacing:clamp(.14em,3vw - 29px,.45em) }
+  .bandeau .brand img { width:24px }
+  .bandeau :is(nav>a,summary) { padding-inline:6px }
+  .bandeau .rubrique>a { padding-inline:4px 0 }
+}
 @media (max-width:1000px) {
   .bandeau { --bar:66px; max-height:100dvh; overflow:auto }
   .bandeau .top { flex-wrap:wrap }
-  .bandeau .brand { height:var(--bar); margin-right:auto; font-size:18px; gap:4px }
+  .bandeau .brand { height:var(--bar); margin-right:auto }
   .bandeau .brand img { width:24px }
   .bandeau .top>.btn { font-size:15px }
   .js .bandeau .toggle {
@@ -147,13 +155,18 @@
 @media (max-width:760px) {
   .js .bandeau { position:sticky; top:0 }
 }
-@media (max-width:389px) {
+@media (max-width:560px) {
+  .bandeau .brand { font-size:13px; letter-spacing:clamp(.15em,4vw - 14px,.35em); gap:.4em }
+}
+@media (max-width:420px) {
   .bandeau .top { width:calc(100% - 32px) }
-  .bandeau .brand { font-size:16px }
+}
+@media (max-width:389px) {
   .bandeau .top>.btn { padding-inline:10px; font-size:14px }
 }
 @media (max-width:365px) {
-  .bandeau .brand { gap:3px; font-size:15px }
+  .bandeau .top { width:calc(100% - 24px) }
+  .bandeau .brand { font-size:clamp(11px,4vw - 2px,13px); letter-spacing:.12em }
   .bandeau .brand img { width:20px }
   .bandeau .top>.btn { padding-inline:9px }
 }

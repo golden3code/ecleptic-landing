@@ -113,12 +113,14 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 .choices input:checked+span { color:var(--gold); border-color:var(--gold); background:#d9a44110 }
 .choices input:focus-visible+span { outline:2px solid var(--ink); outline-offset:3px }
 .stats,.plans { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
-.stats { margin-top:68px; padding:46px 0; font-size:42px; font-weight:200; text-align:center; border-block:1px solid var(--line); line-height:1.1 }
+.stats { margin-top:68px; padding:46px 0; font-size:42px; font-weight:200; text-align:center; border-top:1px solid var(--line); line-height:1.1 }
 .stats small,.plans small { display:block; font-size:11px; font-weight:400; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-top:12px }
 .lines li,.entry { border-top:1px solid var(--line); padding:19px 0 }
 .lines,.features,.rows { margin-top:48px }
 .lines li { color:var(--text) }
 .features { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px 14px; margin-top:90px }
+.home #fonctions { margin-top:clamp(47px,6vw,85px) }
+.home #fonctions .features { margin-top:0 }
 .features li:target { outline:1px solid var(--gold); outline-offset:3px }
 .features a { display:block; padding:16px 0; text-align:center }
 .features .cube { --size:clamp(54px,5.2vw,76px); margin:0 auto 30px; transition:transform .28s ease-out }
@@ -243,7 +245,7 @@ body:has(.agrandissement[open]) { overflow:hidden }
 .lock .honey { top:10%; left:0; --in:1.95s }
 .lock .copper { bottom:7%; right:0; --tilt:9deg; --turn:-8deg; --in:2.35s }
 
-.faq { border-block:1px solid var(--line); margin-top:clamp(52px,6vw,86px) }
+.faq { border-bottom:1px solid var(--line); margin-top:clamp(52px,6vw,86px) }
 .faq summary { display:flex; justify-content:space-between; padding:24px 0; font-size:clamp(21px,2.4vw,32px); font-weight:300 }
 .faq summary::after { color:var(--gold) }
 .faq .rows { margin-top:0 }

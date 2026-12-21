@@ -419,28 +419,41 @@ def semaine():
         return "".join(f'<img src="/assets/coachs/corps-{nom}.webp" loading="lazy" alt="">' for nom in noms)
 
     def courbe(cle):
-        return f"""<svg aria-hidden="true" viewBox="0 0 220 70">
+        return f"""<svg class="courbe" aria-hidden="true" viewBox="0 0 220 70">
 <defs><linearGradient id="fond-{cle}" x2="0" y2="1">
 <stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
 </linearGradient></defs>
 <path class="surface" fill="url(#fond-{cle})"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg>"""
 
+    def graduations(age=False):
+        # Le score fait un tour de cadran. L’âge illustre une échelle fixe de 20 à 45 ans.
+        traits = []
+        for i in range(26 if age else 50):
+            angle = -90 - i * 7.2 if age else i * 7.2
+            fort = i % (5 if age else 10) == 0
+            longueur = (9 if fort else 5) if age else (14 if fort else 9 if i % 5 == 0 else 5)
+            traits.append(f'<path transform="rotate({angle:g})" d="M0 -72v{longueur}"/>')
+            if fort:
+                repere = 20 + i if age else (i * 2 or 100)
+                rayon = 51 if age else 48
+                traits.append(f'<text transform="rotate({angle:g}) translate(0 -{rayon}) rotate({-angle:g})" y="3">{repere}</text>')
+        return "".join(traits)
+
     jauges = "".join(f'<label class="jauge"><span>{nom}</span><b aria-hidden="true"></b><progress max="1"></progress></label>'
                      for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
     repas = "".join('<i></i>' for _ in range(21))
     return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
-<div class="temps">
-<div class="semaine-profil" role="group" aria-label="Élève fictif">
+<div class="temps"><div class="semaine-profil" role="group" aria-label="Élève fictif">
 <button type="button" aria-pressed="true"><span aria-hidden="true">L</span>Léa</button>
 <button type="button" aria-pressed="false"><span aria-hidden="true">N</span>Noé</button></div>
-<strong class="instant"></strong><span class="compteur"><b></b> / 167 h</span>
-</div>
+<span class="compteur"><b></b> / 167 h</span></div>
 <div class="frise">
 <input aria-label="Fais glisser le curseur" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
 <div class="jours" aria-hidden="true"></div></div>
 <div class="semaine-fiche">
 <div class="recuperation">
+<strong class="instant"></strong>
 <div class="anatomie" aria-hidden="true">
 <div class="silhouette">{couches(["femme-" + x for x in ("repos","pecs","delts","biceps")])}</div>
 <svg class="palette" width="0" height="0"><defs>
@@ -450,9 +463,17 @@ def semaine():
 <div class="silhouette homme" hidden>{couches(["face"] * 4)}</div></div>
 <div class="muscles"><h3>Récupération</h3>{jauges}</div></div>
 <div class="bilan">
-<div class="indicateur nuit"><div><h3>Dernière nuit</h3><b></b><small></small></div>{courbe("nuit")}</div>
-<div class="indicateur repas"><div><h3>Repas notés</h3><b></b><small></small></div><div class="points" aria-hidden="true">{repas}</div></div>
-<div class="indicateur forme"><div><h3>Score de forme</h3><b></b><small></small></div>{courbe("forme")}</div>
+<div class="indicateur nuit"><h3>Dernière nuit</h3><b></b><small></small>{courbe("nuit")}</div>
+<div class="indicateur repas"><h3>Repas notés</h3><b></b><small></small><div class="points" aria-hidden="true">{repas}</div></div>
+<div class="indicateur forme"><h3>Score de forme</h3>
+<div class="cadran"><svg class="graduations" aria-hidden="true" viewBox="-75 -75 150 150">{graduations()}</svg>
+<b></b>{courbe("forme")}</div><small></small></div>
+<div class="indicateur age"><h3>Âge biologique</h3>
+<div class="cadran"><b></b>
+<svg class="graduations" aria-hidden="true" viewBox="-78 -10 156 90">
+<path class="piste" d="M-72 0a72 72 0 0 0 144 0"/>{graduations(age=True)}
+<g class="aiguille"><path d="M-70 0L0 -2.6L9 0L0 2.6Z"/><circle cx="-72" r="3.3"/></g>
+<circle r="4"/></svg></div><small>Dans l’appli de l’élève</small></div>
 </div></div>
 <div class="legende-semaine"><p class="lecture-semaine" id="resume-semaine"></p><span>Exemple fictif</span></div>
 </section></div><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
@@ -507,9 +528,7 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
 </div>
 </div>
-<div class="after-demo center" id="suivi-semaine"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
-<p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
-{semaine()}</section>"""
+<div id="suivi-semaine">{semaine()}</div></section>"""
 
 
 def padlock():

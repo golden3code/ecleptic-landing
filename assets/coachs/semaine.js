@@ -51,7 +51,8 @@ function afficherSemaine(fiche) {
   const curseur = trouver('input');
   const boutons = fiche.querySelectorAll('.semaine-profil button');
   const corps = fiche.querySelectorAll('.silhouette');
-  const mesures = fiche.querySelectorAll('.indicateur');
+  const mesures = ['.nuit', '.repas', '.forme'].map(trouver);
+  const graduations = fiche.querySelectorAll('.forme .graduations path');
   const points = fiche.querySelectorAll('.points i');
   const barres = fiche.querySelectorAll('progress');
   const reperes = jours.map((jour, i) => {
@@ -70,7 +71,7 @@ function afficherSemaine(fiche) {
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
   const pause = () => reduire.matches || document.body.classList.contains('still');
   const series = [instantSemaine(167, false), instantSemaine(167, true)];
-  let position = 0, cible = 0, dessin, precedent;
+  let position = 0, cible = 0, dessin, precedent, dernierScore;
 
   function courbes(temps) {
     const ecart = cible - position;
@@ -78,9 +79,16 @@ function afficherSemaine(fiche) {
     precedent = temps;
     position = pause() || Math.abs(ecart) < .001 ? cible : position + ecart * (1 - Math.exp(-delta / 75));
     const serie = series[Number(second)];
-    tracerSemaine(trouver('.nuit svg'), serie.sommeil, 180, 540, position);
-    tracerSemaine(trouver('.forme svg'), serie.forme, 40, 100, position);
+    tracerSemaine(trouver('.nuit .courbe'), serie.sommeil, 180, 540, position);
+    tracerSemaine(trouver('.forme .courbe'), serie.forme, 40, 100, position);
     dessin = position === cible ? null : requestAnimationFrame(courbes);
+  }
+
+  function afficherAge() {
+    // Deux exemples fixes, indépendants du défilement et des relevés de la semaine.
+    const age = second ? 36 : 29;
+    trouver('.age b').textContent = age + (en ? ' yrs' : ' ans');
+    trouver('.aiguille').setAttribute('transform', 'rotate(' + (-180 * (age - 20) / 25) + ')');
   }
 
   function dessiner() {
@@ -92,15 +100,15 @@ function afficherSemaine(fiche) {
     trouver('.compteur b').textContent = h + ' h';
     curseur.setAttribute('aria-valuetext', date + ' · +' + h + ' h');
     fiche.style.setProperty('--temps', h / 167 * 100 + '%');
-    fiche.style.setProperty('--or', .28 + .72 * h / 167);
     reperes.forEach((marque, i) => marque.classList.toggle('actuel', i === jour));
 
     const nombre = repas.filter(v => v === 1).length;
     const attendus = repas.filter(Boolean).length;
     const ecart = forme[nuits - 1] - forme[nuits - 2];
     const moyenne = sommeil.reduce((a,b) => a+b, 0) / nuits;
+    const score = forme[nuits - 1];
     const valeurs = [nuits ? duree(sommeil[nuits - 1]) : '—',
-      !h ? '—' : nombre + ' / ' + attendus, nuits ? forme[nuits - 1] + ' / 100' : '—'];
+      !h ? '—' : nombre + ' / ' + attendus, score ?? '—'];
     const details = [
       nuits ? (en ? 'Average · ' : 'Moyenne · ') + duree(Math.round(moyenne)) : '',
       en ? 'Since the session' : 'Depuis la séance',
@@ -110,6 +118,10 @@ function afficherSemaine(fiche) {
       mesure.querySelector('b').textContent = valeurs[i];
       mesure.querySelector('small').textContent = details[i];
     });
+    if (score !== dernierScore) {
+      dernierScore = score;
+      graduations.forEach((trait, i) => trait.classList.toggle('allume', (i || 50) * 2 <= (score ?? 0)));
+    }
     cible = nuits;
     if (!dessin) {
       precedent = performance.now();
@@ -147,6 +159,7 @@ function afficherSemaine(fiche) {
       choix.setAttribute('aria-pressed', String(i === j));
       corps[j].hidden = i !== j;
     });
+    afficherAge();
     dessiner();
   }));
   let seuil, distance, image, progression;
@@ -167,7 +180,7 @@ function afficherSemaine(fiche) {
     const entete = document.querySelector('.bandeau');
     const haut = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
     const place = hauteur - haut;
-    // La semaine avance dès que la séparation sous les jours entre dans la zone de lecture.
+    // La semaine avance dès que les premiers indicateurs entrent dans la zone de lecture.
     // Sur une colonne, prolonger le parcours jusqu'à ce que le bilan remonte sous la frise.
     const ligne = separation.getBoundingClientRect().top;
     const frise = ligne - fiche.getBoundingClientRect().top;
@@ -184,6 +197,7 @@ function afficherSemaine(fiche) {
   reduire.addEventListener('change', mesurer);
   document.querySelector('.motion-switch').addEventListener('click', mesurer);
   fiche.hidden = false;
+  afficherAge();
   dessiner();
   mesurer();
 }
