@@ -2066,6 +2066,8 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
             extra = (comparateur.collection(SITE, title, description, PUBLISHER_LD),)
     else:
         footer = footer.replace('/en/coaches/?lang=en', anglais.chemin(path) + '?lang=en')
+    if path == C.HOME:
+        body += C.whatsapp(lang)
     seo = html.escape(title if path.startswith(C.COMPARATIF) else title + " — Ecleptic Coach")
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
     if en:

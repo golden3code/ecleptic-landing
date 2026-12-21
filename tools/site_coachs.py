@@ -530,6 +530,23 @@ def visite():
 <p class="note">Visite simplifiée · Données fictives · Rien ne s’enregistre</p></div>"""
 
 
+def whatsapp(lang):
+    # Lien direct vers un brouillon, sans script tiers ni adresse de provenance.
+    if lang == "en":
+        label = "Message Ecleptic Coach on WhatsApp"
+        message = "Hello, I’d like to know more about Ecleptic Coach."
+    else:
+        label = "Écrire à Ecleptic Coach sur WhatsApp"
+        message = "Bonjour, j’aimerais en savoir plus sur Ecleptic Coach."
+    return f"""<a class="contact-whatsapp" href="https://wa.me/33766449099?text={quote(message)}"
+ aria-label="{label}" title="{label}" target="_blank" rel="noopener noreferrer">
+<span><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
+<path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"
+ d="M5.2 22.4A12.6 12.6 0 1 1 10 27L3.2 28.8Z"/>
+<path d="M11 9.2c-.9 0-2.3 1.8-2.3 3.6 0 2.2 2 4.9 3.9 6.7 2.1 2 5.2 3.5 7.3 3.5 1.4 0 3.3-1 3.5-2.6.1-.7.1-1-.3-1.2l-3.4-1.6c-.5-.2-.7-.1-1 .3l-1.3 1.6c-.2.2-.5.2-.9 0a11.2 11.2 0 0 1-4.1-3.8c-.2-.4-.1-.6.2-.9l1-1.3c.2-.3.2-.6.1-.9l-1.3-3c-.2-.4-.4-.4-1.4-.4Z"/>
+</svg></span></a>"""
+
+
 def home(founders):
     # La grille vit dans Tarifs. Conserver la bascule des offres structurées sur l’accueil mis en cache.
     publics = " ".join(money(public, "en") for _, _, _, public in PLANS) if founders else ""
