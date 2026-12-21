@@ -4,66 +4,87 @@ import site_coachs as C
 import outils_coachs
 
 F = C.HOME + "fonctionnalites/"
-# Intitulé, promesse, exemple, trois étapes, condition, guide, écran à illustrer.
+# Ces quatre fonctions n'ont pas de tuile sur l'accueil. Leur introduction
+# reste indépendante de la légende de la capture.
+INTRO_FONCTIONS = {
+    **C.FEATURES_BY_NAME,
+    "sport-map": "Réglages de visibilité de la fiche sur la carte",
+    "appli": "Séance reçue et réglages de partage côté élève",
+    "equipe": "Gestion des sièges et accès de l’équipe",
+    "integrations": "Choix des droits de lecture, sans identifiant affiché",
+}
+# Intitulé, promesse, exemple, trois étapes, condition, guide, légende, texte alternatif.
 FONCTIONS = {
     "programmes": ("Programmes", "Une semaine à réutiliser, une séance pour chacun.",
         "Léa dispose de 30 minutes ce soir. Tu gardes la semaine type et raccourcis uniquement sa séance du mardi.",
         ("Compose ta séance en précisant séries, charges et repos.", "Copie ta semaine et ajuste les charges à l’élève.", "Relis le jour et le destinataire avant l’envoi."),
         "L’enregistrement en bibliothèque conserve un modèle. L’élève le reçoit quand tu lui envoies la séance.",
-        "creer-programme-personnalise-client", "Éditeur de séance avec séries, charges et repos"),
+        "creer-programme-personnalise-client", "La séance « Haut du corps A »",
+        "Quatre séries de développé couché avec les répétitions, la charge, le RPE et le temps de repos"),
     "suivi": ("Suivi des élèves", "Prépare ta séance avec la semaine de ton élève.",
         "Léa a partagé sa nuit de 4 h 10. Tu lui demandes comment elle se sent et vous décidez ensemble de décaler la séance.",
         ("Ouvre la fiche de ton élève.", "Rapproche ses séances de son ressenti et des nuits partagées.", "Discutez de ce qui reste faisable cette semaine."),
         "Ton élève choisit ce qu’il partage et peut retirer son accord. Une mesure isolée ne donne pas la cause de sa fatigue.",
-        "suivre-client-a-distance", "Fiche élève et évolution des données partagées"),
+        "suivre-client-a-distance", "Les données partagées par Paul",
+        "La fiche de Paul regroupe ses mesures corporelles et les courbes de sommeil, d’alimentation et d’entraînement"),
     "paiements": ("Paiements et factures", "Du pack réservé à la facture réglée.",
         "Pour un pack de 200 € payé en ligne, les frais de service sont de 2 €. Les frais Stripe s’ajoutent à ce montant.",
         ("Choisis le pack et vérifie le montant avec ton élève.", "Propose le règlement en ligne après avoir relié Stripe.", "Vérifie le statut du paiement et retrouve la facture."),
-        C.FEES_FAQ[1], "facture-coach-sportif", "Paiement d’un pack et facture associée"),
+        C.FEES_FAQ[1], "facture-coach-sportif", "L’achat d’un pack de 10 séances",
+        "La conversation avec Léa confirme le paiement de 450 € et l’envoi de la facture F2026-019"),
     "nutrition": ("Nutrition", "Une recette que ton élève peut refaire.",
         "Léa déjeune au bureau jeudi. Vous retenez une recette qu’elle peut préparer la veille et emporter froide.",
         ("Repère les contraintes de la semaine.", "Choisis des recettes et compose un plan.", "Fais le point sur les repas que ton élève a partagés."),
         "Reste dans le cadre de tes qualifications. Ton élève choisit s’il partage son journal alimentaire.",
-        "coach-sportif-nutrition-droit", "Plan alimentaire et aperçu d’une recette"),
+        "coach-sportif-nutrition-droit", "Le plan alimentaire « Prise de muscle · 4 repas »",
+        "Les repas sont répartis sur la semaine avec des vignettes pour les recettes"),
     "agenda": ("Agenda et réservation", "Ouvre les créneaux que tu peux assurer.",
         "Tu réserves le mardi soir au suivi à distance. Tu proposes un premier rendez-vous en salle jeudi à 18 h.",
         ("Définis tes disponibilités.", "Indique le format et la durée de la séance.", "Vérifie la demande avant de confirmer le rendez-vous."),
         "Pour que tes visiteurs trouvent les créneaux, vérifie la réservation sur ta page publique.",
-        "seance-essai-coach-sportif", "Agenda hebdomadaire et demande de réservation"),
+        "seance-essai-coach-sportif", "Les demandes de réservation dans l’agenda",
+        "Les demandes en attente apparaissent en rouge parmi les créneaux de la semaine"),
     "messagerie": ("Messagerie", "Garde la discussion près de la séance.",
         "« Je dois partir à 19 h. On fait plus court ? » Tu réponds à Léa puis tu modifies la durée prévue dans son programme.",
         ("Ouvre la conversation de l’élève.", "Précise ensemble le changement souhaité.", "Confirme la nouvelle heure dans le fil."),
         "L’accès d’un assistant aux messages demande un accord spécifique de l’élève majeur, révocable.",
-        "fideliser-clients-coaching-sportif", "Conversation sur un changement de séance"),
+        "fideliser-clients-coaching-sportif", "Un message programmé pour Karim",
+        "Le message prévu pour mardi matin propose d’avancer la séance de jeudi d’une heure"),
     "bilans": ("Bilans et questionnaires", "Pose les bonnes questions avant le prochain cycle.",
         "Sur trois séances prévues, deux ont eu lieu. Au bilan, Léa explique que le mercredi est devenu impossible.",
         ("Prépare tes questions sur le cycle écoulé.", "Demande à l’élève de répondre dans l’appli.", "Reprenez les réponses ensemble et déplacez la séance."),
         "Demande uniquement les informations utiles au suivi. Explique à l’élève à quoi elles servent.",
-        "bilan-mensuel-client-coaching", "Questionnaire de fin de semaine et réponses"),
+        "bilan-mensuel-client-coaching", "Le bilan de la semaine de Karim",
+        "Les réponses au questionnaire indiquent son objectif, ses disponibilités et son niveau d’énergie"),
     "page-publique": ("Page publique", "Présente tes séances avant le premier appel.",
         "Une personne cherche un cours individuel. Elle voit où tu travailles, ce que comprend la séance et comment te joindre.",
         ("Présente ton approche et tes spécialités.", "Détaille tes formules et tes lieux de pratique.", "Relis ta page comme un visiteur avant de la partager."),
         "Choisis les informations professionnelles que tu souhaites rendre visibles.",
-        "site-internet-coach-sportif", "Aperçu de la page publique et de ses formules"),
+        "site-internet-coach-sportif", "Les réglages de la page publique dans la console",
+        "Dans « Ma marque », le coach choisit sa présentation, ses spécialités et les formules à afficher"),
     "sport-map": ("Sport Map", "Rends tes séances visibles près de ta salle.",
         "À Nantes, une personne repère ton profil sur la carte et consulte la formule d’essai avant de te contacter.",
         ("Choisis ta zone de pratique.", "Vérifie ta fiche et ses spécialités.", "Réponds aux demandes qui correspondent à tes disponibilités."),
         "L’affichage dépend de tes réglages de visibilité. Aucune demande de séance n’est garantie.",
-        "trouver-des-clients-coach-sportif", "Réglages de visibilité de la fiche sur la carte"),
+        "trouver-des-clients-coach-sportif", "Les réglages de Sport Map",
+        "Le coach choisit sa visibilité, son emplacement et ses spécialités avec un aperçu de sa fiche"),
     "appli": ("Appli de l’élève", "Ta séance suit ton élève à la salle.",
         "Léa consulte ses séries sur son téléphone. Après la séance, elle retrouve les muscles sollicités et décide de partager sa nuit.",
         ("Invite ton élève dans l’appli gratuite.", "Envoie-lui la séance depuis la console.", "Vérifiez ensemble les réglages de partage."),
         "La saisie de la nuit fonctionne sans bracelet. Les phases de sommeil demandent une montre qui les mesure.",
-        "fiche-client-coach-sportif", "Séance reçue et réglages de partage côté élève"),
+        "fiche-client-coach-sportif", "L’appli de l’élève en version web",
+        "Trois écrans montrent la séance du jour, le détail des séries et les réglages de partage avec le coach"),
     "equipe": ("Équipe et studios", "Attribue un accès à chaque coach du studio.",
         "Deux coachs se partagent les créneaux du jeudi. Chacun utilise son propre accès pour préparer ses séances.",
         ("Recense les coachs qui interviennent.", "Prévois un siège ou un abonnement par coach.", "Vérifie les accès de chacun quand l’équipe change."),
-        C.TEAM_FAQ[1], "coach-independant-en-salle", "Gestion des sièges et accès de l’équipe"),
+        C.TEAM_FAQ[1], "coach-independant-en-salle", "Les membres du studio et l’invitation en attente",
+        "L’équipe utilise 3 sièges sur 50 pour les coachs et 1 sur 6 pour les assistants. Chaque membre a un statut"),
     "integrations": ("Intégrations", "Relie tes réservations à tes outils.",
         "Une nouvelle réservation déclenche une mise à jour de ton tableur via Zapier. Tu limites les informations lues aux réservations.",
         ("Ouvre Connexions et API dans les réglages.", "Choisis les droits nécessaires à ton outil.", "Teste une réservation fictive et vérifie le résultat."),
         "L’API est disponible pendant l’essai. Elle ne permet pas de modifier une vente ou de déplacer de l’argent.",
-        "rgpd-donnees-sante-coach-sportif", "Choix des droits de lecture, sans identifiant affiché"),
+        "rgpd-donnees-sante-coach-sportif", "Les autorisations de l’assistant IA",
+        "Le coach règle les droits de lecture et d’écriture de Claude pour chaque domaine, dont le sport, la nutrition et l’agenda"),
 }
 
 
@@ -83,25 +104,27 @@ def steps(items):
     return '<ol class="etapes">' + "".join(f'<li>{step}</li>' for step in items) + '</ol>'
 
 
-def capture(slug, alt):
+def capture(slug, legende, alt):
     src = f"/assets/coachs/captures/{slug}.webp"
     if (Path(__file__).resolve().parents[1] / src[1:]).is_file():
-        return f'<figure class="ecran"><a href="{src}"><img loading="lazy" src="{src}" alt="{alt}"></a><figcaption>{alt} · Données fictives · Agrandir</figcaption></figure>'
-    return f'<figure class="ecran reserve" data-capture="{slug}"><figcaption><span class="label">Capture à venir</span>{alt}</figcaption></figure>'
+        return f"""<a href="{src}"><figure class="ecran" data-capture="{slug}">
+<img loading="lazy" width="2880" height="1800" src="{src}" alt="{alt}">
+<figcaption>{legende} · Données fictives · Agrandir</figcaption></figure></a>"""
+    return f'<figure class="ecran reserve" data-capture="{slug}"><figcaption><span class="label">Capture à venir</span>{legende}</figcaption></figure>'
 
 
 def fonctions(founders=False):
     lead = "De la première réservation au bilan du mois, choisis ce que tu veux faire avec ton élève."
     yield F, "Fonctionnalités pour coach sportif", lead, intro("Fonctions", "", "Les fonctions de ta console", lead) + index(
         (F + key + "/", row[0], row[1]) for key, row in FONCTIONS.items())
-    for slug, (title, hook, example, actions, condition, guide, screen) in FONCTIONS.items():
+    for slug, (title, hook, example, actions, condition, guide, legende, alt) in FONCTIONS.items():
         next_step = {"programmes": "suivi", "paiements": "agenda", "suivi": "bilans"}.get(slug, "programmes")
         related = f'<a class="link" href="{F}{next_step}/">{FONCTIONS[next_step][0]} →</a>'
         if slug == "integrations":
             related = '<a class="link" href="/api-coachs.html">Documentation de l’API →</a>'
         essai = C.cta("fonction", accueil=True, founders=founders)
-        body = intro("Fonctions", F, f'{title}<br><em>{hook}</em>', C.FEATURES_BY_NAME.get(slug, screen), essai)
-        body += f"""<section class="wrap parcours">{capture(slug, screen)}{steps(actions)}
+        body = intro("Fonctions", F, f'{title}<br><em>{hook}</em>', INTRO_FONCTIONS[slug], essai)
+        body += f"""<section class="wrap parcours">{capture(slug, legende, alt)}{steps(actions)}
 <div class="actions-accueil demo-fonction"><div><a href="{C.DEMO}">Je veux une démo&nbsp;!</a></div></div>
 <div class="split"><div><p class="label">Exemple fictif</p><h2>{title}</h2><p>{example}</p></div>
 <div><p class="label">À vérifier</p><p>{condition}</p><a class="link" href="{C.HOME}{guide}.html">Lire le guide associé →</a></div></div>
