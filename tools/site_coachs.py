@@ -100,7 +100,8 @@ def schema(site, path, title, faq, founders):
 def asset(page, filename):
     """Éviter de mélanger l’ancien suivi et le nouveau HTML sur les pages remaniées."""
     url = "/assets/coachs/" + filename
-    if page not in (HOME, PRICING) and filename not in ("site.css", "site.js", "bandeau.css", "bandeau.js"):
+    if (page not in (HOME, PRICING) and not page.startswith(COMPARATIF)
+            and filename not in ("site.css", "site.js", "bandeau.css", "bandeau.js")):
         return url
     source = Path(__file__).resolve().parent.parent / url.lstrip("/")
     return f"{url}?v={crc32(source.read_bytes()):08x}"
@@ -164,10 +165,12 @@ def nav(path):
 <a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
 <a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
 """)
-    comparatif = raccourcis(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", (
-        ("", "Comparer les logiciels", "Choisis les consoles à mettre côte à côte."),
-        ("#tableau", "Comparer les fonctions", "Suivi, programmes, nutrition et IA."),
-        ("#prix", "Comparer les tarifs", "Selon ton nombre d’élèves.")))
+    # Sur un comparatif, une ancre locale garde les logiciels et l’effectif choisis.
+    cible = "" if path.startswith(COMPARATIF) else COMPARATIF
+    sections = (("prix", "Prix par effectif"), ("suivi", "Suivi"), ("programmes", "Programmes"),
+                ("nutrition", "Nutrition"), ("ia", "IA"), ("gestion", "Gestion"), ("offre", "Offre"))
+    comparatif = rubrique(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", "".join(
+        f'<a href="{cible}#{ancre}">{label}</a>' for ancre, label in sections))
     prix = raccourcis(PRICING, "Offre", "Ouvrir le menu Offre", (
         ("", "Voir les formules", "Starter, Solo, Pro et Studio."),
         ("#estimation", "Estimer mon budget", "Calcule le coût mensuel de ta console."),

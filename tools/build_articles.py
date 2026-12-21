@@ -2079,6 +2079,10 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
     footer = C.footer()
     demo_css = f'<link rel="stylesheet" href="{C.asset(path, "demo.css")}">' if path == C.HOME else ""
     demo_js = f'<script src="{C.asset(path, "demo.js")}" defer></script>' if path == C.HOME else ""
+    comparatif_css = comparatif_js = ""
+    if path.startswith(C.COMPARATIF):
+        comparatif_css = f'<link rel="stylesheet" href="{C.asset(path, "comparatif.css")}">'
+        comparatif_js = f'<script src="{C.asset(path, "comparatif.js")}" defer></script>'
     if en:
         footer = anglais.traduire(footer).replace('/en/coaches/?lang=en" lang="en"', path + '?lang=fr" lang="fr"')
         if path != C.GUIDES:
@@ -2123,9 +2127,9 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 {languages}
 <link rel="stylesheet" href="{C.asset(path, 'site.css')}">{demo_css}{coach_nav_assets()}
 {'<link rel="stylesheet" href="/assets/coachs/import.css"><script defer src="/assets/coachs/import.js"></script>' if path == C.CHANGER else ''}
-{'<link rel="stylesheet" href="/assets/coachs/comparatif.css">' if path.startswith(C.COMPARATIF) else ''}
+{comparatif_css}
 <script src="{C.asset(path, 'site.js')}" defer></script>{demo_js}
-{'<script src="/assets/coachs/comparatif.js" defer></script>' if path.startswith(C.COMPARATIF) else ''}
+{comparatif_js}
 </head>
 <body class="{'home' if path == C.HOME else 'interior'}">
 {header}

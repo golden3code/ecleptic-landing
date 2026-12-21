@@ -1,23 +1,19 @@
 /* Comparateur des consoles. L’en-tête du tableau reste visible pendant la lecture. */
-.comparatif { --entete:0px }
-.comparatif .intro { padding-top:clamp(32px,3.8vw,60px) }
+.comparatif { --entete:0px; --cuivre:#da8c52 }
+.comparatif .intro { padding-top:clamp(44px,5.4vw,86px) }
 .comparatif h1 { font-size:clamp(38px,5.1vw,72px); letter-spacing:-.035em }
 .comparatif h1 em { white-space:pre; display:inline-flex; border-bottom:1px solid }
 .comparatif h1 i { display:inline-block; animation:appear .38s calc(35ms * var(--i)) backwards }
-.comparatif .intro .lead { max-width:700px; font-size:clamp(16px,1.45vw,19px); margin-top:24px }
-.raccourcis { margin:18px auto 0; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 24px }
-.raccourcis a { padding:8px 0; font-size:14px; color:var(--text); border-bottom:1px solid transparent }
-.raccourcis a:first-child,.raccourcis a:hover { color:var(--gold); border-color:currentColor }
-.lecture { text-wrap:balance }
+.comparatif .intro .lead { max-width:700px; font-size:clamp(16px,1.45vw,19px); margin-top:28px; text-wrap:balance }
 .comparatif table { width:100%; table-layout:fixed; border-spacing:0; text-align:left }
 .hors-ecran,.comparatif caption { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .comparatif th { font-weight:400 }
 .comparatif tr>* { border-bottom:1px solid var(--line); padding:22px 0; vertical-align:baseline }
 .comparatif tr>*:not(:last-child) { padding-right:clamp(26px,4vw,62px) }
 .couts thead th:first-child { width:24% }
-.consoles { margin-top:24px; scroll-margin-top:var(--entete) }
+.consoles { margin-top:clamp(32px,3.6vw,56px); scroll-margin-top:var(--entete) }
 .consoles thead { display:block; position:sticky; top:var(--entete); z-index:4; background:var(--bg); box-shadow:0 12px 14px -10px var(--bg) }
-.consoles tbody { display:block; scroll-margin-top:calc(68px + var(--entete)) }
+.consoles tbody { display:block; scroll-margin-top:calc(36px + var(--entete)) }
 .consoles tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(20px,5vw,70px) }
 .consoles tr>*:not(:last-child) { padding-right:0 }
 .consoles thead tr { align-items:end; position:relative }
@@ -33,7 +29,7 @@
 .choix-marque summary span:last-child::after { content:""; width:7px; height:7px; border:solid var(--gold); border-width:0 1.5px 1.5px 0; rotate:45deg; flex:none; margin:-4px 3px 0 0 }
 .choix-marque[open] summary span:last-child::after { rotate:225deg; margin-top:5px }
 .choix-marque ul {
-  position:absolute; left:0; width:min(420px,85vw); top:calc(100% + 17px); display:grid;
+  position:absolute; left:0; width:min(420px,50vw - 32px); top:calc(100% + 17px); display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 18px; padding:12px 20px; max-height:min(432px,50dvh);
   overflow:auto; overscroll-behavior:contain; background:#14110e; box-shadow:0 24px 70px #000b;
   border:1px solid #f2ebdd33; animation:appear .2s backwards; text-transform:none; letter-spacing:0; font-size:15px;
@@ -46,7 +42,8 @@
 .consoles th:last-child .choix-marque ul { left:auto; right:0 }
 .consoles tbody th { grid-column:1/-1; border:none }
 .consoles .groupe { padding:52px 0 16px; color:var(--gold); font-size:clamp(24px,2.4vw,36px); font-weight:300; letter-spacing:-.03em }
-.critere th { font-size:12px; text-transform:uppercase; letter-spacing:.16em; padding:24px 0 10px }
+.critere th { display:flex; align-items:center; gap:10px; font-size:14px; line-height:1.35; padding:24px 0 10px }
+.critere .glyph { color:var(--gold); width:21px; height:21px; stroke-width:1.75; flex:none }
 .critere td { font-size:16px; padding:0 0 22px; font-weight:350; line-height:1.55; overflow-wrap:anywhere; text-wrap:pretty }
 .critere td:nth-last-child(-n+2) { color:var(--text); animation:appear .38s backwards }
 .assistant { white-space:nowrap }
@@ -78,9 +75,7 @@
 .par-effectif input:focus-visible+span { outline:2px solid var(--gold); outline-offset:3px }
 .par-effectif input:checked+span { background:var(--gold); color:#171005; border-color:var(--gold) }
 .extrait tr>* { padding-block:0; border:none; font-size:clamp(16px,1.4vw,20px); overflow-wrap:anywhere }
-.extrait legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-.extrait fieldset { margin:20px 0 }
-.extrait input+span { padding:8px 18px; font-size:14px }
+.extrait tr:first-child td { padding-top:24px }
 .extrait small { display:block; font-size:13px; color:var(--muted); line-height:1.55; margin-top:5px }
 .extrait tr .note { grid-column:1/-1; margin-top:16px; font-size:13px; color:var(--muted) }
 .ensemble tr>* { vertical-align:middle; padding-block:16px }
@@ -93,10 +88,28 @@
 @supports selector(:has(*)) {
   .par-effectif fieldset { display:flex; gap:10px; flex-wrap:wrap }
   .par-effectif .seuil,
-  .par-effectif:has(input[value="5"]:checked) td>span[class^="effectif-"]:not(.effectif-5),
   .par-effectif:has(input[value="10"]:checked) td>span[class^="effectif-"]:not(.effectif-10),
   .par-effectif:has(input[value="20"]:checked) td>span[class^="effectif-"]:not(.effectif-20),
   .par-effectif:has(input[value="40"]:checked) td>span[class^="effectif-"]:not(.effectif-40) { display:none }
+}
+.comparaison .intro fieldset { margin:clamp(26px,3vw,42px) auto 0; justify-content:center; gap:10px }
+.comparaison .intro legend { margin:auto; padding-bottom:12px; color:var(--text); font-size:14px }
+.comparaison .intro label { flex:none }
+.comparaison .intro input+span {
+  display:grid; place-items:center; min-height:44px; min-width:60px; padding:6px 12px;
+  font-size:16px; font-weight:550; font-variant-numeric:tabular-nums; border-radius:12px;
+}
+.comparaison .intro input:checked+span { background:var(--cuivre); border-color:var(--cuivre); color:var(--bg) }
+.comparaison .intro label:hover span { border-color:var(--cuivre) }
+@media (min-width:761px) {
+  /* La colonne des critères et les trois logiciels partagent la largeur du bandeau. */
+  .comparaison { --largeur:min(1282px,100vw - 64px); width:var(--largeur); margin-inline:calc((100% - var(--largeur)) / 2) }
+  .consoles tr { grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr)); column-gap:clamp(18px,2.7vw,44px) }
+  .consoles thead th:nth-child(2),.extrait td:nth-child(2) { grid-column:2 }
+  .consoles .extrait .note { grid-column:2/-1 }
+  .consoles .critere th { grid-column:1; align-self:start; padding:23px 0; font-size:clamp(13px,1.1vw,15px) }
+  .consoles .critere { border-bottom:1px solid var(--line) }
+  .consoles .critere td { border:none; padding-block:22px; font-size:clamp(14px,1.2vw,16px) }
 }
 @media (max-width:760px) {
   .js .comparatif { --entete:65px }
@@ -104,16 +117,14 @@
   .comparatif h1 em { display:flex; width:fit-content; margin:4px auto 0 }
   .comparatif .label { font-size:10px; letter-spacing:.21em }
   .comparatif .intro .lead { margin-top:18px }
-  .lecture { font-size:12px }
-  .raccourcis { gap:0 16px; margin-top:18px }
-  .raccourcis a { padding:6px 0; font-size:13px }
-  .consoles { margin-top:24px }
+  .consoles { margin-top:32px }
   .consoles tr { column-gap:16px }
   .consoles thead th { font-size:clamp(12px,3.55vw,16px); padding:12px 0 18px }
   .consoles img { width:36px; height:36px; margin-bottom:10px }
-  .consoles tbody { scroll-margin-top:calc(24px + var(--entete)) }
+  .consoles tbody { scroll-margin-top:var(--entete) }
   .consoles .groupe { padding:32px 0 8px }
-  .critere th { font-size:11px; letter-spacing:.12em }
+  .critere th { font-weight:550; gap:8px; padding-bottom:12px }
+  .critere .glyph { width:18px; height:18px }
   .critere td { font-size:14px; line-height:1.5 }
   .choix-marque { position:static }
   .choix-marque summary span:last-child { gap:6px; align-items:center }
@@ -149,6 +160,7 @@
   .forfaits th,.forfaits td { font-size:13px }
 }
 @media (max-height:520px) {
+  .consoles tbody { scroll-margin-top:calc(var(--entete) - 48px) }
   .consoles thead th>img,.consoles summary img { display:none }
   .consoles thead th { padding-block:10px 14px }
   .choix-marque ul { max-height:40dvh }

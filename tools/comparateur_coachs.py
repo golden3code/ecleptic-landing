@@ -9,7 +9,8 @@ import site_coachs as C
 
 MARQUES = ("ekklo", "trainerize", "everfit", "ptdistinction", "gymkee", "hexfit",
            "fitdistance", "azeoo", "kahunas", "hubfit", "virtuagym", "mypthub", "truecoach", "fitlog")
-EFFECTIFS = (5, 10, 20, 40)
+EFFECTIFS = (10, 20, 40)
+EFFECTIFS_RELEVES = (5, *EFFECTIFS)
 DOSSIER = Path(__file__).with_name("comparatifs_coachs")
 IA = "/assistant-ia-coachs.html"
 SUIVI = C.HOME + "#entre-deux"
@@ -52,7 +53,7 @@ def lire(slug):
     fiche = json.loads((DOSSIER / (slug + ".json")).read_text(encoding="utf-8"))
     date.fromisoformat(fiche["date"])
     attendus = {cle for _, _, lignes in GROUPES for cle, *_ in lignes}
-    if set(fiche["criteres"]) != attendus or set(fiche["tarif"]["exemples"]) != set(map(str, EFFECTIFS)):
+    if set(fiche["criteres"]) != attendus or set(fiche["tarif"]["exemples"]) != set(map(str, EFFECTIFS_RELEVES)):
         raise ValueError(f"{slug} — critères ou paliers incomplets")
     for cle, valeur in {**fiche["criteres"], "tarif": fiche["tarif"]}.items():
         date.fromisoformat(valeur["date"])
@@ -120,10 +121,12 @@ def montant_ecleptic(nombre, fondateurs):
 
 
 def effectifs(groupe):
+    compact = groupe == "effectif"
+    legende = "Nombre d’élèves" if compact else "Nombre d’élèves suivis"
     boutons = "".join(
-        f'<label><input type="radio" name="{groupe}" value="{n}"{" checked" if n == 20 else ""}>'
-        f'<span>{n} élèves</span></label>' for n in EFFECTIFS)
-    return f'<fieldset><legend>Nombre d’élèves suivis</legend>{boutons}</fieldset>'
+        f'<label><input type="radio" name="{groupe}" value="{n}"{" checked" if n == EFFECTIFS[0] else ""}>'
+        f'<span>{n}{"" if compact else " élèves"}</span></label>' for n in EFFECTIFS)
+    return f'<fieldset><legend>{legende}</legend>{boutons}</fieldset>'
 
 
 def montants(fiche, fondateurs):
@@ -141,8 +144,8 @@ def apercu_prix(marques, fondateurs):
         tarif = fiche["tarif"]
         refs = references(fiche, tarif, "Prix " + escape(fiche["nom"]))
         cellules.append(f'<td>{montants(fiche, fondateurs)}<small>{escape(tarif["base"])}</small>{refs}</td>')
-    return f"""<tbody class="par-effectif extrait">
-<tr data-critere="prix"><th scope="row">{effectifs("effectif")}</th>{''.join(cellules)}</tr>
+    return f"""<tbody class="extrait">
+<tr data-critere="prix"><th scope="row" class="hors-ecran">Prix par effectif</th>{''.join(cellules)}</tr>
 <tr><td colspan="4" class="note">Par mois, hors options et frais de paiement. <a href="#prix">Détail des tarifs et conditions →</a></td></tr>
 </tbody>"""
 
@@ -213,6 +216,33 @@ def reponse(slug, cle, question):
     return f'<td>{assistants(texte) if cle == "assistants" else texte}{liens}</td>'
 
 
+# Dessins au trait sur la même grille de 24 unités que les icônes de l’accueil.
+PICTOS = {
+    "forme": C.PICTOS["coeur"] + "M6 11h3l2-3 2.5 6 1.5-3h3",
+    "age": "M6 2c0 10 12 10 12 20M18 2c0 10-12 10-12 20M7 5h10M9 8h6M9 16h6M7 19h10",
+    "recuperation": "M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10",
+    "sommeil": C.PICTOS["nuit"] + "M17 3v5M14.5 5.5h5M20 9v2M19 10h2",
+    "photo": "M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM8 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
+    "croisements": "M2 12a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0M9 12a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0",
+    "exercices": C.PICTOS["programmes"],
+    "machines": "M3 21h18M5 21V4h14v17M12 4v5M8 9h8M9 21v-7h6v7M9 17h6",
+    "sports": "M14 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M5 10l3-3 5 1-3 6 5 2 1 5M13 8l3 4h4M10 14l-3 5H3",
+    "recettes": C.PICTOS["nutrition"],
+    "complements": "M4 12 12 4a5.65 5.65 0 0 1 8 8l-8 8a5.65 5.65 0 0 1-8-8zM8 8l8 8",
+    "assistants": "M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9zM19 2v6M16 5h6",
+    "outils": "M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M6 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0M8 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0",
+    "plafond": "M3 18a10 10 0 1 1 18 0H3zM12 15l5-6M5 12h1M12 5v2",
+    "agenda": C.PICTOS["agenda"],
+    "paiements": C.PICTOS["paiements"],
+    "profil": C.PICTOS["page-publique"],
+    "annuaire": C.PICTOS["lieu"],
+    "essai": C.PICTOS["chrono"],
+    "fonctions": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    "appli": "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM10 5h4M11 19h2",
+    "effectifs": "M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M2 21a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15q4 1 4 6",
+}
+
+
 def tableau(marques, fondateurs):
     corps = []
     for ancre, titre, lignes in GROUPES:
@@ -220,7 +250,8 @@ def tableau(marques, fondateurs):
         for cle, question, nous, source in lignes:
             if cle == "assistants":
                 nous = assistants(nous)
-            corps.append(f"""<tr class="critere" data-critere="{cle}"><th scope="row">{question}</th>
+            corps.append(f"""<tr class="critere" data-critere="{cle}"><th scope="row">
+<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="{PICTOS[cle]}"/></svg>{question}</th>
 <td>{nous}<a class="preuve" href="{source}" aria-label="{question}, source Ecleptic">↗</a></td>
 {''.join(reponse(slug, cle, question) for slug in marques)}</tr>""")
         corps.append('</tbody>')
@@ -249,28 +280,27 @@ def page(slug, fondateurs):
     nom = escape(fiche["nom"])
     titre = (f'Ecleptic vs {fiche["nom"]} – prix et fonctionnalités' if slug else
              "Comparateur de consoles coach – 14 logiciels de coaching sportif")
-    intro = (fiche["introduction"] if slug else
-             "Choisis deux logiciels pour coach sportif parmi 14. Compare avec Ecleptic le suivi, les programmes et les tarifs pour 5, 10, 20 ou 40 élèves.")
+    intro = fiche["introduction"] if slug else "Choisissez deux logiciels pour les comparer avec Ecleptic"
+    description = (intro if slug else
+                   "Compare avec Ecleptic le suivi, les programmes et les tarifs de 14 logiciels de coaching sportif pour 10, 20 ou 40 élèves.")
     lettres = "".join(f'<i style="--i:{i}">{escape(c)}</i>' for i, c in enumerate(fiche["nom"]))
     accroche = (f'<h1 aria-label="Ecleptic face à {nom}">Ecleptic face à <em aria-hidden="true">{lettres}</em></h1>'
-                if slug else '<h1>Comparateur de <em>consoles coach</em></h1>')
-    surtitre = (f'<a href="{C.COMPARATIF}">← Comparateur de consoles coach</a>' if slug else
+                if slug else '<h1>Comparateur de <em>consoles</em></h1>')
+    surtitre = (f'<a href="{C.COMPARATIF}">← Comparateur de consoles</a>' if slug else
                 "Logiciels de coaching sportif")
-    raccourcis = "".join(f'<a href="#{ancre}">{label}</a>' for ancre, label in
-                         (("prix", "Prix par effectif"), ("suivi", "Suivi"), ("programmes", "Programmes"),
-                          ("nutrition", "Nutrition"), ("ia", "IA"), ("gestion", "Gestion"), ("offre", "Offre")))
     corps = f"""<div class="comparatif wrap">
+<div class="par-effectif comparaison">
 <section class="intro center">
 <p class="label">{surtitre}</p>
 {accroche}
 <p class="lead">{escape(intro)}</p>
-<div class="raccourcis">{raccourcis}</div>
-<p class="note lecture">22 critères · Relevés des 19 et 20/12/2026 · Une donnée manquante ne signifie pas que la fonction est absente.</p>
+{effectifs("effectif")}
 </section>
 <p class="hors-ecran" role="status"></p>
 {tableau(marques, fondateurs)}
+</div>
 <p class="note methode">Consultations des 19 et 20/12/2026. La langue du site et la devise ne garantissent pas le pays de l’offre. Les numéros ouvrent leurs sources, les flèches celles d’Ecleptic. « Non indiqué sur son site » signifie que nous n’avons pas trouvé l’information dans les pages consultées. La fonction peut exister. <a href="mailto:contact@ecleptic.app">Signaler une correction</a></p>
 {prix(marques, fondateurs) if slug else panorama(fondateurs)}
 <section class="center section"><h2>Le mieux, c’est d’essayer.</h2>{C.cta("bas")}</section>
 </div>"""
-    return titre, intro, corps
+    return titre, description, corps

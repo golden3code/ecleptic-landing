@@ -14,6 +14,7 @@
   let choix = defaut;
   let operation = 0;
   const effectifs = [...document.querySelectorAll(".par-effectif input")];
+  const seuils = document.querySelectorAll('.comparaison input[name="effectif"]');
   function effectif(nombre) {
     effectifs.forEach(input => { input.checked = input.value === nombre; });
   }
@@ -46,7 +47,7 @@
     const cellules = lignes.map(tr => doc.querySelector('[data-critere="' + tr.dataset.critere + '"] td:nth-child(3)'));
     const montants = [...doc.querySelectorAll(".forfaits tr > :nth-child(3)")];
     const conditions = doc.querySelector(".conditions-prix > :nth-child(2)");
-    if (!resume || cellules.includes(null) || montants.length !== 5 || !conditions ||
+    if (!resume || cellules.includes(null) || montants.length !== seuils.length + 1 || !conditions ||
         doc.querySelector(".choix-marque [aria-current]")?.dataset.marque !== slug) {
       throw new Error("Fiche incomplète");
     }
@@ -103,7 +104,7 @@
       if (!accueil && i === 0) {
         const url = new URL(lien.href);
         url.searchParams.set("avec", choix[1]);
-        url.searchParams.set("eleves", tableau.querySelector("input:checked").value);
+        url.searchParams.set("eleves", document.querySelector('.comparaison input:checked').value);
         url.hash = "tableau";
         location.assign(url);
         return;
@@ -126,6 +127,11 @@
   });
   actualiser();
   const url = new URL(location.href);
+  // Les anciens liens à cinq élèves s’ouvrent au premier seuil encore proposé.
+  if (url.searchParams.get("eleves") === "5") {
+    url.searchParams.set("eleves", seuils[0].value);
+    history.replaceState(history.state, "", url);
+  }
   const nombre = url.searchParams.get("eleves");
   if (effectifs.some(input => input.value === nombre)) effectif(nombre);
   const paire = parametres.map((nom, i) => {

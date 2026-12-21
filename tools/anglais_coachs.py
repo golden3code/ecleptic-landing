@@ -38,7 +38,7 @@ DESCRIPTIONS = {
     C.CHANGER: "Preview a list of contacts in your browser, match columns, identify duplicates and prepare your move to Ecleptic Coach.",
     C.HOME: "Adjust your next session using the data your client shares. Connect your own AI, plan training and manage bookings and payments.",
     C.PRICING: "Compare Starter, Solo, Pro and Studio, estimate monthly fees in France and check international trial terms.",
-    C.COMPARATIF: "Compare programs, tracking and prices for 5, 10, 20 or 40 clients across 14 coaching platforms and Ecleptic.",
+    C.COMPARATIF: "Compare programs, tracking and prices for 10, 20 or 40 clients across 14 coaching platforms and Ecleptic.",
 }
 
 
