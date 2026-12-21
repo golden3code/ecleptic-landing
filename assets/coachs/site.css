@@ -55,8 +55,8 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 /* Accueil et éclipse. Les trois mots occupent la même cellule. */
 .intro { padding-top:76px }
 
-.home {
-  --bar:76px;
+.home { --bar:76px }
+.home,.demarrage {
   --cuivre:#da8c52; --cuivre-survol:#d47833; --cuivre-appui:#c66b29;
 }
 .hero {
@@ -509,14 +509,14 @@ html:not(.js) .chips { display:none }
 }
 .cta .btn svg { width:20px; height:20px; flex:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none }
 /* Même traversée que le bouton principal de la console. */
-.cta .btn,.home :is([data-essai],[data-next],.choices input+span) { position:relative; overflow:hidden }
+.cta .btn,:is(.home,.demarrage) :is([data-essai],[data-next],.choices input+span) { position:relative; overflow:hidden }
 @keyframes reflet {
   from { translate:-160% 0; opacity:0 }
   4%,96% { opacity:1 }
   to { translate:460% 0; opacity:0 }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .cta .btn::after,.home :is([data-essai],[data-next],.choices input:checked+span)::after {
+  .cta .btn::after,:is(.home,.demarrage) :is([data-essai],[data-next],.choices input:checked+span)::after {
     content:""; position:absolute; inset:0 auto 0 0; width:30%; pointer-events:none; opacity:0;
     background:linear-gradient(90deg,transparent,rgb(255 255 255 / var(--shine,.5)),transparent);
     transform:skewX(-18deg); translate:-160% 0;
@@ -553,33 +553,33 @@ html:not(.js) .chips { display:none }
   color:#fff; background-color:transparent; text-decoration:underline 1px; text-underline-offset:3px;
 }
 .actions-accueil a[data-essai] { min-width:200px }
-.home :is([data-essai],[data-next]) {
+:is(.home,.demarrage) :is([data-essai],[data-next]) {
   border-radius:24px; color:#0b0a08; background-color:var(--cuivre); text-decoration:none;
 }
 @media (prefers-reduced-motion:no-preference) {
   body:not(.still) :is(.actions-accueil>div,.scene-actions)>:is(a,button) { transition:background-color 150ms ease-in-out }
-  .home:not(.still) :is([data-essai],[data-next],.choices input+span) {
+  :is(.home,.demarrage):not(.still) :is([data-essai],[data-next],.choices input+span) {
     --ressort:cubic-bezier(.34,1.45,.5,1);
     transition:background-color 150ms ease-in-out,translate .2s var(--ressort),scale .2s var(--ressort),box-shadow .25s ease;
   }
-  .home:not(.still) :is([data-essai]:active,[data-next]:active,.choices label:active input:checked+span) {
+  :is(.home,.demarrage):not(.still) :is([data-essai]:active,[data-next]:active,.choices label:active input:checked+span) {
     scale:.96; transition-duration:150ms,.06s,.06s,.06s;
   }
   @media (hover:hover) {
-    .home:not(.still) :is([data-essai]:hover,[data-next]:hover,.choices label:hover input:checked+span) {
+    :is(.home,.demarrage):not(.still) :is([data-essai]:hover,[data-next]:hover,.choices label:hover input:checked+span) {
       translate:0 -1px; box-shadow:0 8px 24px color-mix(in srgb,var(--gold) 28%,transparent);
     }
-    .home:not(.still) :is([data-essai]:hover,[data-next]:hover,.choices label:hover input:checked+span)::after {
+    :is(.home,.demarrage):not(.still) :is([data-essai]:hover,[data-next]:hover,.choices label:hover input:checked+span)::after {
       animation:reflet .9s ease-out;
     }
   }
 }
 @media (hover:hover) {
   :is(.actions-accueil>div,.scene-actions)>:is(a,button):hover { background-color:rgb(255 255 255 / 8%) }
-  .home :is([data-essai],[data-next]):hover { background-color:var(--cuivre-survol) }
+  :is(.home,.demarrage) :is([data-essai],[data-next]):hover { background-color:var(--cuivre-survol) }
 }
 :is(.actions-accueil>div,.scene-actions)>:is(a,button):active { background-color:rgb(255 255 255 / 16%) }
-.home :is([data-essai],[data-next]):active { background-color:var(--cuivre-appui) }
+:is(.home,.demarrage) :is([data-essai],[data-next]):active { background-color:var(--cuivre-appui) }
 :is(.actions-accueil,.scene-actions) :is(a,button):focus-visible { outline:2px solid white; outline-offset:3px }
 @media (max-width:470px) {
   .home .hero-foot { padding-bottom:calc(var(--contact-bas) + var(--contact-taille) - var(--decalage) + 6px) }
@@ -600,6 +600,26 @@ html:not(.js) .chips { display:none }
   .home { --contact-taille:44px; --contact-bas:calc(10px + env(safe-area-inset-bottom)) }
   .home .hero-foot { --ecart:8px }
 }
+
+/* Même appel à l’essai sur l’accueil et les fiches de la console. */
+.demarrage.actions-accueil { margin-top:clamp(36px,5vw,68px) }
+.demarrage.actions-accueil a[data-essai] {
+  width:min(100%,440px); min-height:clamp(64px,6.2vw,84px); border-radius:60px;
+  padding:16px 22px; font-size:clamp(19px,4.7vw,26px); line-height:1.2; letter-spacing:-.025em;
+}
+.demarrage.actions-accueil small {
+  margin:16px auto 0; color:var(--text); font-size:clamp(14px,1.3vw,16px);
+  letter-spacing:0; line-height:1.5; text-wrap:balance;
+}
+.demarrage.actions-accueil strong { color:var(--ink); font-weight:600; white-space:nowrap }
+.demarrage.actions-accueil [data-founder]+small { display:none }
+.passage .demarrage a[data-essai] {
+  width:min(94%,374px); min-height:clamp(54px,5.3vw,72px);
+  font-size:clamp(17px,4vw,22px); padding:14px 18px;
+}
+.passage .demarrage small { max-width:540px }
+.demo-fonction>div { display:flex; justify-content:center }
+.demo-fonction { margin:-28px 0 42px }
 
 /* Fiches de la console et répertoires */
 .passage nav { flex-flow:row wrap; gap:12px; padding:0; color:var(--muted); margin:24px 0 clamp(44px,6vw,86px) }

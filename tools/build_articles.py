@@ -1727,7 +1727,7 @@ COACH_UI = {
     "fr": {
         "nav": "Coachs", "label": "Pour les coachs sportifs",
         "cta_article": "Commencer mon essai",
-        "g_label": "Les guides", "g_h2": "Ce qu'un coach indépendant<br>doit savoir<span class=\"gold\">.</span>",
+        "g_label": "Les guides", "g_h2": "Pour développer ton quotidien de coach",
         "g_p": "Statut, clients, tarifs, suivi : des réponses directes, avec leurs sources officielles.",
         "g_more": " De nouveaux guides chaque jour.", "all": "Tout",
         "seo": "Coach sportif indépendant : guides et outils",
@@ -1766,7 +1766,7 @@ COACH_UI = {
                    ("Team · €44.99 + €14.99 per coach", "The manager's Studio, plus €14.99 for each coach covered by the team. Assistants are free, 2 per coach.")],
         "o_note": "Per month, with no extra charge per client. Prices in euros, before tax: the price that applies to you is shown before you pay. Free trial, no card needed. In France, the trial lasts 15 days. On payments you receive from your clients, a 1% service fee, on top of Stripe's fees.",
         "o_terms": "International coach terms of sale", "o_href": "/cgv-coachs-international-en.html",
-        "g_label": "Guides", "g_h2": "What an independent coach<br>needs to know<span class=\"gold\">.</span>",
+        "g_label": "Guides", "g_h2": "Build your day-to-day coaching practice",
         "g_p": "Clients, pricing, follow-up: direct answers with their sources.",
         "g_more": " A new guide every few days.", "all": "All",
         "e_label": "Opening", "e_h2": "Hear about it the day it opens.",
@@ -3709,7 +3709,7 @@ def main():
                         C.home(founders), C.FAQ_HOME)
             write_coach(C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
                         C.pricing(founders), C.FAQ_PRICING)
-            for entry in parcours.pages():
+            for entry in parcours.pages(founders):
                 write_coach(*entry)
             for slug in ("", *comparateur.MARQUES):
                 path = comparateur.chemin(slug)

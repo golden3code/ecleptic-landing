@@ -41,9 +41,46 @@
 .bandeau .panel a { display:block; padding:9px 0; font-size:18px; font-weight:600; color:white; letter-spacing:0 }
 .bandeau .panel small { display:block; font-size:13px; font-weight:400; color:var(--gris-menu) }
 .bandeau .panel a:hover { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
-/* Garder le menu ouvert même si la souris rejoint lentement son panneau. */
+/* La hauteur reste commune aux trois rubriques pendant le passage de l’une à l’autre. */
+@property --hauteur-panneau {
+  syntax:"<length>"; inherits:true; initial-value:0px;
+}
+@keyframes entree-rubrique { from { opacity:0 } to { opacity:1 } }
 @media (min-width:1001px) and (hover:hover) {
   .bandeau .rubrique { min-height:var(--bar) }
+  .bandeau .rubrique>a { position:relative; isolation:isolate }
+  .bandeau .rubrique>a::before {
+    content:""; position:absolute; inset:0; z-index:-1; border-radius:24px;
+    background:var(--cuivre); opacity:0;
+  }
+  .bandeau .rubrique:has(details[open])>a::before { opacity:.2 }
+  .bandeau.deroulant { --courbe-menu:cubic-bezier(.8,.05,.2,.95) }
+  .bandeau.deroulant::before,.bandeau.deroulant::after {
+    content:""; position:absolute; inset:100% 0 auto; z-index:-1; pointer-events:none;
+  }
+  .bandeau.deroulant::before {
+    height:100dvh; opacity:0; visibility:hidden; background:#0008;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  }
+  .bandeau.deroulant.deplie::before { opacity:1; visibility:visible; pointer-events:auto }
+  .bandeau.deroulant::after {
+    height:var(--hauteur-panneau); max-height:calc(100dvh - var(--bar)); background:#0b0a08;
+  }
+  .bandeau.deroulant .panel {
+    height:var(--hauteur-panneau); padding:0; background:none; box-shadow:none;
+    scrollbar-width:none; overscroll-behavior:contain;
+  }
+  .bandeau.deroulant .panel .wrap { padding:24px 0 36px }
+  @media (prefers-reduced-motion:no-preference) {
+    body:not(.still) .bandeau.deroulant { transition:--hauteur-panneau .35s var(--courbe-menu) }
+    body:not(.still) .bandeau.deroulant::before {
+      transition:opacity .35s var(--courbe-menu),visibility .35s;
+    }
+    body:not(.still) .bandeau .rubrique>a::before { transition:opacity .35s var(--courbe-menu) }
+    body:not(.still) .bandeau.deroulant .rubrique details[open] .wrap {
+      animation:entree-rubrique .35s .2s backwards;
+    }
+  }
 }
 @media (min-width:1280px) {
   .bandeau .top,.bandeau .panel .wrap { width:calc(100% - 184px); max-width:1282px }
@@ -154,7 +191,8 @@
   .bandeau .panel { position:static; max-height:none; box-shadow:none; padding:8px 0 22px 12px }
   .bandeau .panel .wrap { width:100%; grid-template-columns:1fr; gap:12px }
   .bandeau .panel a { font-size:16px; padding:12px 0 }
-  .bandeau .panel small { display:none }
+  .bandeau .rubrique:first-child .panel small { display:none }
+  .bandeau .panel small { margin-top:4px }
 }
 @media (max-width:760px) {
   .js .bandeau { position:sticky; top:0 }

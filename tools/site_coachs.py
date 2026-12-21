@@ -133,6 +133,11 @@ def langues(lang, chemins, guide=False):
 <div>{"".join(liens)}</div></details>"""
 
 
+def libelle_fonction(slug, label):
+    # L’accueil et la navigation s’adressent directement au coach.
+    return "Ton site web" if slug == "page-publique" else label
+
+
 def nav(path):
     def link(url, label):
         current = ' aria-current="page"' if path == url else (
@@ -142,7 +147,7 @@ def nav(path):
         return f'<a href="{url}"{current}>{label}</a>'
 
     def group(title, indices):
-        links = "".join(f'<a href="{HOME}fonctionnalites/{slug}/">{label}<small>{desc}</small></a>'
+        links = "".join(f'<a href="{HOME}fonctionnalites/{slug}/">{libelle_fonction(slug, label)}<small>{desc}</small></a>'
                         for slug, label, desc, _ in (FEATURES[i] for i in indices))
         return f'<div><p class="label">{title}</p>{links}</div>'
 
@@ -152,8 +157,9 @@ def nav(path):
 <details><summary aria-label="{titre}"></summary>
 <div class="panel"><div class="wrap">{liens}</div></div></details></div>"""
 
-    def raccourcis(url, nom, titre, entrees):
-        liens = "".join(f'<a href="{url}{ancre}">{texte}<small>{aide}</small></a>'
+    def raccourcis(url, nom, titre, entrees, local=False):
+        cible = "" if local else url
+        liens = "".join(f'<a href="{cible}{ancre}">{texte}<small>{aide}</small></a>'
                         for ancre, texte, aide in entrees)
         return rubrique(url, nom, titre, liens)
 
@@ -166,11 +172,15 @@ def nav(path):
 <a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
 """)
     # Sur un comparatif, une ancre locale garde les logiciels et l’effectif choisis.
-    cible = "" if path.startswith(COMPARATIF) else COMPARATIF
-    sections = (("prix", "Prix par effectif"), ("suivi", "Suivi"), ("programmes", "Programmes"),
-                ("nutrition", "Nutrition"), ("ia", "IA"), ("gestion", "Gestion"), ("offre", "Offre"))
-    comparatif = rubrique(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", "".join(
-        f'<a href="{cible}#{ancre}">{label}</a>' for ancre, label in sections))
+    comparatif = raccourcis(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", (
+        ("#prix", "Prix par effectif", "Compare le coût pour 10, 20 ou 40 élèves."),
+        ("#suivi", "Suivi", "Retrouve les données de forme, de sommeil et de récupération."),
+        ("#programmes", "Programmes", "Explore les exercices, les machines et les sports disponibles."),
+        ("#nutrition", "Nutrition", "Compare les catalogues de recettes et de compléments."),
+        ("#ia", "IA", "Découvre les assistants compatibles et leurs limites."),
+        ("#gestion", "Gestion", "Compare les outils de réservation, de paiement et de facturation."),
+        ("#offre", "Offre", "Vérifie la durée de l’essai et les fonctions incluses.")),
+        local=path.startswith(COMPARATIF))
     prix = raccourcis(PRICING, "Offre", "Ouvrir le menu Offre", (
         ("", "Voir les formules", "Starter, Solo, Pro et Studio."),
         ("#estimation", "Estimer mon budget", "Calcule le coût mensuel de ta console."),
@@ -208,7 +218,7 @@ def footer():
 
 def cta(place, hint=True, accueil=False, founders=False):
     if accueil:
-        if place == "bas":
+        if place in ("bas", "fonction"):
             _, _, promo, public = PLANS[0]
             def mention(prix, offre=False):
                 attribut = " data-founder" if offre else ""
@@ -216,8 +226,8 @@ def cta(place, hint=True, accueil=False, founders=False):
                         'par mois, 15 jours gratuits sans carte</small>')
 
             note = (mention(promo, True) if founders else "") + mention(public)
-            return f"""<div class="cta actions-accueil"><div>
-<a data-essai="bas" href="{TRIAL}">Démarrer gratuitement</a>
+            return f"""<div class="cta actions-accueil demarrage"><div>
+<a data-essai="{place}" href="{TRIAL}">Démarrer gratuitement</a>
 </div>{note}</div>"""
         note = "<small>15 jours sans carte</small>"
         if founders:
@@ -445,21 +455,20 @@ def semaine():
                      for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
     repas = "".join('<i></i>' for _ in range(21))
     return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
-<div class="temps"><span class="compteur"><b></b> / 167 h</span></div>
-<div class="frise">
-<div class="segments" aria-hidden="true">{"<i></i>" * 7}</div>
+<div class="temps"><span class="compteur"><b></b> / 167 h
 <input aria-label="Heures depuis la séance" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
-<div class="jours" aria-hidden="true"></div></div>
+</span></div>
 <div class="semaine-fiche">
+<div class="indicateur seances"><h3>Séances enregistrées</h3><b></b><small>Depuis la séance</small>
+<ul class="agenda-semaine"></ul></div>
 <div class="recuperation">
 <div class="anatomie" aria-hidden="true">
-<div class="silhouette" style="--corps:url({asset(HOME, 'suivi-homme.webp')})">{couches}</div></div>
+<div class="silhouette" style="--corps:url({asset(HOME, 'suivi-homme.webp')})"
+ data-rotation="{asset(HOME, 'rotation.js')}" data-modele="{asset(HOME, 'silhouette.bin')}">{couches}</div></div>
 <div class="muscles"><h3>Récupération</h3>{jauges}</div></div>
 <div class="bilan">
 <div class="indicateur nuit"><h3>Dernière nuit</h3><b></b><small></small>{courbe}</div>
 <div class="indicateur repas"><h3>Repas notés</h3><b></b><small></small><div class="points" aria-hidden="true">{repas}</div></div>
-<div class="indicateur seances"><h3>Séances enregistrées</h3><b></b><small>Depuis la séance</small>
-<ul class="agenda-semaine"></ul></div>
 <div class="indicateur forme"><h3>Score de forme</h3>
 <div class="cadran"><svg class="graduations" aria-hidden="true" viewBox="-75 -75 150 150">{graduations()}</svg>
 <b></b></div><small></small></div>
@@ -561,7 +570,7 @@ def management():
         # Les comparatifs renvoient à la page publique avec l’ancienne ancre Sport Map.
         ancre = ' id="sport-map"' if slug == "page-publique" else ""
         links.append(f"""<li id="{slug}" style="--i:{i}"><a{ancre} href="{HOME}fonctionnalites/{slug}/">
-{cube(slug, tones[(i + i // 4) % 4])}<h3>{label}</h3><span>{task} →</span></a></li>""")
+{cube(slug, tones[(i + i // 4) % 4])}<h3>{libelle_fonction(slug, label)}</h3><span>{task} →</span></a></li>""")
     return f"""<section class="wrap section" id="fonctions">
 <ul class="features motion" aria-label="Fonctions">{"".join(links)}</ul>
 <ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>

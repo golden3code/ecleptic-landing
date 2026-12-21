@@ -8,6 +8,17 @@
   const desktop = matchMedia("(min-width:1001px) and (hover:hover)");
   let timer;
 
+  // Mesurer le contenu entier, indépendamment de la hauteur animée du panneau.
+  function ajusterPanneau() {
+    header.classList.toggle("deroulant", desktop.matches);
+    const contenu = desktop.matches && header.querySelector(".rubrique details[open] .wrap");
+    header.classList.toggle("deplie", !!contenu);
+    header.style.setProperty("--hauteur-panneau", (contenu ? contenu.offsetHeight : 0) + "px");
+  }
+  const tailles = window.ResizeObserver && new ResizeObserver(ajusterPanneau);
+  if (!tailles) window.addEventListener("resize", ajusterPanneau);
+  ajusterPanneau();
+
   function closeOthers(target) {
     clearTimeout(timer);
     for (const menu of menus) {
@@ -22,19 +33,25 @@
     if (toggle.getAttribute("aria-expanded") === "true") close();
     else toggle.setAttribute("aria-expanded", "true");
   });
-  desktop.addEventListener("change", close);
+  desktop.addEventListener("change", () => {
+    close();
+    ajusterPanneau();
+  });
 
   for (const item of header.querySelectorAll(".rubrique")) {
     const menu = item.querySelector("details");
     const panel = menu.querySelector(".panel");
+    tailles?.observe(panel.querySelector(".wrap"));
+    menu.addEventListener("toggle", ajusterPanneau);
     function open() {
       closeOthers(menu);
       menu.open = true;
+      ajusterPanneau();
     }
     item.addEventListener("pointerenter", event => {
       if (!desktop.matches || event.pointerType !== "mouse") return;
       clearTimeout(timer);
-      timer = setTimeout(open, 90);
+      timer = setTimeout(open, header.classList.contains("deplie") ? 0 : 90);
     });
     item.addEventListener("pointerleave", () => {
       clearTimeout(timer);
@@ -48,7 +65,7 @@
       if (event.key !== "ArrowDown" || panel.contains(event.target)) return;
       event.preventDefault();
       open();
-      panel.querySelector("a").focus();
+      panel.querySelector("a").focus({preventScroll:true});
     });
   }
   document.addEventListener("click", event => {

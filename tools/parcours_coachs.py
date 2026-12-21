@@ -90,7 +90,7 @@ def capture(slug, alt):
     return f'<figure class="ecran reserve" data-capture="{slug}"><figcaption><span class="label">Capture à venir</span>{alt}</figcaption></figure>'
 
 
-def fonctions():
+def fonctions(founders=False):
     lead = "De la première réservation au bilan du mois, choisis ce que tu veux faire avec ton élève."
     yield F, "Fonctionnalités pour coach sportif", lead, intro("Fonctions", "", "Les fonctions de ta console", lead) + index(
         (F + key + "/", row[0], row[1]) for key, row in FONCTIONS.items())
@@ -99,16 +99,18 @@ def fonctions():
         related = f'<a class="link" href="{F}{next_step}/">{FONCTIONS[next_step][0]} →</a>'
         if slug == "integrations":
             related = '<a class="link" href="/api-coachs.html">Documentation de l’API →</a>'
-        body = intro("Fonctions", F, f'{title}<br><em>{hook}</em>', C.FEATURES_BY_NAME.get(slug, screen), C.cta("fonction"))
+        essai = C.cta("fonction", accueil=True, founders=founders)
+        body = intro("Fonctions", F, f'{title}<br><em>{hook}</em>', C.FEATURES_BY_NAME.get(slug, screen), essai)
         body += f"""<section class="wrap parcours">{capture(slug, screen)}{steps(actions)}
+<div class="actions-accueil demo-fonction"><div><a href="{C.DEMO}">Je veux une démo&nbsp;!</a></div></div>
 <div class="split"><div><p class="label">Exemple fictif</p><h2>{title}</h2><p>{example}</p></div>
 <div><p class="label">À vérifier</p><p>{condition}</p><a class="link" href="{C.HOME}{guide}.html">Lire le guide associé →</a></div></div>
 <div class="suite">{related}<a class="link" href="{C.PRICING}">Tarifs et conditions →</a></div></section>"""
         yield F + slug + "/", title + " pour coach sportif", hook + " " + actions[0], body
 
 
-def pages():
-    yield from fonctions()
+def pages(founders=False):
+    yield from fonctions(founders)
     yield from assistants()
     yield from metiers()
     yield from outils_coachs.pages(intro, index)

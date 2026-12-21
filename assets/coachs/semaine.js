@@ -77,17 +77,11 @@ function afficherSemaine(fiche) {
       mollets:'Mollets', abdos:'Abdominaux', hanches:'Fléchisseurs', avantbras:'Avant-bras'};
   const trouver = s => fiche.querySelector(s);
   const curseur = trouver('input');
-  const segments = fiche.querySelectorAll('.segments i');
+  const silhouette = trouver('.silhouette');
   const couches = fiche.querySelectorAll('[data-zone]');
   const graduations = fiche.querySelectorAll('.forme .graduations path');
   const points = fiche.querySelectorAll('.points i');
   const barres = fiche.querySelectorAll('progress');
-  const reperes = jours.map(jour => {
-    const marque = document.createElement('span');
-    marque.textContent = jour.slice(0, 3);
-    trouver('.jours').append(marque);
-    return marque;
-  });
   const agenda = jours.slice(1).map(jour => {
     const caseJour = document.createElement('li');
     const sport = document.createElement('span');
@@ -102,6 +96,25 @@ function afficherSemaine(fiche) {
   const fatigue = {};
   let etat, score = semaine[0].score, derniereVariation;
   let position = 0, cible = 0, courbe = 0, image, precedent;
+  let rotation, chargement, proche = false;
+
+  function tourner() {
+    if (reduire.matches) silhouette.classList.remove('relief');
+    else if (rotation) rotation(position / 167, fatigue);
+  }
+
+  async function chargerCorps() {
+    if (!proche || chargement || reduire.matches) return;
+    chargement = true;
+    try {
+      const {creerRotation} = await import(silhouette.dataset.rotation);
+      rotation = await creerRotation(silhouette);
+      tourner();
+    } catch {
+      // Garder le corps de face et ses calques si la 3D est indisponible.
+      silhouette.classList.remove('relief');
+    }
+  }
 
   function afficherSeances(seances) {
     trouver('.seances b').textContent = seances.length - 1;
@@ -130,7 +143,6 @@ function afficherSemaine(fiche) {
     const date = jours[jour] + ' · ' + (en ? heure + ':00' : heure + ' h');
     trouver('.compteur b').textContent = h + ' h';
     curseur.setAttribute('aria-valuetext', date + ' · +' + h + ' h');
-    reperes.forEach((marque, i) => marque.classList.toggle('actuel', i === jour));
     if (nuits !== etat?.nuits) {
       trouver('.nuit b').textContent = nuits ? duree(sommeil[nuits - 1]) : '—';
       trouver('.nuit small').textContent = nuits ? (en ? 'Average · ' : 'Moyenne · ') + duree(Math.round(moyenne)) : '';
@@ -193,11 +205,6 @@ function afficherSemaine(fiche) {
       afficherHeure(instant);
       etat = instant;
     }
-    segments.forEach((segment, i) => {
-      const avance = Math.max(0, Math.min(1, position / 167 * 7 - i));
-      segment.style.setProperty('--progress', avance * 100 + '%');
-      segment.classList.toggle('actuel', avance > 0 && avance < 1);
-    });
     if (direct || courbe !== etat.nuits) {
       courbe = avancer(courbe, etat.nuits, .001);
       tracerSemaine(trouver('.nuit .courbe'), sommeil, 180, 540, courbe);
@@ -208,6 +215,7 @@ function afficherSemaine(fiche) {
       if (valeur !== fatigue[zone]) couche.style.opacity = valeur;
       fatigue[zone] = valeur;
     });
+    tourner();
     barres.forEach((barre,i) => {
       const valeur = 1 - fatigue[etat.jauges[i]];
       if (barre.value !== valeur || !barre.hasAttribute('value')) {
@@ -224,7 +232,7 @@ function afficherSemaine(fiche) {
   function regler(heures, manuel = false) {
     cible = heures;
     if (!manuel) curseur.value = Math.round(heures);
-    if (manuel) position = cible;
+    if (manuel && Math.abs(position - cible) <= 1) position = cible;
     if (pause()) {
       if (image) cancelAnimationFrame(image);
       dessiner(performance.now(), true);
@@ -234,12 +242,12 @@ function afficherSemaine(fiche) {
     }
   }
 
-  const indicateurs = trouver('.semaine-fiche');
   let seuil, distance, defilement, progression;
+  const fractionVisible = () => Math.max(0, Math.min(1, (seuil - fiche.getBoundingClientRect().top) / distance));
   function defiler() {
     defilement = null;
     if (pause()) return;
-    const fraction = Math.max(0, Math.min(1, (seuil - indicateurs.getBoundingClientRect().top) / distance));
+    const fraction = fractionVisible();
     if (fraction === progression) return;
     progression = fraction;
     regler(fraction * 167);
@@ -248,23 +256,26 @@ function afficherSemaine(fiche) {
     const hauteur = window.innerHeight;
     const entete = document.querySelector('.bandeau');
     const haut = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
-    const place = hauteur - haut;
-    // Laisser l’agenda traverser l’écran aussi lorsqu’il passe sous les repas.
-    const ligne = indicateurs.getBoundingClientRect().top;
-    const frise = ligne - fiche.getBoundingClientRect().top;
-    const decalage = trouver('.seances').getBoundingClientRect().top - ligne;
-    seuil = hauteur - place * .12;
-    distance = seuil - haut - Math.min(frise, place * .3) + decalage;
+    // Départ à un tiers de l’écran depuis le bas. À 167 h, les deux cadrans
+    // sont encore visibles, y compris quand l’agenda passe au-dessus du corps.
+    seuil = hauteur * 2 / 3;
+    const cadrans = trouver('.forme').getBoundingClientRect().top - fiche.getBoundingClientRect().top;
+    distance = seuil + cadrans - haut - 24;
     defiler();
   }
   function changerAnimation() {
+    chargerCorps();
     if (pause()) regler(etat.h);
     else {
       progression = undefined;
       mesurer();
     }
   }
-  curseur.addEventListener('input', () => regler(curseur.valueAsNumber, true));
+  curseur.addEventListener('input', () => {
+    // Le défilement provoqué par la prise de focus ne doit pas annuler le réglage manuel.
+    progression = fractionVisible();
+    regler(curseur.valueAsNumber, true);
+  });
   window.addEventListener('scroll', () => {
     if (!defilement && !pause()) defilement = requestAnimationFrame(defiler);
   }, {passive:true});
@@ -272,6 +283,18 @@ function afficherSemaine(fiche) {
   reduire.addEventListener('change', changerAnimation);
   document.querySelector('.motion-switch').addEventListener('click', changerAnimation);
   fiche.hidden = false;
+  if ('IntersectionObserver' in window) {
+    const approche = new IntersectionObserver(([entree]) => {
+      if (!entree.isIntersecting) return;
+      approche.disconnect();
+      proche = true;
+      chargerCorps();
+    }, {rootMargin:'650px 0px'});
+    approche.observe(fiche);
+  } else {
+    proche = true;
+    chargerCorps();
+  }
   trouver('.age b').textContent = en ? '36 yrs' : '36 ans';
   trouver('.aiguille').setAttribute('transform', 'rotate(-115.2)');
   dessiner(performance.now(), true);
