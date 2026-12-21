@@ -1,6 +1,8 @@
 """Pages publiques d'Ecleptic Coach, générées avec le Journal."""
 from datetime import date
+from pathlib import Path
 from urllib.parse import quote
+from zlib import crc32
 
 HOME = "/coachs/"
 PRICING = "/coachs/tarifs/"
@@ -95,6 +97,15 @@ def schema(site, path, title, faq, founders):
     return items
 
 
+def asset(page, filename):
+    """Éviter de mélanger l’ancien suivi et le nouveau HTML sur les pages remaniées."""
+    url = "/assets/coachs/" + filename
+    if page not in (HOME, PRICING):
+        return url
+    source = Path(__file__).resolve().parent.parent / url.lstrip("/")
+    return f"{url}?v={crc32(source.read_bytes()):08x}"
+
+
 def brand():
     return f'<a class="brand" href="{HOME}"><img src="{LOGO}" alt="">Ecleptic <b>Coach</b></a>'
 
@@ -103,6 +114,8 @@ def nav(path):
     def link(url, label):
         current = ' aria-current="page"' if path == url else (
             ' aria-current="location"' if url == COMPARATIF and path.startswith(url) else '')
+        if path == HOME and url == PRICING:
+            current += ' id="tarifs"'
         return f'<a href="{url}"{current}>{label}</a>'
 
     def group(title, indices):
@@ -110,6 +123,9 @@ def nav(path):
                         for slug, label, desc, _ in (FEATURES[i] for i in indices))
         return f'<div><p class="label">{title}</p>{links}</div>'
 
+    trial = f'<a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>'
+    # Sur l'accueil, garder l'essai accessible quand le menu est replié.
+    end = f'</nav>{trial}' if path == HOME else f'{trial}\n</nav>'
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header><div class="wrap top">{brand()}
 <button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
@@ -125,8 +141,7 @@ def nav(path):
 </div></div></details>
 {link(COMPARATIF, "Comparatif")}{link(PRICING, "Tarifs")}{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
-<a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>
-</nav></div></header>"""
+{end}</div></header>"""
 
 
 def footer():
@@ -150,14 +165,18 @@ def footer():
 </div></footer>"""
 
 
-def cta(place, hint=True, interactive=False):
+def cta(place, hint=True, accueil=False):
     note = "<small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small>" if hint else ""
     destination = DEMO
+    if accueil:
+        if place == "haut":
+            destination = "#demo"
+            note = "<small>15 jours sans carte <span>·</span> Démo interactive de 30 s</small>"
+        return f"""<div class="cta actions-accueil"><div>
+<a data-essai="{place}" href="{TRIAL}">Commencer mon essai</a>
+<a href="{destination}">Je veux une démo&nbsp;!</a>
+</div>{note}</div>"""
     pictogramme = '<rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3v10l-6-3"/>'
-    if interactive:
-        destination = "#demo"
-        pictogramme = '<path d="M6 4l13 8L6 20z"/>'
-        note = "<small>15 jours sans carte <span>·</span> Démo interactive de 30 s</small>"
     return f"""<div class="cta"><div>
 <a class="btn filled" data-essai="{place}" href="{TRIAL}">Commencer mon essai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
 <a class="btn" href="{destination}"><svg viewBox="0 0 24 24" aria-hidden="true">{pictogramme}</svg>Je veux une démo&nbsp;!</a>
@@ -167,10 +186,6 @@ def cta(place, hint=True, interactive=False):
 def questions(faq):
     rows = "".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in faq)
     return f'<section class="wrap section"><h2 class="label">Questions fréquentes</h2><ul class="rows">{rows}</ul></section>'
-
-
-def facts(rows):
-    return '<ul class="rows facts">' + "".join(f'<li><span>{a}</span><b>{b}</b></li>' for a, b in rows) + '</ul>'
 
 
 def prices(founders):
@@ -193,13 +208,14 @@ et abonne-toi sur le site avant la fin de ton essai. <a href="/cgv-coachs.html#4
 def pricing(founders):
     from outils_coachs import estimation
     note = """<span data-founder>Prix fondateur jusqu’au 31 janvier 2027. Le prix public est barré.<br></span>""" if founders else ""
-    perks = facts((("Prix bloqué", "À vie"), ("Offerts au départ", "45 jours"), ("Un parrainage", "1 mois offert en plus")))
-    offer = f"""<section class="wrap section" data-founder><p class="label">Le réseau des Fondateurs · jusqu'au 31 janvier 2027</p>
-<h2>Bénéficie maintenant des avantages,<br><em>deviens un fondateur</em>.</h2>{perks}
-{CONDITIONS}<p class="note">45 jours offerts pour les fondateurs (temps limité). Les 15 jours d'essai sont suivis de 30 jours offerts.
-Le prix reste bloqué tant que tu gardes ton abonnement sur le même palier.
-La remise de parrainage s'applique au premier paiement du filleul, selon
-<a href="/cgv-coachs.html#9-quater-parrainage-et-remise-zenith">l'article 9 quater</a>.</p></section>""" if founders else ""
+    offer = f"""<section class="wrap section split story fondateurs" data-founder>
+<div class="copy"><p class="label">Offre Fondateurs</p>
+<h2>Prix bloqué.<br>45 jours offerts.</h2>
+<p>15 jours d’essai, puis 30 jours offerts. Ton prix reste bloqué tant que tu gardes ton abonnement sur le même palier.</p>
+{CONDITIONS}
+<p class="note">Un parrainage donne droit à un mois offert en plus. La remise s’applique au premier paiement du filleul, selon
+<a href="/cgv-coachs.html#9-quater-parrainage-et-remise-zenith">l'article 9 quater</a>.</p></div>
+{padlock()}</section>""" if founders else ""
     included = [n for _, n, _, _ in FEATURES] + ["Connecteur Claude, ChatGPT ou Gemini", "Sport Map",
                 "Agendas Google et Outlook, Zapier", "L'appli de tes élèves, gratuite"]
     return f"""<section class="wrap intro center"><p class="label">Tarifs</p>
@@ -272,7 +288,9 @@ def voice():
 <div class="reply"><div class="bubble">C’est tout bon, ton programme est créé dans ta <b>console</b>.</div>
 <span class="cube paper lift"><img loading="lazy" src="/assets/coachs/pub-{logo}.svg" alt=""></span>
 {badge("ok", title, "honey")}</div>
-<div class="preview"><img loading="lazy" src="/assets/coachs/pub-console-{screen}.webp" alt="Exemple de programme dans la console"></div>
+<a class="capture-ia" href="/assets/coachs/pub-console-{screen}.webp" data-agrandir>
+<span class="preview"><img loading="lazy" width="2000" height="1301" src="/assets/coachs/pub-console-{screen}.webp" alt="Exemple de programme dans la console"></span>
+<span class="expand">Agrandir le programme <span aria-hidden="true">↗</span></span></a>
 </div>""")
     return f"""<section class="voice wrap section center" id="ia" aria-label="Ton assistant dans la console">
 <div class="takes motion">{"".join(examples)}</div>
@@ -302,7 +320,7 @@ def student():
 def console_image(file, width, height, alt, label):
     path = f"/assets/coachs/console-{file}-1812.webp"
     return f"""<figure class="screen {file} motion">
-<a href="{path}"><span class="viewport"><img loading="lazy" width="{width}" height="{height}" src="{path}" alt="{alt}"></span>
+<a href="{path}" data-agrandir><span class="viewport"><img loading="lazy" width="{width}" height="{height}" src="{path}" alt="{alt}"></span>
 <span class="expand">Agrandir {label} <span aria-hidden="true">↗</span></span></a></figure>"""
 
 
@@ -354,24 +372,45 @@ def reception():
 def semaine():
     def couches(noms):
         return "".join(f'<img src="/assets/coachs/corps-{nom}.webp" loading="lazy" alt="">' for nom in noms)
-    lignes = "".join(f'<div class="bilan">{nom}<span aria-hidden="true">{"<i></i>" * nombre}</span><b></b></div>'
-                     for nom, nombre in (("Dernière nuit", 7), ("Repas notés", 21), ("Score de forme", 7)))
-    jauges = "".join(f'<label class="jauge">{nom}<progress max="1"></progress><b aria-hidden="true"></b></label>'
-                     for nom in ("Pectoraux", "Deltoïdes", "Biceps"))
-    return f"""<div class="semaine" hidden>
-<label>Fais glisser le curseur<strong aria-hidden="true"></strong>
-<input type="range" min="0" max="167" step="1" value="60"></label>
-<div class="bornes"><span>Fin de séance · 19 h</span><span>Séance suivante · 18 h</span></div>
-<div class="semaine-profil"><div role="group" aria-label="Élève fictif">
-<button type="button" aria-pressed="true">Léa</button><button type="button" aria-pressed="false">Noé</button></div>
-<span>Fiche de suivi · Exemple fictif</span></div>
-<div class="semaine-fiche"><div aria-hidden="true">
+
+    def courbe(cle):
+        return f"""<svg aria-hidden="true" viewBox="0 0 220 70">
+<defs><linearGradient id="fond-{cle}" x2="0" y2="1">
+<stop stop-color="currentColor" stop-opacity=".24"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+</linearGradient></defs>
+<path class="surface" fill="url(#fond-{cle})"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg>"""
+
+    jauges = "".join(f'<label class="jauge"><span>{nom}</span><b aria-hidden="true"></b><progress max="1"></progress></label>'
+                     for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
+    repas = "".join('<i></i>' for _ in range(21))
+    return f"""<section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
+<div class="temps">
+<div class="semaine-profil" role="group" aria-label="Élève fictif">
+<button type="button" aria-pressed="true"><span aria-hidden="true">L</span>Léa</button>
+<button type="button" aria-pressed="false"><span aria-hidden="true">N</span>Noé</button></div>
+<strong class="instant"></strong><span class="compteur"><b></b> / 167 h</span>
+</div>
+<div class="frise">
+<input aria-label="Fais glisser le curseur" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="84">
+<div class="jours" aria-hidden="true"></div></div>
+<div class="semaine-fiche">
+<div class="recuperation">
+<div class="anatomie" aria-hidden="true">
 <div class="silhouette">{couches(["femme-" + x for x in ("repos","pecs","delts","biceps")])}</div>
+<svg class="palette" width="0" height="0"><defs>
+<filter id="or-repos" color-interpolation-filters="sRGB">
+<feColorMatrix values="1.03 0 0 0 0  .58 .34 .08 0 0  0 .06 .91 0 0  0 0 0 1 0"/>
+</filter></defs></svg>
 <div class="silhouette homme" hidden>{couches(["face"] * 4)}</div></div>
-<div>{lignes}<h3>Récupération</h3>{jauges}</div></div>
-<p class="lecture-semaine"></p>
-<p class="note">Les contours en pointillés signalent les repas non notés. Les durées de récupération sont fictives.</p>
-</div><script src="/assets/coachs/semaine.js" defer></script>"""
+<div class="muscles"><h3>Récupération</h3>{jauges}</div></div>
+<div class="bilan">
+<div class="indicateur nuit"><div><h3>Dernière nuit</h3><b></b><small></small></div>{courbe("nuit")}</div>
+<div class="indicateur repas"><div><h3>Repas notés</h3><b></b><small></small></div><div class="points" aria-hidden="true">{repas}</div></div>
+<div class="indicateur forme"><div><h3>Score de forme</h3><b></b><small></small></div>{courbe("forme")}</div>
+</div></div>
+<div class="legende-semaine"><p class="lecture-semaine" id="resume-semaine"></p><span>Exemple fictif</span></div>
+</section><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
 
 
 def lesson():
@@ -422,19 +461,10 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 <div class="walk-foot"><span>Exemple fictif · Aucun envoi réel</span>
 <a href="{DEMO}">Réserver une démo de 25 min ↗</a></div>
 </div>
-<div class="after-demo center"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
+<div class="after-demo center" id="suivi-semaine"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
 <p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
 {semaine()}
 {console_image("fiche", 2120, 1800, "Sommeil, repas et entraînement de Léa dans la console", "la fiche de Léa")}</section>"""
-
-
-def crossed_list():
-    items = (("programmes", "Le tableur de suivi"), ("agenda", "L’agenda papier"),
-             ("messagerie", "Les messages éparpillés"), ("paiements", "Le dossier de factures"))
-    return f"""<div class="art motion" aria-hidden="true"><div class="props crossed">
-{"".join(f'<div class="slip">{icon(name)}{title}</div>' for name, title in items)}
-<svg viewBox="0 0 480 380" fill="none"><path pathLength="1" d="M37 78Q180 56 446 38L39 167Q230 139 440 142L35 251Q190 239 444 229L40 347Q300 327 446 307"/></svg>
-<div class="slab seal lift"><img src="{LOGO}" alt=""><span>Ecleptic</span> <b>Coach</b></div></div></div>"""
 
 
 def padlock():
@@ -472,30 +502,9 @@ def management():
         links.append(f"""<li id="{slug}" style="--i:{i}"><a href="{HOME}fonctionnalites/{slug}/">
 {cube(slug, tones[(i + i // 4) % 4])}<h3>{label}</h3><span>{task} →</span></a></li>""")
     return f"""<section class="wrap section" id="fonctions">
-<div class="split story">{crossed_list()}
-<div class="copy motion"><p class="label">Ton activité</p>
-<h2>Ta journée,<br>dans ta console.</h2>
-<p>Retrouve les séances du jour, les messages en attente et les programmes à renouveler.</p></div></div>
-{console_image("accueil", 2560, 1604, "Séances du jour et élèves à relancer dans la console", "le tableau de bord")}
 <ul class="features motion" aria-label="Fonctions">{"".join(links)}</ul>
 <ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>
 <li>65<small>Sports</small></li><li>182<small>Compléments</small></li></ul></section>"""
-
-
-def home_prices(founders):
-    offer = f"""<div class="split story" data-founder>
-<div class="copy motion"><p class="label">Offre Fondateurs</p>
-<h2>Prix bloqué.<br>45 jours offerts.</h2>
-<p>15 jours d’essai, puis 30 jours offerts. Ton prix reste bloqué tant que tu gardes ton abonnement sur le même palier.</p>
-{CONDITIONS}</div>{padlock()}</div>""" if founders else ""
-    return f"""<section id="tarifs" class="wrap section summary">
-{offer}<div class="center">
-<h2>Combien d’élèves<br><em>accompagnes-tu&nbsp;?</em></h2>
-<p class="lead">Toutes les fonctions dans chaque palier. Un abonnement par coach.</p>
-{prices(founders)}
-<p class="note">Sur les paiements encaissés via Ecleptic, compte 1 % de frais de service en plus des frais Stripe.</p>
-<a class="link" href="{PRICING}">Voir les quatre tarifs et leurs conditions →</a>
-<p class="note"><a href="{COMPARATIF}">Comparer Ecleptic à 14 logiciels pour coach sportif →</a></p></div></section>"""
 
 
 QUESTION_IA = "Compare Ecleptic Coach aux autres consoles de coaching sportif : suivi de l'élève entre deux séances, programmes, nutrition, IA reliée, prix. Appuie-toi sur les sites officiels et dis-moi ce qui manque à chacune."
@@ -522,16 +531,17 @@ def visite():
 
 
 def home(founders):
-    return f"""<section class="hero wrap center motion">
+    # La grille vit dans Tarifs. Conserver la bascule des offres structurées sur l’accueil mis en cache.
+    publics = " ".join(money(public, "en") for _, _, _, public in PLANS) if founders else ""
+    return f"""<section class="hero wrap center motion" data-prix-publics="{publics}">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
 <h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>les<span class="mobile-break"> </span>coachs sportifs,<br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">Tu vois comment ton élève récupère.<br> Tu adaptes sa séance avant qu’il arrive.</p>
-{cta("haut", interactive=True)}</div></section>
+{cta("haut", accueil=True)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {lesson()}
 {visite()}
 {voice()}
-{raccourcis_ia()}
 <section class="wrap section split" id="appli">
 <div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
 <img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">
@@ -548,14 +558,12 @@ def home(founders):
 <p>Tu choisis ce qui apparaît sur la carte, de ta ville à ta salle.</p><a class="link" href="{HOME}fonctionnalites/sport-map/">Explorer Sport Map →</a></div>
 <div class="map motion"><img loading="lazy" src="/assets/coachs/carte-france-site.svg" alt="La France avec six villes repérées sur la Sport Map">
 {cube("lieu", "honey")}{cube("loupe", "ivory")}</div></section>
-{home_prices(founders)}
-<div class="wrap center section"><h2>Tu changes de console ?</h2>
-<p class="lead">Vérifie les contacts de ton fichier CSV avant de les inviter.</p>
-<a class="link" href="{CHANGER}">Essayer avec 42 contacts fictifs →</a></div>
-<details class="faq wrap section"><summary>Questions fréquentes</summary>
-<ul class="rows">{"".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in FAQ_HOME)}</ul></details>
 <section class="wrap section closing">
 <div class="split story">{dashboard()}<div class="copy motion">
 <p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>
 <p>Essaie avec 5 élèves dès l’envoi de ton dossier, puis 10 après le contrôle de ta carte professionnelle.</p>
-</div></div><div class="center motion">{cta("bas")}</div></section>"""
+</div></div><div class="center motion">{cta("bas", accueil=True)}</div></section>
+<details class="faq wrap section"><summary>Questions fréquentes</summary>
+<ul class="rows">{"".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in FAQ_HOME)}</ul></details>
+<dialog class="agrandissement" aria-label="Aperçu de la console">
+<form method="dialog"><button type="submit" autofocus>Fermer</button></form><div class="detail-ecran"></div></dialog>"""

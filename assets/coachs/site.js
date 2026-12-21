@@ -23,6 +23,17 @@
       if (toggle.getAttribute("aria-expanded") === "true") close();
       else toggle.setAttribute("aria-expanded", "true");
     });
+    // Les anciens liens vers la grille de l’accueil pointent désormais sur le lien Tarifs.
+    const tarifs = header.querySelector("#tarifs");
+    if (tarifs) {
+      const montrerTarifs = () => {
+        if (location.hash !== "#tarifs") return;
+        if (toggle.offsetWidth) toggle.setAttribute("aria-expanded", "true");
+        tarifs.focus();
+      };
+      montrerTarifs();
+      window.addEventListener("hashchange", montrerTarifs);
+    }
     document.addEventListener("click", event => {
       if (!header.contains(event.target) || event.target.closest("a")) close();
     });
@@ -40,9 +51,6 @@
         toggle.focus();
       }
     });
-    const onScroll = () => page.classList.toggle("scrolled", window.scrollY > 150);
-    onScroll();
-    window.addEventListener("scroll", onScroll, {passive:true});
     const filters = document.querySelectorAll("[data-topic]");
     filters.forEach(filter => filter.addEventListener("click", event => {
       event.preventDefault();
@@ -57,6 +65,7 @@
   }
 
   const hero = document.querySelector(".home .hero");
+  const dialogue = document.querySelector(".agrandissement");
   if (hero && "IntersectionObserver" in window) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const control = document.querySelector(".motion-switch");
@@ -89,7 +98,7 @@
       function update() {
         const run = !document.hidden && !reduced.matches && !page.classList.contains("still")
           && element.classList.contains("active") && !element.classList.contains("paused")
-          && !(element === takes && manual);
+          && !(element === takes && (manual || dialogue?.open));
         if (!run && timer) {
           clearTimeout(timer);
           timer = null;
@@ -129,6 +138,7 @@
       refresh();
     }));
     document.addEventListener("visibilitychange", refresh);
+    dialogue?.addEventListener("toggle", refresh);
     reduced.addEventListener("change", refresh);
     refresh();
 
@@ -156,7 +166,6 @@
       value.replaceWith(number);
     });
 
-    document.querySelector(".summary .plans").classList.add("motion");
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (entry.isIntersecting) entry.target.classList.add("active");
@@ -165,6 +174,40 @@
       refresh();
     });
     document.querySelectorAll(".motion").forEach(element => observer.observe(element));
+  }
+
+  // Le cadenas de la page Tarifs ne se referme qu’une fois, à son entrée dans le champ.
+  const serrure = document.querySelector(".fondateurs .art");
+  if (serrure && "IntersectionObserver" in window) {
+    const apparition = new IntersectionObserver(([entree]) => {
+      if (!entree.isIntersecting) return;
+      serrure.classList.add("active");
+      apparition.disconnect();
+    });
+    apparition.observe(serrure);
+  }
+
+  // L’agrandissement garde le cadrage de la fiche et exclut le navigateur des captures IA.
+  if (dialogue && dialogue.showModal) {
+    const cadre = dialogue.querySelector(".detail-ecran");
+    for (const lien of document.querySelectorAll("[data-agrandir]")) {
+      lien.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        const image = lien.querySelector("img").cloneNode();
+        image.loading = "eager";
+        cadre.classList.toggle("programme", lien.classList.contains("capture-ia"));
+        cadre.replaceChildren(image);
+        dialogue.showModal();
+        cadre.scrollTo(0, 0);
+      });
+    }
+    dialogue.addEventListener("click", event => {
+      if (event.target === dialogue) dialogue.close();
+    });
+    dialogue.addEventListener("close", () => {
+      if (!dialogue.open) cadre.replaceChildren();
+    });
   }
 
   // Conserver l'invitation dans le parcours coach, sans la joindre au rendez-vous.
@@ -183,9 +226,9 @@
   const preview = location.hostname === "127.0.0.1" && new URLSearchParams(location.search).get("jour");
   const now = preview && /^\d{4}-\d{2}-\d{2}$/.test(preview) ? Date.parse(preview+"T12:00:00Z") : Date.now();
   const months = now >= Date.UTC(2027,0,31,23) ? 0 : now >= Date.UTC(2026,11,31,23) ? 1 : 2;
-  if (!months && document.querySelector("[data-founder]")) {
+  if (!months && (hero?.dataset.prixPublics || document.querySelector("[data-founder]"))) {
     document.querySelectorAll("[data-founder]").forEach(node => node.remove());
-    const prices = [];
+    const prices = hero?.dataset.prixPublics?.split(" ") || [];
     document.querySelectorAll(".plans li").forEach(plan => {
       const old = plan.querySelector("s");
       const price = old.textContent.split(" ")[0];
@@ -196,7 +239,7 @@
     const schema = document.querySelector('script[type="application/ld+json"]');
     const graph = schema ? JSON.parse(schema.textContent) : [];
     const app = graph.find(item => item["@type"] === "SoftwareApplication");
-    if (app) app.offers.forEach((offer, i) => {
+    if (app && app.offers.length === prices.length) app.offers.forEach((offer, i) => {
       offer.price = prices[i];
       offer.name = offer.name.replace(en ? " Founder" : " Fondateur", "");
       if (!en) delete offer.eligibleRegion;
