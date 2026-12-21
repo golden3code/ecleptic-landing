@@ -1282,6 +1282,96 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Jeûne intermittent et sport : compatible ou pas ?
+
+URL : https://ecleptic.health/articles/jeune-intermittent-et-sport.html
+Thème : Alimentation · Auteur : Auguste Phily-Priou · Publié le 2026-12-21
+
+Jeûne intermittent et sport : compatible pour l'endurance légère, moins pour les séances intenses. Où placer tes séances, tes protéines, et qui doit l'éviter.
+
+La réponse courte : **oui, pour beaucoup de gens, jeûne intermittent et sport sont compatibles**, surtout pour l'endurance légère et la musculation modérée. Les séances **longues**, en revanche, se réussissent mieux quand tu as mangé, et c'est souvent le cas des séances **intenses** : à toi de les caler dans ta fenêtre alimentaire. Et la condition non négociable, c'est de manger **assez de protéines et d'énergie** sur cette fenêtre.
+
+Un rappel utile avant tout : le jeûne intermittent n'a rien de magique. À apports égaux, il ne fait pas perdre plus de gras qu'une alimentation classique : dans un essai publié en 2022 dans le *New England Journal of Medicine* (139 personnes obèses suivies 12 mois), ajouter une fenêtre de 8 heures au même régime hypocalorique n'a pas fait perdre significativement plus de poids ni de gras. C'est une façon d'organiser tes repas, qui convient à certains et pas à d'autres.
+
+## Peut-on faire du sport à jeun quand on jeûne ?
+
+Le format le plus répandu, le 16/8 — seize heures sans manger, une fenêtre de huit heures —, place souvent la séance du matin en fin de jeûne. Pour une **sortie facile**, ça se passe bien chez la plupart des gens : après la nuit, tes muscles ont encore leurs réserves, et à allure douce ton corps puise largement dans les graisses. Quelques règles quand même :
+
+- **Bois avant de partir :** l'eau, le café ou le thé sans sucre ne rompent pas le jeûne et t'évitent de démarrer déshydraté.
+
+- **Reste facile :** à jeun, c'est le terrain de l'endurance tranquille, pas du fractionné.
+
+- **Arrête au moindre malaise :** vertiges, tremblements ou sueurs froides signalent que ton corps manque de carburant.
+
+C'est la même logique que pour [ce qu'il faut manger avant le sport](https://ecleptic.health/articles/que-manger-avant-le-sport.html) : à jeun pour le cardio léger, nourri pour la performance.
+
+## Et pour les séances intenses ou la musculation ?
+
+C'est là que le jeûne peut coincer. Le fractionné, les séances longues et la musculation lourde tournent en grande partie aux **glucides**. Selon une méta-analyse de 2018 (46 études), manger avant améliore nettement les efforts d'endurance prolongés, mais pas les efforts plus courts. Pour le fractionné et la musculation lourde, les données sont plus minces : beaucoup de gens s'y sentent simplement moins bons l'estomac vide, surtout après une journée pauvre en glucides.
+
+- **La solution simple :** place tes séances dures **dans ta fenêtre**, deux à trois heures après un vrai repas. Avec une fenêtre de 12 h à 20 h, une séance vers 15 h ou 16 h, suivie d'un dîner de récupération, coche toutes les cases.
+
+- **Si tu t'entraînes en fin de jeûne :** ouvre ta fenêtre juste après la séance, avec un repas riche en protéines et en glucides.
+
+- **Soigne les jours chargés :** une fenêtre courte ne doit pas devenir une fenêtre pauvre — les repères sont dans combien de glucides manger selon ton entraînement.
+
+## Comment caser ses protéines dans la fenêtre ?
+
+Le vrai risque du jeûne intermittent pour un sportif, ce n'est pas le jeûne lui-même : c'est de **manger trop peu** sans t'en rendre compte. Avec deux repas seulement, beaucoup de gens restent loin de leurs besoins.
+
+- **Le total :** vise toujours [1,6 à 2,2 g de protéines par kilo et par jour](https://ecleptic.health/articles/proteines-par-jour-prise-de-muscle.html), fenêtre ou pas.
+
+- **La répartition :** trois prises plutôt que deux — à l'ouverture, au milieu, à la fermeture —, chacune autour de 0,5 à 0,7 g par kilo. Pour 75 kg, ça fait environ trois fois 40 à 55 g. Les 0,4 g par kilo et par repas souvent cités supposent au moins quatre repas, rappelle une revue de 2018 : avec trois prises, il faut viser plus haut.
+
+- **L'énergie totale :** si tu cherches à perdre du gras, garde un [déficit calorique modéré](https://ecleptic.health/articles/deficit-calorique-comment-calculer.html). Un déficit brutal, ajouté au jeûne et à l'entraînement, c'est la recette de la fonte musculaire et de la fatigue.
+
+Dans ces conditions, les études disponibles suggèrent qu'on peut garder son muscle et sa force en jeûne intermittent : une méta-analyse de 2021 (8 études, 221 pratiquants de musculation) ne trouve pas de perte significative de masse maigre par rapport à une alimentation classique. *Prendre* du muscle est en revanche plus difficile quand la fenêtre réduit les apports : si c'est ta priorité, ce n'est pas le format le plus pratique.
+
+## Qui ne doit pas faire de jeûne intermittent ?
+
+Le jeûne n'est **pas recommandé** sans avis médical dans plusieurs situations :
+
+- **Diabète**, surtout sous traitement : le risque d'hypoglycémie est réel, a fortiori avec du sport.
+
+- **Grossesse et allaitement**, périodes où les besoins augmentent.
+
+- **Antécédents de troubles du comportement alimentaire** : restreindre les horaires peut raviver des schémas dangereux.
+
+Même en bonne santé, certains signaux doivent te faire arrêter et en parler à un médecin : malaises répétés, performances qui s'effondrent, sommeil dégradé, obsession de la nourriture ou, chez les femmes, des règles qui deviennent irrégulières ou disparaissent. Le jeûne doit servir ton entraînement, pas l'inverse.
+
+## Ce qu'il faut retenir
+
+- Jeûne intermittent et sport sont compatibles pour beaucoup, surtout en endurance légère ; les séances longues ou intenses se placent de préférence dans ta fenêtre.
+
+- Des protéines suffisantes réparties en trois prises et une énergie totale correcte protègent ton muscle.
+
+- Diabète, grossesse, antécédents de troubles alimentaires : pas de jeûne sans avis médical.
+
+## Questions fréquentes
+
+### Peut-on boire du café pendant le jeûne intermittent ?
+
+Oui : l'eau, le café et le thé sans sucre ni lait ne rompent pas le jeûne en pratique. Avant une séance à jeun, ils t'aident aussi à partir hydraté ; évite simplement les excès de café, qui peuvent irriter un estomac vide ou te rendre nerveux.
+
+### Quand s'entraîner en jeûne intermittent 16/8 ?
+
+Les séances faciles peuvent se faire le matin, en fin de jeûne. Les séances intenses et la musculation lourde se placent de préférence dans la fenêtre, deux à trois heures après un repas, ou juste avant de l'ouvrir avec un repas riche en protéines et en glucides.
+
+### Le jeûne intermittent fait-il perdre du muscle ?
+
+Pas si tu manges assez de protéines et d'énergie et que tu continues la musculation : les études suggèrent alors un bon maintien de la masse musculaire. Le risque apparaît avec un déficit trop brutal ou des protéines insuffisantes.
+
+## Sources
+
+- Liu D, Huang Y, Huang C, et al. Calorie restriction with or without time-restricted eating in weight loss. *N Engl J Med*. 2022. — https://doi.org/10.1056/NEJMoa2114833
+- Aird TP, Davies RW, Carson BP. Effects of fasted vs fed-state exercise on performance and post-exercise metabolism: a systematic review and meta-analysis. *Scand J Med Sci Sports*. 2018. — https://doi.org/10.1111/sms.13054
+- Schoenfeld BJ, Aragon AA. How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution. *J Int Soc Sports Nutr*. 2018. — https://doi.org/10.1186/s12970-018-0215-1
+- Ashtary-Larky D, Bagheri R, Tinsley GM, et al. Effects of intermittent fasting combined with resistance training on body composition: a systematic review and meta-analysis. *Physiol Behav*. 2021. — https://doi.org/10.1016/j.physbeh.2021.113453
+- Moro T, Tinsley G, Bianco A, et al. Effects of eight weeks of time-restricted feeding (16/8) on basal metabolism, maximal strength, body composition, inflammation, and cardiovascular risk factors in resistance-trained males. *J Transl Med*. 2016. — https://doi.org/10.1186/s12967-016-1044-0
+- Mountjoy M, Ackerman KE, Bailey DM, et al. 2023 International Olympic Committee's (IOC) consensus statement on Relative Energy Deficiency in Sport (REDs). *Br J Sports Med*. 2023. — https://doi.org/10.1136/bjsports-2023-106994
+
+---
+
 # Musculation à la maison sans matériel : le programme de base
 
 URL : https://ecleptic.health/articles/musculation-maison-sans-materiel.html

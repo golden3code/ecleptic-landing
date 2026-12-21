@@ -72,6 +72,7 @@
 ### Alimentation
 
 - [Thème Alimentation](https://ecleptic.health/articles/alimentation/): Calories, protéines, déficit calorique, créatine, hydratation, repas autour du sport : des repères chiffrés et sourcés pour bien manger selon ton objectif.
+- [Jeûne intermittent et sport : compatible ou pas ?](https://ecleptic.health/articles/jeune-intermittent-et-sport.html): Jeûne intermittent et sport : compatible pour l'endurance légère, moins pour les séances intenses. Où placer tes séances, tes protéines, et qui doit l'éviter.
 - [Combien d'eau faut-il boire par jour ?](https://ecleptic.health/articles/combien-d-eau-boire-par-jour.html): Combien d'eau boire par jour ? Selon l'EFSA, 2 L au total pour une femme et 2,5 L pour un homme, aliments compris. Le mythe des 8 verres, la soif, le sport.
 - [Que manger après le sport pour bien récupérer ?](https://ecleptic.health/articles/que-manger-apres-le-sport.html): Que manger après le sport : 20 à 40 g de protéines et des glucides. Pourquoi la fenêtre anabolique de 30 minutes est un mythe, et des exemples concrets.
 - [Que manger avant le sport pour performer ?](https://ecleptic.health/articles/que-manger-avant-le-sport.html): Que manger avant le sport ? Des glucides, surtout. Un vrai repas 2-3 h avant ou une collation légère 30-60 min avant, exemples concrets et hydratation.
@@ -166,6 +167,8 @@
 
 - [Ecleptic pour les coachs](https://ecleptic.health/coachs.html): la console des coachs, ses 4 paliers (de 24,99 à 44,99 € par mois), l'essai de 15 jours sans carte et l'offre Fondateurs jusqu'au 31 janvier 2027.
 - [Tous les guides](https://ecleptic.health/coachs/): guides sourcés pour les coachs sportifs indépendants.
+- [Micro, EI ou SASU : quel statut pour un coach sportif ?](https://ecleptic.health/coachs/statut-juridique-coach-sportif.html): Coach sportif : quel statut juridique choisir ? Micro, EI au réel, EURL ou SASU, comparés sur les charges, les cotisations, la protection et le patrimoine.
+- [Coaching en visio : matériel et déroulé d'une séance](https://ecleptic.health/coachs/coaching-en-visio.html): Coach sportif en visio : le matériel utile, le cadrage du client, le déroulé d'une séance de 45 minutes, la sécurité à distance et les règles à respecter.
 - [Sommeil, fatigue, charge : lire l'état d'un client avant la séance](https://ecleptic.health/coachs/lire-etat-de-forme-client.html): Suivi de la fatigue d'un client de coach sportif : questions à poser, nuit courte, charge, montre et variabilité cardiaque. Ce qui aide, et ses limites.
 - [Recommandations et avis : faire parler tes clients de toi](https://ecleptic.health/coachs/avis-recommandations-coach-sportif.html): Avis clients de coach sportif : comment les demander à tous sans contrepartie, organiser un parrainage licite et publier des témoignages selon les règles.
 - [Coach sportif et nutrition : ce que tu as le droit de dire](https://ecleptic.health/coachs/coach-sportif-nutrition-droit.html): Coach sportif et nutrition : les repères que tu peux donner, la limite avec le diététicien, le mot nutritionniste, et quand orienter un client vers un soignant.
@@ -272,6 +275,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Nutrition
 
+- [Intermittent fasting and exercise: do they mix?](https://ecleptic.health/en/journal/intermittent-fasting-and-exercise.html): Intermittent fasting and exercise mix well for easy cardio, less so for intense sessions. When to train, how to fit in your protein, and who should avoid it.
 - [How much water should you drink a day?](https://ecleptic.health/en/journal/how-much-water-should-you-drink-a-day.html): How much water should you drink a day? EFSA says 2 L in total for women and 2.5 L for men, food included. The 8-glasses myth, thirst, and exercise.
 - [What to eat after a workout for better recovery](https://ecleptic.health/en/journal/what-to-eat-after-a-workout.html): What to eat after a workout: 20 to 40 g of protein plus carbs. Why the 30-minute anabolic window is a myth, with concrete post-workout meal examples.
 - [What to eat before a workout to perform your best](https://ecleptic.health/en/journal/what-to-eat-before-a-workout.html): What to eat before a workout? Carbs, mainly. A real meal 2-3 hours before or a light snack 30-60 minutes before, with concrete examples and hydration tips.
@@ -359,6 +363,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Español · Para entrenadores personales
 
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [Entrenamiento por videollamada: material y plan de sesión](https://ecleptic.health/es/entrenadores/entrenamiento-por-videollamada.html): Entrenamiento por videollamada: el material que necesitas, cómo encuadrar al cliente, un plan de sesión de 45 minutos, la seguridad a distancia y las normas.
 - [Sueño, fatiga y carga: cómo valorar el estado de forma de un cliente](https://ecleptic.health/es/entrenadores/estado-forma-cliente-antes-sesion.html): Cómo valorar el estado de forma de un cliente: qué preguntar antes de la sesión, qué cambia una mala noche, cómo medir la carga y qué valen el reloj y la VFC.
 - [Recomendaciones y reseñas: cómo conseguir que tus clientes hablen de ti](https://ecleptic.health/es/entrenadores/resenas-recomendaciones-entrenador-personal.html): Reseñas de clientes como entrenador personal: cómo pedirlas a todos sin dar nada a cambio, premiar las recomendaciones sin mezclarlas y publicar testimonios.
 - [Entrenador personal para empresas: cómo cerrar un contrato](https://ecleptic.health/es/entrenadores/entrenador-personal-para-empresas.html): Entrenador personal para empresas: a quién presentar tu oferta, qué formatos proponer, cómo calcular tu precio y qué incluir en un primer presupuesto.
@@ -383,6 +388,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Deutsch · Für Personal Trainer
 
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Personal Training per Videocall: Ausstattung und Ablauf](https://ecleptic.health/de/personal-trainer/personal-training-per-videocall.html): Personal Training per Videocall: welche Ausstattung du brauchst, wie du deinen Kunden ins Bild setzt, ein Ablauf für 45 Minuten, Sicherheit und klare Regeln.
 - [Schlaf, Müdigkeit, Belastung: So schätzt du die Tagesform deiner Kunden ein](https://ecleptic.health/de/personal-trainer/tagesform-kunden-einschaetzen.html): Tagesform von Kunden einschätzen: was du vor dem Training fragst, was eine kurze Nacht ändert, wie du die Belastung misst und was Smartwatch und HRV zeigen.
 - [Empfehlungen und Bewertungen: So bringst du Kunden dazu, über dich zu sprechen](https://ecleptic.health/de/personal-trainer/bewertungen-empfehlungen-personal-trainer.html): Kundenbewertungen und Empfehlungen für Personal Trainer: alle ohne Anreiz fragen, Empfehlungsprämien von Bewertungen trennen, Erfahrungsberichte korrekt zeigen.
 - [Firmenfitness als Personal Trainer: So bekommst du einen Auftrag](https://ecleptic.health/de/personal-trainer/firmenfitness-personal-trainer.html): Firmenfitness als Personal Trainer: wen du im Unternehmen ansprichst, welche Formate du anbietest, wie du den Preis berechnest und was ins erste Angebot gehört.
@@ -407,6 +413,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Italiano · Per i personal trainer
 
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Allenamento in videochiamata: attrezzatura e piano della seduta](https://ecleptic.health/it/personal-trainer/allenamento-in-videochiamata.html): Allenamento in videochiamata: l'attrezzatura che serve, come inquadrare il cliente, il piano di una seduta di 45 minuti, la sicurezza a distanza e le regole.
 - [Sonno, fatica, carico: come valutare un cliente prima della seduta](https://ecleptic.health/it/personal-trainer/valutare-stato-di-forma-cliente.html): Stato di forma del cliente: cosa chiedere prima della seduta, cosa cambia una notte corta, come monitorare il carico e cosa dicono davvero smartwatch e HRV.
 - [Passaparola e recensioni: come far parlare di te i clienti](https://ecleptic.health/it/personal-trainer/recensioni-passaparola-personal-trainer.html): Recensioni e passaparola per personal trainer: come chiederle a tutti senza incentivi, premiare una presentazione senza legarla alle recensioni, pubblicarle.
 - [Fitness aziendale: come ottenere un contratto](https://ecleptic.health/it/personal-trainer/fitness-aziendale-personal-trainer.html): Fitness aziendale: a chi proporlo, quali formati offrire, come calcolare il prezzo, cosa mettere nel preventivo e quando rientra nel welfare aziendale.
@@ -431,6 +438,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Nederlands · Voor personal trainers
 
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Training via videogesprek: materiaal en sessieplan](https://ecleptic.health/nl/personal-trainer/training-via-videogesprek.html): Training via videogesprek: het materiaal dat je nodig hebt, hoe je je klant in beeld brengt, een sessieplan van 45 minuten, veiligheid en de afspraken vooraf.
 - [Slaap, vermoeidheid, belasting: zo lees je de dagvorm van je klant](https://ecleptic.health/nl/personal-trainer/dagvorm-klant-inschatten.html): De dagvorm van je klant inschatten: wat je vóór de training vraagt, wat een korte nacht verandert, hoe je belasting volgt en wat smartwatches en HRV zeggen.
 - [Aanbevelingen en reviews: zo laat je klanten over je praten](https://ecleptic.health/nl/personal-trainer/reviews-en-aanbevelingen-personal-trainer.html): Reviews van klanten en aanbevelingen voor personal trainers: zo vraag je iedereen zonder beloning, zet je vriend-werft-vriend op en toon je echte reviews.
 - [Bedrijfsfitness als personal trainer: zo krijg je een opdracht](https://ecleptic.health/nl/personal-trainer/bedrijfsfitness-personal-trainer.html): Bedrijfsfitness als personal trainer: wie je benadert, welke vormen je aanbiedt, hoe je je prijs berekent en wat in de offerte staat voor een eerste opdracht.
@@ -455,6 +463,7 @@ The whole site is also available in English (visitors outside French-speaking co
 ## Português · Para personal trainers
 
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Aula por videochamada: equipamento e roteiro do treino](https://ecleptic.health/pt/personal-trainer/aula-por-videochamada-personal.html): Aula por videochamada para personal trainer: o equipamento, o enquadramento do aluno, o roteiro de uma aula de 45 minutos, a segurança e as regras a combinar.
 - [Sono, cansaço, carga de treino: como avaliar o aluno antes do treino](https://ecleptic.health/pt/personal-trainer/prontidao-do-aluno-antes-do-treino.html): Prontidão do aluno para o treino: o que perguntar antes, o que uma noite curta muda, como acompanhar a carga e o que relógios e VFC dizem de verdade.
 - [Indicações e avaliações: como fazer os seus alunos falarem de você](https://ecleptic.health/pt/personal-trainer/avaliacoes-indicacoes-personal-trainer.html): Avaliações e indicações para personal trainer: como pedir a todos sem dar nada em troca, separar a indicação premiada das avaliações e publicar depoimentos.
 - [Personal trainer para empresas: como fechar um contrato](https://ecleptic.health/pt/personal-trainer/personal-trainer-para-empresas.html): Personal trainer para empresas: para quem oferecer, que formatos propor, como calcular o preço e o que colocar no orçamento para fechar o primeiro contrato.
