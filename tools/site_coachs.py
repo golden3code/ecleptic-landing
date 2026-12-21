@@ -146,18 +146,29 @@ def nav(path):
         return f'<div><p class="label">{title}</p>{links}</div>'
 
     trial = f'<a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>'
-    def rubrique(url, nom, titre, entrees):
-        liens = "".join(f'<a href="{url}{ancre}">{texte}<small>{aide}</small></a>'
-                        for ancre, texte, aide in entrees)
+    def rubrique(url, nom, titre, liens):
         return f"""<div class="rubrique">{link(url, nom)}
 <details><summary aria-label="{titre}"></summary>
 <div class="panel"><div class="wrap">{liens}</div></div></details></div>"""
 
-    comparatif = rubrique(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", (
+    def raccourcis(url, nom, titre, entrees):
+        liens = "".join(f'<a href="{url}{ancre}">{texte}<small>{aide}</small></a>'
+                        for ancre, texte, aide in entrees)
+        return rubrique(url, nom, titre, liens)
+
+    fonctions = rubrique(HOME + "fonctionnalites/", "Fonctions", "Ouvrir le menu Fonctions", f"""
+{group("Entraîner et suivre", (0, 1, 2, 6))}
+{group("Gérer ton activité", (3, 4, 5, 7))}
+<div><p class="label">Autour de la console</p>
+<a href="{HOME}fonctionnalites/sport-map/">Sport Map</a><a href="{HOME}fonctionnalites/appli/">L'appli de l'élève</a>
+<a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
+<a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
+""")
+    comparatif = raccourcis(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", (
         ("", "Comparer les logiciels", "Choisis les consoles à mettre côte à côte."),
         ("#tableau", "Comparer les fonctions", "Suivi, programmes, nutrition et IA."),
         ("#prix", "Comparer les tarifs", "Selon ton nombre d’élèves.")))
-    prix = rubrique(PRICING, "Tarifs", "Ouvrir le menu Tarifs", (
+    prix = raccourcis(PRICING, "Offre", "Ouvrir le menu Offre", (
         ("", "Voir les formules", "Starter, Solo, Pro et Studio."),
         ("#estimation", "Estimer mon budget", "Calcule le coût mensuel de ta console."),
         ("#inclus", "Ce qui est inclus", "Retrouve les fonctions de chaque formule.")))
@@ -165,15 +176,7 @@ def nav(path):
 <header class="bandeau"><div class="top">{brand()}
 <button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
 <nav id="menu" aria-label="Site coachs">
-<details class="fonctions"><summary>Fonctions</summary>
-<div class="panel"><div class="wrap">
-{group("Entraîner et suivre", (0, 1, 2, 6))}
-{group("Gérer ton activité", (3, 4, 5, 7))}
-<div><p class="label">Autour de la console</p>
-<a href="{HOME}fonctionnalites/sport-map/">Sport Map</a><a href="{HOME}fonctionnalites/appli/">L'appli de l'élève</a>
-<a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
-<a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
-</div></div></details>
+{fonctions}
 {comparatif}{prix}<!--langues-->{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
 </nav>{trial}</div></header>"""
@@ -189,7 +192,7 @@ def footer():
 <div><h2 class="label">Ressources</h2><ul>
 <li><a href="{COMPARATIF}">Comparatif</a></li>
 <li><a href="{CHANGER}">Changer de console</a></li>
-<li><a href="{PRICING}">Tarifs</a></li><li><a href="{GUIDES}">Guides</a></li>
+<li><a href="{PRICING}">Offre</a></li><li><a href="{GUIDES}">Guides</a></li>
 <li><a href="{HOME}outils/">Outils</a></li><li><a href="{HOME}pour/">Métiers</a></li><li><a href="{HOME}nouveautes/">Nouveautés</a></li>
 <li><a href="{DEMO}">Démo</a></li><li><a href="/api-coachs.html">API</a></li>
 <li><a href="/">L'appli Ecleptic</a></li></ul></div></div>
@@ -201,23 +204,31 @@ def footer():
 
 
 def cta(place, hint=True, accueil=False, founders=False):
-    note = "<small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small>" if hint else ""
-    destination = DEMO
     if accueil:
-        if place == "haut":
-            destination = "#demo"
-            note = "<small>15 jours sans carte</small>"
-            if founders:
-                note = (f'<small data-founder><a href="{PRICING}" title="Offre Fondateurs en France, voir les conditions">'
-                        '45 jours offerts, seulement en ce moment&nbsp;!</a></small>' + note)
+        if place == "bas":
+            _, _, promo, public = PLANS[0]
+            def mention(prix, offre=False):
+                attribut = " data-founder" if offre else ""
+                return (f'<small{attribut}>À partir de <strong>{money(prix)}&nbsp;€</strong> '
+                        'par mois, 15 jours gratuits sans carte</small>')
+
+            note = (mention(promo, True) if founders else "") + mention(public)
+            return f"""<div class="cta actions-accueil"><div>
+<a data-essai="bas" href="{TRIAL}">Démarrer gratuitement</a>
+</div>{note}</div>"""
+        note = "<small>15 jours sans carte</small>"
+        if founders:
+            note = (f'<small data-founder><a href="{PRICING}" title="Offre Fondateurs en France, voir les conditions">'
+                    '45 jours offerts, seulement en ce moment&nbsp;!</a></small>' + note)
         return f"""<div class="cta actions-accueil"><div>
 <a data-essai="{place}" href="{TRIAL}">Commencer mon essai</a>
-<a href="{destination}">Je veux une démo&nbsp;!</a>
+<a href="#demo">Je veux une démo&nbsp;!</a>
 </div>{note}</div>"""
+    note = "<small>15 jours sans carte bancaire <span>·</span> Démo de 25 min</small>" if hint else ""
     pictogramme = '<rect x="2" y="6" width="13.5" height="12" rx="3"/><path d="m15.5 10 6-3v10l-6-3"/>'
     return f"""<div class="cta"><div>
 <a class="btn filled" data-essai="{place}" href="{TRIAL}">Commencer mon essai<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
-<a class="btn" href="{destination}"><svg viewBox="0 0 24 24" aria-hidden="true">{pictogramme}</svg>Je veux une démo&nbsp;!</a>
+<a class="btn" href="{DEMO}"><svg viewBox="0 0 24 24" aria-hidden="true">{pictogramme}</svg>Je veux une démo&nbsp;!</a>
 </div>{note}</div>"""
 
 
@@ -256,7 +267,7 @@ def pricing(founders):
 {padlock()}</section>""" if founders else ""
     included = [n for _, n, _, _ in FEATURES] + ["Connecteur Claude, ChatGPT ou Gemini", "Sport Map",
                 "Agendas Google et Outlook, Zapier", "L'appli de tes élèves, gratuite"]
-    return f"""<section class="wrap intro center"><p class="label">Tarifs</p>
+    return f"""<section class="wrap intro center"><p class="label">Offre</p>
 <h1>Un choix qui s'adapte<br>à ton nombre d'élèves.</h1>
 <p class="lead">Toutes les fonctions dans chaque palier.<br>Choisis selon le nombre d'élèves que tu suis.</p>
 {prices(founders)}<p class="note">{note} Prix TTC. TVA non applicable, art. 293 B du CGI.</p>
@@ -492,8 +503,6 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 <button type="button" class="next" aria-label="Étape suivante">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
 </div>
-<div class="walk-foot"><span>Exemple fictif · Aucun envoi réel</span>
-<a href="{DEMO}">Réserver une démo de 25 min ↗</a></div>
 </div>
 <div class="after-demo center" id="suivi-semaine"><h2>Tu le vois une heure.<br>On te montre les <em>167&nbsp;autres.</em></h2>
 <p class="lead">Sommeil, repas, score de forme et récupération muscle par muscle. Ton élève choisit ce qu’il partage avec toi.</p></div>
@@ -592,7 +601,7 @@ def home(founders):
 <div class="split story">{dashboard()}<div class="copy motion">
 <p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>
 <p>Essaie avec 5 élèves dès l’envoi de ton dossier, puis 10 après le contrôle de ta carte professionnelle.</p>
-</div></div><div class="center motion">{cta("bas", accueil=True)}</div></section>
+</div></div><div class="center motion">{cta("bas", accueil=True, founders=founders)}</div></section>
 <details class="faq wrap section"><summary>Questions fréquentes</summary>
 <ul class="rows">{"".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in FAQ_HOME)}</ul></details>
 <dialog class="agrandissement" aria-label="Aperçu de la console">

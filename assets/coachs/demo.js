@@ -36,6 +36,7 @@
   }
 
   function show(step, focus) {
+    const direction = arrows.contains(document.activeElement) ? document.activeElement : null;
     editing = false;
     index = step;
     elapsed = starts[index];
@@ -46,11 +47,16 @@
       chapters[i].style.setProperty("--progress", i < index ? "100%" : "0%");
     });
     chapters[validation + 1].disabled = index <= validation;
+    // Garder une seule paire de flèches sous l’action principale de l’étape visible.
+    scenes[index].querySelector(".scene-actions").append(arrows);
     previous.disabled = index === 0;
     next.disabled = index >= validation;
     const heading = scenes[index].querySelector("h2");
-    if (focus) heading.focus({preventScroll:true});
-    else if (visible) announcement.textContent = heading.innerText;
+    if (direction?.disabled || (focus && !direction)) heading.focus({preventScroll:true});
+    else {
+      if (direction) direction.focus({preventScroll:true});
+      if (visible) announcement.textContent = heading.innerText;
+    }
     paintProgress();
   }
 
@@ -125,6 +131,23 @@
   demo.querySelectorAll(".scene-actions").forEach(node => { node.hidden = false; });
   choices.hidden = false;
   restart(false);
+  // Les traits et les flèches ont la même hauteur de commande. Reprendre l’espace
+  // sous l’offre en déduisant la place déjà laissée par l’illustration et la scène.
+  const offre = document.querySelector(".hero .cta");
+  const suivi = document.querySelector("#suivi-semaine");
+  const actions = scenes[0].querySelector(".scene-actions");
+  function espacerSuivi() {
+    const espace = steps.getBoundingClientRect().top - offre.getBoundingClientRect().bottom;
+    const reste = demo.offsetHeight - actions.offsetTop - actions.offsetHeight;
+    suivi.style.setProperty("--espace-suivi", (espace - reste) + "px");
+  }
+  espacerSuivi();
+  if ("ResizeObserver" in window) {
+    const tailles = new ResizeObserver(espacerSuivi);
+    tailles.observe(demo);
+    tailles.observe(document.querySelector(".hero"));
+    tailles.observe(offre);
+  } else window.addEventListener("resize", espacerSuivi);
   document.addEventListener("visibilitychange", refresh);
   document.querySelector(".motion-switch").addEventListener("click", refresh);
   reduced.addEventListener("change", refresh);

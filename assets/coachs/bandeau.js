@@ -24,8 +24,8 @@
   });
   desktop.addEventListener("change", close);
 
-  for (const item of header.querySelectorAll(".fonctions,.rubrique")) {
-    const menu = item.querySelector("details") || item;
+  for (const item of header.querySelectorAll(".rubrique")) {
+    const menu = item.querySelector("details");
     const panel = menu.querySelector(".panel");
     function open() {
       closeOthers(menu);

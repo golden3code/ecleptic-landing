@@ -41,7 +41,6 @@
 .bandeau .panel a:hover { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
 /* Garder le menu ouvert même si la souris rejoint lentement son panneau. */
 @media (min-width:1001px) and (hover:hover) {
-  .bandeau .fonctions { padding-block:calc((var(--bar) - 32px) / 2) }
   .bandeau .rubrique { min-height:var(--bar) }
 }
 @media (min-width:1280px) {

@@ -65,8 +65,8 @@ function afficherSemaine(fiche) {
   const duree = minutes => Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0');
   const variation = n => (n > 0 ? '+' : '−') + Math.abs(n);
   let second = false;
-  const parcours = fiche.parentElement;
   const separation = trouver('.semaine-fiche');
+  const bilan = trouver('.bilan');
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
   const pause = () => reduire.matches || document.body.classList.contains('still');
   const series = [instantSemaine(167, false), instantSemaine(167, true)];
@@ -153,7 +153,7 @@ function afficherSemaine(fiche) {
   function defiler() {
     image = null;
     if (pause()) return;
-    const fraction = Math.max(0, Math.min(1, (seuil - parcours.getBoundingClientRect().top) / distance));
+    const fraction = Math.max(0, Math.min(1, (seuil - separation.getBoundingClientRect().top) / distance));
     if (fraction === progression) return;
     progression = fraction;
     const heure = Math.round(fraction * 167);
@@ -163,27 +163,17 @@ function afficherSemaine(fiche) {
     }
   }
   function mesurer() {
-    const epinglee = parcours.classList.contains('epinglee');
-    const avant = fiche.getBoundingClientRect();
     const hauteur = window.innerHeight;
     const entete = document.querySelector('.bandeau');
     const haut = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
     const place = hauteur - haut;
-    const ligne = separation.getBoundingClientRect().top - avant.top;
-    const fixe = !pause() && fiche.offsetHeight + 20 <= place;
-    // La séparation sous les jours donne le départ. Aucun défilement n'est intercepté.
-    const repere = fixe ? haut + (place - fiche.offsetHeight) / 2 + ligne : haut + place * .42;
-    seuil = repere - ligne;
-    distance = fixe ? Math.round(place * 1.65) : Math.max(place * .5, separation.offsetHeight * .74);
-    parcours.style.setProperty('--depart', seuil + 'px');
-    parcours.style.setProperty('--defilement', distance + 'px');
-    parcours.classList.toggle('epinglee', fixe);
-    // Au changement de mode, garder à l'écran la fiche ou le contenu que l'on lisait.
-    if (fixe !== epinglee && avant.top <= seuil + 1) {
-      const position = avant.bottom <= haut ? 1 : curseur.valueAsNumber / 167;
-      const decalage = parcours.getBoundingClientRect().top - avant.top + (fixe ? position * distance : 0);
-      window.scrollBy(0, decalage);
-    }
+    // La semaine avance dès que la séparation sous les jours entre dans la zone de lecture.
+    // Sur une colonne, prolonger le parcours jusqu'à ce que le bilan remonte sous la frise.
+    const ligne = separation.getBoundingClientRect().top;
+    const frise = ligne - fiche.getBoundingClientRect().top;
+    const decalage = bilan.getBoundingClientRect().top - ligne;
+    seuil = hauteur - place * .12;
+    distance = seuil - haut - Math.min(frise, place * .3) + decalage;
     defiler();
   }
   curseur.addEventListener('input', dessiner);
