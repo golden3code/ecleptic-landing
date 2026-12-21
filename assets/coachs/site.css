@@ -76,7 +76,10 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 /* Accueil et éclipse. Les trois mots occupent la même cellule. */
 .intro { padding-top:76px }
 /* Le titre et la tuile remontent ensemble, sans déplacer les boutons. */
-.home { --bar:76px }
+.home {
+  --bar:76px;
+  --cuivre:#da8c52; --cuivre-survol:#d47833; --cuivre-appui:#c66b29;
+}
 .home header {
   --ink:#fff; --muted:#fff;
   background:var(--bg); color:var(--ink);
@@ -111,14 +114,14 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 }
 .crest { align-self:end; padding-top:calc(var(--bar) + 32px) }
 .hero h1,.hero .crest { position:relative; bottom:min(3svh,4vw,26px) }
-.hero h1 { font-size:clamp(40px,min(6vw,9.5svh),88px); line-height:1.04; letter-spacing:-.026em }
+.hero h1 { font-size:clamp(40px,min(6vw,9.5svh),88px); line-height:1.04; letter-spacing:-.026em; word-spacing:.25em }
 .hero-foot { display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:30px; padding:clamp(24px,4svh,48px) 0 clamp(28px,5svh,74px) }
 .hero .lead { max-width:680px; margin-top:0; text-wrap:balance }
 .hero .cta { margin:0; width:100% }
 .cta small span { margin-inline:6px; color:var(--gold) }
 .desktop-break { display:block }
 .tile { display:none }
-.eclipse { display:inline-flex; align-items:center; text-transform:none; vertical-align:bottom; color:var(--gold); gap:.2em }
+.eclipse { word-spacing:normal; display:inline-flex; align-items:center; text-transform:none; vertical-align:bottom; color:var(--gold); gap:.2em }
 .disc,.names { display:grid; text-align:left }
 .disc { width:.92em; height:.92em; overflow:hidden; background:linear-gradient(145deg,#f6dd9b,#d9a441); border-radius:50%; box-shadow:0 0 .28em #d9a44166 }
 .disc span,.names span { grid-area:1/1; opacity:0 }
@@ -155,9 +158,6 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 .stats { margin-top:68px; padding:46px 0; font-size:42px; font-weight:200; text-align:center; border-block:1px solid var(--line); line-height:1.1 }
 .stats small,.plans small { display:block; font-size:11px; font-weight:400; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); margin-top:12px }
 .lines li,.entry { border-top:1px solid var(--line); padding:19px 0 }
-.app { position:relative; aspect-ratio:.86 }
-.app img:first-child { height:94%; position:absolute; right:0; top:6% }
-.app img:nth-child(2) { height:100%; position:relative; border-radius:14% / 7%; border:4px solid #37332e }
 .lines,.features,.rows { margin-top:48px }
 .lines li { color:var(--text) }
 .features { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px 14px; margin-top:90px }
@@ -195,9 +195,10 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 }
 .badge>span { display:grid; place-items:center; border-radius:50%; width:1.64em; height:1.64em; background:#fff8 }
 .badge .glyph { width:61%; height:61% }
+.home .slab { --ombre:#0006 }
 .slab {
   position:absolute; border-radius:10%; background:linear-gradient(146deg,#3b3630,#211f1c 62%,#161412);
-  box-shadow:inset 0 2px 2px #fff4,inset 0 0 0 1px #fff1,0 3em #050403,0 10em 10em -6em #e98f164d;
+  box-shadow:inset 0 2px 2px #fff4,inset 0 0 0 1px #fff1,0 3em #050403,0 10em 10em -6em var(--ombre,#e98f164d);
   transform:perspective(900px) rotateX(14deg) rotateZ(-5deg);
 }
 .story .copy h2,.take h2,.scene h2 {
@@ -277,10 +278,8 @@ body:has(.agrandissement[open]) { overflow:hidden }
 .reading:last-child b { color:#ffd166 }
 .student .honey { right:0; top:1%; --tilt:8deg; --turn:-9deg; --in:2.9s }
 .student .copper { left:0; bottom:4%; --in:2.45s }
-.app,.map { position:relative }
-.app .cube,.map .cube { position:absolute; --size:clamp(44px,6vw,84px) }
-.app .copper { left:42%; top:3%; --tilt:12deg; --in:.4s }
-.app .ivory { right:4%; bottom:10%; --in:.7s }
+.map { position:relative }
+.map .cube { position:absolute; --size:clamp(44px,6vw,84px) }
 .map .honey { top:9%; right:15%; --tilt:14deg; --in:.35s }
 .map .ivory { left:12%; bottom:12%; --in:.75s }
 
@@ -367,7 +366,7 @@ body:has(.agrandissement[open]) { overflow:hidden }
   .active.stats .reel { animation:roll 1s .15s cubic-bezier(.17,.8,.2,1) backwards }
   .active.copy h2 { animation:focus-in .65s backwards }
   .active.copy h2+p { animation:appear .5s .18s backwards }
-  :is(.app,.map).active>img { animation:appear .9s backwards }
+  .map.active>img { animation:appear .9s backwards }
 
   .motion.paused *,.motion.paused *::after,.motion.paused *::before { animation-play-state:paused !important }
   /* La pause doit laisser toutes les scènes lisibles, même avant leur première entrée. */
@@ -457,7 +456,7 @@ html:not(.js) .chips { display:none }
   .hero-foot { gap:22px; padding:clamp(18px,3.8svh,42px) 0 max(4svh,env(safe-area-inset-bottom)) }
   .hero .cta small { margin-top:12px; font-size:12px; letter-spacing:0 }
   .tile { display:grid; place-items:center; margin:0 auto clamp(34px,6svh,70px); width:min(110px,26vw,13svh); aspect-ratio:1; border-radius:27%;
-    background:linear-gradient(150deg,#3b362f,#1f1c18 55%,#161412); box-shadow:inset 0 2px 2px #fff3,0 10px #050403,0 30px 26px -15px #f5a62333;
+    background:linear-gradient(150deg,#3b362f,#1f1c18 55%,#161412); box-shadow:inset 0 2px 2px #fff3,0 10px #050403;
     transform:perspective(700px) rotateX(15deg) rotateZ(-5deg) }
   .tile img { width:84% }
   .hero h1 { font-size:clamp(28px,min(9.25vw,6.6svh),50px); line-height:1.08 }
@@ -503,7 +502,6 @@ html:not(.js) .chips { display:none }
   .features h3 { font-size:16px }
   .features a>span:last-child { font-size:13px }
   .closing .cta { margin-top:32px }
-  .app { order:1; margin:40px auto 0; width:min(100%,420px) }
   h1,h2 { font-size:clamp(26px,7.8vw,40px); line-height:1.13 }
   .label { font-size:10px; letter-spacing:.24em }
   .lines,.features,.rows { margin-top:32px }
@@ -636,27 +634,27 @@ html:not(.js) .chips { display:none }
   .hero .btn { padding-inline:10px; gap:6px; font-size:10px }
 }
 
-/* Essai et démo de l’accueil. La transition ne déplace ni le texte ni le soulignement. */
+/* Actions de l’accueil et des cinq étapes de la démo. */
 .home .actions-accueil>div { flex-direction:row; flex-wrap:wrap; gap:14px }
-.actions-accueil a {
+:is(.actions-accueil,.scene-actions) :is(a,button) {
   display:inline-flex; align-items:center; justify-content:center; padding:12px 16px; border-radius:24px;
   font:600 16px/24px Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing:-.011em;
   color:#fff; background-color:transparent; text-decoration:underline 1px; text-underline-offset:3px;
 }
 .actions-accueil a[data-essai] { min-width:200px }
-.home .top>.btn,.actions-accueil a[data-essai] {
-  border-radius:24px; color:#0b0a08; background-color:#da8c52; text-decoration:none;
+.home .top>.btn,.home :is([data-essai],[data-next]) {
+  border-radius:24px; color:#0b0a08; background-color:var(--cuivre); text-decoration:none;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .home:not(.still) .top>.btn,body:not(.still) .actions-accueil a { transition:background-color 150ms ease-in-out }
+  .home:not(.still) .top>.btn,body:not(.still) :is(.actions-accueil,.scene-actions) :is(a,button) { transition:background-color 150ms ease-in-out }
 }
 @media (hover:hover) {
-  .actions-accueil a:hover { background-color:rgb(255 255 255 / 8%) }
-  .home .top>.btn:hover,.actions-accueil a[data-essai]:hover { background-color:#d47833 }
+  :is(.actions-accueil,.scene-actions) :is(a,button):hover { background-color:rgb(255 255 255 / 8%) }
+  .home .top>.btn:hover,.home :is([data-essai],[data-next]):hover { background-color:var(--cuivre-survol) }
 }
-.actions-accueil a:active { background-color:rgb(255 255 255 / 16%) }
-.home .top>.btn:active,.actions-accueil a[data-essai]:active { background-color:#c66b29 }
-.actions-accueil a:focus-visible { outline:2px solid white; outline-offset:3px }
+:is(.actions-accueil,.scene-actions) :is(a,button):active { background-color:rgb(255 255 255 / 16%) }
+.home .top>.btn:active,.home :is([data-essai],[data-next]):active { background-color:var(--cuivre-appui) }
+:is(.actions-accueil,.scene-actions) :is(a,button):focus-visible { outline:2px solid white; outline-offset:3px }
 @media (max-width:470px) {
   .home .actions-accueil>div { margin-inline:-8px; flex-direction:column; gap:12px }
   .actions-accueil a { width:100% }

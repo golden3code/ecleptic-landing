@@ -319,7 +319,7 @@ def student():
 
 def console_image(file, width, height, alt, label):
     path = f"/assets/coachs/console-{file}-1812.webp"
-    return f"""<figure class="screen {file} motion">
+    return f"""<figure id="appli" class="screen {file} motion">
 <a href="{path}" data-agrandir><span class="viewport"><img loading="lazy" width="{width}" height="{height}" src="{path}" alt="{alt}"></span>
 <span class="expand">Agrandir {label} <span aria-hidden="true">↗</span></span></a></figure>"""
 
@@ -442,14 +442,14 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
     chapters, frames = [], []
     for i, (name, start, title, copy, picture, action) in enumerate(slides):
         chapters.append(f'<button type="button" aria-label="Étape {i+1}, {name}" aria-controls="scene-{i}"><span>{name}</span></button>')
-        primary = (f'<a class="btn filled" data-essai="demo" href="{TRIAL}">{action} →</a>' if i == 4 else
-                   f'<button type="button" class="btn filled" data-next>{action} →</button>')
+        primary = (f'<a data-essai="demo" href="{TRIAL}">{action}</a>' if i == 4 else
+                   f'<button type="button" data-next>{action}</button>')
         secondary = {3: '<button type="button" class="revise">Modifier</button>',
                      4: '<button type="button" class="replay">Rejouer</button>'}.get(i, '')
         frames.append(f"""<div class="scene" id="scene-{i}" data-start="{start}">
 <div class="narration"><h2 tabindex="-1">{title}</h2><div class="scenario">{copy}</div></div>
 <div class="art" aria-hidden="true">{picture}</div>
-<div class="cta scene-actions" hidden>{primary}{secondary}</div></div>""")
+<div class="scene-actions" hidden>{primary}{secondary}</div></div>""")
     return f"""<section class="wrap section" id="entre-deux" aria-label="Entre deux séances">
 <div class="walk motion" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
 <div class="transport" hidden>
@@ -535,22 +535,13 @@ def home(founders):
     publics = " ".join(money(public, "en") for _, _, _, public in PLANS) if founders else ""
     return f"""<section class="hero wrap center motion" data-prix-publics="{publics}">
 <div class="crest"><div class="tile"><img src="{LOGO}" alt="Ecleptic Coach"></div></div>
-<h1>Logiciel n°&nbsp;1<span class="mobile-break"> </span>pour<span class="desktop-break"> </span>les<span class="mobile-break"> </span>coachs sportifs,<br>piloté par {eclipse()}</h1>
+<h1>Logiciel n°&nbsp;1 <span class="mobile-break"></span>pour <span class="desktop-break"></span>les <span class="mobile-break"></span>coachs sportifs,<br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">Tu vois comment ton élève récupère.<br> Tu adaptes sa séance avant qu’il arrive.</p>
 {cta("haut", accueil=True)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {lesson()}
 {visite()}
 {voice()}
-<section class="wrap section split" id="appli">
-<div class="app motion"><img loading="lazy" src="/assets/coachs/corps-face.webp" alt="Muscles sollicités sur le corps en 3D">
-<img loading="lazy" src="/assets/coachs/app-alimentation-masque.webp" alt="Les repas dans l’appli de l’élève">
-{cube("coeur", "copper")}{cube("nutrition", "ivory")}</div>
-<div><p class="label">L’appli de tes élèves</p>
-<h2>Sa séance en poche.<br><em>L’appli gratuite.</em></h2>
-<p>Ton élève retrouve sa séance, ajoute ses repas en photo et voit les muscles sollicités sur son corps en 3D.</p>
-<p>Il veut suivre sa récupération, comme avec Whoop ou Bevel&nbsp;? Il peut saisir sa nuit sans bracelet. Pour voir ses phases de sommeil, il lui faut une montre qui les mesure.</p>
-<a class="link" href="{HOME}fonctionnalites/appli/">Découvrir l’appli →</a></div></section>
 {management()}
 <section class="wrap section split" id="sport-map"><div><p class="label">Sport Map</p>
 <h2>Du premier contact<br><em>à la séance d’essai.</em></h2>
