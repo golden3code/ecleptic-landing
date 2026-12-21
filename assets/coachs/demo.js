@@ -131,23 +131,26 @@
   demo.querySelectorAll(".scene-actions").forEach(node => { node.hidden = false; });
   choices.hidden = false;
   restart(false);
-  // Les traits et les flèches ont la même hauteur de commande. Reprendre l’espace
-  // sous l’offre en déduisant la place déjà laissée par l’illustration et la scène.
-  const offre = document.querySelector(".hero .cta");
+  // Mesurer le micro immobile de l’exemple masqué pour ignorer son flottement.
   const suivi = document.querySelector("#suivi-semaine");
+  const lecture = suivi.querySelector(".lecture-semaine");
   const actions = scenes[0].querySelector(".scene-actions");
   function espacerSuivi() {
-    const espace = steps.getBoundingClientRect().top - offre.getBoundingClientRect().bottom;
-    const reste = demo.offsetHeight - actions.offsetTop - actions.offsetHeight;
+    const micro = document.querySelector("#ia .take[hidden] .mic");
+    if (!micro || !lecture.offsetHeight) return;
+    const espace = micro.getBoundingClientRect().top - lecture.getBoundingClientRect().bottom;
+    const margeFleche = (arrows.offsetHeight - previous.querySelector("path").getBoundingClientRect().height) / 2;
+    const reste = demo.offsetHeight - actions.offsetTop - actions.offsetHeight + margeFleche;
     suivi.style.setProperty("--espace-suivi", (espace - reste) + "px");
   }
   espacerSuivi();
   if ("ResizeObserver" in window) {
     const tailles = new ResizeObserver(espacerSuivi);
     tailles.observe(demo);
-    tailles.observe(document.querySelector(".hero"));
-    tailles.observe(offre);
-  } else window.addEventListener("resize", espacerSuivi);
+    tailles.observe(suivi.querySelector(".legende-semaine"));
+    tailles.observe(document.querySelector("#ia .studio"));
+  }
+  window.addEventListener("resize", espacerSuivi);
   document.addEventListener("visibilitychange", refresh);
   document.querySelector(".motion-switch").addEventListener("click", refresh);
   reduced.addEventListener("change", refresh);

@@ -7,13 +7,13 @@
   .choices label:hover input:not(:checked)+span { background:#ffffff14 }
 }
 .choices label input:active+span { background:var(--cuivre-appui); color:var(--bg) }
-.chapters:not([hidden]) { display:flex; gap:10px }
-.chapters button { flex:1; min-width:0; height:44px; position:relative; padding:0 }
-.chapters button::before,.chapters button::after {
+.chapters:not([hidden]),.segments { display:flex; gap:10px }
+.chapters button,.segments i { flex:1; min-width:0; height:44px; position:relative; padding:0 }
+.chapters button::before,.chapters button::after,.segments i::before,.segments i::after {
   content:""; position:absolute; left:0; top:calc(50% - 1.5px); background:#393329; height:3px; border-radius:2px; width:100%;
 }
-.chapters button::after { width:var(--progress,0%); background:var(--cuivre) }
-.chapters button[aria-current=step]::before { background:#855737 }
+.chapters button::after,.segments i::after { width:var(--progress,0%); background:var(--cuivre) }
+.chapters button[aria-current=step]::before,.segments .actuel::before { background:#855737 }
 .chapters button:hover:enabled::before { background:var(--muted) }
 .chapters button:disabled { cursor:default }
 .ready .frames { display:grid }
@@ -119,7 +119,7 @@
 @media (max-width:760px) {
   /* L’ancre de la démo place les cinq étapes sous la pause générale. */
   .walk { max-width:476px; scroll-margin-top:26px }
-  .chapters:not([hidden]) { gap:4px }
+  .chapters:not([hidden]),.segments { gap:4px }
   .scene {
     grid-template-columns:1fr; grid-template-rows:auto 1fr auto; text-align:center; gap:18px;
     grid-template-areas:"copy" "art" "action"; padding:26px 0;
@@ -195,29 +195,20 @@
   --ambre:#ffb233; --neutre:#b7afa2;
   max-width:1100px; margin:0 auto; color:#faf6ef; font-variant-numeric:tabular-nums;
 }
-.temps { display:flex; align-items:center; justify-content:space-between; gap:6px }
-.semaine-profil { display:flex; padding:4px; border-radius:28px; background:#ffffff08 }
-.semaine-profil button { display:flex; align-items:center; gap:9px; color:var(--neutre); border-radius:24px; min-height:44px; padding:6px 17px 6px 7px; font-size:15px }
-.semaine-profil button span { display:grid; place-items:center; width:30px; height:30px; font-size:13px; font-weight:550; border-radius:50%; color:#122018; background:#96b09c }
-.semaine-profil button + button span { background:#e9be78; color:#362208 }
-.semaine-profil button[aria-pressed=true] { color:white; background:#302d27; box-shadow:inset 0 1px 1px #ffffff14 }
-.semaine-profil button:hover { color:white }
+.temps { text-align:right }
 .compteur { color:var(--neutre); white-space:nowrap; font-size:16px }
 .compteur b { color:var(--ambre); font-weight:500; font-size:1.56em }
-.frise { margin:13px 0 clamp(36px,4vw,56px) }
+.frise { position:relative; margin:13px 0 clamp(36px,4vw,56px) }
+.segments { position:absolute; inset:0 0 auto; align-items:center; height:44px; pointer-events:none }
 .frise input {
-  display:block; appearance:none; -webkit-appearance:none; margin:0; width:100%; height:44px; cursor:ew-resize;
-  background:linear-gradient(to right,#c88023,var(--ambre) var(--temps),#48443c var(--temps)) center / calc(100% - 20px) 4px no-repeat;
+  display:block; appearance:none; -webkit-appearance:none; margin:0; width:100%; height:44px;
+  cursor:ew-resize; padding:0; border:0; background:transparent; touch-action:pan-y;
 }
-.frise input::-webkit-slider-thumb {
-  appearance:none; -webkit-appearance:none; width:20px; height:20px; border:4px solid #ffbc47;
-  border-radius:50%; background:#fff1ce; box-shadow:0 0 0 5px #ffb23320,0 0 24px #d9922f55;
-}
-.frise input::-moz-range-thumb { width:13px; height:13px; border:4px solid #ffbc47; border-radius:50%; background:#fff1ce; box-shadow:0 0 0 5px #ffb23320 }
-.frise input:active::-webkit-slider-thumb { box-shadow:0 0 0 8px #ffb23335 }
-.jours { position:relative; height:20px; color:var(--neutre); font-size:13px; margin:-1px 10px 0 }
-.jours span { position:absolute; transform:translateX(-50%) }
-.jours .actuel { color:var(--ambre); font-weight:600 }
+.frise input::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:1px; height:44px; opacity:0 }
+.frise input::-moz-range-thumb { width:1px; height:44px; border:0; opacity:0 }
+.jours { display:flex; justify-content:space-between; color:var(--neutre); font-size:13px }
+.jours span { width:2em; text-align:center }
+.jours .actuel { color:var(--cuivre); font-weight:600 }
 .semaine-fiche {
   display:grid; grid-template-columns:24% repeat(3,minmax(0,1fr)); gap:clamp(32px,4vw,52px) 3%;
   grid-template-areas:"corps nuit repas seances" "corps muscles forme age";
@@ -230,12 +221,12 @@
 .muscles { grid-area:muscles }
 .forme { grid-area:forme }
 .age { grid-area:age }
-.anatomie { position:relative; height:100%; min-height:330px; overflow:hidden; mask-image:linear-gradient(#000 84%,transparent) }
-.silhouette { position:absolute; inset:6% 0 auto; margin:auto; width:100%; max-width:260px; height:110%; pointer-events:none }
-.silhouette img { position:absolute; inset:0; height:100%; width:100%; object-fit:contain; object-position:50% 0 }
-.silhouette img:nth-child(2) { opacity:var(--muscle0) }
-.silhouette img:nth-child(3) { opacity:var(--muscle1) }
-.silhouette img:nth-child(4) { opacity:var(--muscle2) }
+.anatomie { position:relative; min-height:clamp(448px,42vw,520px) }
+.silhouette,.silhouette i {
+  position:absolute; inset:0; background-image:var(--corps); background-size:500% 200%; background-repeat:no-repeat;
+}
+.silhouette { margin:auto; aspect-ratio:5/14; height:100%; pointer-events:none }
+.silhouette i { opacity:0 }
 
 .semaine h3 { font-weight:500; text-transform:uppercase; font-size:13px; letter-spacing:.13em; color:var(--neutre) }
 .muscles h3 { text-align:center }
@@ -263,7 +254,7 @@
 .agenda-semaine span { font-size:clamp(16px,1.65vw,21px); line-height:1 }
 .agenda-semaine span:empty { width:4px; height:4px; background:#433e36; border-radius:50% }
 
-/* Deux cadrans sans boîtier. Le score s’éclaire à chaque nuit, l’âge reste lié au profil. */
+/* Deux cadrans sans boîtier. Le score évolue, l’âge reste fixe. */
 .cadran { position:relative; width:min(96%,166px); aspect-ratio:1; margin:14px 0; display:flex; flex-direction:column; align-items:center; justify-content:center }
 .graduations { width:100%; fill:currentColor; color:#f6f1e7; overflow:visible }
 .graduations>path { stroke:currentColor; opacity:.22; fill:none }
@@ -291,7 +282,7 @@
     grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 5%;
     grid-template-areas:"corps muscles" "nuit repas" "seances seances" "forme age";
   }
-  .anatomie { min-height:clamp(246px,65vw,330px) }
+  .anatomie { min-height:clamp(300px,82vw,390px) }
   .muscles { align-self:center }
   .muscles h3 { text-align:left }
   .agenda-semaine { max-width:440px; min-height:68px }
@@ -302,8 +293,11 @@
   .legende-semaine { flex-direction:column; gap:6px; font-size:14px; margin-top:28px }
   .lecture-semaine { min-height:4.8em }
 }
+@media(max-width:760px) {
+  /* Laisser le compteur sous la commande de pause après un accès par l’ancre. */
+  #suivi-semaine,.parcours-semaine,.semaine { scroll-margin-top:32px }
+}
 @media(max-width:440px) {
-  .semaine-profil button { padding-right:11px; gap:6px }
   .semaine h3 { font-size:11px; letter-spacing:.08em }
   .jauge { font-size:13px }
   .points { gap:4px; padding-block:2px }
@@ -312,13 +306,14 @@
   .cadran { margin-block:10px }
 }
 @media(max-width:374px) {
-  .semaine-profil button { gap:4px; padding:4px 7px 4px 3px; font-size:14px }
-  .semaine-profil button span { width:25px; height:25px }
   .jauge { font-size:12px }
   .semaine h3 { letter-spacing:.04em }
 }
 @media(forced-colors:active) {
-  .frise input, .jauge progress { appearance:auto }
+  .segments i::before { background:GrayText }
+  .segments i::after { background:Highlight }
+  .segments i { forced-color-adjust:none }
+  .jauge progress { appearance:auto }
   .points i.note-repas { border:3px solid CanvasText }
 }
 

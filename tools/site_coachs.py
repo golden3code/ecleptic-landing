@@ -415,9 +415,10 @@ def reception():
 
 
 def semaine():
-    def couches(profil):
-        return "".join(f'<img src="/assets/coachs/corps-{profil}-{zone}.webp" loading="lazy" alt="">'
-                       for zone in ("repos", "pecs", "delts", "biceps"))
+    # Une seule planche de 5 × 2 vues de face. La première case est le corps au repos.
+    zones = ("pecs", "delts", "biceps", "quad", "mollets", "abdos", "hanches", "avantbras", "triceps")
+    couches = "".join(f'<i data-zone="{zone}" style="background-position:{i % 5 * 25}% {i // 5 * 100}%"></i>'
+                      for i, zone in enumerate(zones, 1))
 
     courbe = """<svg class="courbe" aria-hidden="true" viewBox="0 0 220 70">
 <defs><linearGradient id="fond-nuit" x2="0" y2="1">
@@ -444,18 +445,15 @@ def semaine():
                      for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
     repas = "".join('<i></i>' for _ in range(21))
     return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
-<div class="temps"><div class="semaine-profil" role="group" aria-label="Élève fictif">
-<button type="button" aria-pressed="true"><span aria-hidden="true">L</span>Léa</button>
-<button type="button" aria-pressed="false"><span aria-hidden="true">N</span>Noé</button></div>
-<span class="compteur"><b></b> / 167 h</span></div>
+<div class="temps"><span class="compteur"><b></b> / 167 h</span></div>
 <div class="frise">
-<input aria-label="Fais glisser le curseur" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
+<div class="segments" aria-hidden="true">{"<i></i>" * 7}</div>
+<input aria-label="Heures depuis la séance" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
 <div class="jours" aria-hidden="true"></div></div>
 <div class="semaine-fiche">
 <div class="recuperation">
 <div class="anatomie" aria-hidden="true">
-<div class="silhouette">{couches("femme")}</div>
-<div class="silhouette" hidden>{couches("homme")}</div></div>
+<div class="silhouette" style="--corps:url({asset(HOME, 'suivi-homme.webp')})">{couches}</div></div>
 <div class="muscles"><h3>Récupération</h3>{jauges}</div></div>
 <div class="bilan">
 <div class="indicateur nuit"><h3>Dernière nuit</h3><b></b><small></small>{courbe}</div>
@@ -613,9 +611,9 @@ def home(founders):
 <div class="hero-foot"><p class="lead">«&nbsp;Tu crées son programme. Il voit sa séance en direct dans l'appli Ecleptic.<br> Tu suis ses progrès et retrouve du temps pour toi séance après séance.&nbsp;»</p>
 {cta("haut", accueil=True, founders=founders)}</div></section>
 <button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
+{management()}
 {lesson()}
 {voice()}
-{management()}
 <section class="wrap section closing">
 <div class="split story">{dashboard()}<div class="copy motion">
 <p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>

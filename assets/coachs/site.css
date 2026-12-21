@@ -39,9 +39,6 @@ h3 { font-weight:400 }
 .center .lead { max-width:620px; margin-inline:auto }
 
 /* Navigation */
-.brand { display:flex; align-items:center; font-size:15px; text-transform:uppercase; font-weight:300; letter-spacing:.42em; gap:.68em; white-space:nowrap }
-.brand b { color:var(--gold); font-weight:300 }
-.brand img { width:30px }
 nav { display:flex; align-items:center; gap:clamp(16px,2.4vw,34px); color:var(--muted) }
 nav a[aria-current="location"] { color:var(--gold) }
 summary::-webkit-details-marker { display:none }
@@ -121,6 +118,7 @@ footer { margin-top:150px; border-top:1px solid var(--line); padding:60px 0 42px
 .features { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:30px 14px; margin-top:90px }
 .home #fonctions { margin-top:clamp(47px,6vw,85px) }
 .home #fonctions .features { margin-top:0 }
+.home #fonctions + #entre-deux { margin-top:clamp(20px,3vw,40px) }
 .features li:target { outline:1px solid var(--gold); outline-offset:3px }
 .features a { display:block; padding:16px 0; text-align:center }
 .features .cube { --size:clamp(54px,5.2vw,76px); margin:0 auto 30px; transition:transform .28s ease-out }
@@ -390,7 +388,6 @@ html:not(.js) .chips { display:none }
   .home { --bar:66px }
   .wrap { width:calc(100% - 64px) }
   .cols { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .brand { font-size:12px; letter-spacing:.29em }
   nav { width:100%; flex-direction:column; align-items:stretch; padding:22px 0 }
   .plans .label { letter-spacing:.1em; font-size:10px }
   .features { grid-template-columns:repeat(2,minmax(0,1fr)) }
