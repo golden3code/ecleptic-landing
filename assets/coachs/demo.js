@@ -131,27 +131,38 @@
   demo.querySelectorAll(".scene-actions").forEach(node => { node.hidden = false; });
   choices.hidden = false;
   restart(false);
-  // Mesurer le micro immobile de l’exemple masqué pour ignorer son flottement.
+  const offre = document.querySelector(".hero .cta");
+  const nutrition = document.querySelector("#nutrition a");
+  const chiffres = document.querySelector("#fonctions .stats");
   const suivi = document.querySelector("#suivi-semaine");
-  const lecture = suivi.querySelector(".lecture-semaine");
+  const semaine = suivi.querySelector(".semaine");
   const actions = scenes[0].querySelector(".scene-actions");
-  function espacerSuivi() {
+  function espacerSections() {
+    // Mesurer le haut de la tuile au repos, sans son mouvement de flottement.
+    const logo = nutrition.getBoundingClientRect().top + parseFloat(getComputedStyle(nutrition).paddingTop);
+    const ecart = logo - offre.getBoundingClientRect().bottom;
+    const retrait = parseFloat(getComputedStyle(chiffres).paddingBottom) + steps.offsetHeight / 2;
+    demo.parentElement.style.marginTop = Math.max(0, ecart - retrait) + "px";
+
+    // Équilibrer le noir autour de la bande jaune avec le micro immobile de l’exemple masqué.
     const micro = document.querySelector("#ia .take[hidden] .mic");
-    if (!micro || !lecture.offsetHeight) return;
-    const espace = micro.getBoundingClientRect().top - lecture.getBoundingClientRect().bottom;
+    if (!micro || !semaine.offsetHeight) return;
+    const espace = micro.getBoundingClientRect().top - semaine.getBoundingClientRect().bottom;
     const margeFleche = (arrows.offsetHeight - previous.querySelector("path").getBoundingClientRect().height) / 2;
     const reste = demo.offsetHeight - actions.offsetTop - actions.offsetHeight + margeFleche;
     suivi.style.setProperty("--espace-suivi", (espace - reste) + "px");
   }
   // Mesurer une fois la fiche affichée par semaine.js, avant l'accès par ancre.
-  document.addEventListener("DOMContentLoaded", espacerSuivi, {once:true});
+  document.addEventListener("DOMContentLoaded", espacerSections, {once:true});
   if ("ResizeObserver" in window) {
-    const tailles = new ResizeObserver(espacerSuivi);
+    const tailles = new ResizeObserver(espacerSections);
+    tailles.observe(document.querySelector(".hero"));
+    tailles.observe(offre);
     tailles.observe(demo);
     tailles.observe(suivi.querySelector(".legende-semaine"));
     tailles.observe(document.querySelector("#ia .studio"));
   }
-  window.addEventListener("resize", espacerSuivi);
+  window.addEventListener("resize", espacerSections);
   document.addEventListener("visibilitychange", refresh);
   reduced.addEventListener("change", refresh);
   if ("IntersectionObserver" in window) {

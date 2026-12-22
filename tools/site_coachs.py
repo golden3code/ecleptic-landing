@@ -456,6 +456,7 @@ def semaine():
                      for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
     repas = "".join('<i></i>' for _ in range(21))
     return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
+<div class="panneau-semaine">
 <div class="temps"><span class="compteur"><b></b> / 167 h
 <input aria-label="Heures depuis la séance" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
 </span></div>
@@ -481,7 +482,7 @@ def semaine():
 <circle r="4"/></svg></div><small>Dans l’appli de l’élève</small></div>
 </div></div>
 <div class="legende-semaine"><p class="lecture-semaine" id="resume-semaine"></p><span>Exemple fictif</span></div>
-</section></div><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
+</div></section></div><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
 
 
 def lesson():
@@ -522,8 +523,8 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 <div class="narration"><h2 tabindex="-1">{title}</h2><div class="scenario">{copy}</div></div>
 <div class="art" aria-hidden="true">{picture}</div>
 <div class="scene-actions" hidden>{primary}{secondary}</div></div>""")
-    return f"""<section class="wrap" id="entre-deux" aria-label="Entre deux séances">
-<div class="walk motion" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
+    return f"""<section id="entre-deux" aria-label="Entre deux séances">
+<div class="walk motion wrap" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
 <div class="chapters" role="group" aria-label="Étapes de la démo" hidden>{''.join(chapters)}</div>
 <div class="frames">{''.join(frames)}</div><span class="announcement" role="status"></span>
 <div class="walk-nav" hidden>

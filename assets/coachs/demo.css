@@ -1,6 +1,7 @@
 /* Un seul espace pour les cinq étapes, même quand les textes changent de hauteur. */
+#entre-deux { --accent:#ffc758 }
 .walk {
-  --minutes:30; --accent:#ffc758; position:relative; max-width:1100px; margin:auto;
+  --minutes:30; position:relative; max-width:1100px; margin:auto;
   scroll-margin-top:calc(var(--ancre-demo,0px) + var(--decalage,0px) - var(--avance,0px));
 }
 .walk .announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
@@ -198,8 +199,16 @@
 .parcours-semaine { scroll-margin-top:calc(var(--ancre-suivi,0px) - var(--avance,0px)) }
 .semaine {
   --ambre:#ffb233; --neutre:#b7afa2;
-  max-width:1100px; margin:0 auto; color:#faf6ef; font-variant-numeric:tabular-nums;
+  background:var(--accent); padding:clamp(24px,4.5vw,68px) clamp(24px,6vw,92px);
+  color:#faf6ef; font-variant-numeric:tabular-nums;
 }
+.panneau-semaine {
+  max-width:1180px; margin-inline:auto; padding:24px clamp(20px,3vw,40px) 20px;
+  background:var(--bg); border-radius:clamp(24px,2.5vw,38px);
+  box-shadow:0 12px 32px rgb(65 36 0 / 18%);
+}
+/* Conserver le contraste de l’icône dorée quand le jaune passe sous le bouton. */
+.home .contact-whatsapp { background-color:rgb(11 10 8 / 72%) }
 .temps { display:flex; justify-content:flex-end; margin-bottom:clamp(22px,3vw,40px) }
 .compteur {
   position:relative; text-align:right; color:var(--neutre); white-space:nowrap;
@@ -277,12 +286,16 @@
 .lecture-semaine { text-wrap:pretty; min-height:3.2em }
 .legende-semaine span { color:var(--muted); font-size:12px; white-space:nowrap }
 @media(max-width:1120px) {
+  .semaine { padding-inline:4vw }
+  .panneau-semaine { padding-inline:2.5vw }
   .semaine-fiche { column-gap:2% }
   .semaine h3 { font-size:clamp(11px,1.2vw,13px); letter-spacing:.065em }
   .jauge { font-size:14px }
   .indicateur small { font-size:12px }
 }
 @media(max-width:800px) {
+  .semaine { padding-inline:clamp(12px,3.5vw,28px) }
+  .panneau-semaine { padding:14px clamp(12px,4vw,28px) 24px }
   .semaine-fiche {
     grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 5%;
     grid-template-areas:"seances seances" "corps muscles" "nuit repas" "forme age";
