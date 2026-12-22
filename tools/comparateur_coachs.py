@@ -18,7 +18,7 @@ CATALOGUE = C.HOME + "#fonctions"
 
 # Une ligne par question. Les nombres proviennent du relevé du 18 décembre.
 GROUPES = (
-    ("suivi", "Entre deux séances", (
+    ("suivi", 'Entre deux<span class="precision-suivi"> séances</span>', (
         ("forme", "Score de forme", "Sur la fiche de l’élève, avec son accord.", SUIVI),
         ("age", "Âge biologique", "Estimation dans l’appli de l’élève.", "/methode/age-biologique.html"),
         ("recuperation", "Récupération en 3D", "Muscle par muscle sur le corps en 3D.", C.HOME + "#appli"),

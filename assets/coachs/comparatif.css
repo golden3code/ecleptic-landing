@@ -102,14 +102,16 @@
 .comparaison .intro input:checked+span { background:var(--cuivre); border-color:var(--cuivre); color:var(--bg) }
 .comparaison .intro label:hover span { border-color:var(--cuivre) }
 @media (min-width:761px) {
-  /* La colonne des critères et les trois logiciels partagent la largeur du bandeau. */
-  .comparaison { --largeur:min(1282px,100vw - 64px); width:var(--largeur); margin-inline:calc((100% - var(--largeur)) / 2) }
-  .consoles tr { grid-template-columns:minmax(0,.8fr) repeat(3,minmax(0,1fr)); column-gap:clamp(18px,2.7vw,44px) }
+  /* La largeur supplémentaire revient aux trois logiciels, à parts égales. */
+  .comparaison { --largeur:94vw; width:var(--largeur); margin-inline:calc((100% - var(--largeur)) / 2) }
+  .consoles tr { grid-template-columns:clamp(134px,16vw,196px) repeat(3,minmax(0,1fr)); column-gap:clamp(18px,2.1vw,48px) }
+  /* Garder le titre complet pour les lecteurs d’écran. */
+  .consoles:lang(fr) .precision-suivi { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
   .consoles thead th:nth-child(2),.extrait td:nth-child(2) { grid-column:2 }
   .consoles .extrait .note { grid-column:2/-1 }
-  .consoles .critere th { grid-column:1; align-self:start; padding:23px 0; font-size:clamp(13px,1.1vw,15px) }
+  .consoles .critere th { grid-column:1; align-self:start; padding:23px 0; font-size:clamp(13px,1.1vw,16px) }
   .consoles .critere { border-bottom:1px solid var(--line) }
-  .consoles .critere td { border:none; padding-block:22px; font-size:clamp(14px,1.2vw,16px) }
+  .consoles .critere td { border:none; padding-block:22px; font-size:clamp(14px,1.2vw,18px) }
 }
 @media (max-width:760px) {
   .js .comparatif { --entete:65px }
