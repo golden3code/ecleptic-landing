@@ -1,0 +1,218 @@
+/* Index des fonctions du site Coach. */
+.fonctions {
+  --entete:76px;--taille:min(97vw,100svh - 160px);--haut:12px;--titre:30px;
+  min-height:calc(100svh - var(--entete));overflow-x:clip;
+  display:flex;flex-direction:column;align-items:center;padding-top:var(--haut)
+}
+.fonctions h1 {
+  font-size:var(--titre);line-height:1.12;text-align:center;letter-spacing:-.02em;
+  position:relative;z-index:1;max-width:86vw
+}
+.titre-large,.court {display:none}
+.espace {flex:1;display:flex;align-items:center;justify-content:center;width:100%}
+.ciel {position:relative;aspect-ratio:1;container-type:inline-size;isolation:isolate;flex:none}
+.etoiles,.ciel ul {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+footer {margin-top:32px}
+@media(max-width:1000px) {.fonctions {--entete:66px}}
+
+@media(prefers-reduced-motion:no-preference) {
+  .ciel .cube {transition:transform .35s cubic-bezier(.15,.83,.3,1)}
+  .ciel li {animation:spirale 1.18s cubic-bezier(.18,.84,.21,1) backwards}
+  .etoiles {animation:reveler .9s .38s ease-out backwards}
+}
+@keyframes reveler {from {opacity:0}}
+@keyframes spirale {
+  from { opacity:0;left:50%;top:50%; transform:scale(.3) }
+  22% { opacity:1;left:var(--x1);top:var(--y1); transform:scale(.6) }
+  48% { left:var(--x2);top:var(--y2); transform:scale(.8) }
+  74% { left:var(--x3);top:var(--y3) }
+}
+
+/* Le cœur de la constellation reçoit la vue de chaque fonction. */
+.astre {
+  --retrait:19%;display:block;position:absolute;border-radius:50%;pointer-events:none;
+  left:50%;translate:-50% 0;top:calc(var(--retrait) - var(--rehausse));
+  height:calc(100% - 2 * (var(--retrait) - var(--rehausse)));
+  aspect-ratio:var(--rapport,1)}
+/* Le cadre élargi garde la même échelle pour les étoiles et les icônes. */
+.etoiles {width:min(190%,100vw);left:50%;translate:-50% 0}
+.cristal {position:absolute;inset:0;border-radius:50%;background:#0b0a08;pointer-events:auto;
+ box-shadow:0 12px 30px #000b,0 0 1px .5px #ffdb9c55,0 0 1.7cqw #efa24034,0 0 3.2cqw #d575241a}
+.loupe,.loupe :is(canvas,.fond,.verre,.lueur,.reflet) {position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.loupe {display:block;touch-action:pan-y pinch-zoom; overflow:hidden;isolation:isolate;outline-offset:1cqw;
+ -webkit-tap-highlight-color:transparent; user-select:none;-webkit-user-select:none}
+.loupe canvas {opacity:0}
+.loupe canvas.actif {opacity:1}
+.loupe .fond {background:center / cover no-repeat;opacity:.82}
+.loupe.prete .fond {visibility:hidden}
+.loupe .verre {background:
+ radial-gradient(ellipse closest-side,transparent 63%,#120c0410 76%,#15100947 86%,#080705bb 95%,#070709 100%)}
+.loupe .lueur {background:
+ radial-gradient(ellipse 18% 4% at 50% 97%,#ffb46270,#ff751715 66%,transparent),
+ radial-gradient(ellipse 34% 14% at 48% 105%,#fb9c398b,transparent 77%),
+ radial-gradient(ellipse 32% 9% at 51% 0%,#ffda9775,transparent),
+ radial-gradient(ellipse closest-side,transparent 86%,#ffc06c05 92%,#ecb86d1c 97%,#ffd2946a 99%,#fff5cd75 100%);
+ box-shadow:inset 1px 1px 1px #ffe0af80,inset -.25cqw -.15cqw 1cqw #ffb0495e,inset .75cqw 1.05cqw 2.8cqw #dff3ff2e}
+.loupe .reflet {transform:rotate(-32deg);background:
+ radial-gradient(ellipse 15% 2.5% at 48% 2%,#fff9eaea,transparent 92%),
+ radial-gradient(ellipse 34% 10% at 45% 6%,#fffdf756,transparent 87%),
+ radial-gradient(ellipse 43% 16% at 48% 101%,#ffb0486b,transparent 89%)}
+.loupe .reflet::before {content:"";position:absolute;inset:4% 12% 58%;border-radius:50% 50% 48% 48% / 80% 80% 30% 30%;
+ background:linear-gradient(178deg,#fff5df42,#e1f3ff0b 52%,transparent);filter:blur(.2cqw)}
+.loupe .reflet::after {content:"";position:absolute;inset:2% 2% 3%;border-radius:50%;
+ border-top: 1.5px solid #fff9dbb3; border-bottom:1px solid #ffb85faa; mask-image:linear-gradient(0deg,#000,transparent 16%,transparent 80%,#000)}
+@media(prefers-reduced-motion:no-preference) {
+ .astre {animation:reveler .65s .33s ease-out backwards}
+ .loupe canvas {transition:opacity .32s ease,scale .45s ease-out;scale:1.06}
+ .loupe canvas.actif {scale:1}
+ .loupe .reflet {transition:transform .65s ease}
+ .loupe:is(:hover,:focus-visible) .reflet {transform:rotate(-17deg)}
+ .loupe:is(:hover,:focus-visible) canvas.actif {scale:1.055}
+}
+/* La hauteur reste la référence pour la taille des pictogrammes. */
+.ciel {width:min(97vw,var(--taille));--espace-nom:1.55cqw}
+/* On centre le verre entre la fin du nom Programmes et le bord de l'icône
+   Bilans. Le relief de l'icône au repos est d'environ 0,63 % du ciel. */
+.ciel :is(.astre,.etoiles,ul) {
+  --rehausse:calc((var(--hauteur-libelle,18px) + var(--espace-nom) - min(.63cqw,6px) - var(--correction,0px)) / 2);
+  margin-top:var(--rehausse)}
+.ciel ul {--ecartement:1.07}
+.ciel li {
+  position:absolute;translate:-50% -50%;height:var(--dim);text-align:center;
+  --dim:min(8.55cqw,84px);width:18.8cqw;--decalage:0px;
+  left:calc(50% + (var(--x) - 50%) * var(--ecartement));
+  top:calc(50% + (var(--y) - 50%) * var(--ecartement) - var(--rehausse))}
+.ciel li a {
+  display:flex;flex-direction:column;align-items:center;border-radius:14px;min-height:44px;
+  pointer-events:auto;touch-action:manipulation;position:relative;left:var(--decalage);width:fit-content;max-width:100%;min-width:44px;margin-inline:auto;gap:var(--espace-nom)}
+.ciel li:nth-child(2) {--decalage:1.2cqw}
+.ciel li:nth-child(3) {--decalage:2.7cqw;width:15cqw}
+.ciel li:nth-child(11) {--decalage:-2.7cqw;width:15cqw}
+.ciel li:last-child {--decalage:-2cqw}
+.ciel .nom {
+  font-weight:500;color:#dfddd9;line-height:1.15;letter-spacing:-.015em;
+  text-wrap:balance;text-shadow:0 1px 5px #0b0a08,0 0 8px #0b0a08;max-width:100%}
+.ciel li:is(:first-child,:last-child) .nom {max-width:none}
+.ciel a.choisie .nom {color:#ffdc95}
+
+/* Un reflet blanc traverse la face du logo au survol. */
+.ciel .cube {position:relative;right:var(--decalage);--size:var(--dim);flex:none}
+.ciel li:nth-child(even) .cube {--tilt:9deg}
+.ciel .cube::before {
+ content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;opacity:0;
+ background:linear-gradient(115deg,transparent 33%,#fff9 49%,transparent 65%) 100% 0 / 300% 100%}
+/* Après survol, le zoom de sélection de Bilans conserve son bord supérieur. */
+.ciel li:nth-child(7) a.choisie:not(:hover,:focus-visible) {--levee:1.1%}
+.ciel a.choisie .cube {
+ transform:perspective(680px) translateY(var(--levee,-4%)) rotateZ(2deg) scale(1.13);filter:none}
+.ciel a:is(:hover,:focus-visible) .cube {
+ transform:perspective(680px) translateY(var(--levee,-7%)) rotateZ(2deg) scale(1.24);filter:none}
+@media(prefers-reduced-motion:no-preference) {
+ .ciel .nom {transition:color .25s}
+ .ciel a:is(:hover,:focus-visible) .cube::before {animation:miroiter .72s ease-out}
+}
+@keyframes miroiter {0% {opacity:0;background-position:100% 0} 35% {opacity:.85} 100% {opacity:0;background-position:0 0}}
+
+@media(min-width:650px) and (min-height:551px) {
+  .fonctions {
+    --taille:min(63vw,(100svh - var(--entete) - 2px)*.95,1080px);
+    --rapport:1.075;
+    --largeur-ciel:calc(var(--taille) * 1.15);
+    --composition:min(95vw,1860px);
+    --panneau:max(var(--taille) * 1.215,var(--composition) * .66);
+    --colonne:calc(var(--composition) - var(--panneau))
+  }
+  .ciel ul {
+    --ecartement:1.102;width:var(--largeur-ciel);left:50%;translate:-50% 0}
+  /* Le zoom de Programmes reste sous la barre de navigation. */
+  .ciel li:first-child {--levee:-1.5%}
+  /* Le ciel s'efface à gauche, derrière les deux lignes du titre. */
+  .etoiles {
+    --debut:calc(var(--largeur-ciel) * .4);
+    --fin:calc(var(--largeur-ciel) * .53);
+    mask-image:linear-gradient(90deg,transparent calc(50% - var(--fin)),#000 calc(50% - var(--debut))),
+               linear-gradient(#000 25%,transparent 38% 62%,#000 75%);
+  }
+  /* Le reflet tourne sur le verre en suivant son contour ovale. */
+  .loupe .reflet {
+    width:calc(100% / var(--rapport));left:50%;translate:-50% 0;scale:var(--rapport) 1}
+  /* La lentille reste dans l'axe du titre. Les logos conservent leurs
+     distances à la barre de navigation et au bas de l'écran. */
+  .ciel :is(.astre,.etoiles,ul) {margin-top:0}
+  .fonctions {
+    display:grid;place-items:center;justify-content:center;grid-template-columns:var(--colonne) var(--panneau);
+    min-height:calc(100svh - var(--entete));padding:0}
+  .espace {padding:0}
+  .fonctions h1 {
+    font-size:min(5.3vw,var(--colonne)*.16,92px);line-height:1.03;text-align:left;
+    max-width:none;letter-spacing:-.025em;text-shadow:0 0 12px var(--bg)}
+  .titre-large,.titre-large span {display:block}
+  .titre-mobile {display:none}
+}
+@media(max-width:649px) and (orientation:portrait) {
+  .fonctions {
+    --titre:clamp(21px,6.6vw,35px);--haut:clamp(8px,100svh - 740px,32px);
+    --taille:min(97vw,max(303px,100svh - 227px))}
+  .espace {padding-bottom:clamp(0px,min(100svh - 418px,8svh),70px)}
+  .ciel li:is(:nth-child(4),:nth-child(10)) {width:14cqw}
+  .ciel:lang(en) li:nth-child(4) {width:16cqw;--decalage:-.8cqw}
+}
+@media(min-width:480px) and (max-width:649px) and (orientation:portrait) {
+  .fonctions h1 {max-width:96vw;font-size:min(6.1vw,36px)}
+}
+@media(orientation:landscape) and (max-height:550px) {
+  .fonctions {
+    --taille:clamp(294px,100svh - 87px,450px);display:grid;grid-template-columns:30% auto;
+    padding:0 2vw;align-content:center}
+  .fonctions h1 {font-size:clamp(20px,3.5vw,32px)}
+  .espace {padding:0}
+  .ciel {width:min(64vw,var(--taille));translate:0 -1.6%}
+  .titre-mobile span {display:block}
+}
+@media(orientation:landscape) and (max-height:365px) {
+  .js .bandeau {position:absolute;width:43vw;left:0;top:0;background:transparent}
+  .bandeau .top {width:calc(100% - 16px)}
+  .bandeau .brand {letter-spacing:.18em}
+  .bandeau .top>.btn {display:none}
+  .js .bandeau:has(.toggle[aria-expanded=true]) {width:100%;background:var(--bg)}
+  .fonctions {min-height:100svh;grid-template-columns:40% 60%}
+  .espace {padding-bottom:6px}
+  .ciel {width:min(54vw,93svh)}
+}
+@container(min-width:520px) {
+  .ciel li:nth-child(7) {width:30cqw}
+  .ciel:lang(en) li:nth-child(7) {width:36cqw}
+  .ciel .nom {font-size:clamp(13px,2.46cqw,22px)}
+}
+@container(max-width:519.99px) {
+  .long {display:none}
+  .court {display:block}
+  .ciel .nom {font-size:clamp(11px,3.24cqw,15px)}
+  .ciel li {--dim:max(27px,8.85cqw)}
+  .ciel li:nth-child(3) {--decalage:1.5cqw}
+  .ciel li:last-child {--decalage:-3.5cqw}
+  .ciel li:nth-child(11) {--decalage:-2cqw}
+  .astre {--retrait:20%}
+}
+@container(max-width:360px) {
+  /* Sur petit écran, le nom Programmes est déjà remonté de 1 px. */
+  .ciel :is(.astre,.etoiles,ul) {--correction:1px}
+  .ciel li:last-child .nom {translate:4px 0}
+  .ciel li:first-child .nom {translate:1px -1px}
+  .ciel li:nth-child(11) .nom {translate:1px 0}
+  .ciel li:nth-child(6) .nom {translate:-1px 0}
+  .astre {--retrait:21.3%}
+  .ciel li:nth-child(2) {--decalage:.5cqw}
+  .ciel li:last-child {--decalage:-4.5cqw}
+  .ciel li:is(:nth-child(2),:last-child) a {gap:3px}
+}
+/* Seules les étoiles fixes sont atténuées. Les éclats ont leur propre calque. */
+.etoiles :is(.constellation,.dispersion) {opacity:.55}
+.scintillements circle {opacity:0}
+@media(prefers-reduced-motion:no-preference) {
+  .scintillements circle {animation:scintiller var(--periode) ease-in-out var(--decalage) infinite}
+}
+@keyframes scintiller {
+  0%,72%,100% {opacity:0}
+  34% {opacity:var(--eclat)}
+}

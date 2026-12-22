@@ -12,6 +12,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import site_coachs as C
 import parcours_coachs as parcours
+import fonctions_coachs
 import anglais_coachs as anglais
 import comparateur_coachs as comparateur
 import i18n as I  # noqa: E402  (site bilingue : textes, chemins, routage)
@@ -2079,6 +2080,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
     footer = C.footer()
     demo_css = f'<link rel="stylesheet" href="{C.asset(path, "demo.css")}">' if path == C.HOME else ""
     demo_js = f'<script src="{C.asset(path, "demo.js")}" defer></script>' if path == C.HOME else ""
+    fonctions_assets = ""
     comparatif_css = comparatif_js = ""
     if path.startswith(C.COMPARATIF):
         comparatif_css = f'<link rel="stylesheet" href="{C.asset(path, "comparatif.css")}">'
@@ -2095,6 +2097,11 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
         footer = footer.replace('/en/coaches/?lang=en', anglais.chemin(path) + '?lang=en')
     if path == C.HOME:
         body += C.whatsapp(lang)
+    if path == parcours.F:
+        body = fonctions_coachs.index(lang)
+        fonctions_assets = f"""
+<link rel="stylesheet" href="{C.asset(C.HOME, 'fonctions.css')}">
+<script src="{C.asset(C.HOME, 'fonctions.js')}" defer></script>"""
     seo = html.escape(title if path.startswith(C.COMPARATIF) else title + " — Ecleptic Coach")
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
     if en:
@@ -2125,7 +2132,7 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 {og_image_tags("/assets/coachs/console-accueil-1812.webp")}
 {ld(graph)}
 {languages}
-<link rel="stylesheet" href="{C.asset(path, 'site.css')}">{demo_css}{coach_nav_assets()}
+<link rel="stylesheet" href="{C.asset(path, 'site.css')}">{demo_css}{coach_nav_assets()}{fonctions_assets}
 {'<link rel="stylesheet" href="/assets/coachs/import.css"><script defer src="/assets/coachs/import.js"></script>' if path == C.CHANGER else ''}
 {comparatif_css}
 <script src="{C.asset(path, 'site.js')}" defer></script>{demo_js}
