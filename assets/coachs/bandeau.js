@@ -8,6 +8,26 @@
   const desktop = matchMedia("(min-width:1001px) and (hover:hover)");
   let timer;
 
+  // Le navigateur peut signaler une nouvelle entrée sous la souris restée en place.
+  const cleRubrique = "ecleptic.coachs.rubriqueCliquee";
+  let destination;
+  try {
+    destination = sessionStorage.getItem(cleRubrique);
+    if (destination) sessionStorage.removeItem(cleRubrique);
+  } catch {
+    // Sans stockage, ne retenir que la rubrique active après une navigation interne.
+    if (document.referrer.startsWith(location.origin + "/")) destination = location.pathname;
+  }
+  let attenteSortie = desktop.matches && destination === location.pathname
+    ? header.querySelector('.rubrique > a[aria-current="page"]')?.parentElement : null;
+  if (attenteSortie) {
+    // La souris peut aussi avoir quitté le bouton pendant le chargement.
+    document.addEventListener("pointermove", event => {
+      if (!attenteSortie?.contains(event.target)) attenteSortie = null;
+    }, {once:true});
+    window.addEventListener("pagehide", () => { attenteSortie = null; }, {once:true});
+  }
+
   // Mesurer le contenu entier, indépendamment de la hauteur animée du panneau.
   function ajusterPanneau() {
     header.classList.toggle("deroulant", desktop.matches);
@@ -34,6 +54,7 @@
     else toggle.setAttribute("aria-expanded", "true");
   });
   desktop.addEventListener("change", () => {
+    attenteSortie = null;
     close();
     ajusterPanneau();
   });
@@ -49,11 +70,12 @@
       ajusterPanneau();
     }
     item.addEventListener("pointerenter", event => {
-      if (!desktop.matches || event.pointerType !== "mouse") return;
+      if (!desktop.matches || event.pointerType !== "mouse" || item === attenteSortie) return;
       clearTimeout(timer);
       timer = setTimeout(open, header.classList.contains("deplie") ? 0 : 90);
     });
     item.addEventListener("pointerleave", () => {
+      if (item === attenteSortie) attenteSortie = null;
       clearTimeout(timer);
       if (desktop.matches) timer = setTimeout(() => {
         if (!menu.matches(":focus-within")) menu.open = false;
@@ -69,6 +91,12 @@
     });
   }
   document.addEventListener("click", event => {
+    const lien = event.target.closest(".bandeau .rubrique > a");
+    if (lien && desktop.matches && event.detail > 0 && (!event.pointerType || event.pointerType === "mouse")
+        && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      // Uniquement le chemin, sans les paramètres d’invitation.
+      try { sessionStorage.setItem(cleRubrique, lien.pathname); } catch { /* Stockage désactivé. */ }
+    }
     if (!header.contains(event.target) || event.target.closest("a")) close();
     else closeOthers(event.target);
   });
