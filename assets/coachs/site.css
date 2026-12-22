@@ -279,6 +279,9 @@ body:has(.agrandissement[open]) { overflow:hidden }
   --contact-bas:calc(24px + env(safe-area-inset-bottom));
   --contact-taille:60px;
 }
+@media (min-width:1001px) {
+  .home { --contact-taille:64px }
+}
 .contact-whatsapp {
   position:fixed; right:var(--contact-droite); bottom:var(--contact-bas); z-index:9;
   width:var(--contact-taille); aspect-ratio:1; padding:.5px; border-radius:50%;
@@ -293,24 +296,18 @@ body:has(.agrandissement[open]) { overflow:hidden }
 .contact-whatsapp svg { width:54%; height:auto }
 .contact-whatsapp:is(:hover,:active) { border-color:currentColor }
 @media (prefers-reduced-motion:no-preference) {
-  body:not(.still) .contact-whatsapp { transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s }
-  body:not(.still) .contact-whatsapp:hover { transform:scale(1.06) }
-  body:not(.still) .contact-whatsapp:active { transform:scale(.95); transition-duration:.08s }
+  .contact-whatsapp { transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .2s }
+  .contact-whatsapp:hover { transform:scale(1.06) }
+  .contact-whatsapp:active { transform:scale(.95); transition-duration:.08s }
+}
+@media (max-height:510px) and (max-width:1000px) {
+  .home { --contact-taille:50px }
 }
 @media (max-width:760px) {
   .home { --contact-droite:max(16px,env(safe-area-inset-right)); --contact-bas:calc(16px + env(safe-area-inset-bottom)); --contact-taille:50px }
 }
 
 /* Chaque objet entre une fois, puis flotte tant que sa scène est visible. */
-.motion-switch:not([hidden]) {
-  position:fixed; z-index:9; bottom:calc(var(--contact-bas) + var(--contact-taille) + 12px);
-  right:calc(var(--contact-droite) + (var(--contact-taille) - 36px) / 2);
-  width:36px; height:36px; border:1px solid #d9a44166; border-radius:50%;
-  display:grid; place-items:center; background:#0b0a08ed; color:var(--gold);
-}
-.motion-switch::before { content:""; width:4px; height:11px; border-inline:2px solid currentColor }
-.still .motion-switch::before { width:0; height:0; border:6px solid transparent; border-left:9px solid; border-right:0; margin-left:3px }
-.motion-switch:hover { border-color:currentColor }
 @keyframes lift { from { opacity:0; scale:.76 } 68% { opacity:1; scale:1.07 } }
 @keyframes speak { 0%,32%,64%,100% { scale:1 } 16%,48%,80% { scale:1.085 } }
 @keyframes ring { from { stroke-dasharray:0 100 } }
@@ -347,8 +344,6 @@ body:has(.agrandissement[open]) { overflow:hidden }
   .active.copy h2+p { animation:appear .5s .18s backwards }
 
   .motion.paused *,.motion.paused *::after,.motion.paused *::before { animation-play-state:paused !important }
-  /* La pause doit laisser toutes les scènes lisibles, même avant leur première entrée. */
-  .still .motion *,.still .motion *::after,.still .motion *::before { animation:none !important }
 }
 .wheels { display:inline-flex; height:1.1em; overflow:hidden; vertical-align:top; white-space:pre }
 .reel { display:block; height:4.4em; line-height:1.1; text-align:center; font-variant-numeric:tabular-nums }
@@ -414,7 +409,6 @@ html:not(.js) .chips { display:none }
   .story .copy { text-align:center; order:-1 }
   .story .copy h2 { font-size:clamp(31px,8.35vw,46px) }
   .art { margin:36px auto 0; max-width:440px }
-  .motion-switch:not([hidden]) { right:10px; top:calc(var(--bar) + 10px); bottom:auto; z-index:9; width:32px; height:32px }
   .voice { max-width:480px }
   .studio { gap:12vw; padding-bottom:40px }
   .studio .mic { --size:min(21vw,108px) }
@@ -613,13 +607,13 @@ html:not(.js) .chips { display:none }
 }
 .demarrage.actions-accueil strong { color:var(--ink); font-weight:600; white-space:nowrap }
 .demarrage.actions-accueil [data-founder]+small { display:none }
-.passage .demarrage a[data-essai] {
+.parcours .demarrage { text-align:center; margin:0 0 60px }
+.parcours .demarrage>div { flex-direction:column; align-items:center; gap:8px }
+.parcours .demarrage a[data-essai] {
   width:min(94%,374px); min-height:clamp(54px,5.3vw,72px);
   font-size:clamp(17px,4vw,22px); padding:14px 18px;
 }
-.passage .demarrage small { max-width:540px }
-.demo-fonction>div { display:flex; justify-content:center }
-.demo-fonction { margin:-28px 0 42px }
+.parcours .demarrage small { margin-top:4px; max-width:540px }
 
 /* Fiches de la console et répertoires */
 .passage nav { flex-flow:row wrap; gap:12px; padding:0; color:var(--muted); margin:24px 0 clamp(44px,6vw,86px) }

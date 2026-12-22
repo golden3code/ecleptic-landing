@@ -226,8 +226,9 @@ def cta(place, hint=True, accueil=False, founders=False):
                         'par mois, 15 jours gratuits sans carte</small>')
 
             note = (mention(promo, True) if founders else "") + mention(public)
+            demo = f'<a href="{DEMO}">Je veux une démo&nbsp;!</a>' if place == "fonction" else ""
             return f"""<div class="cta actions-accueil demarrage"><div>
-<a data-essai="{place}" href="{TRIAL}">Démarrer gratuitement</a>
+<a data-essai="{place}" href="{TRIAL}">Démarrer gratuitement</a>{demo}
 </div>{note}</div>"""
         note = "<small>15 jours sans carte</small>"
         if founders:
@@ -619,7 +620,6 @@ def home(founders):
 <h1>Logiciel n°&nbsp;1 <span>pour</span><br>les <span>coachs sportifs,</span><br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">«&nbsp;Tu crées son programme. Il voit sa séance en direct dans l'appli Ecleptic.<br> Tu suis ses progrès et retrouve du temps pour toi séance après séance.&nbsp;»</p>
 {cta("haut", accueil=True, founders=founders)}</div></section>
-<button class="motion-switch" type="button" aria-label="Suspendre les animations" title="Suspendre les animations" hidden></button>
 {management()}
 {lesson()}
 {voice()}

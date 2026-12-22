@@ -63,7 +63,7 @@
   function refresh() {
     clearInterval(timer);
     timer = null;
-    const manual = reduced.matches || document.body.classList.contains("still") || !("IntersectionObserver" in window);
+    const manual = reduced.matches || !("IntersectionObserver" in window);
     const waiting = index === validation && elapsed >= starts[validation + 1];
     const finished = elapsed === 30;
     const inView = visible && !document.hidden;
@@ -153,7 +153,6 @@
   }
   window.addEventListener("resize", espacerSuivi);
   document.addEventListener("visibilitychange", refresh);
-  document.querySelector(".motion-switch").addEventListener("click", refresh);
   reduced.addEventListener("change", refresh);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(([entry]) => {

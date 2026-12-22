@@ -91,7 +91,6 @@ function afficherSemaine(fiche) {
   });
   const duree = minutes => Math.floor(minutes / 60) + ' h ' + String(minutes % 60).padStart(2, '0');
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
-  const pause = () => reduire.matches || document.body.classList.contains('still');
   const semaine = Array.from({length:168}, (_, h) => instantSemaine(h));
   const fatigue = {};
   let etat, score = semaine[0].score, derniereVariation;
@@ -233,7 +232,7 @@ function afficherSemaine(fiche) {
     cible = heures;
     if (!manuel) curseur.value = Math.round(heures);
     if (manuel && Math.abs(position - cible) <= 1) position = cible;
-    if (pause()) {
+    if (reduire.matches) {
       if (image) cancelAnimationFrame(image);
       dessiner(performance.now(), true);
     } else if (!image) {
@@ -270,7 +269,7 @@ function afficherSemaine(fiche) {
     defilement = null;
     if (reduire.matches) return;
     const fraction = ralentir();
-    if (pause() || fraction === progression) return;
+    if (fraction === progression) return;
     progression = fraction;
     regler(fraction * 167);
   }
@@ -315,13 +314,13 @@ function afficherSemaine(fiche) {
   }
   function changerAnimation() {
     chargerCorps();
-    if (pause()) regler(etat.h);
+    if (reduire.matches) regler(etat.h);
     progression = undefined;
     mesurer();
   }
   curseur.addEventListener('input', () => {
     // Le défilement provoqué par la prise de focus ne doit pas annuler le réglage manuel.
-    if (!pause()) progression = ralentir();
+    if (!reduire.matches) progression = ralentir();
     regler(curseur.valueAsNumber, true);
   });
   window.addEventListener('scroll', () => {
@@ -329,7 +328,6 @@ function afficherSemaine(fiche) {
   }, {passive:true});
   window.addEventListener('resize', mesurer);
   reduire.addEventListener('change', changerAnimation);
-  document.querySelector('.motion-switch').addEventListener('click', changerAnimation);
   fiche.hidden = false;
   if ('IntersectionObserver' in window) {
     const approche = new IntersectionObserver(([entree]) => {

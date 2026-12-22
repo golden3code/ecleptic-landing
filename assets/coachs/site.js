@@ -1,7 +1,6 @@
 /* Ecleptic Coach. Le contenu et les liens restent disponibles sans JavaScript. */
 (() => {
   const page = document.body;
-  const english = document.documentElement.lang === "en";
   const filters = document.querySelectorAll("[data-topic]");
   filters.forEach(filter => filter.addEventListener("click", event => {
     event.preventDefault();
@@ -18,7 +17,6 @@
   const dialogue = document.querySelector(".agrandissement");
   if (hero && "IntersectionObserver" in window) {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const control = document.querySelector(".motion-switch");
     const eclipse = hero.querySelector(".eclipse");
     const logos = eclipse.querySelectorAll(".disc span");
     const names = eclipse.querySelectorAll(".names span");
@@ -46,7 +44,7 @@
     function rotation(element, count, duration, show) {
       let timer, start, index = 0, remaining = duration;
       function update() {
-        const run = !document.hidden && !reduced.matches && !page.classList.contains("still")
+        const run = !document.hidden && !reduced.matches
           && element.classList.contains("active") && !element.classList.contains("paused")
           && !(element === takes && (manual || dialogue?.open));
         if (!run && timer) {
@@ -69,18 +67,10 @@
     const rotateName = rotation(hero, names.length, 2400, showName);
     const rotateExample = rotation(takes, examples.length, 6800, showExample);
     function refresh() {
-      control.hidden = reduced.matches;
       if (reduced.matches) showName(0);
       rotateName();
       rotateExample();
     }
-    control.addEventListener("click", () => {
-      const paused = page.classList.toggle("still");
-      if (!paused) manual = false;
-      control.title = english ? (paused ? "Resume motion" : "Pause motion") : paused ? "Reprendre les animations" : "Suspendre les animations";
-      control.setAttribute("aria-label", control.title);
-      refresh();
-    });
     switcher.hidden = false;
     buttons.forEach((button, i) => button.addEventListener("click", () => {
       manual = true;

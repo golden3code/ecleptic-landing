@@ -122,10 +122,9 @@ def fonctions(founders=False):
         related = f'<a class="link" href="{F}{next_step}/">{FONCTIONS[next_step][0]} →</a>'
         if slug == "integrations":
             related = '<a class="link" href="/api-coachs.html">Documentation de l’API →</a>'
-        essai = C.cta("fonction", accueil=True, founders=founders)
-        body = intro("Fonctions", F, f'{title}<br><em>{hook}</em>', INTRO_FONCTIONS[slug], essai)
+        body = intro("Fonctions", F, f'{title}<br><em>{hook}</em>', INTRO_FONCTIONS[slug])
         body += f"""<section class="wrap parcours">{capture(slug, legende, alt)}{steps(actions)}
-<div class="actions-accueil demo-fonction"><div><a href="{C.DEMO}">Je veux une démo&nbsp;!</a></div></div>
+{C.cta("fonction", accueil=True, founders=founders)}
 <div class="split"><div><p class="label">Exemple fictif</p><h2>{title}</h2><p>{example}</p></div>
 <div><p class="label">À vérifier</p><p>{condition}</p><a class="link" href="{C.HOME}{guide}.html">Lire le guide associé →</a></div></div>
 <div class="suite">{related}<a class="link" href="{C.PRICING}">Tarifs et conditions →</a></div></section>"""
