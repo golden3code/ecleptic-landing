@@ -117,8 +117,6 @@ def brand():
 
 def langues(lang, chemins, guide=False, replis=()):
     def drapeau(code):
-        if code not in ("fr", "en"):
-            return f'<span class="code-langue" aria-hidden="true">{code.upper()}</span>'
         return f'<span class="flag flag-{code}" aria-hidden="true"></span>'
 
     action = {"fr": "changer de langue", "en": "change language", "es": "cambiar de idioma",
@@ -136,7 +134,7 @@ def langues(lang, chemins, guide=False, replis=()):
         if code in replis:
             nom += " · " + replis[code]
         liens.append(f'<a lang="{langue}" hreflang="{code}" data-setlang="{code}" href="{url}"{actif}>{drapeau(code)}{nom}</a>')
-    icone = drapeau(lang) if lang in ("fr", "en") else ""
+    icone = drapeau(lang)
     return f"""<details class="languages">
 <summary aria-label="{label}">{icone}{lang.upper()}</summary>
 <div>{"".join(liens)}</div></details>"""
