@@ -308,23 +308,41 @@ The whole site is also available in English (visitors outside French-speaking co
 - [Ecleptic vs My PT Hub](https://ecleptic.health/en/coaches/compare/mypthub/)
 - [Ecleptic vs TrueCoach](https://ecleptic.health/en/coaches/compare/truecoach/)
 - [Ecleptic vs Fitlog](https://ecleptic.health/en/coaches/compare/fitlog/)
+- [Can personal trainers give nutrition advice?](https://ecleptic.health/en/coaches/can-personal-trainers-give-nutrition-advice.html)
 - [Corporate fitness coaching: how to land a contract](https://ecleptic.health/en/coaches/corporate-fitness-coaching.html)
+- [Which personal trainer qualification should you choose?](https://ecleptic.health/en/coaches/personal-trainer-qualifications.html)
 - [Monthly client progress report: what to show them](https://ecleptic.health/en/coaches/monthly-client-progress-report.html)
+- [How should personal trainers protect client health data?](https://ecleptic.health/en/coaches/client-health-data-privacy.html)
 - [How to raise your personal training rates without losing clients](https://ecleptic.health/en/coaches/how-to-raise-your-personal-training-rates.html)
+- [How to become a personal trainer](https://ecleptic.health/en/coaches/how-to-become-a-personal-trainer.html)
+- [How to work as a self-employed trainer in a gym](https://ecleptic.health/en/coaches/self-employed-personal-trainer-gym.html)
+- [How to write a personal training client contract](https://ecleptic.health/en/coaches/personal-training-client-contract.html)
 - [How to coach clients remotely without losing your evenings](https://ecleptic.health/en/coaches/how-to-coach-clients-remotely.html)
+- [What should personal trainer terms and conditions cover?](https://ecleptic.health/en/coaches/personal-trainer-terms-and-conditions.html)
+- [What rules apply to selling workout plans online?](https://ecleptic.health/en/coaches/selling-workout-plans-online-rules.html)
 - [Trial session: free or paid, and how to turn it into a client](https://ecleptic.health/en/coaches/free-or-paid-trial-session.html)
 - [Packages, monthly plans or single sessions: which should you offer?](https://ecleptic.health/en/coaches/personal-training-packages-or-monthly-plans.html)
+- [What insurance does a personal trainer need?](https://ecleptic.health/en/coaches/personal-trainer-insurance.html)
 - [Why your clients quit: client retention for personal trainers](https://ecleptic.health/en/coaches/client-retention-for-personal-trainers.html)
+- [What should a personal trainer website include?](https://ecleptic.health/en/coaches/personal-trainer-website.html)
+- [How to sell workout programs online](https://ecleptic.health/en/coaches/how-to-sell-workout-programs-online.html)
+- [How to write a personal trainer invoice](https://ecleptic.health/en/coaches/personal-trainer-invoice.html)
 - [How to write a training program for a client: the method](https://ecleptic.health/en/coaches/how-to-write-a-client-training-program.html)
+- [Do personal trainers charge VAT, GST or sales tax?](https://ecleptic.health/en/coaches/personal-trainer-vat-sales-tax.html)
 - [Online coaching pricing: how much should you charge?](https://ecleptic.health/en/coaches/online-coaching-pricing.html)
 - [Fitness tests for new clients: which ones should you use?](https://ecleptic.health/en/coaches/fitness-tests-for-new-clients.html)
 - [Instagram for personal trainers: what actually brings in clients](https://ecleptic.health/en/coaches/instagram-for-personal-trainers.html)
+- [How to check a personal trainer’s credentials](https://ecleptic.health/en/coaches/verify-personal-trainer-credentials.html)
+- [How much do independent personal trainers make?](https://ecleptic.health/en/coaches/how-much-do-independent-personal-trainers-make.html)
 - [Pre-exercise health questionnaire: what to ask a client](https://ecleptic.health/en/coaches/pre-exercise-health-questionnaire.html)
 - [Google Business Profile for personal trainers: get found in your city](https://ecleptic.health/en/coaches/google-business-profile-for-personal-trainers.html)
+- [How do personal trainers report business income?](https://ecleptic.health/en/coaches/personal-training-business-income.html)
 - [How to start online coaching as a personal trainer](https://ecleptic.health/en/coaches/how-to-start-online-coaching.html)
+- [Can you be a personal trainer without certification?](https://ecleptic.health/en/coaches/personal-trainer-without-certification.html)
 - [First session fitness assessment: how to run it with a new client](https://ecleptic.health/en/coaches/first-session-fitness-assessment.html)
 - [How to get clients as a personal trainer](https://ecleptic.health/en/coaches/how-to-get-personal-training-clients.html)
 - [How much should you charge as a personal trainer?](https://ecleptic.health/en/coaches/how-much-to-charge-as-a-personal-trainer.html)
+- [How to start as a self-employed personal trainer](https://ecleptic.health/en/coaches/self-employed-personal-trainer.html)
 - [Client intake form for personal trainers: what to include](https://ecleptic.health/en/coaches/client-intake-form-personal-trainer.html)
 - [The Readiness Score, pillar by pillar](https://ecleptic.health/en/method/readiness-score.html): The Readiness Score combines your overnight vitals, sleep, nutrition and daily rhythm. Its 4 pillars, their weights and the full method, with no black box.
 - [Biological age, anchored on your VO₂max](https://ecleptic.health/en/method/biological-age.html): Your biological age starts from your VO₂max, converted into a fitness age, then seven everyday factors adjust it. Sources, bounds, margin of error: the method.
@@ -467,112 +485,437 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ## Español · Para entrenadores personales
 
+- [Funciones para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/)
+- [Programas para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/programas/)
+- [Seguimiento de clientes para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/seguimiento/)
+- [Pagos y facturas para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/pagos/)
+- [Nutrición para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/nutricion/)
+- [Agenda y reservas para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/reservas/)
+- [Mensajes para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/mensajes/)
+- [Evaluaciones y cuestionarios para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/evaluaciones/)
+- [Página pública para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/pagina-publica/)
+- [Sport Map para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/sport-map/)
+- [App de entrenamiento para clientes](https://ecleptic.health/es/ecleptic-coach/funciones/app/)
+- [Equipo y centros para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/equipo/)
+- [Integraciones para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/funciones/integraciones/)
+- [Asistentes de IA para entrenadores](https://ecleptic.health/es/ecleptic-coach/ia/)
+- [Conecta Claude a Ecleptic Coach](https://ecleptic.health/es/ecleptic-coach/ia/claude/)
+- [Conecta ChatGPT a Ecleptic Coach](https://ecleptic.health/es/ecleptic-coach/ia/chatgpt/)
+- [Conecta Gemini a Ecleptic Coach](https://ecleptic.health/es/ecleptic-coach/ia/gemini/)
+- [Software de entrenamiento por perfil profesional](https://ecleptic.health/es/ecleptic-coach/para/)
+- [Software de entrenamiento · Entrenadores independientes](https://ecleptic.health/es/ecleptic-coach/para/autonomos/)
+- [Software de entrenamiento · Entrenadores online](https://ecleptic.health/es/ecleptic-coach/para/entrenadores-online/)
+- [Software de entrenamiento · Gimnasios y estudios](https://ecleptic.health/es/ecleptic-coach/para/gimnasios/)
+- [Software de entrenamiento · Preparadores físicos](https://ecleptic.health/es/ecleptic-coach/para/preparacion-fisica/)
+- [Software de entrenamiento · Escuelas de entrenadores](https://ecleptic.health/es/ecleptic-coach/para/escuelas/)
+- [Reserva una demo de 25 minutos](https://ecleptic.health/es/ecleptic-coach/demo/)
+- [Novedades del panel y de la app](https://ecleptic.health/es/ecleptic-coach/novedades/)
+- [Herramientas gratuitas para entrenadores](https://ecleptic.health/es/ecleptic-coach/herramientas/)
+- [Calculadora de ingresos para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/herramientas/ingresos/)
+- [Calculadora de tarifa por hora para entrenadores personales](https://ecleptic.health/es/ecleptic-coach/herramientas/tarifa-por-hora/)
+- [IVA y cotizaciones de entrenadores en Francia](https://ecleptic.health/es/ecleptic-coach/herramientas/iva-francia/)
+- [Cambia de plataforma con un archivo CSV](https://ecleptic.health/es/ecleptic-coach/cambiar-de-plataforma/)
+- [Ecleptic Coach](https://ecleptic.health/es/ecleptic-coach/)
+- [Precios](https://ecleptic.health/es/ecleptic-coach/precios/)
+- [Comparar](https://ecleptic.health/es/ecleptic-coach/comparativa/)
+- [Ecleptic vs Ekklo](https://ecleptic.health/es/ecleptic-coach/comparativa/ekklo/)
+- [Ecleptic vs Trainerize](https://ecleptic.health/es/ecleptic-coach/comparativa/trainerize/)
+- [Ecleptic vs Everfit](https://ecleptic.health/es/ecleptic-coach/comparativa/everfit/)
+- [Ecleptic vs PT Distinction](https://ecleptic.health/es/ecleptic-coach/comparativa/ptdistinction/)
+- [Ecleptic vs Gymkee](https://ecleptic.health/es/ecleptic-coach/comparativa/gymkee/)
+- [Ecleptic vs Hexfit](https://ecleptic.health/es/ecleptic-coach/comparativa/hexfit/)
+- [Ecleptic vs Fit’Distance](https://ecleptic.health/es/ecleptic-coach/comparativa/fitdistance/)
+- [Ecleptic vs AZEOO](https://ecleptic.health/es/ecleptic-coach/comparativa/azeoo/)
+- [Ecleptic vs Kahunas](https://ecleptic.health/es/ecleptic-coach/comparativa/kahunas/)
+- [Ecleptic vs HubFit](https://ecleptic.health/es/ecleptic-coach/comparativa/hubfit/)
+- [Ecleptic vs Virtuagym](https://ecleptic.health/es/ecleptic-coach/comparativa/virtuagym/)
+- [Ecleptic vs My PT Hub](https://ecleptic.health/es/ecleptic-coach/comparativa/mypthub/)
+- [Ecleptic vs TrueCoach](https://ecleptic.health/es/ecleptic-coach/comparativa/truecoach/)
+- [Ecleptic vs Fitlog](https://ecleptic.health/es/ecleptic-coach/comparativa/fitlog/)
 - [Entrenador personal autónomo: guías y herramientas](https://ecleptic.health/es/entrenadores/): Clientes, tarifas, seguimiento: guías con fuentes para entrenadores personales independientes, y un espacio para seguir a tus clientes entre sesiones.
+- [¿Puede un entrenador personal recomendar una dieta?](https://ecleptic.health/es/entrenadores/entrenador-personal-consejos-nutricion-limites.html): Qué puede hacer un entrenador personal en nutrición, cómo responder si un cliente pide una dieta y cuándo derivarlo a un dietista-nutricionista.
 - [Entrenador personal para empresas: cómo cerrar un contrato](https://ecleptic.health/es/entrenadores/entrenador-personal-para-empresas.html): Entrenador personal para empresas: a quién presentar tu oferta, qué formatos proponer, cómo calcular tu precio y qué incluir en un primer presupuesto.
+- [¿TSAF o grado en CAFD para ser entrenador personal?](https://ecleptic.health/es/entrenadores/tsaf-grado-cafd-entrenador-personal.html): Compara el TSAF y el grado en CAFD para ser entrenador personal. Revisa las prácticas, las funciones de cada título y los requisitos de tu comunidad.
 - [Informe mensual de progreso del cliente: qué enseñarle](https://ecleptic.health/es/entrenadores/informe-mensual-progreso-cliente.html): Informe mensual de progreso para entrenadores personales: qué medidas enseñar al cliente, cómo compararlas, cómo hacer la revisión y cómo tratar sus datos.
+- [Cómo aplicar el RGPD a los datos de salud de tus clientes](https://ecleptic.health/es/entrenadores/rgpd-datos-salud-entrenador-personal.html): El RGPD protege los datos de salud que maneja un entrenador personal. Aprende a pedir lo necesario, registrar el consentimiento y responder a solicitudes.
 - [Cómo subir tus tarifas de entrenador personal sin perder clientes](https://ecleptic.health/es/entrenadores/subir-tarifas-entrenador-personal.html): Cómo subir tus tarifas de entrenador personal: qué permite cada contrato, cuántas sesiones puedes perder sin ganar menos y cómo anunciar la subida.
+- [Cómo ser entrenador personal en España](https://ecleptic.health/es/entrenadores/como-ser-entrenador-personal-espana.html): Descubre cómo ser entrenador personal en España. Elige la formación que encaja con tu comunidad, reúne la documentación y prepara tu primera sesión.
+- [Cómo trabajar de entrenador autónomo en un gimnasio](https://ecleptic.health/es/entrenadores/entrenador-autonomo-trabajar-gimnasio.html): Antes de trabajar como entrenador autónomo en sala, compara el alquiler y la comisión, aclara quién cobra las sesiones y revisa la organización del trabajo.
+- [Qué incluir en el contrato de un entrenador personal](https://ecleptic.health/es/entrenadores/contrato-entrenador-personal-cliente.html): Prepara el contrato entre el entrenador personal y su cliente con un ejemplo de sesiones, pagos, revisiones, cambios de horario y fin de la relación.
 - [Cómo hacer el seguimiento de clientes a distancia sin perder las tardes](https://ecleptic.health/es/entrenadores/seguimiento-clientes-a-distancia.html): Seguimiento de clientes a distancia: qué ritmo de controles fijar, qué preguntar cada semana, cuánto tiempo lleva de verdad y dónde guardar sus datos.
+- [Condiciones generales para un entrenador personal](https://ecleptic.health/es/entrenadores/condiciones-generales-entrenador-personal.html): Redacta las condiciones generales de tu servicio de entrenamiento personal. Explica las reservas, la baja, el precio y el desistimiento antes del pago.
+- [Requisitos legales para vender planes de entrenamiento](https://ecleptic.health/es/entrenadores/requisitos-legales-vender-planes-entrenamiento.html): Antes de vender un plan de entrenamiento online, identifica quién lo prepara y revisa el desistimiento, el pago y la entrega del contenido digital.
 - [Sesión de prueba: gratis o de pago, y cómo convertirla en un cliente](https://ecleptic.health/es/entrenadores/sesion-de-prueba-entrenador-personal.html): Sesión de prueba de entrenamiento personal, gratis o de pago: cómo elegir, cuánto te cuesta un cliente, cómo prepararla y cómo proponer el siguiente paso.
 - [Bono de sesiones, cuota mensual o sesión suelta: ¿qué ofrecer?](https://ecleptic.health/es/entrenadores/bono-sesiones-o-cuota-mensual.html): Bono de sesiones, cuota mensual o sesión suelta: calcula el precio mensual de un entrenador personal y fija normas de renovación, baja y sesiones sin usar.
+- [Qué seguro necesita un entrenador personal](https://ecleptic.health/es/entrenadores/seguro-responsabilidad-civil-entrenador-personal.html): Revisa el seguro de responsabilidad civil del entrenador personal en España. Distingue la cobertura de la sala, las sesiones a domicilio y el trabajo online.
 - [Por qué se van tus clientes: cómo fidelizar como entrenador personal](https://ecleptic.health/es/entrenadores/fidelizar-clientes-entrenador-personal.html): Fidelizar clientes como entrenador personal: por qué se van, qué muestran de verdad los estudios sobre el abandono y cómo calcular tu tasa de retención real.
+- [Qué poner en la web de un entrenador personal](https://ecleptic.health/es/entrenadores/web-entrenador-personal-contenidos.html): Organiza la web de tu servicio de entrenamiento personal. Explica dónde trabajas, qué cuesta empezar y cómo reservar sin pedir datos de salud de más.
+- [Cómo vender un programa de entrenamiento online](https://ecleptic.health/es/entrenadores/vender-programa-entrenamiento-online.html): Prepara un programa de entrenamiento para vender online. Define la entrega, calcula las horas de soporte y prueba qué recibe el cliente tras pagar.
+- [Cómo hacer una factura de entrenador personal](https://ecleptic.health/es/entrenadores/factura-entrenador-personal-datos-obligatorios.html): Prepara una factura de entrenador personal con datos fiscales, fechas, sesiones e IVA. Revisa un ejemplo y qué cambia al facturar a una empresa.
 - [Cómo hacer un plan de entrenamiento personalizado: el método](https://ecleptic.health/es/entrenadores/plan-entrenamiento-personalizado-cliente.html): Cómo hacer un plan de entrenamiento personalizado para un cliente: de la valoración inicial a la progresión, con las referencias de la OMS y del ACSM.
+- [Qué IVA aplica un entrenador personal en España](https://ecleptic.health/es/entrenadores/iva-entrenador-personal-tipo-exenciones.html): El IVA de un entrenador personal suele ser del 21 % en la Península y Baleares. Calcula la base a partir del precio final y revisa las exenciones.
 - [Precio del entrenamiento online: ¿cuánto cobrar?](https://ecleptic.health/es/entrenadores/precio-entrenamiento-online.html): Precio del entrenamiento online: no hay una media oficial. Calcula tu precio mensual con tu tiempo por cliente, tus gastos, tu cuota de autónomo y el IVA.
 - [Tests físicos para un cliente nuevo: ¿cuáles elegir?](https://ecleptic.health/es/entrenadores/tests-fisicos-cliente-nuevo.html): Tests físicos para un cliente nuevo: cuáles elegir según su perfil, cómo hacerlos de forma fiable, cómo leer los resultados y qué pensar del test de Ruffier.
 - [Instagram para entrenadores personales: lo que de verdad trae clientes](https://ecleptic.health/es/entrenadores/instagram-entrenador-personal.html): Entrenador personal en Instagram: un perfil fácil de encontrar, qué publicar, las métricas útiles, el antes y después y los anuncios. Lo que trae clientes.
+- [Cómo acreditar que puedes ejercer de entrenador personal](https://ecleptic.health/es/entrenadores/registro-profesional-entrenador-personal.html): Identifica el registro profesional que corresponde a un entrenador personal y prepara la comunicación en Madrid o los trámites en Cataluña y País Vasco.
+- [Cuánto gana un entrenador personal autónomo](https://ecleptic.health/es/entrenadores/cuanto-gana-entrenador-personal-autonomo.html): Calcula cuánto gana un entrenador personal autónomo con un ejemplo de sesiones, alquiler de sala y horas de preparación. Distingue ingresos y dinero disponible.
 - [Cuestionario de salud antes del ejercicio: qué preguntar a un cliente](https://ecleptic.health/es/entrenadores/cuestionario-salud-antes-del-ejercicio.html): Cuestionario de salud antes del ejercicio: qué puede preguntar un entrenador personal, cómo funcionan los derechos del PAR-Q+ y qué hacer si el cliente dice sí.
 - [Perfil de Empresa de Google para entrenadores personales: aparece en tu ciudad](https://ecleptic.health/es/entrenadores/perfil-empresa-google-entrenador-personal.html): Entrenador personal + ciudad: crea tu Perfil de Empresa de Google, oculta tu dirección sin local, elige áreas y nombre, gestiona reseñas. Las normas de Google.
+- [Qué epígrafe del IAE elegir como entrenador personal](https://ecleptic.health/es/entrenadores/epigrafe-iae-entrenador-personal.html): El epígrafe del IAE de un entrenador personal depende de lo que hace. Distingue las clases, la gestión de una sala y la venta de planes al darte de alta.
 - [Cómo empezar como entrenador personal online](https://ecleptic.health/es/entrenadores/como-empezar-entrenador-personal-online.html): Cómo empezar como entrenador personal online: qué exige tu comunidad autónoma, qué formato elegir, qué preparar antes del primer cliente y cómo encontrarlo.
+- [¿Se puede ser entrenador personal sin título?](https://ecleptic.health/es/entrenadores/entrenador-personal-sin-titulo.html): Comprueba si puedes trabajar como entrenador personal sin título en tu comunidad y qué diferencia hay entre un curso privado y una titulación oficial.
 - [Valoración inicial: cómo hacer la primera sesión con un cliente nuevo](https://ecleptic.health/es/entrenadores/valoracion-inicial-primera-sesion.html): Valoración inicial con un cliente nuevo: cómo prepararla, qué preguntar en la primera sesión, qué hacer ante una señal de salud y cómo cerrar la reunión.
 - [Cómo conseguir clientes como entrenador personal](https://ecleptic.health/es/entrenadores/conseguir-clientes-entrenador-personal.html): Cómo conseguir clientes como entrenador personal: tu red, recomendaciones, tu Perfil de Empresa de Google y colaboradores locales, y cómo medir qué funciona.
 - [¿Cuánto cobrar como entrenador personal?](https://ecleptic.health/es/entrenadores/cuanto-cobrar-entrenador-personal.html): Cuánto cobrar como entrenador personal: no hay tarifa oficial. El método para fijar tu precio según tus sesiones facturables, gastos, cotizaciones e IVA.
+- [Cómo darte de alta como entrenador personal autónomo](https://ecleptic.health/es/entrenadores/alta-autonomo-entrenador-personal.html): Prepara el alta como entrenador personal autónomo en España. Ordena los trámites con Hacienda y Seguridad Social y comprueba qué exige tu comunidad.
 - [Ficha de cliente para entrenador personal: qué debe incluir](https://ecleptic.health/es/entrenadores/ficha-cliente-entrenador-personal.html): Ficha de cliente para entrenador personal: qué apartados incluir, qué datos son de salud según el RGPD, qué no escribir y cuánto tiempo guardar cada dato.
 
 ## Deutsch · Für Personal Trainer
 
+- [Funktionen für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/)
+- [Trainingspläne für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/trainingsplaene/)
+- [Kundenbetreuung für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/betreuung/)
+- [Zahlungen und Rechnungen für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/zahlungen/)
+- [Ernährung für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/ernaehrung/)
+- [Kalender und Buchungen für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/termine/)
+- [Nachrichten für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/nachrichten/)
+- [Check-ins und Fragebögen für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/check-ins/)
+- [Öffentliche Seite für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/webseite/)
+- [Sport Map für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/sport-map/)
+- [Trainings-App für Kunden](https://ecleptic.health/de/ecleptic-coach/funktionen/kunden-app/)
+- [Teams und Studios für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/team/)
+- [Integrationen für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/funktionen/integrationen/)
+- [KI-Assistenten für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/ki/)
+- [Claude mit Ecleptic Coach verbinden](https://ecleptic.health/de/ecleptic-coach/ki/claude/)
+- [ChatGPT mit Ecleptic Coach verbinden](https://ecleptic.health/de/ecleptic-coach/ki/chatgpt/)
+- [Gemini mit Ecleptic Coach verbinden](https://ecleptic.health/de/ecleptic-coach/ki/gemini/)
+- [Coaching-Software nach Berufsprofil](https://ecleptic.health/de/ecleptic-coach/fuer/)
+- [Coaching-Software · Selbstständige Trainer](https://ecleptic.health/de/ecleptic-coach/fuer/selbststaendige/)
+- [Coaching-Software · Online-Coaches](https://ecleptic.health/de/ecleptic-coach/fuer/online-coaches/)
+- [Coaching-Software · Fitnessstudios und Trainingsräume](https://ecleptic.health/de/ecleptic-coach/fuer/fitnessstudios/)
+- [Coaching-Software · Athletiktrainer](https://ecleptic.health/de/ecleptic-coach/fuer/athletiktrainer/)
+- [Coaching-Software · Trainerschulen](https://ecleptic.health/de/ecleptic-coach/fuer/schulen/)
+- [25-minütige Demo buchen](https://ecleptic.health/de/ecleptic-coach/demo/)
+- [Neuigkeiten zu Dashboard und App](https://ecleptic.health/de/ecleptic-coach/neuigkeiten/)
+- [Kostenlose Tools für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/rechner/)
+- [Einkommensrechner für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/rechner/einkommen/)
+- [Stundensatzrechner für Personal Trainer](https://ecleptic.health/de/ecleptic-coach/rechner/stundensatz/)
+- [Umsatzsteuer und Sozialabgaben in Frankreich](https://ecleptic.health/de/ecleptic-coach/rechner/umsatzsteuer-frankreich/)
+- [Plattform per CSV-Datei wechseln](https://ecleptic.health/de/ecleptic-coach/anbieterwechsel/)
+- [Ecleptic Coach](https://ecleptic.health/de/ecleptic-coach/)
+- [Preise](https://ecleptic.health/de/ecleptic-coach/preise/)
+- [Vergleich](https://ecleptic.health/de/ecleptic-coach/vergleich/)
+- [Ecleptic vs Ekklo](https://ecleptic.health/de/ecleptic-coach/vergleich/ekklo/)
+- [Ecleptic vs Trainerize](https://ecleptic.health/de/ecleptic-coach/vergleich/trainerize/)
+- [Ecleptic vs Everfit](https://ecleptic.health/de/ecleptic-coach/vergleich/everfit/)
+- [Ecleptic vs PT Distinction](https://ecleptic.health/de/ecleptic-coach/vergleich/ptdistinction/)
+- [Ecleptic vs Gymkee](https://ecleptic.health/de/ecleptic-coach/vergleich/gymkee/)
+- [Ecleptic vs Hexfit](https://ecleptic.health/de/ecleptic-coach/vergleich/hexfit/)
+- [Ecleptic vs Fit’Distance](https://ecleptic.health/de/ecleptic-coach/vergleich/fitdistance/)
+- [Ecleptic vs AZEOO](https://ecleptic.health/de/ecleptic-coach/vergleich/azeoo/)
+- [Ecleptic vs Kahunas](https://ecleptic.health/de/ecleptic-coach/vergleich/kahunas/)
+- [Ecleptic vs HubFit](https://ecleptic.health/de/ecleptic-coach/vergleich/hubfit/)
+- [Ecleptic vs Virtuagym](https://ecleptic.health/de/ecleptic-coach/vergleich/virtuagym/)
+- [Ecleptic vs My PT Hub](https://ecleptic.health/de/ecleptic-coach/vergleich/mypthub/)
+- [Ecleptic vs TrueCoach](https://ecleptic.health/de/ecleptic-coach/vergleich/truecoach/)
+- [Ecleptic vs Fitlog](https://ecleptic.health/de/ecleptic-coach/vergleich/fitlog/)
 - [Selbstständiger Personal Trainer: Leitfäden und Tools](https://ecleptic.health/de/personal-trainer/): Kunden, Preise, Betreuung: Leitfäden mit Quellen für selbstständige Personal Trainer, und ein Bereich, um deine Kunden zwischen den Einheiten zu begleiten.
+- [Welche Ernährungstipps darf ein Personal Trainer geben?](https://ecleptic.health/de/personal-trainer/ernaehrungsberatung-personal-trainer-grenzen.html): Ernährung im Personal Training in Deutschland besprechen. So erkennst du Grenzen bei Erkrankungen, schützt persönliche Daten und findest passende Fachkräfte.
 - [Firmenfitness als Personal Trainer: So bekommst du einen Auftrag](https://ecleptic.health/de/personal-trainer/firmenfitness-personal-trainer.html): Firmenfitness als Personal Trainer: wen du im Unternehmen ansprichst, welche Formate du anbietest, wie du den Preis berechnest und was ins erste Angebot gehört.
+- [Welche Trainerlizenz passt zu meinem Personal Training?](https://ecleptic.health/de/personal-trainer/trainerlizenz-b-oder-a-personal-trainer.html): Vergleiche B-Lizenz, A-Lizenz und Kurse für Personal Trainer anhand von Praxisstunden, Prüfung, Anerkennung im Studio und den gesamten Ausbildungskosten.
 - [Fortschrittsbericht für Kunden: Was zeigst du jeden Monat?](https://ecleptic.health/de/personal-trainer/monatlicher-fortschrittsbericht-kunden.html): Monatlicher Fortschrittsbericht für Kunden: welche Messwerte du zeigst, wie du sie vergleichst, wie das Gespräch läuft und wie du mit Gesundheitsdaten umgehst.
+- [Wie schütze ich Gesundheitsdaten beim Personal Training?](https://ecleptic.health/de/personal-trainer/gesundheitsdaten-personal-trainer-dsgvo.html): Gesundheitsdaten im Personal Training schützen. So prüfst du die Einwilligung nach der DSGVO in Deutschland und Österreich und nach Schweizer Recht.
 - [Preise erhöhen als Personal Trainer, ohne Kunden zu verlieren](https://ecleptic.health/de/personal-trainer/preise-erhoehen-personal-trainer.html): Preise erhöhen als Personal Trainer: was jeder Vertrag erlaubt, wie viele Einheiten du verlieren kannst, ohne weniger zu verdienen, und wie du es ankündigst.
+- [Wie werde ich Personal Trainer in Deutschland?](https://ecleptic.health/de/personal-trainer/personal-trainer-werden-deutschland.html): Personal Trainer werden in Deutschland. So planst du Ausbildung, Hospitation, erste Kunden und den Wechsel vom Studio in die eigene Selbstständigkeit.
+- [Wie arbeite ich selbstständig in einem Fitnessstudio?](https://ecleptic.health/de/personal-trainer/selbststaendiger-personal-trainer-fitnessstudio.html): Als selbstständiger Personal Trainer im Fitnessstudio arbeiten. Vergleiche Miete und Umsatzanteil, prüfe Weisungen, Kundenzugang und Versicherung.
+- [Was gehört in einen Vertrag für Personal Training?](https://ecleptic.health/de/personal-trainer/vertrag-personal-training-kunden.html): Vertrag für Personal Training mit vier Einheiten. Kläre Preis, Absagen und die Regeln für Onlinebuchungen in Deutschland, Österreich und der Schweiz.
 - [Kunden aus der Ferne betreuen, ohne deine Abende zu opfern](https://ecleptic.health/de/personal-trainer/kunden-aus-der-ferne-betreuen.html): Kunden aus der Ferne betreuen: welcher Rhythmus für Rückmeldungen passt, was du jede Woche fragst, wie viel Zeit es wirklich kostet und wo die Daten hingehören.
+- [Welche AGB brauche ich für Personal Training?](https://ecleptic.health/de/personal-trainer/agb-personal-trainer-formulieren.html): AGB für Personal Trainer in Deutschland erstellen. Kläre vor der Buchung die Regeln für Absagen, Pakete, Haftung, Widerruf und die Kündigung eines Online-Abos.
+- [Welche Regeln gelten beim Verkauf von Trainingsplänen?](https://ecleptic.health/de/personal-trainer/trainingsplaene-online-verkaufen-recht.html): Trainingspläne in Deutschland online verkaufen. Prüfe Widerruf, digitale Inhalte, persönliche Betreuung und die besonderen Regeln für Fernunterricht.
 - [Probetraining: kostenlos oder bezahlt, und wie daraus ein Kunde wird](https://ecleptic.health/de/personal-trainer/probetraining-kostenlos-oder-bezahlt.html): Probetraining im Personal Training, kostenlos oder bezahlt: wie du wählst, was dich ein Kunde kostet, wie du es vorbereitest und das Folgeangebot machst.
 - [10er-Karte, Monatsabo oder Einzeleinheit: Was bietest du an?](https://ecleptic.health/de/personal-trainer/paket-oder-monatsabo-personal-training.html): 10er-Karte, Monatsabo oder Einzeleinheit? Berechne den Monatspreis fürs Personal Training und regle Verlängerung, Kündigung und nicht genutzte Einheiten klar.
+- [Welche Haftpflicht braucht ein Personal Trainer?](https://ecleptic.health/de/personal-trainer/berufshaftpflicht-personal-trainer.html): Berufshaftpflicht für Personal Trainer in Deutschland prüfen. Mit Beispielen für Schäden im Studio, gemietete Geräte, Training im Park und Online-Coaching.
 - [Warum Kunden abspringen: Kundenbindung für Personal Trainer](https://ecleptic.health/de/personal-trainer/kundenbindung-personal-trainer.html): Kundenbindung für Personal Trainer: warum Kunden abspringen, was Studien zu Abbrüchen zeigen und wie du deine Bindungsquote aus eigenen Zahlen berechnest.
+- [Was gehört auf die Website eines Personal Trainers?](https://ecleptic.health/de/personal-trainer/website-personal-trainer-erstellen.html): Eine Website für Personal Trainer in Deutschland planen. Zeig Training, Ort und Preis, prüfe Impressum und Datenschutz und teste die Buchung auf dem Handy.
+- [Wie verkaufe ich ein Trainingsprogramm online?](https://ecleptic.health/de/personal-trainer/trainingsprogramm-online-verkaufen.html): Ein Trainingsprogramm online verkaufen, vom ersten Test mit Kunden bis zum Preis. Plane Datei, Betreuung, Lieferung und Rückfragen vor dem Verkaufsstart.
+- [Wie schreibe ich als Personal Trainer eine Rechnung?](https://ecleptic.health/de/personal-trainer/rechnung-schreiben-personal-trainer.html): Rechnung für Personal Training schreiben. Prüfe die E-Rechnung in Deutschland, Kleinbetragsrechnungen in Österreich und die MWST-Angaben in der Schweiz.
 - [Trainingsplan für Kunden erstellen: So gehst du vor](https://ecleptic.health/de/personal-trainer/trainingsplan-fuer-kunden-erstellen.html): Trainingsplan für Kunden erstellen: vom Eingangscheck bis zur Progression, mit Richtwerten von WHO und ACSM für jedes Ziel und den Grenzen bei der Ernährung.
+- [Wie viel Umsatzsteuer zahlen Personal Trainer?](https://ecleptic.health/de/personal-trainer/umsatzsteuer-kleinunternehmer-personal-trainer.html): Umsatzsteuer für Personal Trainer in Deutschland, Österreich und der Schweiz. Prüfe die Umsatzgrenzen und rechne vom Endpreis auf deinen Nettoerlös zurück.
 - [Preise für Online-Coaching: Wie viel solltest du verlangen?](https://ecleptic.health/de/personal-trainer/online-coaching-preise.html): Preise für Online-Coaching: Einen offiziellen Durchschnitt gibt es nicht. Berechne deinen Monatspreis aus Zeit pro Kunde, Kosten, Steuern und Beiträgen.
 - [Fitnesstests für neue Kunden: Welche eignen sich?](https://ecleptic.health/de/personal-trainer/fitnesstests-neue-kunden.html): Fitnesstests für neue Kunden: welche du je nach Profil wählst, wie du sie zuverlässig durchführst, wie du die Ergebnisse liest und was der Ruffier-Test taugt.
 - [Instagram für Personal Trainer: Was wirklich Kunden bringt](https://ecleptic.health/de/personal-trainer/instagram-personal-trainer-kunden.html): Instagram für Personal Trainer: ein auffindbares Profil, was du postest, welche Zahlen zählen, Vorher-Nachher-Fotos, Werbung. Was Kunden bringt, ohne Zauberei.
+- [Welche Nachweise brauche ich als Personal Trainer?](https://ecleptic.health/de/personal-trainer/personal-trainer-qualifikation-nachweisen.html): Welche Nachweise erwarten Studios von Personal Trainern? Erstelle eine prüfbare Mappe für Ausbildung, Erste Hilfe, Versicherung und Zugangsrechte.
+- [Wie viel verdient ein selbstständiger Personal Trainer?](https://ecleptic.health/de/personal-trainer/verdienst-selbststaendiger-personal-trainer.html): Verdienst als selbstständiger Personal Trainer berechnen. Mit Beispielen für Auslastung, Raummiete und Beiträge in Deutschland, Österreich und der Schweiz.
 - [Gesundheitsfragebogen vor dem Training: Was fragst du ab?](https://ecleptic.health/de/personal-trainer/gesundheitsfragebogen-vor-dem-training.html): Gesundheitsfragebogen vor dem Training: was du als Personal Trainer abfragst, was beim PAR-Q+ zu beachten ist und was tun, wenn ein Kunde mit Ja antwortet.
 - [Google-Unternehmensprofil für Personal Trainer: in deiner Stadt gefunden werden](https://ecleptic.health/de/personal-trainer/google-unternehmensprofil-personal-trainer.html): Personal Trainer + Stadt: Google-Unternehmensprofil einrichten, Adresse ohne Studio ausblenden, Einzugsgebiete und Namen wählen, Bewertungen. Googles Regeln.
+- [Freiberufler oder Gewerbe als Personal Trainer?](https://ecleptic.health/de/personal-trainer/personal-trainer-gewerbe-oder-freiberufler.html): Freiberufler oder Gewerbe als Personal Trainer in Deutschland? Drei Beispiele zeigen, wie du Unterricht, individuelle Betreuung und Verkäufe einordnest.
 - [Als Personal Trainer mit Online-Coaching starten](https://ecleptic.health/de/personal-trainer/online-coaching-starten-personal-trainer.html): Online-Coaching starten: welches Format passt, was du vor dem ersten Kunden regelst (Widerruf, Kündigungsbutton, Gesundheitsdaten) und wie du Kunden findest.
+- [Darf ich ohne Lizenz als Personal Trainer arbeiten?](https://ecleptic.health/de/personal-trainer/personal-trainer-ohne-lizenz.html): Als Personal Trainer ohne Lizenz in Deutschland arbeiten? Prüfe die Grenzen zum Heilberuf, die Vorgaben des Studios und deine praktische Vorbereitung.
 - [Eingangscheck im Personal Training: So läuft das Erstgespräch ab](https://ecleptic.health/de/personal-trainer/eingangscheck-erstgespraech-personal-training.html): Eingangscheck im Personal Training: wie du das Erstgespräch vorbereitest, welche Fragen du stellst, was bei Warnzeichen gilt und wie du den Termin abschließt.
 - [Als Personal Trainer Kunden gewinnen: So gehst du vor](https://ecleptic.health/de/personal-trainer/kunden-gewinnen-personal-trainer.html): Als Personal Trainer Kunden gewinnen: Netzwerk, Empfehlungen, Google-Unternehmensprofil, lokale Partner. Eine praktische Methode und wie du misst, was wirkt.
 - [Wie viel solltest du als Personal Trainer verlangen?](https://ecleptic.health/de/personal-trainer/stundensatz-personal-trainer-berechnen.html): Stundensatz als Personal Trainer: Es gibt keinen offiziellen Tarif. So berechnest du deinen Preis aus Einheiten, Kosten, Steuern, Abgaben und Wunscheinkommen.
+- [Wie mache ich mich als Personal Trainer selbstständig?](https://ecleptic.health/de/personal-trainer/personal-trainer-selbststaendig-machen.html): Starte als selbstständiger Personal Trainer in Deutschland. So klärst du Anmeldung, Steuern, Rentenversicherung und die Kosten deiner ersten Kunden.
 - [Kundenakte für Personal Trainer: Was gehört hinein?](https://ecleptic.health/de/personal-trainer/kundenakte-personal-trainer.html): Kundenakte für Personal Trainer: welche Bereiche hineingehören, was als Gesundheitsdaten zählt, was du besser nicht notierst und wie lange du sie aufbewahrst.
 
 ## Italiano · Per i personal trainer
 
+- [Funzioni per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/)
+- [Programmi per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/programmi/)
+- [Monitoraggio clienti per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/monitoraggio/)
+- [Pagamenti e fatture per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/pagamenti/)
+- [Alimentazione per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/nutrizione/)
+- [Agenda e prenotazioni per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/prenotazioni/)
+- [Messaggi per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/messaggi/)
+- [Verifiche e questionari per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/valutazioni/)
+- [Pagina pubblica per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/pagina-pubblica/)
+- [Sport Map per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/sport-map/)
+- [App di allenamento per i clienti](https://ecleptic.health/it/ecleptic-coach/funzioni/app/)
+- [Team e studi per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/team/)
+- [Integrazioni per personal trainer](https://ecleptic.health/it/ecleptic-coach/funzioni/integrazioni/)
+- [Assistenti IA per personal trainer](https://ecleptic.health/it/ecleptic-coach/ia/)
+- [Collega Claude a Ecleptic Coach](https://ecleptic.health/it/ecleptic-coach/ia/claude/)
+- [Collega ChatGPT a Ecleptic Coach](https://ecleptic.health/it/ecleptic-coach/ia/chatgpt/)
+- [Collega Gemini a Ecleptic Coach](https://ecleptic.health/it/ecleptic-coach/ia/gemini/)
+- [Software di coaching per professione](https://ecleptic.health/it/ecleptic-coach/per/)
+- [Software di coaching · Personal trainer indipendenti](https://ecleptic.health/it/ecleptic-coach/per/liberi-professionisti/)
+- [Software di coaching · Personal trainer online](https://ecleptic.health/it/ecleptic-coach/per/coach-online/)
+- [Software di coaching · Palestre e studi](https://ecleptic.health/it/ecleptic-coach/per/palestre/)
+- [Software di coaching · Preparatori atletici](https://ecleptic.health/it/ecleptic-coach/per/preparazione-atletica/)
+- [Software di coaching · Scuole per personal trainer](https://ecleptic.health/it/ecleptic-coach/per/scuole/)
+- [Prenota una demo di 25 minuti](https://ecleptic.health/it/ecleptic-coach/demo/)
+- [Novità del pannello e dell’app](https://ecleptic.health/it/ecleptic-coach/novita/)
+- [Strumenti gratuiti per personal trainer](https://ecleptic.health/it/ecleptic-coach/strumenti/)
+- [Calcolatore del reddito per personal trainer](https://ecleptic.health/it/ecleptic-coach/strumenti/reddito/)
+- [Calcolatore della tariffa oraria per personal trainer](https://ecleptic.health/it/ecleptic-coach/strumenti/tariffa-oraria/)
+- [IVA e contributi per personal trainer in Francia](https://ecleptic.health/it/ecleptic-coach/strumenti/iva-francia/)
+- [Cambia piattaforma con un file CSV](https://ecleptic.health/it/ecleptic-coach/cambiare-piattaforma/)
+- [Ecleptic Coach](https://ecleptic.health/it/ecleptic-coach/)
+- [Prezzi](https://ecleptic.health/it/ecleptic-coach/prezzi/)
+- [Confronta](https://ecleptic.health/it/ecleptic-coach/confronto/)
+- [Ecleptic vs Ekklo](https://ecleptic.health/it/ecleptic-coach/confronto/ekklo/)
+- [Ecleptic vs Trainerize](https://ecleptic.health/it/ecleptic-coach/confronto/trainerize/)
+- [Ecleptic vs Everfit](https://ecleptic.health/it/ecleptic-coach/confronto/everfit/)
+- [Ecleptic vs PT Distinction](https://ecleptic.health/it/ecleptic-coach/confronto/ptdistinction/)
+- [Ecleptic vs Gymkee](https://ecleptic.health/it/ecleptic-coach/confronto/gymkee/)
+- [Ecleptic vs Hexfit](https://ecleptic.health/it/ecleptic-coach/confronto/hexfit/)
+- [Ecleptic vs Fit’Distance](https://ecleptic.health/it/ecleptic-coach/confronto/fitdistance/)
+- [Ecleptic vs AZEOO](https://ecleptic.health/it/ecleptic-coach/confronto/azeoo/)
+- [Ecleptic vs Kahunas](https://ecleptic.health/it/ecleptic-coach/confronto/kahunas/)
+- [Ecleptic vs HubFit](https://ecleptic.health/it/ecleptic-coach/confronto/hubfit/)
+- [Ecleptic vs Virtuagym](https://ecleptic.health/it/ecleptic-coach/confronto/virtuagym/)
+- [Ecleptic vs My PT Hub](https://ecleptic.health/it/ecleptic-coach/confronto/mypthub/)
+- [Ecleptic vs TrueCoach](https://ecleptic.health/it/ecleptic-coach/confronto/truecoach/)
+- [Ecleptic vs Fitlog](https://ecleptic.health/it/ecleptic-coach/confronto/fitlog/)
 - [Personal trainer indipendente: guide e strumenti](https://ecleptic.health/it/personal-trainer/): Clienti, tariffe, monitoraggio: guide con fonti per personal trainer indipendenti, e uno spazio per seguire i tuoi clienti tra una seduta e l'altra.
+- [Un personal trainer può consigliare una dieta?](https://ecleptic.health/it/personal-trainer/personal-trainer-alimentazione-limiti.html): Alimentazione e personal training in Italia. Scopri come gestire le richieste su dieta, pasti e allenamento e quando coinvolgere un professionista sanitario.
 - [Fitness aziendale: come ottenere un contratto](https://ecleptic.health/it/personal-trainer/fitness-aziendale-personal-trainer.html): Fitness aziendale: a chi proporlo, quali formati offrire, come calcolare il prezzo, cosa mettere nel preventivo e quando rientra nel welfare aziendale.
+- [Laurea o corso per diventare personal trainer?](https://ecleptic.health/it/personal-trainer/laurea-corso-personal-trainer-scelta.html): Come scegliere tra scienze motorie e un corso per personal trainer. Verifica quali qualifiche ottieni e come confrontare pratica, esami e costi.
 - [Report mensile dei progressi: cosa mostrare al cliente](https://ecleptic.health/it/personal-trainer/report-mensile-progressi-cliente.html): Report mensile dei progressi del cliente: quali misure mostrare, come confrontarle, come condurre l'incontro e come gestire i dati sulla salute.
+- [Come trattare i dati sulla salute dei clienti in palestra](https://ecleptic.health/it/personal-trainer/gdpr-dati-salute-personal-trainer.html): Il GDPR per il personal trainer che raccoglie dati sulla salute. Limita le informazioni, documenta il consenso e gestisci le richieste di accesso.
 - [Come aumentare i prezzi da personal trainer senza perdere clienti](https://ecleptic.health/it/personal-trainer/aumentare-prezzi-personal-trainer.html): Come aumentare i prezzi da personal trainer: cosa consente ogni contratto, quante sedute puoi perdere senza guadagnare meno e come annunciare l'aumento.
+- [Come diventare personal trainer in Italia](https://ecleptic.health/it/personal-trainer/come-diventare-personal-trainer-italia.html): Per diventare personal trainer in Italia scegli il ruolo, verifica formazione e requisiti in palestra e prepara il primo incarico con un cliente.
+- [Come lavorare da personal trainer autonomo in palestra](https://ecleptic.health/it/personal-trainer/personal-trainer-autonomo-palestra-accordo.html): Accordo tra palestra e personal trainer autonomo. Confronta affitto e compenso a seduta, verifica chi gestisce i clienti e chiarisci cosa succede alla fine.
+- [Come scrivere il contratto tra personal trainer e cliente](https://ecleptic.health/it/personal-trainer/contratto-personal-trainer-cliente.html): Nel contratto tra personal trainer e cliente definisci sedute, prezzo, messaggi, spostamenti e fine del rapporto. Prova le clausole con casi pratici.
 - [Come seguire i clienti a distanza senza perdere le serate](https://ecleptic.health/it/personal-trainer/seguire-clienti-a-distanza.html): Come seguire i clienti a distanza: il ritmo dei check settimanali, cosa chiedere ogni settimana, quanto tempo serve davvero e dove conservare i loro dati.
+- [Condizioni generali per i servizi di personal training](https://ecleptic.health/it/personal-trainer/condizioni-generali-servizi-personal-trainer.html): Prepara le condizioni generali del personal trainer per i pacchetti di sedute e gli abbonamenti. Chiarisci rinnovi, disdette, recesso e recuperi.
+- [Quali regole seguire per vendere schede online](https://ecleptic.health/it/personal-trainer/vendere-schede-allenamento-online-regole.html): Per vendere schede di allenamento online verifica le qualifiche, le informazioni prima del pagamento e il recesso previsto per file e servizi.
 - [Lezione di prova: gratis o a pagamento, e come trasformarla in un cliente](https://ecleptic.health/it/personal-trainer/lezione-di-prova-personal-trainer.html): Lezione di prova del personal trainer, gratis o a pagamento: come scegliere, quanto costa un cliente acquisito, come prepararla e proporre il passo successivo.
 - [Pacchetti, abbonamento o sedute singole: cosa proporre?](https://ecleptic.health/it/personal-trainer/pacchetti-abbonamento-personal-trainer.html): Pacchetti, abbonamento mensile o sedute singole? Calcola il prezzo mensile da personal trainer e fissa regole chiare su rinnovo, disdetta e sedute non usate.
+- [Quale assicurazione serve a un personal trainer](https://ecleptic.health/it/personal-trainer/assicurazione-responsabilita-civile-personal-trainer.html): Come valutare la responsabilità civile del personal trainer in palestra, a domicilio e online. Controlla coperture, massimali e condizioni della polizza.
 - [Perché i clienti se ne vanno: come fidelizzarli da personal trainer](https://ecleptic.health/it/personal-trainer/fidelizzare-clienti-personal-trainer.html): Fidelizzare i clienti da personal trainer: perché se ne vanno, cosa mostrano davvero gli studi sugli abbandoni e come calcolare il tuo tasso di fidelizzazione.
+- [Cosa mettere nel sito web di un personal trainer](https://ecleptic.health/it/personal-trainer/sito-web-personal-trainer-contenuti.html): Costruisci il sito web da personal trainer con sede, servizi e prenotazioni. Controlla cosa vede un nuovo cliente sul telefono prima di pagare una seduta.
+- [Come vendere un programma di allenamento online](https://ecleptic.health/it/personal-trainer/vendere-programma-allenamento-online.html): Per vendere un programma di allenamento online prepara una settimana di esempio, calcola le ore di assistenza e prova la consegna dal telefono del cliente.
+- [Come fare una fattura elettronica da personal trainer](https://ecleptic.health/it/personal-trainer/fattura-elettronica-personal-trainer.html): Prepara la fattura elettronica da personal trainer per un privato o una palestra. Verifica i dati del cliente, l’importo della seduta e la ricevuta dello SdI.
 - [Come creare una scheda di allenamento personalizzata: il metodo](https://ecleptic.health/it/personal-trainer/scheda-allenamento-personalizzata-cliente.html): Scheda di allenamento personalizzata per un cliente: dalla valutazione iniziale alla progressione, con i riferimenti di OMS e ACSM per ogni obiettivo.
+- [Quando il personal trainer deve applicare l’IVA](https://ecleptic.health/it/personal-trainer/iva-personal-trainer-regime-forfettario.html): L’IVA del personal trainer in regime ordinario e forfettario. Calcola il prezzo della seduta e controlla le soglie di 85.000 e 100.000 € con esempi.
 - [Prezzo del coaching online: quanto far pagare?](https://ecleptic.health/it/personal-trainer/prezzo-coaching-online.html): Prezzo del coaching online: non esiste una media ufficiale. Calcola il tuo prezzo mensile dal tempo per cliente, dai costi, dalle imposte e dai contributi.
 - [Test fisici per un nuovo cliente: quali scegliere?](https://ecleptic.health/it/personal-trainer/test-fisici-nuovo-cliente.html): Test fisici per un nuovo cliente: quali scegliere in base al profilo, come svolgerli bene, come leggere i risultati e cosa pensare del test di Ruffier.
 - [Instagram per personal trainer: cosa porta davvero clienti](https://ecleptic.health/it/personal-trainer/instagram-per-personal-trainer.html): Instagram per personal trainer: un profilo che si trova, cosa pubblicare, i dati che contano, foto prima e dopo, pubblicità. Cosa porta clienti, senza magia.
+- [Come verificare il tesserino di un personal trainer](https://ecleptic.health/it/personal-trainer/tesserino-personal-trainer-verificare-qualifica.html): Il tesserino del personal trainer va letto insieme alla qualifica. Controlla chi lo rilascia, per quale disciplina vale e quali documenti mostrare in palestra.
+- [Quanto guadagna un personal trainer autonomo?](https://ecleptic.health/it/personal-trainer/quanto-guadagna-personal-trainer-autonomo.html): Per capire quanto guadagna un personal trainer, parti dalle sedute incassate e calcola i costi della sala, le ore di lavoro e il margine prima delle imposte.
 - [Questionario sulla salute prima dell'attività fisica: cosa chiedere](https://ecleptic.health/it/personal-trainer/questionario-salute-attivita-fisica.html): Questionario sulla salute prima dell'attività fisica: cosa chiedere al cliente, certificato medico, limiti del PAR-Q+ e cosa fare se risponde sì.
 - [Profilo dell'attività su Google per personal trainer: fatti trovare nella tua città](https://ecleptic.health/it/personal-trainer/profilo-attivita-google-personal-trainer.html): Personal trainer + città: crea il profilo dell'attività su Google, nascondi l'indirizzo se non hai uno studio, scegli aree e nome, gestisci le recensioni.
+- [Quale codice ATECO scegliere per il personal trainer](https://ecleptic.health/it/personal-trainer/codice-ateco-personal-trainer.html): Il codice ATECO 2025 del personal trainer dipende dal servizio prestato. Confronta le voci per lezioni individuali, pilates e gestione di una palestra.
 - [Come iniziare a fare coaching online da personal trainer](https://ecleptic.health/it/personal-trainer/coaching-online-come-iniziare.html): Come iniziare a fare coaching online: il formato da scegliere, cosa preparare prima del primo cliente, come proteggere i dati sulla salute e trovare clienti.
+- [Si può fare il personal trainer senza laurea?](https://ecleptic.health/it/personal-trainer/personal-trainer-senza-laurea-requisiti.html): Per fare il personal trainer senza laurea devi distinguere il ruolo in palestra, la qualifica di istruttore e il titolo di chinesiologo. Ecco cosa verificare.
 - [Valutazione iniziale: come condurre il primo incontro con un cliente](https://ecleptic.health/it/personal-trainer/valutazione-iniziale-primo-incontro-cliente.html): Valutazione iniziale per personal trainer: come prepararla, quali domande fare, cosa fare se emerge un problema di salute e come chiudere il primo incontro.
 - [Come trovare clienti da personal trainer](https://ecleptic.health/it/personal-trainer/come-trovare-clienti-personal-trainer.html): Come trovare clienti da personal trainer: rete di contatti, passaparola, profilo Google, partner locali. Un metodo pratico e come misurare cosa funziona.
 - [Quanto far pagare come personal trainer?](https://ecleptic.health/it/personal-trainer/quanto-far-pagare-personal-trainer.html): Quanto far pagare come personal trainer: non c'è una tariffa ufficiale. Come fissare il prezzo da sedute fatturabili, spese, imposte e reddito obiettivo.
+- [Come aprire la partita IVA da personal trainer](https://ecleptic.health/it/personal-trainer/aprire-partita-iva-personal-trainer.html): Aprire la partita IVA da personal trainer in Italia richiede alcune scelte. Verifica attività, codice ATECO, contributi e rapporto con la palestra.
 - [Scheda cliente per personal trainer: cosa deve contenere](https://ecleptic.health/it/personal-trainer/scheda-cliente-personal-trainer.html): Scheda cliente per personal trainer: le sezioni da prevedere, cosa conta come dato sulla salute, cosa evitare di scrivere e per quanto tempo conservarla.
 
 ## Nederlands · Voor personal trainers
 
+- [Functies voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/)
+- [Trainingsschema’s voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/trainingsschemas/)
+- [Voortgang van klanten voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/voortgang/)
+- [Betalingen en facturen voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/betalingen/)
+- [Voeding voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/voeding/)
+- [Agenda en boekingen voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/boekingen/)
+- [Berichten voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/berichten/)
+- [Check-ins en vragenlijsten voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/evaluaties/)
+- [Openbare pagina voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/website/)
+- [Sport Map voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/sport-map/)
+- [Trainingsapp voor klanten](https://ecleptic.health/nl/ecleptic-coach/functies/klantenapp/)
+- [Teams en studio’s voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/team/)
+- [Koppelingen voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/functies/integraties/)
+- [AI-assistenten voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/ai/)
+- [Koppel Claude aan Ecleptic Coach](https://ecleptic.health/nl/ecleptic-coach/ai/claude/)
+- [Koppel ChatGPT aan Ecleptic Coach](https://ecleptic.health/nl/ecleptic-coach/ai/chatgpt/)
+- [Koppel Gemini aan Ecleptic Coach](https://ecleptic.health/nl/ecleptic-coach/ai/gemini/)
+- [Coachsoftware per beroep](https://ecleptic.health/nl/ecleptic-coach/voor/)
+- [Coachsoftware · Zelfstandige trainers](https://ecleptic.health/nl/ecleptic-coach/voor/zelfstandigen/)
+- [Coachsoftware · Online coaches](https://ecleptic.health/nl/ecleptic-coach/voor/online-coaches/)
+- [Coachsoftware · Sportscholen en studio’s](https://ecleptic.health/nl/ecleptic-coach/voor/sportscholen/)
+- [Coachsoftware · Kracht- en conditietrainers](https://ecleptic.health/nl/ecleptic-coach/voor/conditietrainers/)
+- [Coachsoftware · Trainersopleidingen](https://ecleptic.health/nl/ecleptic-coach/voor/opleidingen/)
+- [Boek een demo van 25 minuten](https://ecleptic.health/nl/ecleptic-coach/demo/)
+- [Nieuw in het dashboard en de app](https://ecleptic.health/nl/ecleptic-coach/nieuws/)
+- [Gratis tools voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/rekentools/)
+- [Inkomenscalculator voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/rekentools/inkomen/)
+- [Uurtarief berekenen voor personal trainers](https://ecleptic.health/nl/ecleptic-coach/rekentools/uurtarief/)
+- [Btw en sociale bijdragen in Frankrijk](https://ecleptic.health/nl/ecleptic-coach/rekentools/btw-frankrijk/)
+- [Overstappen met een CSV-bestand](https://ecleptic.health/nl/ecleptic-coach/overstappen/)
+- [Ecleptic Coach](https://ecleptic.health/nl/ecleptic-coach/)
+- [Prijzen](https://ecleptic.health/nl/ecleptic-coach/prijzen/)
+- [Vergelijken](https://ecleptic.health/nl/ecleptic-coach/vergelijken/)
+- [Ecleptic vs Ekklo](https://ecleptic.health/nl/ecleptic-coach/vergelijken/ekklo/)
+- [Ecleptic vs Trainerize](https://ecleptic.health/nl/ecleptic-coach/vergelijken/trainerize/)
+- [Ecleptic vs Everfit](https://ecleptic.health/nl/ecleptic-coach/vergelijken/everfit/)
+- [Ecleptic vs PT Distinction](https://ecleptic.health/nl/ecleptic-coach/vergelijken/ptdistinction/)
+- [Ecleptic vs Gymkee](https://ecleptic.health/nl/ecleptic-coach/vergelijken/gymkee/)
+- [Ecleptic vs Hexfit](https://ecleptic.health/nl/ecleptic-coach/vergelijken/hexfit/)
+- [Ecleptic vs Fit’Distance](https://ecleptic.health/nl/ecleptic-coach/vergelijken/fitdistance/)
+- [Ecleptic vs AZEOO](https://ecleptic.health/nl/ecleptic-coach/vergelijken/azeoo/)
+- [Ecleptic vs Kahunas](https://ecleptic.health/nl/ecleptic-coach/vergelijken/kahunas/)
+- [Ecleptic vs HubFit](https://ecleptic.health/nl/ecleptic-coach/vergelijken/hubfit/)
+- [Ecleptic vs Virtuagym](https://ecleptic.health/nl/ecleptic-coach/vergelijken/virtuagym/)
+- [Ecleptic vs My PT Hub](https://ecleptic.health/nl/ecleptic-coach/vergelijken/mypthub/)
+- [Ecleptic vs TrueCoach](https://ecleptic.health/nl/ecleptic-coach/vergelijken/truecoach/)
+- [Ecleptic vs Fitlog](https://ecleptic.health/nl/ecleptic-coach/vergelijken/fitlog/)
 - [Zelfstandig personal trainer: gidsen en tools](https://ecleptic.health/nl/personal-trainer/): Klanten, tarieven, begeleiding: gidsen met bronnen voor zelfstandige personal trainers, en een ruimte om je klanten tussen twee sessies te begeleiden.
+- [Mag je als personal trainer voedingsadvies geven?](https://ecleptic.health/nl/personal-trainer/voedingsadvies-geven-als-personal-trainer.html): Ontdek waar je als personal trainer op let bij vragen over eten, wanneer je doorverwijst en wie in Nederland en België de titel diëtist mag gebruiken.
 - [Bedrijfsfitness als personal trainer: zo krijg je een opdracht](https://ecleptic.health/nl/personal-trainer/bedrijfsfitness-personal-trainer.html): Bedrijfsfitness als personal trainer: wie je benadert, welke vormen je aanbiedt, hoe je je prijs berekent en wat in de offerte staat voor een eerste opdracht.
+- [Welke opleiding tot personal trainer past bij je?](https://ecleptic.health/nl/personal-trainer/opleiding-personal-trainer-kiezen.html): Vergelijk opleidingen tot personal trainer in Nederland en Vlaanderen. Beoordeel praktijkuren, examen, erkenning van het diploma en alle bijkomende kosten.
 - [Maandelijks voortgangsrapport voor je klant: wat laat je zien?](https://ecleptic.health/nl/personal-trainer/maandelijks-voortgangsrapport-klant.html): Maandelijks voortgangsrapport voor je klant: welke metingen je toont, hoe je ze vergelijkt, hoe je de evaluatie voert en hoe je met gezondheidsgegevens omgaat.
+- [Hoe ga je als trainer om met gezondheidsgegevens?](https://ecleptic.health/nl/personal-trainer/avg-gezondheidsgegevens-personal-trainer.html): Welke gezondheidsgegevens mag je als personal trainer bewaren? Toets je intake, toestemming en klantdossier aan de AVG in Nederland en België.
 - [Je tarieven verhogen als personal trainer zonder klanten te verliezen](https://ecleptic.health/nl/personal-trainer/tarieven-verhogen-personal-trainer.html): Je tarieven verhogen als personal trainer: wat elk contract toelaat, hoeveel sessies je kunt verliezen zonder minder te verdienen en hoe je het aankondigt.
+- [Hoe word je personal trainer in Nederland?](https://ecleptic.health/nl/personal-trainer/personal-trainer-worden-nederland.html): Personal trainer worden in Nederland of Vlaanderen. Ontdek hoe je een opleiding kiest, oefent onder begeleiding en de kosten van je eerste klanten inschat.
+- [Als zzp’er in een sportschool werken, wat spreek je af?](https://ecleptic.health/nl/personal-trainer/zelfstandig-personal-trainer-sportschool.html): Vergelijk zaalhuur met een percentage van je omzet. Bekijk hoe je als personal trainer afspraken met een sportschool in Nederland of België beoordeelt.
+- [Wat zet je in een overeenkomst voor personal training?](https://ecleptic.health/nl/personal-trainer/overeenkomst-personal-trainer-klant.html): Een overeenkomst voor personal training opstellen in Nederland of België. Toets je prijs, afspraken en bedenktijd aan een voorbeeld met vier sessies.
 - [Klanten op afstand begeleiden zonder je avonden kwijt te raken](https://ecleptic.health/nl/personal-trainer/klanten-op-afstand-begeleiden.html): Klanten op afstand begeleiden: het ritme van je check-ins, wat je elke week vraagt, hoeveel tijd het echt kost en waar je de gegevens van klanten bewaart.
+- [Welke algemene voorwaarden heeft een personal trainer nodig?](https://ecleptic.health/nl/personal-trainer/algemene-voorwaarden-personal-trainer.html): Algemene voorwaarden voor personal training in Nederland en België. Leg uit hoe afzeggen, verlengen, opzeggen en bedenktijd werken bij een pakket of abonnement.
+- [Welke regels gelden als je een trainingsschema verkoopt?](https://ecleptic.health/nl/personal-trainer/regels-online-trainingsschema-verkopen.html): Verkoop je een trainingsschema in Nederland of België? Lees hoe je bedenktijd, een directe download, online begeleiding en klachten van kopers regelt.
 - [Proeftraining: gratis of betaald, en hoe maak je er een klant van?](https://ecleptic.health/nl/personal-trainer/proeftraining-gratis-of-betaald.html): Proeftraining als personal trainer, gratis of betaald: zo kies je, bereken je wat een gewonnen klant kost, bereid je hem voor en bied je de volgende stap aan.
 - [Strippenkaart, abonnement of losse sessie: wat bied je aan?](https://ecleptic.health/nl/personal-trainer/strippenkaart-of-abonnement-personal-training.html): Strippenkaart, maandabonnement of losse sessies voor personal training? Bereken je maandprijs en leg verlenging, opzegging en ongebruikte sessies helder vast.
+- [Welke verzekering heb je als personal trainer nodig?](https://ecleptic.health/nl/personal-trainer/aansprakelijkheidsverzekering-personal-trainer.html): Vergelijk de bedrijfsaansprakelijkheidsverzekering en de beroepsaansprakelijkheidsverzekering voor personal trainers met voorbeelden uit de sportschool.
 - [Waarom je klanten stoppen: klantbehoud als personal trainer](https://ecleptic.health/nl/personal-trainer/klantbehoud-personal-trainer.html): Klantbehoud als personal trainer: waarom klanten stoppen, wat studies over uitval echt laten zien en hoe je je klantbehoud uit je eigen cijfers berekent.
+- [Wat zet je op je website als personal trainer?](https://ecleptic.health/nl/personal-trainer/website-personal-trainer-maken.html): Maak een website die klanten helpt kiezen. Controleer je aanbod, contactformulier, prijzen, reviews en online boekingen in Nederland en België.
+- [Hoe verkoop je online een trainingsprogramma?](https://ecleptic.health/nl/personal-trainer/online-trainingsprogramma-verkopen.html): Maak van je trainingsschema een online aanbod. Test de eerste training, bereken hoeveel verkopen je nodig hebt en regel de levering in Nederland of België.
+- [Hoe maak je als personal trainer een factuur?](https://ecleptic.health/nl/personal-trainer/factuur-maken-personal-trainer.html): Een factuur voor personal training maken in Nederland. Bekijk met een voorbeeld de verplichte gegevens, het btw-bedrag, de verzenddatum en de bewaartermijn.
 - [Persoonlijk trainingsschema maken voor een klant: de methode](https://ecleptic.health/nl/personal-trainer/persoonlijk-trainingsschema-maken-klant.html): Een persoonlijk trainingsschema maken voor een klant: van de intake tot de progressie, met de richtwaarden van de WHO en het ACSM voor elk trainingsdoel.
+- [Hoeveel btw reken je als personal trainer?](https://ecleptic.health/nl/personal-trainer/btw-personal-trainer-tarieven-kor.html): Wanneer reken je als personal trainer 9% of 21% btw? Bekijk de rol van de sportaccommodatie en de grens van € 20.000 voor de kleineondernemersregeling.
 - [Tarieven voor online coaching: hoeveel vraag je?](https://ecleptic.health/nl/personal-trainer/tarief-online-coaching.html): Tarieven voor online coaching: een officieel gemiddelde bestaat niet. Bereken je maandprijs uit je tijd per klant, je kosten, je belasting en de btw.
 - [Nulmeting bij een nieuwe klant: welke testen kies je?](https://ecleptic.health/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html): Nulmeting bij een nieuwe klant: welke fysieke testen je per profiel kiest, hoe je ze betrouwbaar afneemt, hoe je de uitslag leest en wat de Ruffiertest zegt.
 - [Instagram voor personal trainers: wat echt klanten oplevert](https://ecleptic.health/nl/personal-trainer/instagram-voor-personal-trainers.html): Personal trainer op Instagram: een vindbaar profiel, wat je post, de cijfers die tellen, voor- en nafoto's en advertenties. Wat klanten oplevert, zonder trucs.
+- [Hoe controleer je de diploma’s van een personal trainer?](https://ecleptic.health/nl/personal-trainer/diploma-personal-trainer-controleren.html): Controleer het diploma van een personal trainer via de opleider of DUO. Bekijk welke documenten een sportschool in Nederland of Vlaanderen kan vragen.
+- [Hoeveel verdient een zelfstandig personal trainer?](https://ecleptic.health/nl/personal-trainer/inkomen-zelfstandig-personal-trainer.html): Bereken met een voorbeeld hoeveel je als personal trainer verdient na zaalhuur en vaste kosten. Vergelijk je omzet en inkomen in Nederland en België.
 - [Gezondheidsvragenlijst vóór het sporten: wat vraag je een klant?](https://ecleptic.health/nl/personal-trainer/gezondheidsvragenlijst-sporten-klant.html): Gezondheidsvragenlijst vóór het sporten: wat je als personal trainer een klant vraagt, hoe het auteursrecht op de PAR-Q+ werkt en wat je doet bij een ja.
 - [Google Bedrijfsprofiel voor personal trainers: gevonden worden in je stad](https://ecleptic.health/nl/personal-trainer/google-bedrijfsprofiel-personal-trainer.html): Personal trainer + stad: maak een Google Bedrijfsprofiel, verberg je adres zonder studio, kies servicegebieden en een naam, beheer reviews. Volgens Google.
+- [Ben je als personal trainer ondernemer voor de belasting?](https://ecleptic.health/nl/personal-trainer/personal-trainer-inkomstenbelasting-ondernemer.html): Hoe geef je als personal trainer je inkomsten aan? Vergelijk winst uit onderneming, loon en inkomsten uit overig werk aan de hand van drie praktijksituaties.
 - [Zo begin je met online coaching als personal trainer](https://ecleptic.health/nl/personal-trainer/beginnen-met-online-coaching.html): Beginnen met online coaching: welke vorm je kiest, wat je regelt vóór je eerste klant, hoe je gezondheidsgegevens beschermt en hoe je je eerste klanten vindt.
+- [Mag je zonder diploma als personal trainer werken?](https://ecleptic.health/nl/personal-trainer/personal-trainer-zonder-diploma.html): Wil je personal trainer worden zonder diploma? Bekijk de regels in Nederland en Vlaanderen, de eisen van de sportschool en de grenzen van je vak.
 - [Intake met een nieuwe klant: zo pak je het eerste gesprek aan](https://ecleptic.health/nl/personal-trainer/intake-nieuwe-klant-personal-trainer.html): Intake met een nieuwe klant: hoe je je als personal trainer voorbereidt, welke vragen je stelt, wat je doet bij een gezondheidssignaal en hoe je afsluit.
 - [Hoe krijg je klanten als personal trainer?](https://ecleptic.health/nl/personal-trainer/klanten-werven-als-personal-trainer.html): Klanten werven als personal trainer: je netwerk, aanbevelingen, je Google Bedrijfsprofiel en lokale partners. Een praktische methode en een manier om te meten.
 - [Welk uurtarief vraag je als zelfstandig personal trainer?](https://ecleptic.health/nl/personal-trainer/uurtarief-personal-trainer-berekenen.html): Je uurtarief als personal trainer: er bestaat geen officieel tarief. Zo bereken je je prijs uit je gefactureerde sessies, kosten, belasting en beoogd inkomen.
+- [Hoe start je als zelfstandig personal trainer?](https://ecleptic.health/nl/personal-trainer/personal-trainer-zzp-starten.html): Start als zelfstandig personal trainer in Nederland. Regel je inschrijving bij KVK, de afspraken met de sportschool, je eerste inkomsten en de btw.
 - [Klantdossier als personal trainer: wat zet je erin?](https://ecleptic.health/nl/personal-trainer/klantdossier-personal-trainer.html): Klantdossier als personal trainer: welke onderdelen erin horen, wat telt als gezondheidsgegeven, wat je beter niet noteert en hoelang je gegevens bewaart.
 
 ## Português · Para personal trainers
 
+- [Funcionalidades para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/)
+- [Programas para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/programas/)
+- [Acompanhamento dos alunos para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/acompanhamento/)
+- [Pagamentos e faturas para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/pagamentos/)
+- [Nutrição para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/nutricao/)
+- [Agenda e reservas para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/agendamentos/)
+- [Mensagens para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/mensagens/)
+- [Avaliações e questionários para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/avaliacoes/)
+- [Página pública para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/pagina-publica/)
+- [Sport Map para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/sport-map/)
+- [App de treino para alunos](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/app/)
+- [Equipe e estúdios para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/equipe/)
+- [Integrações para personal trainers](https://ecleptic.health/pt/ecleptic-coach/funcionalidades/integracoes/)
+- [Assistentes de IA para personal trainers](https://ecleptic.health/pt/ecleptic-coach/ia/)
+- [Conecte Claude ao Ecleptic Coach](https://ecleptic.health/pt/ecleptic-coach/ia/claude/)
+- [Conecte ChatGPT ao Ecleptic Coach](https://ecleptic.health/pt/ecleptic-coach/ia/chatgpt/)
+- [Conecte Gemini ao Ecleptic Coach](https://ecleptic.health/pt/ecleptic-coach/ia/gemini/)
+- [Software de treinamento por perfil profissional](https://ecleptic.health/pt/ecleptic-coach/para/)
+- [Software de treinamento · Personal trainers autônomos](https://ecleptic.health/pt/ecleptic-coach/para/autonomos/)
+- [Software de treinamento · Personal trainers online](https://ecleptic.health/pt/ecleptic-coach/para/personal-online/)
+- [Software de treinamento · Academias e estúdios](https://ecleptic.health/pt/ecleptic-coach/para/academias/)
+- [Software de treinamento · Preparadores físicos](https://ecleptic.health/pt/ecleptic-coach/para/preparacao-fisica/)
+- [Software de treinamento · Escolas de formação de personal trainers](https://ecleptic.health/pt/ecleptic-coach/para/escolas/)
+- [Agende uma demonstração de 25 minutos](https://ecleptic.health/pt/ecleptic-coach/demo/)
+- [Novidades do painel e do app](https://ecleptic.health/pt/ecleptic-coach/novidades/)
+- [Ferramentas gratuitas para personal trainers](https://ecleptic.health/pt/ecleptic-coach/ferramentas/)
+- [Simulador de renda para personal trainers](https://ecleptic.health/pt/ecleptic-coach/ferramentas/renda/)
+- [Calculadora do valor da hora para personal trainers](https://ecleptic.health/pt/ecleptic-coach/ferramentas/valor-hora/)
+- [IVA e contribuições na França](https://ecleptic.health/pt/ecleptic-coach/ferramentas/iva-franca/)
+- [Mude de plataforma com um arquivo CSV](https://ecleptic.health/pt/ecleptic-coach/mudar-de-plataforma/)
+- [Ecleptic Coach](https://ecleptic.health/pt/ecleptic-coach/)
+- [Preços](https://ecleptic.health/pt/ecleptic-coach/precos/)
+- [Comparar](https://ecleptic.health/pt/ecleptic-coach/comparativo/)
+- [Ecleptic vs Ekklo](https://ecleptic.health/pt/ecleptic-coach/comparativo/ekklo/)
+- [Ecleptic vs Trainerize](https://ecleptic.health/pt/ecleptic-coach/comparativo/trainerize/)
+- [Ecleptic vs Everfit](https://ecleptic.health/pt/ecleptic-coach/comparativo/everfit/)
+- [Ecleptic vs PT Distinction](https://ecleptic.health/pt/ecleptic-coach/comparativo/ptdistinction/)
+- [Ecleptic vs Gymkee](https://ecleptic.health/pt/ecleptic-coach/comparativo/gymkee/)
+- [Ecleptic vs Hexfit](https://ecleptic.health/pt/ecleptic-coach/comparativo/hexfit/)
+- [Ecleptic vs Fit’Distance](https://ecleptic.health/pt/ecleptic-coach/comparativo/fitdistance/)
+- [Ecleptic vs AZEOO](https://ecleptic.health/pt/ecleptic-coach/comparativo/azeoo/)
+- [Ecleptic vs Kahunas](https://ecleptic.health/pt/ecleptic-coach/comparativo/kahunas/)
+- [Ecleptic vs HubFit](https://ecleptic.health/pt/ecleptic-coach/comparativo/hubfit/)
+- [Ecleptic vs Virtuagym](https://ecleptic.health/pt/ecleptic-coach/comparativo/virtuagym/)
+- [Ecleptic vs My PT Hub](https://ecleptic.health/pt/ecleptic-coach/comparativo/mypthub/)
+- [Ecleptic vs TrueCoach](https://ecleptic.health/pt/ecleptic-coach/comparativo/truecoach/)
+- [Ecleptic vs Fitlog](https://ecleptic.health/pt/ecleptic-coach/comparativo/fitlog/)
 - [Personal trainer autônomo: guias e ferramentas](https://ecleptic.health/pt/personal-trainer/): Alunos, preços, acompanhamento: guias com fontes para personal trainers autônomos, e um espaço para acompanhar seus alunos entre um treino e outro.
+- [Personal trainer pode passar dieta para o aluno?](https://ecleptic.health/pt/personal-trainer/personal-trainer-pode-passar-dieta.html): Entenda os limites do personal trainer na nutrição no Brasil e em Portugal, como responder a pedidos de dieta e quando encaminhar o aluno ao nutricionista.
 - [Personal trainer para empresas: como fechar um contrato](https://ecleptic.health/pt/personal-trainer/personal-trainer-para-empresas.html): Personal trainer para empresas: para quem oferecer, que formatos propor, como calcular o preço e o que colocar no orçamento para fechar o primeiro contrato.
+- [Que curso fazer para trabalhar como personal trainer?](https://ecleptic.health/pt/personal-trainer/formacao-curso-personal-trainer.html): Compare cursos para personal trainer no Brasil e em Portugal. Veja como verificar o reconhecimento, a prática supervisionada e os custos antes da matrícula.
 - [Relatório mensal de evolução do aluno: o que mostrar](https://ecleptic.health/pt/personal-trainer/relatorio-mensal-evolucao-aluno.html): Relatório mensal de evolução do aluno: que medidas mostrar, como compará-las, como conduzir a reavaliação e como tratar os dados de saúde do aluno.
+- [Como proteger os dados de saúde dos alunos de personal?](https://ecleptic.health/pt/personal-trainer/dados-saude-alunos-lgpd-rgpd-personal.html): Veja como proteger os dados de saúde dos alunos no Brasil e em Portugal, limitar o acesso à anamnese e responder aos pedidos de consulta pela LGPD e pelo RGPD.
 - [Como aumentar o preço da aula de personal sem perder alunos](https://ecleptic.health/pt/personal-trainer/como-aumentar-preco-aula-personal.html): Como aumentar o preço da aula de personal: o que cada contrato permite, quantas aulas você pode perder sem ganhar menos e como anunciar o reajuste.
+- [Como ser personal trainer no Brasil ou em Portugal?](https://ecleptic.health/pt/personal-trainer/como-ser-personal-trainer.html): Descubra como ser personal trainer, escolher a formação, verificar o registro profissional e montar uma rotina de atendimento no Brasil ou em Portugal.
+- [Como trabalhar como personal autônomo em uma academia?](https://ecleptic.health/pt/personal-trainer/personal-trainer-autonomo-academia.html): Compare aluguel, repasse e taxa por aula para trabalhar como personal autônomo em uma academia. Veja o que negociar com a gestão no Brasil e em Portugal.
+- [Como fazer um contrato de personal trainer com o aluno?](https://ecleptic.health/pt/personal-trainer/contrato-personal-trainer-aluno.html): Aprenda a organizar o contrato de personal trainer com o aluno, definir horários e reposições, documentar o início das aulas e tratar mudanças no pacote.
 - [Como acompanhar alunos à distância sem perder as noites](https://ecleptic.health/pt/personal-trainer/acompanhar-alunos-a-distancia.html): Como acompanhar alunos à distância: o ritmo dos retornos, o que perguntar toda semana, quanto tempo isso leva de verdade e onde guardar os dados dos alunos.
+- [Como escrever os termos de venda de aulas de personal?](https://ecleptic.health/pt/personal-trainer/termos-condicoes-personal-trainer.html): Veja o que incluir nos termos de venda de aulas de personal no Brasil e em Portugal, do preço à renovação, com exemplos de cancelamento e arrependimento.
+- [Quais são as regras para vender treinos pela internet?](https://ecleptic.health/pt/personal-trainer/regras-venda-planilha-treino-online.html): Confira as regras para vender treinos pela internet no Brasil e em Portugal, distinguir arquivo e acompanhamento e responder a pedidos de desistência.
 - [Aula experimental: grátis ou paga, e como converter em aluno](https://ecleptic.health/pt/personal-trainer/aula-experimental-personal-trainer.html): Aula experimental de personal trainer, grátis ou paga: como escolher, quanto custa um aluno conquistado, como preparar a aula e propor o próximo passo.
 - [Pacote de aulas, plano mensal ou aula avulsa: o que oferecer?](https://ecleptic.health/pt/personal-trainer/pacote-de-aulas-ou-plano-mensal.html): Mensalidade de personal trainer: pacote de aulas, plano mensal ou aula avulsa? Calcule o valor por mês e defina renovação, cancelamento e aulas não usadas.
+- [Qual seguro um personal trainer precisa contratar?](https://ecleptic.health/pt/personal-trainer/seguro-personal-trainer-responsabilidade-civil.html): Veja como comparar seguro de responsabilidade civil, cobertura da academia e acidentes de trabalho para personal trainer no Brasil e em Portugal.
 - [Por que seus alunos desistem: como fidelizar alunos de personal](https://ecleptic.health/pt/personal-trainer/fidelizar-alunos-personal-trainer.html): Como fidelizar alunos de personal trainer: por que eles desistem, o que os estudos de abandono mostram de verdade e como calcular a sua taxa de retenção.
+- [O que colocar no site de um personal trainer?](https://ecleptic.health/pt/personal-trainer/site-personal-trainer-o-que-colocar.html): Monte um site de personal trainer que explique as aulas, mostre onde você atende e facilite a primeira conversa. Veja os cuidados no Brasil e em Portugal.
+- [Como vender treinos online e organizar o acompanhamento?](https://ecleptic.health/pt/personal-trainer/como-vender-treinos-online.html): Veja como vender treinos online, definir o público, calcular o tempo de suporte, apresentar o preço e entregar a primeira semana no Brasil e em Portugal.
+- [Como emitir nota fiscal ou recibo verde como personal?](https://ecleptic.health/pt/personal-trainer/nota-fiscal-personal-trainer-recibos-verdes.html): Veja como emitir nota fiscal de personal trainer no Brasil ou recibo verde em Portugal, identificar o contratante e conferir pagamentos de aulas e pacotes.
 - [Como montar um treino personalizado para o aluno: o método](https://ecleptic.health/pt/personal-trainer/como-montar-treino-personalizado-aluno.html): Como montar um treino personalizado para o aluno: da primeira avaliação à progressão, com as referências da OMS e do ACSM para cada objetivo de treino.
+- [Personal trainer paga ISS no Brasil e IVA em Portugal?](https://ecleptic.health/pt/personal-trainer/personal-trainer-iss-iva-isencao.html): Confira como verificar o ISS do personal trainer no Brasil e a isenção de IVA em Portugal, calcular o preço final e acompanhar o limite anual de faturamento.
 - [Preço da consultoria online: quanto cobrar por mês?](https://ecleptic.health/pt/personal-trainer/quanto-cobrar-consultoria-online.html): Preço da consultoria online: não existe média oficial. Calcule o valor mensal pelo tempo por aluno, pelos custos e pelos impostos e contribuições do seu país.
 - [Testes físicos para aluno novo: quais escolher?](https://ecleptic.health/pt/personal-trainer/testes-fisicos-aluno-novo.html): Testes físicos para aluno novo: quais escolher para cada perfil, como aplicá-los de forma confiável, como ler os resultados e o que pensar do teste de Ruffier.
 - [Instagram para personal trainer: o que realmente traz alunos](https://ecleptic.health/pt/personal-trainer/instagram-para-personal-trainer.html): Instagram para personal trainer: perfil fácil de achar, o que postar, métricas que importam, antes e depois e anúncios. O que traz alunos, sem fórmula mágica.
+- [Como consultar o CREF ou o título de personal trainer?](https://ecleptic.health/pt/personal-trainer/consultar-registro-cref-titulo-personal-trainer.html): Saiba como consultar o registro no CREF no Brasil e verificar o título profissional de técnico de exercício físico em Portugal antes de contratar ou atender.
+- [Quanto ganha um personal trainer autônomo por mês?](https://ecleptic.health/pt/personal-trainer/quanto-ganha-personal-trainer-autonomo.html): Calcule quanto ganha um personal trainer autônomo por mês com exemplos de aulas, custos e horas de trabalho. Veja o que muda no Brasil e em Portugal.
 - [Questionário de saúde antes do treino: o que perguntar ao aluno](https://ecleptic.health/pt/personal-trainer/questionario-de-saude-antes-do-treino.html): Questionário de saúde antes do treino: o que o personal pode perguntar, a lei do PAR-Q em São Paulo, o uso do PAR-Q+ e o que fazer quando o aluno diz sim.
 - [Perfil da Empresa no Google para personal trainer: apareça na sua cidade](https://ecleptic.health/pt/personal-trainer/perfil-empresa-google-personal-trainer.html): Personal trainer + cidade: crie o Perfil da Empresa no Google, oculte o endereço sem estúdio, escolha áreas e nome, cuide das avaliações. As regras do Google.
+- [Como declarar a renda de personal trainer autônomo?](https://ecleptic.health/pt/personal-trainer/personal-trainer-imposto-renda-atividade.html): Entenda como separar a renda de personal trainer autônomo por pagador, organizar os comprovantes e conversar sobre carnê-leão no Brasil e IRS em Portugal.
 - [Como montar uma consultoria online de personal trainer](https://ecleptic.health/pt/personal-trainer/como-montar-consultoria-online.html): Como montar uma consultoria online de personal trainer: o formato, o registro no CREF, o que preparar antes do primeiro aluno e como achar os primeiros alunos.
+- [Posso trabalhar como personal trainer sem diploma?](https://ecleptic.health/pt/personal-trainer/personal-trainer-sem-diploma.html): Entenda quando a formação e o registro no CREF são exigidos no Brasil, como funciona o título em Portugal e o que verificar antes de aceitar uma turma.
 - [Primeira avaliação física: como conduzir com um aluno novo](https://ecleptic.health/pt/personal-trainer/primeira-avaliacao-fisica-aluno-novo.html): Primeira avaliação física com um aluno novo: como se preparar, o que perguntar, o que fazer diante de um sinal de alerta de saúde e como encerrar o encontro.
 - [Como conseguir alunos sendo personal trainer](https://ecleptic.health/pt/personal-trainer/como-conseguir-alunos-personal-trainer.html): Como conseguir alunos sendo personal trainer: sua rede, indicações, Perfil da Empresa no Google e parceiros locais. Um método prático para medir o que funciona.
 - [Quanto cobrar como personal trainer?](https://ecleptic.health/pt/personal-trainer/quanto-cobrar-personal-trainer.html): Quanto cobrar como personal trainer: não existe tabela oficial. O método para definir o preço da aula pelas aulas cobradas, custos, impostos e renda desejada.
+- [Como começar como personal trainer autônomo](https://ecleptic.health/pt/personal-trainer/personal-trainer-autonomo-como-comecar.html): Veja como começar como personal trainer autônomo no Brasil ou em Portugal, conferir a habilitação, abrir a atividade e organizar a primeira cobrança.
 - [Ficha do aluno para personal trainer: o que incluir](https://ecleptic.health/pt/personal-trainer/ficha-do-aluno-personal-trainer.html): Ficha do aluno para personal trainer: as seções que incluir, o que conta como dado de saúde pela LGPD e pelo RGPD, o que não anotar e por quanto tempo guardar.
 
 ## Optional
