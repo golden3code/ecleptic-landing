@@ -1,7 +1,6 @@
 {
   "nom": "Fitlog",
-  "date": "2026-12-20",
-  "introduction": "Si tu prépares des compétitions, regarde les plans de compléments, le suivi des bilans et les limites mensuelles de création.",
+  "date": "2026-12-22",
   "sources": {
     "1": "https://fitlog.io/",
     "2": "https://fitlog.io/pricing/",
@@ -13,7 +12,7 @@
       2,
       1
     ],
-    "texte": "Par mois en USD, 3 clients gratuits, Growth à 14,95 pour 10 et Professional à 34,95. Confirme le plafond de Professional auprès de Fitlog.",
+    "texte": "Growth coûte 14,95 USD par mois pour 10 élèves. Professional coûte 34,95 USD. Sa grille indique un effectif illimité.",
     "base": "Mensuel, taxes à vérifier",
     "exemples": {
       "5": "Growth · 14,95 USD",
@@ -24,30 +23,30 @@
     "marche": "Site international",
     "pays": "Non indiqué sur son site",
     "palier": "Growth / Professional",
-    "date": "2026-12-19"
+    "date": "2026-12-22"
   },
   "criteres": {
     "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "sommeil": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "photo": {"sources":[1],"texte":"Photo de repas dans le journal.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "croisements": {"sources":[1,4],"texte":"Bilans, mesures et photos de progression.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "exercices": {"sources":[2,3],"texte":"Exercices personnalisés avec liens vidéo.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "machines": {"sources":[1],"texte":"Matériel indiqué dans la bibliothèque d’exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "sports": {"sources":[1],"texte":"Programmes de force, HIIT et préparation spécifique. Nombre de sports suivis non précisé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "recettes": {"sources":[3],"texte":"Création de plans alimentaires. Bibliothèque de recettes non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "complements": {"sources":[2],"texte":"Plans de compléments dès l’offre gratuite.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "assistants": {"sources":[1],"texte":"Fitlog AI intégré pour créer ton site.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "outils": {"sources":[1],"texte":"Rédaction de textes, création de pages et ajout de forfaits.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "photo": {"sources":[1],"texte":"Photos de repas ajoutées par l’élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "croisements": {"sources":[1,4],"texte":"Bilans, mesures et photos de progression.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[2,3],"texte":"Exercices personnalisés avec liens vidéo.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[1],"texte":"Matériel indiqué dans la bibliothèque d’exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[1],"texte":"Musculation, HIIT et préparation spécifique.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Programmes de force, HIIT et préparation spécifique. Nombre de sports suivis non précisé."},
+    "recettes": {"sources":[3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Création de plans alimentaires. Bibliothèque de recettes non précisée."},
+    "complements": {"sources":[2],"texte":"Plans de compléments dès l’offre gratuite.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "assistants": {"sources":[1],"texte":"Fitlog AI intégré pour créer ton site.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "outils": {"sources":[1],"texte":"Rédaction de textes, création de pages et ajout de forfaits.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "agenda": {"sources":[2],"texte":"Calendrier interne. Synchronisation externe non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "paiements": {"sources":[2,1],"texte":"Facturation en Professional. Paiements sur les offres payantes.","pays":"Non indiqué sur son site","palier":"Professional pour la facturation","date":"2026-12-19"},
-    "profil": {"sources":[1],"texte":"Page de réservation en Professional, site en option selon l’accueil.","pays":"Non indiqué sur son site","palier":"Professional","date":"2026-12-19"},
+    "agenda": {"sources":[2],"texte":"Calendrier interne. Synchronisation externe non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[2,1],"texte":"Paiements en Growth. Factures en Professional.","pays":"Non indiqué sur son site","palier":"Professional pour la facturation","date":"2026-12-22","detail":"Facturation en Professional. Paiements sur les offres payantes."},
+    "profil": {"sources":[1],"texte":"Page de réservation en Professional.","pays":"Non indiqué sur son site","palier":"Professional","date":"2026-12-22"},
     "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "essai": {"sources":[1],"texte":"Jusqu’à 3 clients gratuits sans carte.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "fonctions": {"sources":[2,1],"texte":"Quotas de création en Growth. Plans illimités et personnalisation en Professional.","pays":"Non indiqué sur son site","palier":"Growth / Professional","date":"2026-12-19"},
-    "appli": {"sources":[1],"texte":"Application client.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "effectifs": {"sources":[2,1],"texte":"3 ou 10. En Professional, l’accueil mentionne à la fois 50 et un effectif illimité.","pays":"Non indiqué sur son site","palier":"Growth / Professional","date":"2026-12-19"}
+    "essai": {"sources":[1],"texte":"Jusqu’à 3 clients gratuits sans carte.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[2,1],"texte":"Quotas en Growth. Plans illimités en Professional.","pays":"Non indiqué sur son site","palier":"Growth / Professional","date":"2026-12-22"},
+    "appli": {"sources":[1],"texte":"Application client.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[2,1],"texte":"3, 10 ou sans plafond selon la grille tarifaire.","pays":"Non indiqué sur son site","palier":"Growth / Professional","date":"2026-12-22","detail":"3 ou 10. En Professional, l’accueil mentionne à la fois 50 et un effectif illimité."}
   }
 }

@@ -1,19 +1,20 @@
 {
   "nom": "PT Distinction",
-  "date": "2026-12-20",
-  "introduction": "Compare le prix d’un élève supplémentaire et vérifie à partir de quel palier tu peux mettre l’application à tes couleurs.",
+  "date": "2026-12-22",
   "sources": {
     "1": "https://www.ptdistinction.com/pricing",
     "2": "https://www.ptdistinction.com/features",
     "3": "https://www-webflow.ptdistinction.com/nutrition-coaching",
     "4": "https://www.ptdistinction.com/blog/efficient-training-programs-program-builder-hacks",
-    "5": "https://www.ptdistinction.com/blog/pt-distinction-integrations-elevating-fitness-coaching"
+    "5": "https://www.ptdistinction.com/blog/pt-distinction-integrations-elevating-fitness-coaching",
+    "6": "https://www.ptdistinction.com/blog/demo-of-the-new-food-diary",
+    "7": "https://www.ptdistinction.com/learning-centre/ptd-flow/save-time-with-the-ai-assistant-in-pt-distinction"
   },
   "tarif": {
     "sources": [
       1
     ],
-    "texte": "Par mois en USD, 19,90 pour 3 élèves, 59,90 pour 25 et 89,90 pour 50. Après le premier mois, chaque élève supplémentaire coûte respectivement 6, 2,40 ou 1,60 USD. À 5 élèves, le calcul retient le forfait Basic et deux places supplémentaires.",
+    "texte": "Pro inclut 25 élèves, Master 50. Après le premier mois, chaque élève supplémentaire coûte 2,40 USD en Pro ou 1,60 USD en Master.",
     "base": "Mensuel après le premier mois, taxes à vérifier",
     "exemples": {
       "5": "Basic + 2 · 31,90 USD",
@@ -24,30 +25,30 @@
     "marche": "Site international",
     "pays": "Non indiqué sur son site",
     "palier": "Basic + 2 / Pro / Master",
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "criteres": {
     "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "sommeil": {"sources":[2],"texte":"Suivi par Apple Watch.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "photo": {"sources":[3],"texte":"Journal alimentaire en photos.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "croisements": {"sources":[2,3],"texte":"Activité, habitudes et nutrition consultables. Corrélations automatiques non précisées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "exercices": {"sources":[4],"texte":"Plus de 1 000 vidéos et ajout de tes démonstrations.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "sommeil": {"sources":[2],"texte":"Suivi par Apple Watch.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[3,6],"texte":"Photos de repas ajoutées par l’élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "croisements": {"sources":[2,3],"texte":"Activité, habitudes et nutrition.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[4],"texte":"Plus de 1 000 vidéos et ajout de tes démonstrations.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "machines": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "recettes": {"sources":[3,2],"texte":"Bibliothèque de recettes et création assistée par IA.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[3,2,7],"texte":"Bibliothèque de recettes et création assistée par IA.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "assistants": {"sources":[1],"texte":"Assistant IA intégré.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "outils": {"sources":[1,2],"texte":"Génération de programmes, de menus et de contenus.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "assistants": {"sources":[1],"texte":"Assistant IA intégré.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "outils": {"sources":[1,2],"texte":"Génération de programmes, de menus et de contenus.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "agenda": {"sources":[2],"texte":"Calendrier interne. Synchronisation externe non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "paiements": {"sources":[5],"texte":"Paiements via Stripe et PayPal.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "profil": {"sources":[2],"texte":"Portail client et vente sur ton propre site.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "agenda": {"sources":[2],"texte":"Calendrier interne. Synchronisation externe non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[5],"texte":"Paiements via Stripe et PayPal.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[2],"texte":"Portail client et vente sur ton propre site.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "essai": {"sources":[1],"texte":"Un mois.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "fonctions": {"sources":[1],"texte":"Nutrition incluse. Appli personnalisée à partir de Pro.","pays":"Non indiqué sur son site","palier":"Basic + 2 / Pro / Master","date":"2026-12-19"},
-    "appli": {"sources":[1],"texte":"iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "effectifs": {"sources":[1],"texte":"3, 25 ou 50 inclus, puis paiement par élève supplémentaire.","pays":"Non indiqué sur son site","palier":"Basic + 2 / Pro / Master","date":"2026-12-19"}
+    "essai": {"sources":[1],"texte":"Un mois.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Nutrition incluse. Appli personnalisée à partir de Pro.","pays":"Non indiqué sur son site","palier":"Basic + 2 / Pro / Master","date":"2026-12-22"},
+    "appli": {"sources":[1],"texte":"iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"3, 25 ou 50 inclus, puis paiement par élève supplémentaire.","pays":"Non indiqué sur son site","palier":"Basic + 2 / Pro / Master","date":"2026-12-22"}
   }
 }

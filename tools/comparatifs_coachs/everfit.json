@@ -1,7 +1,6 @@
 {
   "nom": "Everfit",
-  "date": "2026-12-20",
-  "introduction": "Si tu suis cinq personnes ou moins, regarde d’abord l’offre gratuite. Pour les élèves équipés d’un bracelet, compare les données de récupération réellement synchronisées.",
+  "date": "2026-12-22",
   "sources": {
     "1": "https://everfit.io/pricing/",
     "2": "https://everfit.io/data-analytics/",
@@ -14,7 +13,8 @@
     "9": "https://help.everfit.io/en/articles/15376459-program-copilot-beta",
     "10": "https://help.everfit.io/en/articles/14606899-google-calendar-integration",
     "11": "https://everfit.io/",
-    "12": "https://help.everfit.io/en/articles/9262394-exercise-library-primary-focus"
+    "12": "https://help.everfit.io/en/articles/9262394-exercise-library-primary-focus",
+    "13": "https://help.everfit.io/en/articles/10229443-client-app-how-to-sync-activities-from-health-app"
   },
   "tarif": {
     "sources": [
@@ -32,30 +32,30 @@
     "marche": "Site international",
     "pays": "Non indiqué sur son site",
     "palier": "Gratuit / Pro / Pro 50",
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "criteres": {
-    "forme": {"sources":[5],"texte":"Score de récupération importé de WHOOP.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "forme": {"sources":[5],"texte":"Score de récupération importé de WHOOP.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "sommeil": {"sources":[6],"texte":"Saisie manuelle ou synchronisation. Les phases nécessitent un appareil compatible.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "photo": {"sources":[7],"texte":"MacroSnap reconnaît les repas en photo, sous licence.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "croisements": {"sources":[2],"texte":"Suivi des tendances du sommeil, de l’activité et de la récupération.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "exercices": {"sources":[1],"texte":"Plus de 1 000 exercices, vidéos personnalisables.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "machines": {"sources":[8],"texte":"Matériel renseigné par exercice.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "sports": {"sources":[12],"texte":"Course, vélo et natation parmi les activités. Nombre total non précisé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "recettes": {"sources":[1],"texte":"Création de recettes par IA et livres de recettes en option.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
+    "sommeil": {"sources":[6],"texte":"Saisie manuelle ou synchronisation.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Saisie manuelle ou synchronisation. Les phases nécessitent un appareil compatible."},
+    "photo": {"sources":[7],"texte":"Analyse de la photo par IA avec MacroSnap, sous licence.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "croisements": {"sources":[2],"texte":"Sommeil, activité et récupération.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Suivi des tendances du sommeil, de l’activité et de la récupération."},
+    "exercices": {"sources":[1],"texte":"Plus de 1 000 exercices, vidéos personnalisables.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[8],"texte":"Matériel renseigné par exercice.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[12],"texte":"Course, vélo et natation, entre autres.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "recettes": {"sources":[1],"texte":"Création de recettes par IA et livres de recettes en option.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
     "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "assistants": {"sources":[3],"texte":"Assistant intégré Olly.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "outils": {"sources":[3,9],"texte":"Création de séances, attribution d’habitudes et messages.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "plafond": {"sources":[9],"texte":"Un crédit par message dans Program Copilot en bêta.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "agenda": {"sources":[10],"texte":"Synchronisation Google Agenda.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "paiements": {"sources":[4],"texte":"Stripe. Option à 9 USD par mois, plus frais de transaction selon le pays et la carte.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "profil": {"sources":[4,1],"texte":"Pages publiques pour les offres et profil de coach.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "annuaire": {"sources":[1],"texte":"Everfit Marketplace dans cinq pays. La France ne figure pas dans la liste.","pays":"États-Unis, Royaume-Uni, Australie, Canada, Nouvelle-Zélande","palier":"Gratuit et Pro","date":"2026-12-20"},
-    "essai": {"sources":[11,1],"texte":"30 jours et une formule gratuite pour 5 clients.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "fonctions": {"sources":[1],"texte":"Automatisations et livres de recettes en option.","pays":"Non indiqué sur son site","palier":"Gratuit / Pro / Pro 50","date":"2026-12-19"},
-    "appli": {"sources":[1],"texte":"Gratuite pour les élèves.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "effectifs": {"sources":[1],"texte":"5 gratuits. De 5 à 300 sur la grille Pro.","pays":"Non indiqué sur son site","palier":"Gratuit / Pro / Pro 50","date":"2026-12-19"}
+    "assistants": {"sources":[3],"texte":"Assistant intégré Olly.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "outils": {"sources":[3,9],"texte":"Création de séances, attribution d’habitudes et messages.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "plafond": {"sources":[9],"texte":"Un crédit par message dans Program Copilot en bêta.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "agenda": {"sources":[10],"texte":"Google Agenda.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[4],"texte":"Stripe. 9 USD par mois + frais de transaction.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Stripe. Option à 9 USD par mois, plus frais de transaction selon le pays et la carte."},
+    "profil": {"sources":[4,1],"texte":"Pages publiques pour les offres et profil de coach.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[1],"texte":"Everfit Marketplace dans cinq pays, hors France.","pays":"États-Unis, Royaume-Uni, Australie, Canada, Nouvelle-Zélande","palier":"Gratuit et Pro","date":"2026-12-22","detail":"Everfit Marketplace dans cinq pays. La France ne figure pas dans la liste."},
+    "essai": {"sources":[11,1],"texte":"30 jours et une formule gratuite pour 5 clients.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Automatisations et livres de recettes en option.","pays":"Non indiqué sur son site","palier":"Gratuit / Pro / Pro 50","date":"2026-12-22"},
+    "appli": {"sources":[1,13],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"5 gratuits. De 5 à 300 sur la grille Pro.","pays":"Non indiqué sur son site","palier":"Gratuit / Pro / Pro 50","date":"2026-12-22"}
   }
 }

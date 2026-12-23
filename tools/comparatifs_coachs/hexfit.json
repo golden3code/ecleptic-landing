@@ -1,7 +1,6 @@
 {
   "nom": "Hexfit",
-  "date": "2026-12-20",
-  "introduction": "Si tu travailles en équipe, compare le nombre de professionnels et les outils de suivi inclus. Les forfaits Basic, Essentiel et Pro acceptent un nombre illimité de clients.",
+  "date": "2026-12-22",
   "sources": {
     "1": "https://www.myhexfit.com/fr-fr/tarifs/",
     "2": "https://www.myhexfit.com/fr-fr/coachs-entraineurs-fitness/",
@@ -11,47 +10,49 @@
     "6": "https://www.myhexfit.com/fr/fonctionnalites/facturation-rendez-vous/",
     "7": "https://www.myhexfit.com/fr-fr/maximiser-essai-gratuit/",
     "8": "https://www.myhexfit.com/fr-fr/creation-programmes/",
-    "9": "https://www.myhexfit.com/fr-fr/objectifs/augmenter-revenus/"
+    "9": "https://www.myhexfit.com/fr-fr/objectifs/augmenter-revenus/",
+    "10": "https://help.hexfit.com/fr/articles/17777859-forfaits-et-tarifs-hexfit"
   },
   "tarif": {
     "sources": [
-      1
+      1,
+      10
     ],
-    "texte": "Grille internationale, Basic à 59, Essentiel à 89 et Pro à 139 par mois. La devise dépend du pays de la carte. Vérifie le prix local auprès de Hexfit. Basic est retenu comme exemple de forfait illimité. Starter varie selon l’effectif.",
-    "base": "Mensuel, devise et taxes à confirmer",
+    "texte": "Solo couvre 15 élèves à 50 € par mois, ou 30 à 70 €. Growth couvre 40 élèves à 90 €. Tarifs pour une carte française.",
+    "base": "Mensuel en France",
     "exemples": {
-      "5": "Basic · 59",
-      "10": "Basic · 59",
-      "20": "Basic · 59",
-      "40": "Basic · 59"
+      "5": "Starter · 19 €",
+      "10": "Solo 15 · 50 €",
+      "20": "Solo 30 · 70 €",
+      "40": "Growth 40 · 90 €"
     },
     "marche": "Site francophone",
-    "pays": "France · page FR, devise selon la carte",
-    "palier": "Basic",
-    "date": "2026-12-20"
+    "pays": "France",
+    "palier": "Starter / Solo / Growth",
+    "date": "2026-12-22"
   },
   "criteres": {
-    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "sommeil": {"sources":[2],"texte":"Qualité du sommeil via les montres connectées.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "photo": {"sources":[4],"texte":"Journal avec prise de photo ou import depuis la galerie.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "croisements": {"sources":[1,2],"texte":"Graphiques et données personnalisables dès Essentiel.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "exercices": {"sources":[2],"texte":"10 000 exercices annoncés et ajout de vidéos personnelles.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "machines": {"sources":[8],"texte":"Recherche par équipement, muscles et mouvements.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "recettes": {"sources":[4],"texte":"Recettes proposées dans le journal et recettes personnalisées.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "assistants": {"sources":[3],"texte":"Assistant intégré Fred.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "outils": {"sources":[3],"texte":"Création assistée de programmes.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "agenda": {"sources":[5],"texte":"Agendas Google et Microsoft pour bloquer les créneaux occupés.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "paiements": {"sources":[6,1],"texte":"Paiements, factures et relances. Facturation comprise dans Pro.","pays":"France · page FR, devise selon la carte","palier":"Pro pour la facturation","date":"2026-12-19"},
-    "profil": {"sources":[9],"texte":"Lien de réservation public pour les prospects.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "essai": {"sources":[7],"texte":"14 jours selon le guide de prise en main.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "fonctions": {"sources":[1],"texte":"Nutrition en Essentiel et facturation en Pro. Options à la carte.","pays":"France · page FR, devise selon la carte","palier":"Basic","date":"2026-12-19"},
-    "appli": {"sources":[1],"texte":"Application mobile pour les clients.","pays":"France · page FR, devise selon la carte","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "effectifs": {"sources":[1],"texte":"Starter selon l’effectif. Clients illimités à partir de Basic.","pays":"France · page FR, devise selon la carte","palier":"Basic","date":"2026-12-19"}
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[2],"texte":"Qualité du sommeil via les montres connectées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[4],"texte":"Photos de repas ajoutées par l’élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Journal avec prise de photo ou import depuis la galerie."},
+    "croisements": {"sources":[1],"texte":"Données et graphiques dès Starter.","pays":"France","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[10,2],"texte":"Plus de 5 000 exercices dans les forfaits Coaching.","pays":"France","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"La page de présentation en annonce 10 000. Le tableau reprend le chiffre de l’aide tarifaire."},
+    "machines": {"sources":[8],"texte":"Filtres par équipement et groupe musculaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Recherche par équipement, muscles et mouvements."},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[4],"texte":"Recettes du journal et recettes personnalisées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[1,3,10],"texte":"Claude et ChatGPT.","pays":"France","palier":"Toutes les offres","date":"2026-12-22","detail":"Assistant intégré Fred."},
+    "outils": {"sources":[3],"texte":"Création assistée de programmes.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "plafond": {"sources":[10,1],"texte":"Claude et ChatGPT sans décompte de crédits.","pays":"France","palier":"Toutes les offres","date":"2026-12-22","detail":"100 à 2 500 crédits Hexfit AI par mois."},
+    "agenda": {"sources":[5],"texte":"Agendas Google et Microsoft.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Agendas Google et Microsoft pour bloquer les créneaux occupés."},
+    "paiements": {"sources":[10,6],"texte":"Facturation dès Solo. Frais de traitement de 0,6 %.","pays":"France","palier":"Solo / Growth / Studio","date":"2026-12-22","detail":"Paiements et relances disponibles."},
+    "profil": {"sources":[9],"texte":"Lien de réservation public pour les prospects.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1,7],"texte":"14 jours sans carte.","pays":"France","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1,10],"texte":"Nutrition à 10 € par mois en Solo, incluse en Growth.","pays":"France","palier":"Solo / Growth / Studio","date":"2026-12-22"},
+    "appli": {"sources":[1],"texte":"Application mobile client incluse.","pays":"France","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[10,1],"texte":"De 5 à 150 élèves. 500 et plus en Studio.","pays":"France","palier":"Starter / Solo / Growth / Studio","date":"2026-12-22","detail":"Au-delà de 500 élèves, Studio facture 100 € par tranche de 500."}
   }
 }

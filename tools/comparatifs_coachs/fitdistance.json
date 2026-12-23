@@ -1,7 +1,6 @@
 {
   "nom": "Fit’Distance",
-  "date": "2026-12-20",
-  "introduction": "Tu veux essayer avec un seul client ou garder le même forfait quand ton effectif augmente ? Compare la formule gratuite et le passage au nombre illimité d’élèves.",
+  "date": "2026-12-22",
   "sources": {
     "1": "https://fitdistance.io/tarifs",
     "2": "https://fitdistance.io/",
@@ -11,47 +10,50 @@
     "6": "https://fitdistance.io/documentation/api/machines/mcp",
     "7": "https://fitdistance.io/fonctionnalites/prise-rendez-vous",
     "8": "https://fitdistance.io/fonctionnalites/programmes-alimentaires",
-    "9": "https://fitdistance.io/en/fonctionnalites"
+    "9": "https://fitdistance.io/en/fonctionnalites",
+    "10": "https://fitdistance.io/ia-coach-sportif",
+    "11": "https://fitdistance.io/en/documentation/api/reference/operations",
+    "12": "https://fitdistance.io/en/tarifs"
   },
   "tarif": {
     "sources": [
       1
     ],
-    "texte": "Un client gratuit à vie. En facturation annuelle, Champion revient à 13 € par mois pour 5 clients et Maestro à 34 € par mois sans plafond. Fiscalité à vérifier.",
+    "texte": "Un élève gratuit. Pour un effectif illimité, Maestro coûte 409 € par an hors promotion.",
     "base": "Mensualité sur un an, taxes à vérifier",
     "exemples": {
-      "5": "Champion · 13 €",
-      "10": "Maestro · 34 €",
-      "20": "Maestro · 34 €",
-      "40": "Maestro · 34 €"
+      "5": "Champion · 12,50 €",
+      "10": "Maestro · 34,08 €",
+      "20": "Maestro · 34,08 €",
+      "40": "Maestro · 34,08 €"
     },
     "marche": "Site francophone",
     "pays": "Non indiqué sur son site",
     "palier": "Champion / Maestro",
-    "date": "2026-12-20"
+    "date": "2026-12-22"
   },
   "criteres": {
     "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
     "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "sommeil": {"sources":[4],"texte":"Durée via Apple Santé ou Health Connect avec appareil compatible.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "photo": {"sources":[8],"texte":"Journal de repas avec photos et commentaires du coach.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "croisements": {"sources":[3,4],"texte":"Activité, fréquence cardiaque et sommeil sur le même profil.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "exercices": {"sources":[1],"texte":"1 200 exercices et création de mouvements.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "machines": {"sources":[5,9],"texte":"Filtres par muscle et matériel.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "sports": {"sources":[4],"texte":"Course, vélo, natation, yoga et marche notamment.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "recettes": {"sources":[1],"texte":"Bibliothèque de recettes à importer.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "complements": {"sources":[9],"texte":"Suivi par habitude.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "assistants": {"sources":[2],"texte":"ChatGPT, Claude et Gemini.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "outils": {"sources":[6,2],"texte":"Lecture et modification de séances, programmes et messages.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "plafond": {"sources":[6],"texte":"Cinq outils gratuits. Un crédit par appel pour les autres.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "agenda": {"sources":[7],"texte":"Ajout à Google Agenda ou fichier ICS, sans mise à jour continue.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "paiements": {"sources":[3],"texte":"Paiements Stripe et factures automatiques.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "profil": {"sources":[7],"texte":"Page de réservation personnalisable.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[4],"texte":"Apple Santé et Health Connect.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[8],"texte":"Photos de repas ajoutées par l’élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Journal de repas avec photos et commentaires du coach."},
+    "croisements": {"sources":[3,4],"texte":"Activité, fréquence cardiaque et sommeil sur le même profil.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[1],"texte":"1 200 exercices et création de mouvements.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[5],"texte":"Filtres par équipement et groupe musculaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[4],"texte":"Course, vélo, natation, yoga et marche notamment.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "recettes": {"sources":[1,8],"texte":"Bibliothèque de recettes à importer.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "complements": {"sources":[11],"texte":"Bibliothèque et protocoles de compléments.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "assistants": {"sources":[3,10],"texte":"Claude et ChatGPT.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Gemini est annoncé pour plus tard."},
+    "outils": {"sources":[6,10,11],"texte":"Séances, programmes et envoi de messages.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Modifier une séance ou envoyer un message nécessite une offre avec accès en écriture."},
+    "plafond": {"sources":[6],"texte":"5 outils d’aide gratuits. 1 crédit par appel pour les autres.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "agenda": {"sources":[7],"texte":"Ajout manuel à Google Agenda ou par fichier ICS.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Ajout à Google Agenda ou fichier ICS, sans mise à jour continue."},
+    "paiements": {"sources":[3],"texte":"Paiements Stripe et factures automatisées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[7,3],"texte":"Tes offres et demandes de rendez-vous.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Page de réservation personnalisable."},
     "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
-    "essai": {"sources":[1],"texte":"Un client actif gratuit, sans limite de temps ni carte.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "fonctions": {"sources":[1],"texte":"Programmes et nutrition illimités en Champion. Marque personnalisée en Maestro.","pays":"Non indiqué sur son site","palier":"Champion / Maestro","date":"2026-12-19"},
-    "appli": {"sources":[1],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-19"},
-    "effectifs": {"sources":[1],"texte":"1, 5 ou sans plafond.","pays":"Non indiqué sur son site","palier":"Champion / Maestro","date":"2026-12-19"}
+    "essai": {"sources":[1],"texte":"Un élève gratuit, sans limite de durée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Programmes et nutrition illimités dès Champion.","pays":"Non indiqué sur son site","palier":"Champion / Maestro","date":"2026-12-22","detail":"Programmes et nutrition illimités en Champion. Marque personnalisée en Maestro."},
+    "appli": {"sources":[1,12],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"1, 5 ou sans plafond.","pays":"Non indiqué sur son site","palier":"Champion / Maestro","date":"2026-12-22"}
   }
 }
