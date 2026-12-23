@@ -1,0 +1,200 @@
+/* Même famille que les maquettes, servie par le site. */
+@font-face {
+  font-family:"Plus Jakarta Sans"; font-weight:200; font-display:swap;
+  src:url("PlusJakartaSans-200.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Plus Jakarta Sans"; font-weight:300; font-display:swap;
+  src:url("PlusJakartaSans-300.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Plus Jakarta Sans"; font-weight:400; font-display:swap;
+  src:url("PlusJakartaSans-400.ttf") format("truetype");
+}
+@font-face {
+  font-family:"Plus Jakarta Sans"; font-weight:500; font-display:swap;
+  src:url("PlusJakartaSans-500.ttf") format("truetype");
+}
+
+/* Les coordonnées de la maquette incluent le bandeau. */
+#offre {
+  --bar:76px;
+  --hauteur:min(100%, 100vw * 900 / 1440);
+  --espace:clamp(0px, (100svh - 480px) / 15, 20px);
+  --jakarta:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  position:relative; isolation:isolate; overflow:hidden; background:var(--bg);
+  margin-top:calc(-1 * var(--bar)); padding-top:var(--bar); display:grid; align-items:center;
+  min-height:min(100svh,max(1100px,62.5vw));
+}
+#offre img {
+  position:absolute; left:0; top:calc((100% - var(--hauteur)) / 2 + var(--hauteur) * 236 / 900);
+  width:calc(100% * 700 / 1440); height:calc(var(--hauteur) * 664 / 900);
+  object-fit:cover; object-position:50% 50%; mix-blend-mode:lighten;
+  --masque:linear-gradient(90deg,#000 70%,transparent 98%),linear-gradient(180deg,transparent 0%,#000 26%,#000 80%,transparent 98%);
+  -webkit-mask-image:var(--masque); mask-image:var(--masque);
+  -webkit-mask-composite:source-in; mask-composite:intersect;
+}
+#offre .accroche {
+  position:absolute; left:calc(100% * 152 / 1440);
+  top:max(var(--bar) + 8px,(100% - var(--hauteur)) / 2 + var(--hauteur) * 124 / 900);
+  display:flex; flex-direction:column; gap:min(1.25vw,2svh,22px); white-space:nowrap; font-family:var(--jakarta);
+}
+#offre .accroche p, #offre .nom {
+  font-weight:500; letter-spacing:.32em; color:var(--gold); text-transform:uppercase;
+}
+#offre .accroche p { font-size:clamp(11px,100vw * 13 / 1440,16px); line-height:1.55 }
+#offre h1 { font-size:min(100vw * 104 / 1440,100svh * 104 / 900); line-height:1.02; margin-left:-5px; white-space:nowrap }
+#offre h1 [data-founder]+span { display:none }
+#offre .formule {
+  position:relative; width:min(43%,560px); margin:var(--espace) max(100% * 92 / 1440,100% * 372 / 1440 - 280px) var(--espace) auto;
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+}
+#offre h2 {
+  font-family:var(--jakarta); font-size:clamp(28px,3.2vw,40px); line-height:1.09; word-spacing:.1em;
+  margin:0 0 calc(.9 * var(--espace)); white-space:nowrap;
+}
+#offre .selecteur { width:100%; font-family:var(--jakarta) }
+#offre [role="radiogroup"] { margin-bottom:calc(4px + 2 * var(--espace)) }
+#offre .paliers {
+  position:relative; display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  border-bottom:1px solid var(--line);
+}
+#offre .palier {
+  position:relative; display:flex; align-items:center; justify-content:center;
+  height:calc(40px + var(--espace)); cursor:pointer;
+}
+#offre .palier input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer }
+#offre .palier span {
+  color:var(--muted); font-size:clamp(17px,1.65vw,21px); font-weight:300; line-height:1.3;
+  word-spacing:.14em; white-space:nowrap; border-radius:2px;
+}
+#offre .palier:hover span, #offre input:checked+span { color:var(--ink) }
+#offre input:focus-visible+span { outline:2px solid var(--gold); outline-offset:6px }
+#offre .trait { position:absolute; left:0; bottom:-1px; width:25%; height:2px; background:var(--gold) }
+#offre [aria-live], #offre .prix { width:100%; display:flex; flex-direction:column; align-items:center }
+#offre .nom { padding-left:.32em; font-size:15px; line-height:1.3 }
+#offre .prix { font-variant-numeric:tabular-nums }
+#offre .prix strong {
+  font-size:min(9vw,15svh,116px); line-height:1.12; font-weight:200; letter-spacing:-.03em; white-space:nowrap;
+}
+#offre .euro { font-size:calc(1em * 64 / 116); letter-spacing:0; margin-left:.2em }
+#offre .mensuel {
+  display:flex; align-items:baseline; justify-content:center; gap:18px; margin-top:2px;
+  color:var(--text); white-space:nowrap; line-height:1.3;
+}
+#offre .mensuel s { position:relative; font-size:24px; font-weight:300; text-decoration:none }
+#offre .mensuel s::after {
+  content:""; position:absolute; left:-5%; right:-5%; top:52%; height:1px;
+  background:var(--gold); transform:rotate(-9deg);
+}
+#offre .mensuel>span { font-size:17px; word-spacing:.08em }
+#offre .blocage, #offre .duree { color:var(--text); line-height:1.5 }
+#offre .blocage { margin-top:var(--espace) }
+#offre .demarrage { margin-top:calc(2 * var(--espace)); width:100% }
+#offre .demarrage>div { display:flex; align-items:center; justify-content:space-between; gap:12px }
+#offre .demarrage a { white-space:nowrap }
+#offre a[data-essai] { flex:1 1 0; max-width:440px; font-size:clamp(19px,1.9vw,26px) }
+#offre .demarrage a+a { margin-right:-16px; color:white }
+#offre .duree { margin-top:var(--espace); text-wrap:balance }
+#offre .mentions {
+  margin-top:calc(6px + var(--espace)); max-width:500px; font-size:12.5px; line-height:1.6;
+  letter-spacing:.02em; color:var(--muted); text-wrap:balance;
+}
+#offre .mentions a { color:inherit; text-decoration:underline; text-underline-offset:3px; white-space:nowrap }
+
+/* La grille d'origine demeure utilisable sans JavaScript. */
+#offre .grille-tarifs { width:100% }
+#offre .plans { grid-template-columns:repeat(2,1fr); margin:20px 0; gap:24px }
+#offre .plans strong { font-size:38px }
+#offre .plans li>div { margin-top:12px; padding:0; border:0; font-size:18px }
+#offre .plans li>div::before { display:none }
+
+@keyframes offreA { from { opacity:.15; transform:translateY(5px) } }
+@keyframes offreB { from { opacity:.15; transform:translateY(5px) } }
+@media (prefers-reduced-motion:no-preference) {
+  #offre .trait { transition:transform .32s cubic-bezier(.3,.7,.2,1) }
+  #offre .palier span { transition:color .2s }
+  #offre .prix { animation-duration:.24s; animation-timing-function:ease-out }
+}
+@media (max-width:1000px) {
+  /* Le lien de démo passe sous le bouton et occupe sa propre ligne. */
+  #offre { --bar:66px; --espace:clamp(0px,(100svh - 555px) / 15,20px) }
+  #offre .formule { margin-right:4%; width:46% }
+  #offre .accroche { left:7%; gap:8px }
+  #offre .demarrage>div { flex-direction:column; gap:6px }
+  #offre .demarrage a+a { margin:0 }
+  #offre a[data-essai] { flex:none; width:100% }
+  #offre .plans { grid-template-columns:1fr }
+}
+/* La première ligne prend la place laissée par les prix et les mentions.
+   À 390 × 930, elle va de 66 à 396 px. Le fondu se termine derrière la question. */
+@media (max-width:540px), (max-width:800px) and (min-height:600px) {
+  #offre {
+    --espace:clamp(0px,(100svh - 630px) / 15,20px);
+    min-height:min(100svh,1100px);
+    grid-template:minmax(88px,1fr) auto / 100%;
+  }
+  #offre img {
+    grid-area:1/1/2/2; width:100%; top:30px; height:100%; object-position:35% 50%;
+    --masque:linear-gradient(90deg,#000 86%,transparent 98%),linear-gradient(180deg,transparent 6%,#000 38%,#000 62%,transparent 96%);
+  }
+  #offre .accroche {
+    grid-area:1/1; top:calc(4px + var(--espace) / 2); left:max(20px,calc(50% - 260px));
+    gap:calc(2px + .3 * var(--espace));
+  }
+  #offre h1 { font-size:min(100vw * 54 / 390,34px + var(--espace)); margin-left:-2px }
+  #offre .formule {
+    grid-area:2/1; margin:0 auto; width:min(100% - 40px,500px);
+    min-height:min(534px,100svh * 534 / 930); padding-bottom:calc(8px + var(--espace));
+  }
+  #offre h2 { font-size:clamp(23px,100vw * 27 / 390,23px + .2 * var(--espace)); margin-bottom:calc(.2 * var(--espace)) }
+  #offre [role="radiogroup"] { margin-bottom:calc(4px + .9 * var(--espace)) }
+  #offre .palier { height:calc(40px + .4 * var(--espace)) }
+  #offre .palier span { font-size:clamp(14px,100vw * 17 / 390,19px) }
+  #offre .nom { font-size:12px }
+  #offre .prix strong { font-size:min(100vw * 70 / 390,calc(56px + .7 * var(--espace))) }
+  #offre .euro { font-size:calc(1em * 40 / 70) }
+  #offre .mensuel { gap:14px }
+  #offre .mensuel s { font-size:18px }
+  #offre .mensuel>span, #offre .blocage, #offre .duree { font-size:14px }
+  #offre .blocage { margin-top:calc(4px + .4 * var(--espace)) }
+  #offre .demarrage { margin-top:calc(6px + .7 * var(--espace)) }
+  #offre .demarrage>div { gap:calc(.3 * var(--espace)) }
+  #offre a[data-essai] { min-height:calc(50px + .7 * var(--espace)); padding-block:calc(12px + .2 * var(--espace)); font-size:19px; max-width:none }
+  #offre .demarrage a+a { padding-block:calc(8px + .2 * var(--espace)) }
+  #offre .duree { margin-top:calc(.3 * var(--espace)) }
+  #offre .mentions { margin-top:calc(6px + .7 * var(--espace)); font-size:12px; text-wrap:pretty }
+}
+@media (max-width:540px) and (max-height:740px) {
+  #offre .mentions { line-height:1.3 }
+}
+@media (max-width:540px) and (max-height:620px) {
+  #offre .formule { width:calc(100% - 24px) }
+  #offre .accroche { left:12px }
+  #offre h1 { font-size:clamp(24px,10svh - 28px,34px) }
+  #offre .blocage, #offre .duree { font-size:13px; line-height:1.3 }
+  #offre .mentions { font-size:11.5px }
+  #offre .palier { height:36px }
+  #offre .prix strong { font-size:clamp(40px,20svh - 60px,56px) }
+  #offre a[data-essai] { min-height:44px; padding-block:10px }
+  #offre .demarrage a+a { padding-block:4px }
+}
+/* En paysage court, les deux actions se partagent la même ligne. */
+@media (min-width:541px) and (max-height:599px) {
+  #offre { --espace:clamp(0px,(100svh - 355px) / 18,14px) }
+  #offre img { width:44% }
+  #offre .accroche { left:5%; gap:4px }
+  #offre .formule { width:min(52%,560px); margin:0 max(2%,25% - 280px) 0 auto }
+  #offre h2 { font-size:min(4.7vw,6svh,32px) }
+  #offre .palier { height:calc(29px + var(--espace)) }
+  #offre .palier span { font-size:clamp(13px,2.2vw,18px) }
+  #offre .nom { font-size:clamp(10px,3svh,13px) }
+  #offre .prix strong { font-size:clamp(32px,20svh - 32px,84px) }
+  #offre .mensuel s { font-size:clamp(14px,4svh,20px) }
+  #offre .mensuel>span, #offre .blocage, #offre .duree { font-size:clamp(12px,3.2svh,min(2.4vw,15px)); line-height:1.25 }
+  #offre .demarrage { margin-top:calc(4px + var(--espace)) }
+  #offre .demarrage>div { flex-direction:row; gap:8px }
+  #offre a[data-essai] { flex:1; min-width:0; min-height:clamp(34px,10svh,60px); padding:6px; font-size:clamp(13px,2.4vw,20px) }
+  #offre .demarrage a+a { padding:4px 0; margin:0; font-size:clamp(12px,2vw,16px) }
+  #offre .mentions { margin-top:calc(3px + var(--espace)); font-size:clamp(10.5px,3svh,12px); line-height:1.25 }
+}

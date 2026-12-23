@@ -150,7 +150,7 @@
     });
   }
 
-  const en = document.documentElement.lang === "en";
+  const lang = document.documentElement.lang.slice(0, 2);
   // Entre minuit à Paris et la génération quotidienne, ne plus proposer l'offre expirée.
   const preview = location.hostname === "127.0.0.1" && new URLSearchParams(location.search).get("jour");
   const now = preview && /^\d{4}-\d{2}-\d{2}$/.test(preview) ? Date.parse(preview+"T12:00:00Z") : Date.now();
@@ -170,24 +170,24 @@
     const app = graph.find(item => item["@type"] === "SoftwareApplication");
     if (app && app.offers.length === prices.length) app.offers.forEach((offer, i) => {
       offer.price = prices[i];
-      offer.name = offer.name.replace(en ? " Founder" : " Fondateur", "");
-      if (!en) delete offer.eligibleRegion;
+      if (offer.priceValidUntil) offer.name = offer.name.split(" ")[0];
+      if (lang === "fr") delete offer.eligibleRegion;
       delete offer.priceValidUntil;
     });
     if (schema) schema.textContent = JSON.stringify(graph);
   }
   const essai = document.querySelector("[data-essai]");
   const props = {founders:!!months, invite:!!essai && new URL(essai.href).searchParams.has("invite")};
-  if (en) props.lang = "en";
+  if (lang !== "fr") props.lang = lang;
   if (typeof window.track !== "function") return;
   if (page.classList.contains("home")) {
     window.track("coach_offer_view", {...props, months_left:months});
   }
-  const guides = !en && document.querySelector(".journal");
-  if (guides) window.track("coach_hub_view", {lang:"fr"});
+  const guides = lang !== "en" && document.querySelector(".journal");
+  if (guides) window.track("coach_hub_view", {lang});
   document.querySelectorAll("[data-essai]").forEach(link => {
     link.addEventListener("click", () => {
-      if (guides) window.track("coach_cta_click", {place:link.dataset.essai === "bas" ? "end" : "hero", lang:"fr"});
+      if (guides) window.track("coach_cta_click", {place:link.dataset.essai === "bas" ? "end" : "hero", lang});
       else window.track("coach_trial_click", {...props, place:link.dataset.essai});
     });
   });

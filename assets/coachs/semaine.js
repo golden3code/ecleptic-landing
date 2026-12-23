@@ -2,11 +2,11 @@
 // servent uniquement à l’animation et ne reproduisent pas le calcul de l’application.
 const entrainements = [
   {h:0, zones:{delts:72, pecs:84, biceps:54}, effort:17},
-  {h:23, emoji:'🎾', fr:'Tennis', en:'Tennis', zones:{avantbras:36, delts:48, quad:42}, effort:13},
-  {h:41, emoji:'🚴', fr:'Vélo', en:'Cycling', zones:{quad:48, mollets:36, hanches:42}, effort:15},
-  {h:88, emoji:'🏃', fr:'Course à pied', en:'Run', zones:{mollets:42, quad:48, abdos:30}, effort:14},
-  {h:116, emoji:'🏊', fr:'Natation', en:'Swim', zones:{delts:54, pecs:48, biceps:36}, effort:12},
-  {h:162, emoji:'🏋️', fr:'Musculation', en:'Strength training', zones:{pecs:84, delts:72, biceps:54, triceps:48}, effort:17}
+  {h:23, emoji:'🎾', sport:'tennis', zones:{avantbras:36, delts:48, quad:42}, effort:13},
+  {h:41, emoji:'🚴', sport:'velo', zones:{quad:48, mollets:36, hanches:42}, effort:15},
+  {h:88, emoji:'🏃', sport:'course', zones:{mollets:42, quad:48, abdos:30}, effort:14},
+  {h:116, emoji:'🏊', sport:'natation', zones:{delts:54, pecs:48, biceps:36}, effort:12},
+  {h:162, emoji:'🏋️', sport:'musculation', zones:{pecs:84, delts:72, biceps:54, triceps:48}, effort:17}
 ];
 const sommeil = [400, 420, 470, 450, 365, 390, 430];
 const repasSemaine = Array.from({length:21}, (_, i) => ({
@@ -16,7 +16,6 @@ const repasSemaine = Array.from({length:21}, (_, i) => ({
 function instantSemaine(h) {
   const nuits = Math.floor((h + 12) / 24);
   const moyenne = nuits ? sommeil.slice(0, nuits).reduce((a,b) => a + b, 0) / nuits : 0;
-  const repas = repasSemaine.map(r => h < r.h ? 0 : r.note ? 1 : -1);
   const seances = entrainements.filter(s => s.h <= h);
   const fatigue = {};
   let charge = 0;
@@ -34,7 +33,7 @@ function instantSemaine(h) {
   const repos = nuits ? (sommeil[nuits - 1] - 420) / 6 + (moyenne - 420) / 12 : 0;
   const score = Math.round(84 + repos + recents - charge);
   const jauges = Object.keys(seances[seances.length - 1].zones).slice(0, 3);
-  return {h, nuits, moyenne, repas, seances, fatigue, score, jauges};
+  return {h, nuits, moyenne, seances, fatigue, score, jauges};
 }
 
 // Les jours à venir restent vides. Les écarts ne comparent que deux observations.
@@ -62,30 +61,91 @@ function tracerSemaine(svg, valeurs, min, max, progression) {
   }
   trait.setAttribute('d', d);
   surface.setAttribute('d', d + ' V70 H7 Z');
-  point.setAttribute('cx', finX);
+  // Étaler les nuits déjà observées sur la largeur du tracé sans déformer le point.
+  const echelle = 204 / Math.max(34, finX - 7);
+  svg.style.setProperty('--echelle', echelle);
+  point.setAttribute('cx', 7 + (finX - 7) * echelle);
   point.setAttribute('cy', finY);
   point.setAttribute('opacity', Math.min(1, progression));
 }
 
+// Deux demi-tours de part et d’autre de la pause de face.
+function tourDuCorps(ecart, portee, pause) {
+  const trajet = Math.max(0, Math.abs(ecart) - pause);
+  return Math.sign(ecart) * .5 * Math.min(1, trajet / (portee - pause));
+}
+
+function libellesSemaine(lang) {
+  const textes = {
+    fr: {
+      jours:'Mardi Mercredi Jeudi Vendredi Samedi Dimanche Lundi Mardi',
+      sports:{tennis:'Tennis', velo:'Vélo', course:'Course à pied', natation:'Natation', musculation:'Musculation'},
+      muscles:{delts:'Deltoïdes', pecs:'Pectoraux', biceps:'Biceps', triceps:'Triceps', quad:'Quadriceps',
+        mollets:'Mollets', abdos:'Abdominaux', hanches:'Fléchisseurs', avantbras:'Avant-bras'},
+      moyenne:'Moyenne'
+    },
+    en: {
+      jours:'Tuesday Wednesday Thursday Friday Saturday Sunday Monday Tuesday',
+      sports:{tennis:'Tennis', velo:'Cycling', course:'Run', natation:'Swim', musculation:'Strength training'},
+      muscles:{delts:'Deltoids', pecs:'Pectorals', biceps:'Biceps', triceps:'Triceps', quad:'Quadriceps',
+        mollets:'Calves', abdos:'Abs', hanches:'Hip flexors', avantbras:'Forearms'},
+      moyenne:'Average'
+    },
+    es: {
+      jours:'Martes Miércoles Jueves Viernes Sábado Domingo Lunes Martes',
+      sports:{tennis:'Tenis', velo:'Ciclismo', course:'Carrera', natation:'Natación', musculation:'Musculación'},
+      muscles:{delts:'Deltoides', pecs:'Pectorales', biceps:'Bíceps', triceps:'Tríceps', quad:'Cuádriceps',
+        mollets:'Gemelos', abdos:'Abdominales', hanches:'Flexores', avantbras:'Antebrazos'},
+      moyenne:'Media'
+    },
+    de: {
+      jours:'Dienstag Mittwoch Donnerstag Freitag Samstag Sonntag Montag Dienstag',
+      sports:{tennis:'Tennis', velo:'Radfahren', course:'Laufen', natation:'Schwimmen', musculation:'Krafttraining'},
+      muscles:{delts:'Deltamuskeln', pecs:'Brust', biceps:'Bizeps', triceps:'Trizeps', quad:'Quadrizeps',
+        mollets:'Waden', abdos:'Bauch', hanches:'Hüftbeuger', avantbras:'Unterarme'},
+      moyenne:'Schnitt'
+    },
+    it: {
+      jours:'Martedì Mercoledì Giovedì Venerdì Sabato Domenica Lunedì Martedì',
+      sports:{tennis:'Tennis', velo:'Ciclismo', course:'Corsa', natation:'Nuoto', musculation:'Allenamento con i pesi'},
+      muscles:{delts:'Deltoidi', pecs:'Pettorali', biceps:'Bicipiti', triceps:'Tricipiti', quad:'Quadricipiti',
+        mollets:'Polpacci', abdos:'Addominali', hanches:'Flessori', avantbras:'Avambracci'},
+      moyenne:'Media'
+    },
+    nl: {
+      jours:'Dinsdag Woensdag Donderdag Vrijdag Zaterdag Zondag Maandag Dinsdag',
+      sports:{tennis:'Tennis', velo:'Fietsen', course:'Hardlopen', natation:'Zwemmen', musculation:'Krachttraining'},
+      muscles:{delts:'Schouders', pecs:'Borst', biceps:'Biceps', triceps:'Triceps', quad:'Quadriceps',
+        mollets:'Kuiten', abdos:'Buikspieren', hanches:'Heupbuigers', avantbras:'Onderarmen'},
+      moyenne:'Gemiddeld'
+    },
+    pt: {
+      jours:'Terça-feira Quarta-feira Quinta-feira Sexta-feira Sábado Domingo Segunda-feira Terça-feira',
+      sports:{tennis:'Tênis', velo:'Ciclismo', course:'Corrida', natation:'Natação', musculation:'Musculação'},
+      muscles:{delts:'Deltoides', pecs:'Peitorais', biceps:'Bíceps', triceps:'Tríceps', quad:'Quadríceps',
+        mollets:'Panturrilhas', abdos:'Abdominais', hanches:'Flexores', avantbras:'Antebraços'},
+      moyenne:'Média'
+    }
+  };
+  return textes[lang] || textes.fr;
+}
+
 function afficherSemaine(fiche) {
-  const en = document.documentElement.lang === 'en';
-  const jours = (en ? 'Tuesday Wednesday Thursday Friday Saturday Sunday Monday Tuesday' :
-    'Mardi Mercredi Jeudi Vendredi Samedi Dimanche Lundi Mardi').split(' ');
-  const noms = en ? {delts:'Deltoids', pecs:'Pectorals', biceps:'Biceps', quad:'Quadriceps',
-    mollets:'Calves', abdos:'Abs', hanches:'Hip flexors', avantbras:'Forearms'} :
-    {delts:'Deltoïdes', pecs:'Pectoraux', biceps:'Biceps', quad:'Quadriceps',
-      mollets:'Mollets', abdos:'Abdominaux', hanches:'Fléchisseurs', avantbras:'Avant-bras'};
+  const langue = document.documentElement.lang.slice(0, 2);
+  const texte = libellesSemaine(langue);
+  const jours = texte.jours.split(' ');
+  const heureLocale = heure => heure + (langue === 'fr' ? ' h' : ':00');
   const trouver = s => fiche.querySelector(s);
   const curseur = trouver('input');
   const silhouette = trouver('.silhouette');
   const couches = fiche.querySelectorAll('[data-zone]');
   const graduations = fiche.querySelectorAll('.forme .graduations path');
-  const points = fiche.querySelectorAll('.points i');
   const barres = fiche.querySelectorAll('progress');
   const agenda = jours.slice(1).map(jour => {
     const caseJour = document.createElement('li');
     const sport = document.createElement('span');
-    caseJour.append(jour.slice(0, 2), sport);
+    // Au Brésil, deux lettres ne distinguent pas lundi et vendredi.
+    caseJour.append(jour.slice(0, langue === 'pt' ? 3 : 2), sport);
     trouver('.agenda-semaine').append(caseJour);
     return sport;
   });
@@ -93,13 +153,14 @@ function afficherSemaine(fiche) {
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
   const semaine = Array.from({length:168}, (_, h) => instantSemaine(h));
   const fatigue = {};
-  let etat, score = semaine[0].score, derniereVariation;
+  let etat, score = semaine[0].score;
   let position = 0, cible = 0, courbe = 0, image, precedent;
   let rotation, chargement, proche = false;
+  let tour = -.5, cibleTour = -.5;
 
   function tourner() {
     if (reduire.matches) silhouette.classList.remove('relief');
-    else if (rotation) rotation(position / 167, fatigue);
+    else if (rotation) rotation(tour, fatigue);
   }
 
   async function chargerCorps() {
@@ -124,7 +185,7 @@ function afficherSemaine(fiche) {
       sport.textContent = emoji;
       if (seance) {
         const heure = (19 + seance.h) % 24;
-        const detail = jours[i + 1] + ' · ' + (en ? heure + ':00 · ' + seance.en : heure + ' h · ' + seance.fr);
+        const detail = jours[i + 1] + ' · ' + heureLocale(heure) + ' · ' + texte.sports[seance.sport];
         sport.setAttribute('role', 'img');
         sport.setAttribute('aria-label', detail);
         sport.title = detail;
@@ -136,52 +197,28 @@ function afficherSemaine(fiche) {
     });
   }
 
-  function afficherHeure({h, nuits, moyenne, repas, seances, jauges}) {
+  function afficherHeure({h, nuits, moyenne, seances, jauges}) {
     const heure = (19 + h) % 24;
     const jour = Math.floor((19 + h) / 24);
-    const date = jours[jour] + ' · ' + (en ? heure + ':00' : heure + ' h');
+    const date = jours[jour] + ' · ' + heureLocale(heure);
     trouver('.compteur b').textContent = h + ' h';
     curseur.setAttribute('aria-valuetext', date + ' · +' + h + ' h');
     if (nuits !== etat?.nuits) {
       trouver('.nuit b').textContent = nuits ? duree(sommeil[nuits - 1]) : '—';
-      trouver('.nuit small').textContent = nuits ? (en ? 'Average · ' : 'Moyenne · ') + duree(Math.round(moyenne)) : '';
+      trouver('.nuit small').textContent = nuits ? texte.moyenne + ' · ' + duree(Math.round(moyenne)) : '';
     }
-    const nombre = repas.filter(v => v === 1).length;
-    trouver('.repas b').textContent = !h ? '—' : nombre + ' / ' + repas.filter(Boolean).length;
-    trouver('.repas small').textContent = en ? 'Since the session' : 'Depuis la séance';
-    points.forEach((point,i) => {
-      if (repas[i] !== etat?.repas[i]) point.className = repas[i] === 1 ? 'note-repas' : repas[i] === -1 ? 'absent' : '';
-    });
     if (seances.length !== etat?.seances.length) {
       afficherSeances(seances);
-      barres.forEach((barre,i) => { barre.parentElement.querySelector('span').textContent = noms[jauges[i]]; });
+      barres.forEach((barre,i) => { barre.parentElement.querySelector('span').textContent = texte.muscles[jauges[i]]; });
     }
   }
 
   function afficherScore(valeur) {
-    const ecart = etat.h < 24 ? null : valeur - semaine[etat.h - 24].score;
     if (valeur !== score || !trouver('.forme b').textContent) {
       score = valeur;
       trouver('.forme b').textContent = score;
       graduations.forEach((trait, i) => trait.classList.toggle('allume', (i || 50) * 2 <= score));
     }
-    const variation = [ecart, etat.nuits, etat.repas.includes(-1)].join('/');
-    if (variation === derniereVariation) return;
-    derniereVariation = variation;
-    const points = Math.abs(ecart) === 1 ? ' point' : ' points';
-    const signe = ecart > 0 ? '+' : ecart < 0 ? '−' : '';
-    trouver('.forme small').textContent = ecart === null ? '' :
-      signe + Math.abs(ecart) + points + (en ? ' since yesterday' : ' depuis hier');
-    let message;
-    if (!etat.nuits) message = en ? 'The first night will appear at 07:00.' : 'La première nuit apparaîtra à 7 h.';
-    else if (ecart === null) message = en ? 'First morning. This score is your starting point.' : 'Premier réveil. Ce score te servira de point de comparaison.';
-    else if (ecart < 0) message = en ? 'Readiness is down. Ask your client how they feel before adjusting the session.' :
-      'Score en baisse. Demande à ton élève comment il se sent avant d’adapter la séance.';
-    else if (ecart > 0) message = en ? `Readiness is up ${ecart}${points} since yesterday.` :
-      `Le score de forme a progressé de ${ecart}${points} depuis hier.`;
-    else message = en ? 'Readiness is unchanged since yesterday.' : 'Le score de forme est stable depuis hier.';
-    if (etat.repas.includes(-1)) message += en ? ' Dotted outlines mark unlogged meals.' : ' Les pointillés indiquent les repas non notés.';
-    trouver('.lecture-semaine').textContent = message;
   }
 
   // Un seul cycle pour le défilement dans les deux sens et les commandes manuelles.
@@ -199,6 +236,7 @@ function afficherSemaine(fiche) {
       return valeur;
     }
     position = avancer(position, cible, .015, 5);
+    tour = avancer(tour, cibleTour, .0001, .05);
     const instant = semaine[Math.round(position)];
     if (instant !== etat) {
       afficherHeure(instant);
@@ -230,7 +268,8 @@ function afficherSemaine(fiche) {
 
   function regler(heures, manuel = false) {
     cible = heures;
-    if (!manuel) curseur.value = Math.round(heures);
+    if (manuel) cibleTour = tourDuCorps(heures / 167 - .5, .5, .15);
+    else curseur.value = Math.round(heures);
     if (manuel && Math.abs(position - cible) <= 1) position = cible;
     if (reduire.matches) {
       if (image) cancelAnimationFrame(image);
@@ -242,65 +281,87 @@ function afficherSemaine(fiche) {
   }
 
   const parcours = fiche.closest('.parcours-semaine');
-  const demo = document.querySelector('#demo');
+  const bande = fiche.closest('.bande-suivi');
+  const section = bande.parentElement;
+  const demo = bande.querySelector('#demo');
   const assistant = document.querySelector('#ia');
   let seuil, distance, rampe, rallonge, defilement, progression, dernierDecalage;
+  let milieuCorps, portee, pause;
 
   // La page défile librement. La fiche avance de 1 à 0,5 px par pixel
   // défilé, puis reprend sa vitesse initiale avec la même rampe en sortie.
   function ralentir() {
     if (!distance) return 0;
+    const trajet = seuil - section.getBoundingClientRect().top;
+    if (!rallonge) return trajet;
     const total = distance + rallonge;
-    const avance = Math.max(0, Math.min(total, seuil - parcours.getBoundingClientRect().top));
-    if (!rallonge) return avance / distance;
+    const avance = Math.max(0, Math.min(total, trajet));
     const bord = Math.min(avance, total - avance);
     const frein = bord < rampe ? bord * bord / (4 * rampe) : bord / 2 - rampe / 4;
     const decalage = avance <= total / 2 ? frein : rallonge - frein;
     // Garder les mêmes espaces avec les flèches et le micro.
     if (decalage !== dernierDecalage) {
       dernierDecalage = decalage;
-      fiche.style.setProperty('--decalage', decalage + 'px');
-      demo.style.setProperty('--decalage', decalage + 'px');
+      bande.style.setProperty('--decalage', decalage + 'px');
       assistant.style.setProperty('--decalage', (decalage - rallonge) + 'px');
     }
-    return (avance - decalage) / distance;
+    // Conserver aussi le trajet avant la première heure et après la dernière.
+    return trajet - decalage;
   }
   function defiler() {
     defilement = null;
-    if (reduire.matches) return;
-    const fraction = ralentir();
-    if (fraction === progression) return;
-    progression = fraction;
+    if (reduire.matches || !distance) return;
+    const trajet = ralentir();
+    if (trajet === progression) return;
+    progression = trajet;
+    const fraction = Math.max(0, Math.min(1, trajet / distance));
+    const angle = tourDuCorps(trajet - milieuCorps, portee, pause);
+    if (angle === cibleTour && fraction * 167 === cible) return;
+    cibleTour = angle;
     regler(fraction * 167);
   }
   function mesurer() {
     const hauteur = window.innerHeight;
     const entete = document.querySelector('.bandeau');
     const haut = getComputedStyle(entete).position === 'sticky' ? entete.offsetHeight : 0;
-    // Départ à un tiers de l’écran depuis le bas. À 167 h, les deux cadrans
-    // sont encore visibles, y compris quand l’agenda passe au-dessus du corps.
-    seuil = hauteur * 2 / 3;
-    const cadrans = trouver('.forme').getBoundingClientRect().top - fiche.getBoundingClientRect().top;
-    distance = seuil + cadrans - haut - 24;
+    // Sur un écran haut, garder la marge sous les chiffres jusqu’à la sortie du haut de la bande.
+    const avantSuivi = parcours.getBoundingClientRect().top - bande.getBoundingClientRect().top;
+    const depart = Math.min(hauteur * 2 / 3, avantSuivi);
+    seuil = depart - avantSuivi;
+    // À 167 h, le cadran est encore visible.
+    const hautFiche = fiche.getBoundingClientRect().top;
+    const cadran = trouver('.forme').getBoundingClientRect().top - hautFiche;
+    distance = depart + cadran - haut - 24;
+    // Sur la silhouette de dos, le crâne et les pieds sont à 4,27 % et 94,42 % du cadre.
+    // Commencer dès que la tête apparaît, indépendamment du départ du compteur.
+    const corps = silhouette.getBoundingClientRect();
+    const entree = depart + corps.top - hautFiche + corps.height * .0427 - hauteur;
+    const sortie = depart + corps.top - hautFiche + corps.height * .9442 - haut;
+    milieuCorps = (entree + sortie) / 2;
+    portee = (sortie - entree) / 2;
+    // Repartir avant que la tête ne disparaisse. Garder une courte pause même en paysage.
+    const visible = hauteur - haut;
+    pause = Math.max(visible * .04, Math.min(visible * .1, (visible - corps.height) / 4));
+    progression = undefined;
     dernierDecalage = undefined;
     if (reduire.matches || !CSS.supports('translate', '0 1px')) {
       rampe = rallonge = 0;
-      parcours.style.removeProperty('padding-bottom');
+      section.style.removeProperty('padding-bottom');
       parcours.style.removeProperty('--avance');
       demo.style.removeProperty('--avance');
-      for (const bloc of [fiche, demo, assistant]) bloc.style.removeProperty('--decalage');
+      for (const bloc of [bande, assistant]) bloc.style.removeProperty('--decalage');
       if (!reduire.matches) defiler();
       return;
     }
     // Sur chaque rampe, la vitesse moyenne vaut 75 % de la vitesse normale.
     rampe = Math.min(160, hauteur * .16, distance / 5);
     rallonge = distance - rampe;
-    parcours.style.paddingBottom = rallonge + 'px';
+    section.style.paddingBottom = rallonge + 'px';
     // Inverser le ralentissement pour retrouver la position des deux ancres.
     // Sur une tablette haute, le suivi apparaît dès l'arrivée sur la démo.
     const marge = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
     function calerAncre(bloc, cible) {
-      const trajet = Math.max(0, seuil - marge - cible);
+      const trajet = Math.max(0, depart - marge - cible);
       const avance = trajet < .75 * rampe
         ? rampe * (1 - Math.sqrt(1 - trajet / rampe)) ** 2
         : trajet - rampe / 2;
@@ -309,7 +370,7 @@ function afficherSemaine(fiche) {
     const suivi = getComputedStyle(parcours.parentElement);
     calerAncre(parcours, parseFloat(suivi.scrollMarginTop));
     const margeDemo = parseFloat(getComputedStyle(demo).getPropertyValue('--ancre-demo')) || 0;
-    calerAncre(demo, margeDemo + demo.offsetHeight + parseFloat(suivi.marginTop));
+    calerAncre(demo, margeDemo + avantSuivi);
     defiler();
   }
   function changerAnimation() {
@@ -341,8 +402,6 @@ function afficherSemaine(fiche) {
     proche = true;
     chargerCorps();
   }
-  trouver('.age b').textContent = en ? '36 yrs' : '36 ans';
-  trouver('.aiguille').setAttribute('transform', 'rotate(-115.2)');
   dessiner(performance.now(), true);
   document.addEventListener('DOMContentLoaded', mesurer, {once:true});
 }

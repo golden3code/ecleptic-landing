@@ -16,21 +16,41 @@ footer {margin-top:32px}
 @media(max-width:1000px) {.fonctions {--entete:66px}}
 
 @media(prefers-reduced-motion:no-preference) {
-  .ciel .cube {transition:transform .35s cubic-bezier(.15,.83,.3,1)}
-  .ciel li {animation:spirale 1.18s cubic-bezier(.18,.84,.21,1) backwards}
+  .ciel {
+    --ouverture:.7s;--sortie:.7s;--arrivee:calc(var(--ouverture) + var(--sortie));
+    --courbe:cubic-bezier(.333333,0,.666667,1);
+    --mouvement:var(--sortie) var(--courbe) var(--ouverture) backwards}
+  .astre {animation:grandir var(--ouverture) cubic-bezier(.25,.62,.3,1)}
+  /* L'angle vient du verre. La rotation inverse garde les dessins et les noms droits. */
+  .ciel ul {
+    transform-origin:50% calc(50% - var(--rehausse));
+    rotate:var(--orbite,none);
+    animation:deployer var(--mouvement)}
+  .ciel li {rotate:calc(-1 * var(--orbite,0deg))}
+  .ciel li a {animation:activer var(--arrivee) step-end}
+  /* Le premier écart de 45 ms augmente de 7 ms à chaque nom, jusqu'à 115 ms. */
+  .ciel .nom {
+    --retard:calc(var(--rang) * (45ms + (var(--rang) - 1) * 3.5ms));
+    animation:reveler 120ms var(--courbe) calc(var(--arrivee) + var(--retard)) backwards}
+  .ciel .picto-fonction {transition:transform .35s cubic-bezier(.15,.83,.3,1)}
   .etoiles {animation:reveler .9s .38s ease-out backwards}
 }
 @keyframes reveler {from {opacity:0}}
-@keyframes spirale {
-  from { opacity:0;left:50%;top:50%; transform:scale(.3) }
-  22% { opacity:1;left:var(--x1);top:var(--y1); transform:scale(.6) }
-  48% { left:var(--x2);top:var(--y2); transform:scale(.8) }
-  74% { left:var(--x3);top:var(--y3) }
+@keyframes grandir {
+  from {opacity:0;transform:scale(.04)}
+  25% {opacity:1}
+  to {transform:scale(1)}
 }
+@keyframes deployer {
+  from {opacity:0;transform:scale(.6)}
+  32% {opacity:1}
+  to {transform:scale(1)}
+}
+@keyframes activer {from {pointer-events:none}}
 
 /* Le cœur de la constellation reçoit la vue de chaque fonction. */
 .astre {
-  --retrait:19%;display:block;position:absolute;border-radius:50%;pointer-events:none;
+  --retrait:19%;display:block;position:absolute;z-index:1;border-radius:50%;pointer-events:none;
   left:50%;translate:-50% 0;top:calc(var(--retrait) - var(--rehausse));
   height:calc(100% - 2 * (var(--retrait) - var(--rehausse)));
   aspect-ratio:var(--rapport,1)}
@@ -62,7 +82,6 @@ footer {margin-top:32px}
 .loupe .reflet::after {content:"";position:absolute;inset:2% 2% 3%;border-radius:50%;
  border-top: 1.5px solid #fff9dbb3; border-bottom:1px solid #ffb85faa; mask-image:linear-gradient(0deg,#000,transparent 16%,transparent 80%,#000)}
 @media(prefers-reduced-motion:no-preference) {
- .astre {animation:reveler .65s .33s ease-out backwards}
  .loupe canvas {transition:opacity .32s ease,scale .45s ease-out;scale:1.06}
  .loupe canvas.actif {scale:1}
  .loupe .reflet {transition:transform .65s ease}
@@ -71,8 +90,7 @@ footer {margin-top:32px}
 }
 /* La hauteur reste la référence pour la taille des pictogrammes. */
 .ciel {width:min(97vw,var(--taille));--espace-nom:1.55cqw}
-/* On centre le verre entre la fin du nom Programmes et le bord de l'icône
-   Bilans. Le relief de l'icône au repos est d'environ 0,63 % du ciel. */
+/* Conserver le centrage du verre entre Programmes et Bilans. */
 .ciel :is(.astre,.etoiles,ul) {
   --rehausse:calc((var(--hauteur-libelle,18px) + var(--espace-nom) - min(.63cqw,6px) - var(--correction,0px)) / 2);
   margin-top:var(--rehausse)}
@@ -90,28 +108,30 @@ footer {margin-top:32px}
 .ciel li:nth-child(11) {--decalage:-2.7cqw;width:15cqw}
 .ciel li:last-child {--decalage:-2cqw}
 .ciel .nom {
-  font-weight:500;color:#dfddd9;line-height:1.15;letter-spacing:-.015em;
+  font-weight:500;color:white;line-height:1.15;letter-spacing:-.015em;
   text-wrap:balance;text-shadow:0 1px 5px #0b0a08,0 0 8px #0b0a08;max-width:100%}
 .ciel li:is(:first-child,:last-child) .nom {max-width:none}
-.ciel a.choisie .nom {color:#ffdc95}
+.ciel a:is(:hover,:focus-visible) .nom {color:var(--face)}
 
-/* Un reflet blanc traverse la face du logo au survol. */
-.ciel .cube {position:relative;right:var(--decalage);--size:var(--dim);flex:none}
-.ciel li:nth-child(even) .cube {--tilt:9deg}
-.ciel .cube::before {
- content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;opacity:0;
- background:linear-gradient(115deg,transparent 33%,#fff9 49%,transparent 65%) 100% 0 / 300% 100%}
+.ciel .picto-fonction {
+  position:relative;right:var(--decalage);width:var(--dim);height:var(--dim);flex:none;color:var(--face)}
+/* Le reflet traverse une copie blanche du tracé, sans éclairer le fond. */
+.ciel .picto-fonction use {
+  opacity:0;stroke:white;
+  mask:radial-gradient(ellipse 10% 63%,#000 12%,#0009 48%,transparent) 100% 50% / 300% 100% no-repeat}
 /* Après survol, le zoom de sélection de Bilans conserve son bord supérieur. */
 .ciel li:nth-child(7) a.choisie:not(:hover,:focus-visible) {--levee:1.1%}
-.ciel a.choisie .cube {
- transform:perspective(680px) translateY(var(--levee,-4%)) rotateZ(2deg) scale(1.13);filter:none}
-.ciel a:is(:hover,:focus-visible) .cube {
- transform:perspective(680px) translateY(var(--levee,-7%)) rotateZ(2deg) scale(1.24);filter:none}
+.ciel a.choisie .picto-fonction {transform:translateY(var(--levee,-4%)) scale(1.13)}
+.ciel a:is(:hover,:focus-visible) .picto-fonction {transform:translateY(var(--levee,-7%)) scale(1.24)}
 @media(prefers-reduced-motion:no-preference) {
  .ciel .nom {transition:color .25s}
- .ciel a:is(:hover,:focus-visible) .cube::before {animation:miroiter .72s ease-out}
+ .ciel a:is(:hover,:focus-visible) .picto-fonction use {animation:miroiter .72s ease-out}
 }
-@keyframes miroiter {0% {opacity:0;background-position:100% 0} 35% {opacity:.85} 100% {opacity:0;background-position:0 0}}
+@keyframes miroiter {
+  0% {opacity:0;mask-position:100% 50%}
+  20%,75% {opacity:1}
+  100% {opacity:0;mask-position:0 50%}
+}
 
 @media(min-width:650px) and (min-height:551px) {
   .fonctions {
@@ -149,6 +169,15 @@ footer {margin-top:32px}
   .titre-large,.titre-large span {display:block}
   .titre-mobile {display:none}
 }
+@media(min-width:1001px) and (min-height:551px) {
+  /* Le fond de la page laisse visible le contour clavier de Programmes. */
+  .bandeau {background:transparent}
+  /* Centrer le dessin visible entre le bas du drapeau (20 px) et le bas de
+     l'écran. Sur les fenêtres basses, garder la place du zoom de l'haltère. */
+  .fonctions {
+    --recentrage:calc((var(--entete) - 20px) / 4 + min(var(--taille) * .01625,16px));
+    translate:0 calc(-1 * min(var(--recentrage),(100svh - var(--entete)) * .038))}
+}
 @media(max-width:649px) and (orientation:portrait) {
   .fonctions {
     --titre:clamp(21px,6.6vw,35px);--haut:clamp(8px,100svh - 740px,32px);
@@ -182,12 +211,12 @@ footer {margin-top:32px}
 @container(min-width:520px) {
   .ciel li:nth-child(7) {width:30cqw}
   .ciel:lang(en) li:nth-child(7) {width:36cqw}
-  .ciel .nom {font-size:clamp(13px,2.46cqw,22px)}
+  .ciel .nom {font-size:clamp(12.35px,2.337cqw,20.9px)}
 }
 @container(max-width:519.99px) {
   .long {display:none}
   .court {display:block}
-  .ciel .nom {font-size:clamp(11px,3.24cqw,15px)}
+  .ciel .nom {font-size:clamp(11px,3.078cqw,14.25px)}
   .ciel li {--dim:max(27px,8.85cqw)}
   .ciel li:nth-child(3) {--decalage:1.5cqw}
   .ciel li:last-child {--decalage:-3.5cqw}

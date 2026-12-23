@@ -28,6 +28,47 @@ assert.equal(lecture('Prénom;E-mail\n'+'Essai;fictif@example.test\n'.repeat(500
 assert.equal(lecture('Prénom;E-mail\n<marque>;essai@example.test').acceptes.length,0);
 console.log("Lecture, séparateurs, dédoublonnage, erreurs, seuil et exemple OK")
 
+// Relire le CSV préparé après correction des colonnes. Les autres champs restent sur place.
+const entree = 'E-mail;Prénom;Supplément;Téléphone\n' +
+  'essai@example.test;"Démo ""A""; B";à ignorer;\n' +
+  'essai@example.test;Doublon;à ignorer;\n' +
+  ';Exemple;;+1 202 555 0144\n=erreur@example.test;Test;;';
+const retenus = lecture(entree);
+assert.deepEqual(retenus.ecarts, [[3,'double'],[4,'sansMail'],[5,'mail']]);
+const corrige = csv.csvContacts(retenus.acceptes);
+assert(!corrige.includes('ignorer') && !corrige.includes('Doublon'));
+assert.deepEqual(lecture(corrige).acceptes, retenus.acceptes);
+await assert.rejects(csv.lireFichier(new File(['test'], 'essai.pdf')), /format/);
+await assert.rejects(csv.lireFichier({size:2*1024*1024+1}), /taille/);
+assert.equal(await csv.lireFichier(new File([Uint8Array.of(0xe9)], 'exemple.CSV')), 'é');
+
+const programme = {programme:'Programme', semaine:'Semaine', seance:'Séance', exercice:'Exercice', series:'Séries', repetitions:'Répétitions'};
+const profil = {affichage:'Nom affiché', bio:'Bio', ville:'Ville', site:'Site web'};
+function fiche(source, libelles, corrections={}) {
+  const table = lireTableau(source);
+  const choix = {...csv.associerFiche(table[0], libelles), ...corrections};
+  return csv.preparerFiche(table, libelles, choix, libelles === profil);
+}
+const plan = 'Program,Week,Workout,Exercise,Sets,Reps,Extra\n' +
+  'Démo,1,A,Squat,3,8,exclu\nDémo,1,A,Presse,2,12,\n,2,,,5,6,\nDémo,2';
+const bilan = fiche(plan, programme);
+assert.equal(bilan.nombre, 2);
+assert.deepEqual(bilan.ecarts, [4,5]);
+assert.match(bilan.texte, /Exercice · Squat\nSéries · 3\nRépétitions · 8/);
+assert.match(bilan.texte, /Exercice · Presse/);
+assert(!bilan.texte.includes('exclu'));
+const ambigu = 'Exercice;Exercise;Séries\nSquat;Presse;3';
+assert.equal(fiche(ambigu, programme).nombre, 0);
+assert.equal(fiche(ambigu, programme, {exercice:1}).texte, 'Exercice · Presse\nSéries · 3');
+const coach = 'Display name;Biographie;City;Extra\nStudio;"Ligne 1\nLigne 2";Paris;à ignorer';
+assert.equal(fiche(coach, profil).texte, 'Nom affiché · Studio\nBio · Ligne 1\nLigne 2\nVille · Paris');
+assert.throws(() => fiche(coach+'\nStudio B;Test;Lyon;', profil), /profil/);
+assert.throws(() => fiche('Profile,City', profil), /aucune/);
+assert.equal(fiche('Extra;Autre\nTest;Démo', profil).nombre, 0);
+assert.equal(fiche('Séance;Exercice\n'+'A;Squat\n'.repeat(500), programme).nombre, 500);
+assert.throws(() => fiche('Séance;Exercice\n'+'A;Squat\n'.repeat(501), programme), /taille/);
+console.log('CSV des contacts, encodages, programmes, corrections, profil unique et colonnes exclues OK');
+
 // Fenêtres simulées pour tester le contrôle de l’origine et le canal à usage unique.
 let port = null, donnees = [], refus = 0;
 const site='https://ecleptic.health', consoleCoach='https://coach.ecleptic.health';

@@ -1,6 +1,15 @@
 /* Parcours fictif, entièrement local. Le dernier écran exige une confirmation. */
 (() => {
-  const en = document.documentElement.lang === "en";
+  const libelles = {
+    fr: ["Ce soir", "Demain"],
+    en: ["Tonight", "Tomorrow"],
+    es: ["Esta tarde", "Mañana"],
+    de: ["Heute Abend", "Morgen"],
+    it: ["Stasera", "Domani"],
+    nl: ["Vanavond", "Morgen"],
+    pt: ["Hoje à noite", "Amanhã"]
+  };
+  const [ceSoir, demain] = libelles[document.documentElement.lang.slice(0, 2)] || libelles.fr;
   const demo = document.querySelector("#demo");
   const scenes = [...demo.querySelectorAll(".scene")];
   const steps = demo.querySelector(".chapters");
@@ -10,22 +19,23 @@
   const next = arrows.querySelector(".next");
   const starts = scenes.map(scene => Number(scene.dataset.start)).concat(30);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const choices = demo.querySelector("fieldset");
+  const defaultDuration = demo.querySelector('[data-duration="30"]');
   const announcement = demo.querySelector("[role=status]");
   const validation = scenes.length - 2;
   let index = 0;
   let elapsed = 0;
   let visible = false;
-  let editing = false;
+  let selectedDuration = defaultDuration;
   let lastTick;
   let timer;
 
-  function setDuration(value) {
-    const minutes = Number(value);
+  function setDuration(button) {
+    selectedDuration = button;
+    const minutes = Number(button.dataset.duration);
     demo.querySelectorAll("[data-minutes]").forEach(node => { node.textContent = minutes; });
     demo.querySelectorAll("[data-course]").forEach(node => { node.textContent = minutes - 10; });
     demo.querySelectorAll("[data-jour]").forEach(node => {
-      node.textContent = minutes === 45 ? (en ? "Tomorrow" : "Demain") : (en ? "Tonight" : "Ce soir");
+      node.textContent = minutes === 45 ? demain : ceSoir;
     });
     demo.style.setProperty("--minutes", minutes);
   }
@@ -37,7 +47,6 @@
 
   function show(step, focus) {
     const direction = arrows.contains(document.activeElement) ? document.activeElement : null;
-    editing = false;
     index = step;
     elapsed = starts[index];
     lastTick = performance.now();
@@ -64,13 +73,14 @@
     clearInterval(timer);
     timer = null;
     const manual = reduced.matches || !("IntersectionObserver" in window);
+    const choosing = scenes[index].querySelector("[data-duration]:is(:focus,:hover)");
     const waiting = index === validation && elapsed >= starts[validation + 1];
     const finished = elapsed === 30;
     const inView = visible && !document.hidden;
     if (inView) demo.classList.add("active");
     demo.classList.toggle("paused", !inView);
     demo.classList.toggle("frozen", manual || waiting || finished);
-    if (!inView || manual || editing || waiting || finished) return;
+    if (!inView || manual || choosing || waiting || finished) return;
     lastTick = performance.now();
     timer = setInterval(() => {
       const now = performance.now();
@@ -84,8 +94,7 @@
   }
 
   function restart(focus) {
-    choices.querySelector('[value="30"]').checked = true;
-    setDuration(30);
+    setDuration(defaultDuration);
     show(0, focus);
     refresh();
   }
@@ -100,26 +109,24 @@
   previous.addEventListener("click", () => navigate(index - 1));
   next.addEventListener("click", () => navigate(index + 1));
   scenes.forEach((scene, i) => {
-    const action = scene.querySelector("[data-next]");
-    if (action) action.addEventListener("click", () => {
-      if (i !== index) return;
-      show(i + 1, true);
-      refresh();
-    });
+    for (const action of scene.querySelectorAll("[data-next]")) {
+      action.addEventListener("click", () => {
+        if (i !== index) return;
+        if (action.dataset.duration) setDuration(action);
+        show(i + 1, true);
+        refresh();
+      });
+    }
   });
-  // Laisser tout le temps voulu pour corriger la durée, y compris au clavier.
-  choices.addEventListener("focusin", () => {
-    editing = true;
-    refresh();
-  });
-  choices.addEventListener("change", event => {
-    setDuration(event.target.value);
-    editing = true;
-    refresh();
+  // Suspendre la démo pendant le choix et la reprendre si on quitte les trois boutons.
+  demo.querySelectorAll("[data-duration]").forEach(button => {
+    for (const event of ["focus", "blur", "pointerenter", "pointerleave"]) {
+      button.addEventListener(event, refresh);
+    }
   });
   demo.querySelector(".revise").addEventListener("click", () => {
     show(2, false);
-    choices.querySelector(":checked").focus({preventScroll:true});
+    selectedDuration.focus({preventScroll:true});
   });
   demo.querySelector(".replay").addEventListener("click", () => restart(true));
   document.querySelector('.hero a[href="#demo"]').addEventListener("click", event => {
@@ -129,40 +136,68 @@
   steps.hidden = false;
   arrows.hidden = false;
   demo.querySelectorAll(".scene-actions").forEach(node => { node.hidden = false; });
-  choices.hidden = false;
   restart(false);
+
+  // Chaque rangée attend d’entrer dans l’écran. Un défilement rapide garde l’ordre de lecture.
+  const fonctions = document.querySelector("#fonctions .features");
+  if (fonctions && !reduced.matches && "IntersectionObserver" in window) {
+    const elements = [...fonctions.children];
+    let prochaine = 0;
+    let depart = 0;
+    const apparitions = new IntersectionObserver(entrees => {
+      // Inclure aussi les rangées déjà dépassées lors d’un saut vers une ancre.
+      const derniere = Math.max(...entrees
+        .filter(entree => entree.isIntersecting || entree.boundingClientRect.top < 0)
+        .map(entree => elements.indexOf(entree.target)));
+      const maintenant = performance.now();
+      depart = Math.max(depart, maintenant);
+      while (prochaine <= derniere) {
+        const element = elements[prochaine++];
+        const attente = (depart - maintenant) + "ms";
+        element.style.setProperty("--attente-icone", attente);
+        element.classList.add("apparue");
+        apparitions.unobserve(element);
+        if (prochaine === elements.length) {
+          fonctions.style.setProperty("--derniere-icone", attente);
+          fonctions.classList.add("legendes");
+        }
+        depart += 100;
+      }
+    }, {rootMargin:"0px 0px -40px 0px"});
+    fonctions.classList.add("cascade");
+    elements.forEach(element => apparitions.observe(element));
+
+    function afficherTout() {
+      apparitions.disconnect();
+      fonctions.classList.replace("cascade", "immediate");
+    }
+    fonctions.addEventListener("focusin", afficherTout, {once:true});
+    reduced.addEventListener("change", afficherTout, {once:true});
+  }
+
+  // Retirer une demi-unité à l’espace entre l’offre et les icônes, de chaque côté du cuivre.
   const offre = document.querySelector(".hero .cta");
   const nutrition = document.querySelector("#nutrition a");
-  const chiffres = document.querySelector("#fonctions .stats");
-  const suivi = document.querySelector("#suivi-semaine");
-  const semaine = suivi.querySelector(".semaine");
-  const actions = scenes[0].querySelector(".scene-actions");
+  const bande = demo.closest("#entre-deux");
+  const assistant = document.querySelector("#ia");
+  const studio = assistant.querySelector(".studio");
   function espacerSections() {
-    // Mesurer le haut de la tuile au repos, sans son mouvement de flottement.
-    const logo = nutrition.getBoundingClientRect().top + parseFloat(getComputedStyle(nutrition).paddingTop);
-    const ecart = logo - offre.getBoundingClientRect().bottom;
-    const retrait = parseFloat(getComputedStyle(chiffres).paddingBottom) + steps.offsetHeight / 2;
-    demo.parentElement.style.marginTop = Math.max(0, ecart - retrait) + "px";
-
-    // Équilibrer le noir autour de la bande jaune avec le micro immobile de l’exemple masqué.
-    const micro = document.querySelector("#ia .take[hidden] .mic");
-    if (!micro || !semaine.offsetHeight) return;
-    const espace = micro.getBoundingClientRect().top - semaine.getBoundingClientRect().bottom;
-    const margeFleche = (arrows.offsetHeight - previous.querySelector("path").getBoundingClientRect().height) / 2;
-    const reste = demo.offsetHeight - actions.offsetTop - actions.offsetHeight + margeFleche;
-    suivi.style.setProperty("--espace-suivi", (espace - reste) + "px");
+    const icone = nutrition.getBoundingClientRect().top + parseFloat(getComputedStyle(nutrition).paddingTop);
+    const espace = icone - offre.getBoundingClientRect().bottom;
+    const retraitMicro = parseFloat(getComputedStyle(studio).paddingTop);
+    const marge = retrait => `calc(${espace - retrait}px - var(--unite) / 2)`;
+    bande.style.marginTop = marge(0);
+    assistant.style.marginTop = marge(retraitMicro);
   }
-  // Mesurer une fois la fiche affichée par semaine.js, avant l'accès par ancre.
-  document.addEventListener("DOMContentLoaded", espacerSections, {once:true});
+  espacerSections();
   if ("ResizeObserver" in window) {
     const tailles = new ResizeObserver(espacerSections);
     tailles.observe(document.querySelector(".hero"));
-    tailles.observe(offre);
-    tailles.observe(demo);
-    tailles.observe(suivi.querySelector(".legende-semaine"));
-    tailles.observe(document.querySelector("#ia .studio"));
+    tailles.observe(document.querySelector(".hero-foot"));
+    tailles.observe(nutrition);
   }
   window.addEventListener("resize", espacerSections);
+
   document.addEventListener("visibilitychange", refresh);
   reduced.addEventListener("change", refresh);
   if ("IntersectionObserver" in window) {

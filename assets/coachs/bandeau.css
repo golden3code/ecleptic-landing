@@ -29,6 +29,7 @@
 .bandeau :is(nav>a,.rubrique>a,summary) {
   display:flex; align-items:center; padding:4px 12px; min-height:32px; color:var(--gris-menu);
 }
+.bandeau :is(nav>a,.rubrique>a)[aria-current] { color:var(--cuivre) }
 .bandeau .rubrique summary { width:12px; margin-left:-12px; padding:0; justify-content:center }
 .bandeau .rubrique summary:focus-visible::after { display:block; content:"⌄"; margin:0 }
 .bandeau .panel {
@@ -37,10 +38,28 @@
 }
 .bandeau .panel .wrap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 40px }
 .bandeau .panel .label,.bandeau .panel .link { font-size:11px; letter-spacing:.22em; text-transform:uppercase }
-.bandeau .panel .label { font-weight:400; color:white }
+.bandeau .panel .label { font-weight:400; color:white; margin:0 0 16px }
 .bandeau .panel a { display:block; padding:9px 0; font-size:18px; font-weight:600; color:white; letter-spacing:0 }
+.bandeau .panel .entree-menu { display:flex; align-items:center; gap:14px; padding-block:12px; font-size:clamp(16px,1.6vw,18px) }
+.bandeau .panel .entree-menu + .link { margin:16px 0 0 48px }
+.bandeau .picto-menu {
+  box-sizing:border-box; width:34px; height:34px; flex:none; padding:6px;
+  fill:none; stroke:var(--face); stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round;
+}
+/* Les guides ont le même bandeau, mais ne chargent pas la feuille des pages Coach. */
+#contenu > article { overflow-wrap:anywhere }
+/* Conserver l’animation lettre par lettre des titres, y compris les mots composés très longs. */
+#contenu > article h1 .w { max-width:100%; white-space:normal }
+@media (max-width:480px) {
+  #contenu > article:is(:lang(de),:lang(nl)) { hyphens:auto; hyphenate-limit-chars:12 4 4 }
+}
+.bandeau .honey { --face:#ffc24b }
+.bandeau .ivory { --face:#ffe7b9 }
+.bandeau .copper { --face:#da8c52 }
+.bandeau .amber { --face:#f9a526 }
 .bandeau .panel small { display:block; font-size:13px; font-weight:400; color:var(--gris-menu) }
 .bandeau .panel a:hover { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
+.bandeau .panel .entree-menu:is(:hover,:focus-visible) { color:var(--gold); text-decoration:none }
 /* La hauteur reste commune aux trois rubriques pendant le passage de l’une à l’autre. */
 @property --hauteur-panneau {
   syntax:"<length>"; inherits:true; initial-value:0px;
@@ -92,7 +111,7 @@
   max-height:calc(100dvh - var(--bar)); overflow:auto; background:#0b0a08;
   border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 30px #0007;
 }
-.languages a { font-size:16px; padding:0 10px; min-height:44px; border-radius:8px }
+.languages a { font-size:16px; padding:0 10px; min-height:44px; border-radius:8px; white-space:nowrap }
 .languages a:hover,.languages a:focus-visible { background:#ffffff0d; color:white }
 .languages a[aria-current] { color:var(--cuivre) }
 .code-langue { width:20px; font-size:12px; text-align:center }
@@ -110,7 +129,7 @@
   background:var(--cuivre); color:#0b0a08; transition:none;
 }
 @media (hover:hover) {
-  .bandeau :is(nav>a,.rubrique>a,summary):hover { color:white }
+  .bandeau :is(nav>a,.rubrique>a,summary):not([aria-current]):hover { color:white }
   .bandeau .top>.btn:hover { background:#d47833 }
 }
 .bandeau .top>.btn:active { background:#c66b29 }
@@ -122,7 +141,7 @@
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   @supports (background-clip:text) or (-webkit-background-clip:text) {
-    body:not(.still) .bandeau :is(nav>a,.rubrique>a,summary):hover {
+    body:not(.still) .bandeau :is(nav>a,.rubrique>a,summary):not([aria-current]):hover {
       color:transparent;
       background:linear-gradient(108deg,var(--gris-menu) 44%,#fff 50%,var(--gris-menu) 56%) 0 0 / 300% 100% no-repeat;
       -webkit-background-clip:text; background-clip:text; animation:reflet-texte .9s ease-out;
@@ -143,9 +162,19 @@
     }
   }
 }
-@media (min-width:1001px) and (max-width:1100px) {
+@media (min-width:1001px) {
+  .bandeau .brand,.bandeau .top>.btn { flex-shrink:0 }
+  .bandeau nav>a { white-space:nowrap }
+}
+@media (min-width:1001px) and (max-width:1140px) {
   .bandeau :is(nav>a,.rubrique>a,summary) { padding-inline:8px }
   .bandeau .brand { margin-right:12px }
+  .bandeau .top { width:calc(100% - 40px) }
+}
+@media (min-width:1001px) and (max-width:1070px) {
+  .bandeau .brand { letter-spacing:.24em }
+  .bandeau nav { font-size:16px }
+  .bandeau .top>.btn { font-size:15px; padding-inline:10px }
 }
 @media (max-width:1000px), (hover:none) {
   .bandeau summary::after { content:"⌄"; display:block; margin-left:auto }
@@ -154,14 +183,15 @@
   .bandeau .rubrique summary::after { margin:0 }
 }
 /* Laisser la place des trois chevrons tactiles sur les tablettes en paysage. */
-@media (hover:none) and (min-width:1001px) and (max-width:1360px) {
+@media (hover:none) and (min-width:1001px) and (max-width:1420px) {
   .bandeau .top { width:calc(100% - 32px) }
   .bandeau .brand { margin-right:8px }
   .bandeau :is(nav>a,summary) { padding-inline:6px }
   .bandeau .rubrique>a { padding-inline:4px 0 }
 }
-@media (hover:none) and (min-width:1001px) and (max-width:1090px) {
-  .bandeau:lang(fr) .brand { font-size:clamp(13px,2.5vw - 12px,15px); letter-spacing:clamp(.14em,4vw - 38px,.42em) }
+@media (hover:none) and (min-width:1001px) and (max-width:1200px) {
+  .bandeau .brand { font-size:clamp(13px,2vw - 7px,15px); letter-spacing:clamp(.10em,2.2vw - 20.5px,.42em) }
+  .bandeau nav { font-size:16px }
 }
 @media (max-width:1000px) {
   .bandeau { --bar:66px; max-height:100dvh; overflow:auto }
@@ -188,17 +218,35 @@
   .bandeau .rubrique summary::after { margin-left:auto }
   .languages { margin-left:0 }
   .languages>div { position:static; box-shadow:none; margin-bottom:8px; max-height:none }
+  .bandeau:has(.top>.languages[open]) { overflow:visible }
+  .top>.languages summary { justify-content:center; min-width:40px; font-size:15px; font-weight:600; gap:4px }
+  .top>.languages summary::after { margin:0 }
+  .top>.languages>div {
+    position:absolute; top:calc(100% + 9px); right:-20px; left:auto; max-height:calc(100dvh - var(--bar));
+    width:max-content; max-width:calc(100vw - 28px); box-sizing:border-box;
+  }
+  .top>.languages a { white-space:normal }
   .bandeau .panel { position:static; max-height:none; box-shadow:none; padding:8px 0 22px 12px }
   .bandeau .panel .wrap { width:100%; grid-template-columns:1fr; gap:12px }
+  .bandeau .panel .label { margin-bottom:8px }
   .bandeau .panel a { font-size:16px; padding:12px 0 }
-  .bandeau .rubrique:first-child .panel small { display:none }
-  .bandeau .panel small { margin-top:4px }
+  .bandeau .panel .entree-menu { padding-block:9px; gap:12px }
+  .bandeau .picto-menu { width:30px; height:30px; padding:5px }
+  .bandeau .panel .entree-menu + .link { margin:6px 0 0 42px }
+  .bandeau .panel small { margin-top:2px }
 }
 @media (max-width:760px) {
   .js .bandeau { position:sticky; top:0 }
 }
 @media (max-width:420px) {
   .bandeau .top { width:calc(100% - 32px) }
+}
+@media (max-width:495px) {
+  .top>.languages summary .flag { display:none }
+  .bandeau .top { width:calc(100% - 24px) }
+  .bandeau .brand { letter-spacing:.14em; gap:.4em }
+  .bandeau .top>.btn { font-size:14px; padding-inline:9px; margin-left:2px }
+  .js .bandeau .toggle { margin-left:0 }
 }
 @media (max-width:389px) {
   .bandeau .top>.btn { padding-inline:10px; font-size:14px }
@@ -210,4 +258,18 @@
   .bandeau .top { width:calc(100% - 24px) }
   .bandeau .brand { letter-spacing:clamp(.08em,6vw - 18.5px,.29em); gap:.4em }
   .bandeau .top>.btn { padding-inline:9px }
+}
+@media (max-width:379px) {
+  .bandeau .brand { font-size:11px; letter-spacing:.08em }
+  .bandeau .brand img { width:24px }
+  .bandeau .top>.btn { font-size:13px; padding-inline:7px }
+}
+@media (max-width:349px) {
+  .bandeau .top { width:calc(100% - 16px) }
+  .bandeau .brand { letter-spacing:.025em; gap:.3em }
+  .bandeau .brand img { width:20px }
+  .top>.languages summary { min-width:35px; font-size:14px }
+  .bandeau .top>.btn { padding-inline:6px; font-size:12px }
+  .js .bandeau .toggle { margin-right:-6px; width:36px }
+  .bandeau .toggle::before,.bandeau .toggle::after { left:10px }
 }

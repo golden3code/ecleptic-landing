@@ -6,6 +6,20 @@
   const toggle = header.querySelector(".toggle");
   const menus = [...header.querySelectorAll("details")];
   const desktop = matchMedia("(min-width:1001px) and (hover:hover)");
+  const mobile = matchMedia("(max-width:1000px)");
+  const langues = header.querySelector(".languages");
+  const guides = langues.nextElementSibling;
+  // Le même sélecteur reste accessible sans déplier le menu sur petit écran.
+  function placerLangues() {
+    langues.open = false;
+    if (mobile.matches) toggle.before(langues);
+    else guides.before(langues);
+  }
+  placerLangues();
+  mobile.addEventListener("change", placerLangues);
+  langues.addEventListener("toggle", () => {
+    if (mobile.matches && langues.open) toggle.setAttribute("aria-expanded", "false");
+  });
   let timer;
 
   // Le navigateur peut signaler une nouvelle entrée sous la souris restée en place.
@@ -131,10 +145,12 @@
   // Conserver l’invitation entre guides, pages Coach et inscription.
   const invite = new URLSearchParams(location.search).get("invite");
   if (invite && /^[A-Za-z0-9_-]{1,128}$/.test(invite)) {
-    const trial = header.querySelector("[data-essai]").getAttribute("href");
+    const trial = header.querySelector("[data-essai]")?.href;
     for (const link of document.querySelectorAll("a[href]")) {
       const url = new URL(link.href);
-      if (url.href !== trial && !(url.origin === location.origin && /^\/(coachs|en\/coaches)\//.test(url.pathname))) continue;
+      const local = url.origin === location.origin &&
+        /^\/(coachs|en\/coaches|(?:es|de|it|nl|pt)\/(?:ecleptic-coach|entrenadores|personal-trainer))\//.test(url.pathname);
+      if (!local && !(url.protocol === "https:" && url.href === trial)) continue;
       if (link.getAttribute("href").startsWith("#")) continue;
       url.searchParams.set("invite", invite);
       link.href = url.href;

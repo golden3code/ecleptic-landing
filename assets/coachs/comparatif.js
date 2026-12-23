@@ -1,7 +1,15 @@
 /* Les 15 pages restent utilisables sans script. Pour changer de colonne, on
    relit la fiche HTML locale de la marque, seule source des valeurs affichées. */
 (() => {
-  const en = document.documentElement.lang === "en";
+  const [et, erreur] = {
+    fr: ["et", "Chargement impossible. Vérifie ta connexion et réessaie."],
+    en: ["and", "Could not load. Check your connection and try again."],
+    es: ["y", "No se ha podido cargar. Comprueba tu conexión e inténtalo de nuevo."],
+    de: ["und", "Laden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."],
+    it: ["e", "Caricamento non riuscito. Controlla la connessione e riprova."],
+    nl: ["en", "Laden mislukt. Controleer je verbinding en probeer het opnieuw."],
+    pt: ["e", "Não foi possível carregar. Verifique sua conexão e tente novamente."]
+  }[document.documentElement.lang.slice(0, 2)];
   const tableau = document.querySelector(".consoles");
   const menus = [...tableau.querySelectorAll(".choix-marque")];
   const accueil = !!document.querySelector(".panorama");
@@ -15,6 +23,32 @@
   let operation = 0;
   const effectifs = [...document.querySelectorAll(".par-effectif input")];
   const seuils = document.querySelectorAll('.comparaison input[name="effectif"]');
+  const racine = new URL(accueil ? "./" : "../", location.href).pathname;
+  const retours = [...document.links].filter(lien =>
+    lien.origin === location.origin && lien.pathname === racine &&
+    !lien.getAttribute("href").startsWith("#") && !lien.hasAttribute("data-setlang"));
+  const langues = document.querySelectorAll(".languages a");
+  const fiches = document.querySelectorAll('.panorama tr[data-editeur]:not([data-editeur=""]) th a');
+
+  // Ne recopier que les choix du tableau. Chaque lien garde sa langue, son ancre et son invitation.
+  function synchroniserLiens() {
+    const nombre = document.querySelector('.comparaison input:checked').value;
+    function regler(lien, premiere, seconde) {
+      const url = new URL(lien.href);
+      if (premiere) url.searchParams.set("console", premiere);
+      url.searchParams.set("avec", seconde);
+      url.searchParams.set("eleves", nombre);
+      lien.href = url.href;
+    }
+    for (const lien of retours) regler(lien, choix[0], choix[1]);
+    for (const lien of langues) regler(lien, accueil && choix[0], choix[1]);
+    for (const lien of fiches) {
+      // La fiche place la marque cliquée au centre. Garder l'autre marque à droite.
+      const marque = lien.closest("tr").dataset.editeur;
+      regler(lien, null, marque === choix[1] ? choix[0] : choix[1]);
+    }
+  }
+
   function effectif(nombre) {
     effectifs.forEach(input => { input.checked = input.value === nombre; });
   }
@@ -23,6 +57,7 @@
     const url = new URL(location.href);
     url.searchParams.set("eleves", input.value);
     history.replaceState(history.state, "", url);
+    synchroniserLiens();
   }));
 
   function actualiser() {
@@ -37,6 +72,7 @@
     for (const tr of document.querySelectorAll("[data-editeur]")) {
       tr.classList.toggle("selection", choix.includes(tr.dataset.editeur));
     }
+    synchroniserLiens();
   }
 
   async function fiche(slug) {
@@ -70,7 +106,7 @@
       choix = demande;
       actualiser();
       statut.classList.add("hors-ecran");
-      statut.textContent = "Ecleptic, " + menus.map(m => m.querySelector("[aria-current]").textContent).join(en ? " and " : " et ");
+      statut.textContent = "Ecleptic, " + menus.map(m => m.querySelector("[aria-current]").textContent).join(" " + et + " ");
       const url = new URL(location.href);
       parametres.forEach((nom, i) => {
         if (choix[i] === defaut[i]) url.searchParams.delete(nom);
@@ -80,7 +116,7 @@
     } catch {
       if (id !== operation) return;
       statut.classList.remove("hors-ecran");
-      statut.textContent = en ? "Could not load. Check your connection and try again." : "Chargement impossible. Vérifie ta connexion et réessaie.";
+      statut.textContent = erreur;
     }
   }
 
@@ -125,7 +161,6 @@
       }
     });
   });
-  actualiser();
   const url = new URL(location.href);
   // Les anciens liens à cinq élèves s’ouvrent au premier seuil encore proposé.
   if (url.searchParams.get("eleves") === "5") {
@@ -134,6 +169,7 @@
   }
   const nombre = url.searchParams.get("eleves");
   if (effectifs.some(input => input.value === nombre)) effectif(nombre);
+  actualiser();
   const paire = parametres.map((nom, i) => {
     const slug = url.searchParams.get(nom);
     return (accueil || i === 1) && marques.has(slug) ? slug : defaut[i];

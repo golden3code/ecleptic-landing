@@ -50,10 +50,8 @@
 .assistant img { display:inline-block; width:17px; height:17px; vertical-align:middle; margin:0 6px 2px 0 }
 .inconnu { color:var(--muted) }
 .inconnu::before { content:"×"; color:#f67973; margin-right:6px; font-size:16px }
-.preuve,.refs a { display:inline-block; min-width:21px; text-align:center; color:var(--muted); line-height:22px; font-size:12px }
-.refs { vertical-align:3px; white-space:nowrap }
-.refs a { text-decoration:underline; text-underline-offset:3px }
-.preuve:hover,.refs a:hover { color:var(--gold) }
+.refs a { display:inline-block; text-align:center; color:var(--muted); line-height:22px; font-size:12px; text-decoration:underline; text-underline-offset:3px }
+.releve a:hover { color:var(--gold) }
 .methode { max-width:820px; margin-top:32px; line-height:1.8 }
 .comparatif #prix { scroll-margin-top:var(--entete) }
 .comparatif #prix>.note { max-width:710px }

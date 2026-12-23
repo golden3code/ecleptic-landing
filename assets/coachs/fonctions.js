@@ -114,6 +114,124 @@
       }
     }
     pinceau.putImageData(sortie,0,0);
+    if (ouverture && !loupe.classList.contains('prete')) {
+      ouverture.deformer = preparerDistorsion(pinceau, sortie);
+    }
+  }
+
+  // La trajectoire continue même si la photo tarde à charger ou change au survol.
+  let ouverture;
+  function animerOuverture() {
+    const liste = ciel.querySelector('ul');
+    const animations = liste.getAnimations?.({subtree:true}) || [];
+    const sortie = animations.find(a => a.animationName === 'deployer');
+    const noms = animations.filter(a => a.animationName === 'reveler');
+    if (!sortie || !noms.length) return;
+    const {delay: debutSortie, endTime: arrivee} = sortie.effect.getComputedTiming();
+    const horaires = noms.map(a => a.effect.getComputedTiming());
+    const fin = Math.max(...horaires.map(h => h.endTime));
+    const dernier = noms[horaires.findIndex(h => h.endTime === fin)];
+    function progression(temps, debut, terme) {
+      const t = Math.max(0, Math.min(1, (temps - debut) / (terme - debut)));
+      return t * t * (3 - 2 * t);
+    }
+    // Le déplacement tangentiel r(1-r²)² est maximal à r² = 1/5.
+    // Le verre lit les pixels à rebours du déplacement visible.
+    function angleVisible(force, rotation) {
+      const torsion = force * (1 - 1/5) ** 2;
+      return Math.atan2(-rotation * torsion, 1 + .6 * torsion) * 180 / Math.PI;
+    }
+    const amplitude = .94, forceInverse = .7, depassement = 4;
+    const sommet = angleVisible(forceInverse, -amplitude);
+    // Chaque nom relâche une part de la torsion jusqu'au freinage final.
+    function torsionRestante(temps) {
+      let retour = 0;
+      for (const {delay, endTime, duration} of horaires) {
+        retour += progression(temps, Math.max(arrivee, delay - duration / 2), Math.min(fin, endTime + duration / 2));
+      }
+      return 1 - retour / horaires.length;
+    }
+    // Raccorder la courbe à la vitesse mesurée sur 2 ms. Le facteur cubique
+    // annule la vitesse et l'accélération à la fin, sans prolonger l'ouverture.
+    const dureeFreinage = 400, freinage = fin - dureeFreinage;
+    const reste = torsionRestante(freinage);
+    const vitesse = (torsionRestante(freinage - 1) - torsionRestante(freinage + 1)) / 2;
+    const pente = 3 - vitesse * dureeFreinage / reste;
+    ouverture = {};
+    function dessiner() {
+      const temps = dernier.currentTime;
+      if (temps == null || temps >= fin) {
+        liste.style.removeProperty('--orbite');
+        ouverture.deformer?.(0, 0);
+        ouverture = null;
+        return;
+      }
+      // Garder l'aspiration au centre pendant que la rotation change de sens.
+      const inversion = progression(temps, debutSortie, arrivee);
+      const rotation = amplitude * (1 - 2 * inversion);
+      const t = (temps - freinage) / dureeFreinage;
+      const tension = t <= 0 ? torsionRestante(temps) : reste * (1 - t) ** 3 * Math.exp(pente * t);
+      const intensite = 1 - (1 - forceInverse) * inversion;
+      const force = progression(temps, 0, debutSortie) * intensite * tension;
+      if (temps >= debutSortie) {
+        const angle = angleVisible(force, rotation);
+        const orbite = temps < arrivee ? angle - sommet + depassement : depassement * angle / sommet;
+        liste.style.setProperty('--orbite', orbite + 'deg');
+      }
+      ouverture.deformer?.(force, rotation, progression(temps, freinage, freinage + dureeFreinage / 2));
+      requestAnimationFrame(dessiner);
+    }
+    requestAnimationFrame(dessiner);
+  }
+
+  function preparerDistorsion(pinceau, image) {
+    const {width, height} = image;
+    const entree = image.data;
+    const originale = new Uint32Array(entree.buffer);
+    const vue = pinceau.createImageData(width, height);
+    const sortie = vue.data;
+    const pixels = new Uint32Array(sortie.buffer);
+    pixels.set(originale);
+    // Le verre et ses reflets restent fixes. Ne recalculer que la partie centrale.
+    const rx = width * .41, ry = height * .41;
+    const gauche = Math.floor(width / 2 - rx), haut = Math.floor(height / 2 - ry);
+    return (force, rotation, lissage) => {
+      const actif = pinceau.canvas.classList.contains('actif');
+      if (!actif || force === 0) {
+        pinceau.putImageData(image, 0, 0);
+        if (!actif) ouverture.deformer = null;
+        return;
+      }
+      for (let v = haut; v < height - haut; v++) {
+        const y = (v + .5 - height / 2) / ry;
+        const debut = v * width;
+        for (let u = gauche; u < width - gauche; u++) {
+          const x = (u + .5 - width / 2) / rx;
+          const bord = 1 - x*x - y*y;
+          if (bord <= 0) continue;
+          const torsion = force * bord * bord;
+          const sx = u + torsion * (.6*x - rotation*y) * rx;
+          const sy = v + torsion * (.6*y + rotation*x) * ry;
+          const px = (sx + .5) | 0, py = (sy + .5) | 0;
+          if (!lissage) {
+            pixels[debut + u] = originale[py * width + px];
+            continue;
+          }
+          // Passer progressivement du pixel le plus proche à la position exacte.
+          // Toute la zone centrale est opaque, seules les trois couleurs varient.
+          const ax = px + (sx - px) * lissage, ay = py + (sy - py) * lissage;
+          const tx = ax - (ax | 0), ty = ay - (ay | 0);
+          const i = ((ay | 0) * width + (ax | 0)) * 4;
+          const k = i + 4 * width, j = 4 * (debut + u);
+          for (let c = 0; c < 3; c++) {
+            const premier = entree[i+c] * (1-tx) + entree[i+4+c] * tx;
+            const second = entree[k+c] * (1-tx) + entree[k+4+c] * tx;
+            sortie[j+c] = premier * (1-ty) + second * ty;
+          }
+        }
+      }
+      pinceau.putImageData(vue, 0, 0, gauche, haut, width - 2*gauche, height - 2*haut);
+    };
   }
 
   // Ne charger que la capture consultée. Son nom reste le même dans les deux langues.
@@ -213,5 +331,6 @@
     clearTimeout(relecture);
     relecture = setTimeout(() => montrer(courant), 120);
   });
+  animerOuverture();
   montrer(courant);
 })();
