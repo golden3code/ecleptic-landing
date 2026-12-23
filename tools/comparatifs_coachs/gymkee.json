@@ -1,0 +1,56 @@
+{
+  "nom": "Gymkee",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://gymkee.com/fr/coach/pricing/",
+    "2": "https://gymkee.com/fr/coach/gestion-clients/suivi-clients/",
+    "3": "https://gymkee.com/fr/help/coach/connecter-claude-ou-chatgpt-a-gymkee/",
+    "4": "https://gymkee.com/fr/a-propos/",
+    "5": "https://gymkee.com/fr/faq/",
+    "6": "https://gymkee.com/fr/coach/paiements/abonnements/",
+    "7": "https://gymkee.com/help/coach/understanding-client-health-data-on-gymkee/",
+    "8": "https://gymkee.com/coach/client-mobile-app/",
+    "9": "https://gymkee.com/coach/pricing/"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Sans engagement mensuel, Starter à 34 € HT pour 5 clients, Pro à 79 € HT pour 35 et Business à 149 € HT sans plafond.",
+    "base": "Mensuel HT",
+    "exemples": {
+      "5": "Starter · 34 €",
+      "10": "Pro · 79 €",
+      "20": "Pro · 79 €",
+      "40": "Business · 149 €"
+    },
+    "marche": "Site francophone",
+    "pays": "Non indiqué sur son site",
+    "palier": "Starter / Pro / Business",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[7],"texte":"Score quotidien de récupération dans la fiche santé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[2,7],"texte":"Durée et efficacité du sommeil.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Sommeil suivi comme habitude personnalisée."},
+    "photo": {"sources":[4,5],"texte":"Analyse de la photo par IA.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "croisements": {"sources":[2],"texte":"Vue des séances, des habitudes et de la nutrition.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[1],"texte":"Plus de 550 exercices filmés en 4K. Ajouts illimités.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[5],"texte":"Vidéos par type de matériel.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[1],"texte":"Plus de 100 recettes dès Starter.","pays":"Non indiqué sur son site","palier":"Starter / Pro / Business","date":"2026-12-22"},
+    "complements": {"sources":[8],"texte":"Suivi par habitude.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "assistants": {"sources":[3],"texte":"Claude et ChatGPT.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Via Dwayne, l’assistant de Gymkee."},
+    "outils": {"sources":[3,1],"texte":"Séances et import d’exercices selon le palier.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Préparation de séances et import d’exercices avec l’IA selon la formule."},
+    "plafond": {"sources":[1,3,5],"texte":"3 500 à 47 000 crédits inclus par mois.","pays":"Non indiqué sur son site","palier":"Starter / Pro / Business / Custom","date":"2026-12-22","detail":"Crédits partagés avec Dwayne. Recharges payantes."},
+    "agenda": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "paiements": {"sources":[5,6,1],"texte":"Paiements et factures. 0,97 % + frais Stripe.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[6],"texte":"Page de vente par produit avec lien de paiement.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"14 jours sans carte.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Import par IA en Pro, contenu à la demande illimité en Business.","pays":"Non indiqué sur son site","palier":"Starter / Pro / Business","date":"2026-12-22"},
+    "appli": {"sources":[8,9],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"5, 35 ou sans plafond en Business.","pays":"Non indiqué sur son site","palier":"Starter / Pro / Business","date":"2026-12-22"}
+  }
+}

@@ -294,3 +294,74 @@ travail : les points restants sont marqués NON VÉRIFIÉ.
 11. « Personal trainer est une profession réglementée en Flandre. » Rien de tel n'a été trouvé : l'arrêté de 2014 reconnaît une qualification sans l'imposer.
 12. « L'AOV est obligatoire pour les zzp'ers. » Pas encore : c'est un projet dont la date d'entrée en vigueur n'est pas connue.
 13. Version anglaise : ne pas transposer le « taux d'exemple de 25,8 % », les numéros d'urgence américains et britanniques, ni la recommandation de la Commission française des clauses abusives. Ils n'ont pas d'équivalent néerlandais.
+
+## Complément du 22 décembre 2026 pour les guides de création et de vente
+
+Relevés sur les sites publics officiels, à actualiser avant utilisation individuelle. Chaque point porte sur le territoire indiqué. Les exemples chiffrés des guides sont fictifs.
+
+- Pays-Bas, le métier de coach sportif ordinaire est accessible sans diplôme imposé. L’assureur peut demander un titre et les professions de santé gardent leurs propres règles. [www.kvk.nl](https://www.kvk.nl/starten/zelfstandig-coach-worden-zo-pak-je-dat-aan/)
+- Pays-Bas, 9 % sous conditions si le prestataire met l’installation à disposition pour la pratique sportive. Encadrement seul à 21 %. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/diensten_9_btw/sportbeoefening_waaronder_zwembaden_en_sauna/gelegenheid_geven_om_te_sporten/gelegenheid_geven_om_te_sporten)
+- Pays-Bas, plafond de 20 000 € sur l’année de demande et la précédente, au sens de la KOR. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/kor-voorwaarden)
+- Pays-Bas, mentions de la facture ordinaire avec TVA. Les cas particuliers et les opérations étrangères exigent un contrôle séparé. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/factuureisen/factuureisen)
+- Pays-Bas, assurance des préjudices financiers liés aux fautes professionnelles. Vérifier les exclusions et les exigences du donneur d’ordre. [ondernemersplein.overheid.nl](https://ondernemersplein.overheid.nl/bedrijfsvoering/verzekeringen/verzekering-beroepsaansprakelijkheid/)
+- Pays-Bas, le titre de diététicien figure parmi les titres de formation protégés de l’article 34. Pas d’enregistrement BIG au titre de cette profession. Précise le point resté ouvert dans F1. [www.bigregister.nl](https://www.bigregister.nl/registratie/overige-beroepen)
+- Pays-Bas, qualification selon notamment autonomie, bénéfice, risque et activité. Un autre revenu du travail peut relever d’une autre catégorie. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/wanneer_bent_u_ondernemer_voor_de_inkomstenbelasting/)
+- Pays-Bas, horaire et intégration dans l’organisation comptent parmi les indices. Aucune conclusion à partir d’un seul critère. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/nl/arbeidsrelaties/content/)
+- Pays-Bas, responsabilité d’exploitation liée aux dommages matériels ou corporels causés à autrui. Vérifier l’étendue concrète. [ondernemersplein.overheid.nl](https://ondernemersplein.overheid.nl/bedrijfsvoering/verzekeringen/verzekering-bedrijfsaansprakelijkheid/)
+- Pays-Bas, en règle générale une facture entre entrepreneurs, en principe pas pour les clients particuliers ordinaires. Exceptions. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/wie_zijn_verplicht_te_factureren)
+- Pays-Bas, les kinésithérapeutes sont parmi les professions de l’article 3 soumises à enregistrement. [www.bigregister.nl](https://www.bigregister.nl/registratie)
+- Pays-Bas, zzp est une manière de travailler. L’inscription porte sur la forme juridique. [www.kvk.nl](https://www.kvk.nl/starten/kan-ik-me-bij-kvk-inschrijven-als-zzper-of-freelancer/)
+- Pays-Bas, vente en ligne aux consommateurs, informations, prix avec taxe, bouton de paiement, confirmation et fonctionnalité de rétractation quand applicable. [ondernemersplein.overheid.nl](https://ondernemersplein.overheid.nl/wetten-en-regels/regels-voor-online-verkoop/)
+- Pays-Bas, service à distance en principe quatorze jours, exceptions à vérifier. Perte du droit pour contenu numérique sous conditions. [consument.acm.nl](https://consument.acm.nl/aankoop-dienst-annuleren/bedenktijd)
+- Pays-Bas, information et preuve du consentement, à distinguer du fondement supplémentaire pour la santé. [autoriteitpersoonsgegevens.nl](https://autoriteitpersoonsgegevens.nl/themas/basis-avg/avg-algemeen/grondslag-toestemming)
+- Pays-Bas, un simple défilement ne manifeste pas un consentement valable pour le suivi. [autoriteitpersoonsgegevens.nl](https://autoriteitpersoonsgegevens.nl/themas/internet-slimme-apparaten/cookies/tracking-cookies)
+- Union européenne, répartition des rôles selon les décisions sur les finalités et moyens, vérifier la mission concrète. [www.edpb.europa.eu](https://www.edpb.europa.eu/sme/learn-the-basics/data-controller-or-data-processor_nl)
+- Pays-Bas, communication préalable et distinction des listes noire et grise. Une autre clause peut aussi être injuste. [consument.acm.nl](https://consument.acm.nl/algemene-voorwaarden)
+- Pays-Bas, résiliation durant une reconduction tacite à distinguer d’un nouveau contrat et des adhésions associatives. [consument.acm.nl](https://consument.acm.nl/aankoop-dienst-annuleren/abonnement-opzeggen)
+- Belgique, seuil 2026 de 25 000 € hors taxe réduit en proportion en cas de début d’activité en cours d’année. Ne pas extrapoler aux années suivantes. [financien.belgium.be](https://financien.belgium.be/nl/ondernemingen/btw/btw-plicht/vrijstellingsregeling)
+- Belgique, facturation électronique structurée pour les opérations nationales B2B concernées depuis janvier 2026, y compris les petites entreprises sous franchise. Exceptions et opérations avec particuliers à distinguer. [efactuur.belgium.be](https://efactuur.belgium.be/nl/article/voor-wie-wordt-e-facturatie-verplicht)
+- Pays-Bas, signaler immédiatement le franchissement. L’opération qui franchit la limite relève du régime normal pour tout son montant. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/afmelden-kor)
+- Pays-Bas, sous la KOR pas de TVA facturée ni de déduction sur les achats affectés aux opérations exonérées. Distinguer une vente internationale. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/hoe_werkt_de_btw/kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling/wat-betekent-meedoen-met-de-kleineondernemersregeling)
+- Pays-Bas, facture numérique, accord du destinataire, authenticité, intégrité et lisibilité. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/facturen_maken)
+- Pays-Bas, en cas de maladie une adaptation individuelle peut être nécessaire. Orienter vers un diététicien, sans prescription. [www.voedingscentrum.nl](https://www.voedingscentrum.nl/encyclopedie/ziekten.aspx)
+- Union européenne, données sensibles, restriction de finalité et sécurité, en complément de la fiche UE. [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2016/679/2016-05-04)
+- Pays-Bas, échéance ordinaire le quinze du mois suivant la prestation pour les opérations visées. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_aangifte_doen_en_betalen/bereken_het_bedrag/hoe_berekent_u_het_btw_bedrag/factuurstelsel)
+- Pays-Bas, pour les titres disponibles, extrait officiel téléchargeable. Ne pas le supposer pour un certificat privé. [www.duo.nl](https://www.duo.nl/particulier/uittreksel-diplomagegevens-downloaden.jsp)
+- Belgique, droit de rétractation en vente à distance entre professionnel et consommateur sous réserve des exceptions. [economie.fgov.be](https://economie.fgov.be/nl/themas/verkoop/reglementering/herroepingstermijnen/herroepingsrecht-bij-aankoop)
+- Belgique, reconnaissance par la Communauté et visa fédéral pour exercer la diététique. [www.health.belgium.be](https://www.health.belgium.be/nl/professionals/gezondheidsprofessionals/menselijke-gezondheid/gezondheidszorgberoepen/toegang-tot-gezondheidszorgberoepen/paramedische-beroepen/dietist)
+- Pays-Bas, conservation habituelle de sept ans, facture numérique conservée sous format numérique. Exceptions à dix ans. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/administratie_bijhouden/facturen_maken/uw_facturen_bewaren)
+- Belgique, démarche au guichet d’entreprises pour l’inscription à la Banque-Carrefour des Entreprises avant l’activité individuelle. [business.belgium.be](https://business.belgium.be/nl/31)
+- Pays-Bas, condition habituelle des 1 225 heures annuelles sans prorata et, sauf exception, temps consacré majoritairement à l’entreprise. Ne pas l’utiliser comme critère unique d’existence d’une entreprise. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/inkomstenbelasting/inkomstenbelasting_voor_ondernemers/voorwaarden_urencriterium)
+- Pays-Bas, distinguer le numéro public et celui des échanges avec l’administration. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/nl/btw/content/btw-identificatienummer-en-omzetbelastingnummer)
+
+### Vérification fiscale de l’activité · 22 décembre 2026
+
+- Pays-Bas, outil indicatif pour vérifier l’entrepreneuriat fiscal. Ne constitue pas de décision individuelle. [www.belastingdienst.nl](https://www.belastingdienst.nl/wps/wcm/connect/nl/ondernemers/content/hulpmiddel-checken-of-ik-ondernemer-ben-voor-de-inkomstenbelasting)
+
+### Belgique et Flandre, compléments pour contrats, qualifications et fiscalité · 22 décembre 2026
+
+- Flandre, l’arrêté reconnaît le niveau 5 dans le système flamand. Ce texte seul n’impose aucune condition universelle pour exercer. [data-onderwijs.vlaanderen.be](https://data-onderwijs.vlaanderen.be/edulex/document.aspx?docid=14660)
+- Flandre, l’attestation de gestion de base n’est plus requise. Vérifier les activités soumises à agrément séparément. [www.vlaanderen.be](https://www.vlaanderen.be/economie-en-ondernemen/een-eigen-zaak-starten/starten-met-een-onderneming/bedrijfsbeheer-en-beroepsbekwaamheid)
+- Belgique, régularisation des cotisations à partir des revenus professionnels de l’année concernée. [www.rsvz.be](https://www.rsvz.be/nl/faq/hoeveel-sociale-bijdragen-moet-ik-betalen)
+- Belgique, distinction entre salarié et indépendant. Analyser l’organisation réelle et le contrôle hiérarchique, sans appliquer automatiquement les critères propres à un secteur particulier. [werk.belgie.be](https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/arbeidsrelatiewet-aard-van-de-arbeidsrelatie-loontrekkende)
+- Belgique, conditions abusives en contrat de consommation, apprécier l’équilibre concret. [economie.fgov.be](https://economie.fgov.be/nl/themas/verkoop/contracten/onrechtmatige-bedingen)
+- Belgique, indiquer l’existence et l’emplacement de la fonction de rétractation pour les opérations en ligne concernées et mettre à disposition une fonction sans ambiguïté. [economie.fgov.be](https://economie.fgov.be/sites/default/files/Files/Entreprises/guidelines-informatieverplichtingen-in-het-kader-van-e-commerce.pdf)
+- Belgique, une entreprise individuelle relève de l’impôt des personnes physiques, à distinguer d’une société. [www.vlaio.be](https://www.vlaio.be/nl/begeleiding-advies/start/verplichtingen-na-de-start/als-zelfstandige-betaal-je-belasting-op-je-inkomen)
+- Belgique, assurances à vérifier en fonction des obligations et des risques propres à l’activité. Aucune conclusion générale pour le sport. [economie.fgov.be](https://economie.fgov.be/nl/themas/ondernemingen/een-onderneming-oprichten/belangrijkste-stappen-om-een/zich-verzekeren-als-ondernemer)
+- Belgique, obligation de paiement explicite pour une commande payante par bouton. [economie.fgov.be](https://economie.fgov.be/nl/themas/verkoop/vormen-van-verkoop/verkoop-internet-e-commerce)
+- Belgique, renouvellement d’une convention à durée limitée dans un centre de fitness. Ne pas l’étendre à toute carte de séances. [news.economie.fgov.be](https://news.economie.fgov.be/246188-sportief-in-2025-ontdek-7-vragen-over-fitnesscentra/)
+- Belgique, interdiction de principe et exceptions de l’article 9 du RGPD. Les données de santé font partie des données sensibles. [www.gegevensbeschermingsautoriteit.be](https://www.gegevensbeschermingsautoriteit.be/professioneel/thema-s/gevoelige-gegevens)
+
+### Notification des violations de données · 22 décembre 2026
+
+- Pays-Bas, procédure de notification d’une violation de données personnelles à l’AP et point de départ du délai, sous réserve de la compétence territoriale. [autoriteitpersoonsgegevens.nl](https://autoriteitpersoonsgegevens.nl/themas/beveiliging/datalekken/zo-meldt-u-een-datalek)
+- Belgique, notification à l’autorité compétente sans retard injustifié et si possible sous 72 heures après avoir pris connaissance de la violation, sauf risque improbable pour les droits et libertés. Le portail de la GBA concerne les cas de sa compétence. [gegevensbeschermingsautoriteit.be](https://gegevensbeschermingsautoriteit.be/professioneel/acties/gegevensinbreuk)
+
+### Contenus numériques payants · 22 décembre 2026
+
+- UE, pour le téléchargement payant immédiat, accord préalable, reconnaissance de la perte du droit à l’exécution et confirmation nécessaire. Distinguer le recours en cas de défaut du contenu. [europa.eu](https://europa.eu/youreurope/citizens/consumers/shopping/guarantees/faq/index_nl.htm)
+- UE, information sur le prix total, l’accès et les restrictions techniques, bouton, confirmation sur support durable et rétractation. Distinguer une prestation de services d’un téléchargement. [europa.eu](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/index_nl.htm)
+
+### Avis en ligne · 22 décembre 2026
+
+- Pays-Bas, informer le public de l’origine et du traitement des avis et de la composition de la note. Complète F11 et U11. [consument.acm.nl](https://consument.acm.nl/veilig-online/reviews)

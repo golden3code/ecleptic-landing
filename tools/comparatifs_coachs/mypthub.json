@@ -1,0 +1,55 @@
+{
+  "nom": "My PT Hub",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://www.mypthub.net/pricing/",
+    "2": "https://www.mypthub.net/",
+    "3": "https://www.mypthub.net/features/nutrition-features/",
+    "4": "https://www.mypthub.net/features/integrations/",
+    "5": "https://www.mypthub.net/features/workout-features/",
+    "6": "https://support.mypthub.net/hc/en-us/articles/52193465124113-Nutrition-AI",
+    "7": "https://www.mypthub.net/features/calendar-features/",
+    "8": "https://support.mypthub.net/hc/en-us/articles/360030171674-Create-a-workout"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Un élève gratuit. Starter à 25 € par mois pour 3 et Premium à 59 € par mois hors promotion pour un nombre illimité. Vérifie les taxes applicables.",
+    "base": "Mensuel hors promotion, taxes à vérifier",
+    "exemples": {
+      "5": "Premium · 59 €",
+      "10": "Premium · 59 €",
+      "20": "Premium · 59 €",
+      "40": "Premium · 59 €"
+    },
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "Premium",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[4],"texte":"Sommeil synchronisé avec les appareils compatibles.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Création de plans depuis une image. Journal de repas en photo non précisé."},
+    "croisements": {"sources":[4,3],"texte":"Données de santé et de nutrition centralisées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[5],"texte":"Plus de 8 000 vidéos HD et ajout de tes propres exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[8],"texte":"Pas de filtre par matériel dans le créateur de séances.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[3],"texte":"Création et attribution de recettes et de menus.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[1],"texte":"Workouts AI et Nutrition AI intégrés.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "outils": {"sources":[1,6],"texte":"Séances et menus. Bilans par IA selon le forfait.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Check-Ins AI est en option avec Premium et inclus avec Ultimate."},
+    "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "agenda": {"sources":[7],"texte":"Google Agenda, Outlook et calendrier Apple.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[1],"texte":"Encaissement dès Lite. Facturation détaillée non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[7],"texte":"Disponibilités publiques ou privées pour les réservations.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"30 jours sans carte. Offre gratuite pour un élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Groupes et directs dès Premium. Options payantes.","pays":"Non indiqué sur son site","palier":"Premium","date":"2026-12-22","detail":"Groupes, directs et programmes illimités en Premium. Extensions payantes."},
+    "appli": {"sources":[1],"texte":"iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"1 en Lite, 3 en Starter, sans plafond en Premium.","pays":"Non indiqué sur son site","palier":"Premium","date":"2026-12-22"}
+  }
+}

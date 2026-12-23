@@ -9,8 +9,12 @@
 Vérifie : slug français existant, slug anglais attendu (tools/en/slugs.py ou
 i18n.METHODE_EN_SLUG), longueurs, même nombre de FAQ, de tableaux et de liens
 internes que le français (mêmes cibles), balises équilibrées, restes de français.
+Pour les guides adaptés par pays, compare les sources à la fiche du sujet dans
+tools/intl/_faits-en.json. Les autres guides conservent leurs sources françaises.
 """
-import glob, importlib.util, os, re, sys
+import glob, importlib.util, json, os, re, sys
+from datetime import date
+from urllib.parse import urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = os.path.join(ROOT, "tools")
@@ -59,6 +63,43 @@ def french_ratio(h):
     return len(FRENCH.findall(txt)) / n
 
 
+with open(os.path.join(TOOLS, "intl", "_faits-en.json"), encoding="utf-8") as f:
+    LOCAL = json.load(f)
+
+COUNTRIES = {"GB": "United Kingdom", "US": "United States", "CA": "Canada", "IE": "Ireland"}
+
+
+def check_local_sources(e, bad):
+    """Imposer les références vérifiées du sujet et la présence des quatre pays."""
+    refs = LOCAL["guides"][e["fr"]]
+    countries = set()
+    expected = set()
+    try:
+        date.fromisoformat(LOCAL["verified"])
+    except (KeyError, TypeError, ValueError):
+        bad("date de vérification des sources locales manquante ou invalide")
+    for ref in refs:
+        item = LOCAL["sources"].get(ref, {})
+        country = item.get("country")
+        u, t = item.get("u", ""), item.get("t", "")
+        url = urlsplit(u)
+        if (country not in COUNTRIES or not ref.startswith(country.lower())
+                or not item.get("fact", "").strip() or not t.strip()
+                or url.scheme != "https" or not url.hostname or url.username):
+            bad("référence locale mal documentée : %s" % ref)
+        countries.add(country)
+        expected.add((u, t))
+    if countries != set(COUNTRIES) or len({u for u, t in expected}) != len(refs):
+        bad("pays manquant ou référence en double dans la fiche du sujet")
+    body = re.sub(r"<[^>]+>", " ", e.get("body", ""))
+    for name in COUNTRIES.values():
+        if not re.search(r"\b%s\b" % name, body):
+            bad("pays absent du texte : %s" % name)
+    actual = [(s.get("u"), s.get("t")) for s in e.get("sources", [])]
+    if set(actual) != expected or len(actual) != len(expected):
+        bad("les sources publiées ne correspondent pas aux références du sujet et des quatre pays")
+
+
 def common(label, en, fr, bad, body_key="body", adapted=False):
     """adapted : guide coach adapté au lecteur international : passages propres au droit
     français retirés, donc liens inclus dans ceux du français et texte plus court permis."""
@@ -73,7 +114,14 @@ def common(label, en, fr, bad, body_key="body", adapted=False):
     if adapted:
         if not set(links(b)) <= set(links(fr.get(body_key, ""))):
             bad("lien absent du français : %s" % sorted(set(links(b)) - set(links(fr.get(body_key, "")))))
-        if re.search(r"(?i)\b(urssaf|cnil|dgccrf|insee|bpjeps|code du sport|code de la consommation|micro-entrepr|article [lrd]\. ?\d)", b):
+        # Le générateur traduit les chemins internes français, contrôlés ci-dessus.
+        # Les textes d'ancre et les autres attributs restent contrôlés.
+        visible = b
+        if label in LOCAL["guides"]:
+            visible = re.sub(r'<a href="/[^"]*"', '<a', b)
+            visible += " " + " ".join(en.get(k, "") for k in ("title", "seo_title", "description"))
+            visible += " " + " ".join(q["q"] + " " + q["a"] for q in en.get("faq", []))
+        if re.search(r"(?i)\b(urssaf|cnil|dgccrf|insee|bpjeps|code du sport|code de la consommation|micro-entrepr|article [lrd]\. ?\d)", visible):
             bad("référence française restée dans un guide adapté")
         if "—" in b:
             bad("tiret cadratin")
@@ -121,10 +169,12 @@ def check_articles(path, FR, SL):
         if adapted:
             norm = lambda u: re.sub(r"[?&]hl=\w+", "", u)  # même page d'aide Google, autre langue
             urls = {norm(x["u"]) for x in FR[fs].get("sources", [])}
-            kept = [norm(x.get("u")) for x in e.get("sources", [])]
+            kept = [norm(x.get("u") or "") for x in e.get("sources", [])]
             if len(kept) < 2:
                 bad("au moins 2 sources attendues")
-            if not set(kept) <= urls:
+            if fs in LOCAL["guides"]:
+                check_local_sources(e, bad)
+            elif not set(kept) <= urls:
                 bad("source absente du français : %s" % sorted(set(kept) - urls))
     return probs
 

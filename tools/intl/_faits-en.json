@@ -1,0 +1,391 @@
+{
+  "verified": "2026-12-22",
+  "sources": {
+    "gb1": {
+      "country": "GB",
+      "t": "GOV.UK, Become a sole trader",
+      "u": "https://www.gov.uk/become-sole-trader",
+      "fact": "Responsabilité personnelle et seuil courant de 1 000 £ de recettes sur l’année fiscale pour l’inscription à la Self Assessment."
+    },
+    "us1": {
+      "country": "US",
+      "t": "IRS, Self-employed individuals tax center",
+      "u": "https://www.irs.gov/businesses/small-businesses-self-employed/self-employed-individuals-tax-center",
+      "fact": "Calcul du bénéfice de l’entrepreneur individuel sur Schedule C, impôt sur le revenu et cotisations, acomptes estimés."
+    },
+    "ca1": {
+      "country": "CA",
+      "t": "CRA, Completing Form T2125",
+      "u": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/sole-proprietorships-partnerships/report-business-income-expenses/completing-form-t2125.html",
+      "fact": "Le T2125 permet de reporter les revenus et les charges d’activité professionnelle ou commerciale."
+    },
+    "ie1": {
+      "country": "IE",
+      "t": "Revenue, How to register for tax as a sole trader",
+      "u": "https://www.revenue.ie/en/starting-a-business/registering-for-tax/how-to-register-for-tax-as-a-sole-trader.aspx",
+      "fact": "Inscription à l’impôt sur le revenu et parcours myAccount du salarié déjà en PAYE."
+    },
+    "gb2": {
+      "country": "GB",
+      "t": "HMRC, When to register for VAT",
+      "u": "https://www.gov.uk/register-for-vat",
+      "fact": "Seuil de 90 000 £ sur douze mois glissants ou sur les trente prochains jours pris seuls, inscription volontaire possible."
+    },
+    "us2b": {
+      "country": "US",
+      "t": "Washington Department of Revenue, Personal training",
+      "u": "https://dor.wa.gov/education/industry-guides/recreational-and-fitness-services/personal-training",
+      "fact": "Qualification fiscale selon le lieu et l’exploitant de la salle, perception de la sales tax et taxe B&O."
+    },
+    "ca2": {
+      "country": "CA",
+      "t": "CRA, Register for a GST/HST account",
+      "u": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-account/register-account.html",
+      "fact": "Petit fournisseur ordinaire, 30 000 CAD de fournitures taxables mondiales sur un trimestre ou quatre trimestres consécutifs, dates d’effet différentes."
+    },
+    "ie2": {
+      "country": "IE",
+      "t": "Revenue, VAT thresholds",
+      "u": "https://www.revenue.ie/en/vat/vat-registration/who-should-register-for-vat/persons-required-register-goods-services-abroad.aspx",
+      "fact": "Services seuls, seuil annuel de 42 500 €. Critères propres aux ventes mixtes."
+    },
+    "gb3": {
+      "country": "GB",
+      "t": "GOV.UK, What invoices must include",
+      "u": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+      "fact": "Identifiant unique, parties, description, dates et montants, précisions propres au sole trader."
+    },
+    "us3": {
+      "country": "US",
+      "t": "IRS, What kind of records should I keep?",
+      "u": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+      "fact": "Justification des recettes et dépenses au moyen de factures, reçus et autres pièces."
+    },
+    "ca3": {
+      "country": "CA",
+      "t": "CRA, Charge and collect the GST/HST",
+      "u": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html",
+      "fact": "Mentions pour les clients inscrits demandant un crédit de taxe et incidence de la date de facturation."
+    },
+    "ie3": {
+      "country": "IE",
+      "t": "Revenue, What information is required on a VAT invoice?",
+      "u": "https://www.revenue.ie/en/vat/vat-records-invoices-credit-notes/invoices/information-required-vat-invoice.aspx",
+      "fact": "Numéro séquentiel unique, date, parties, immatriculation, détail HT, taux et TVA sur facture complète."
+    },
+    "gb4": {
+      "country": "GB",
+      "t": "GOV.UK, Self-employed and contractor status",
+      "u": "https://www.gov.uk/employment-status/selfemployed-contractor",
+      "fact": "Indices de travail indépendant et distinction entre qualification fiscale et droits liés à l’emploi."
+    },
+    "us4": {
+      "country": "US",
+      "t": "IRS, Independent contractor or employee?",
+      "u": "https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee",
+      "fact": "Comportement, aspects financiers et nature de la relation pour les impôts fédéraux."
+    },
+    "ca4a": {
+      "country": "CA",
+      "t": "CRA, Determine the employment status",
+      "u": "https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/employee-self-employed/determine-employment-status.html",
+      "fact": "Analyse de la relation selon le droit applicable au contrat, distinction du Québec et décision RPC/AE."
+    },
+    "ie4": {
+      "country": "IE",
+      "t": "Revenue, Determining the employment status of an individual",
+      "u": "https://www.revenue.ie/en/employing-people/becoming-an-employer-and-ongoing-obligations/guide-to-paye/determining-the-employment-status-of-an-individual.aspx",
+      "fact": "Cinq étapes pour distinguer salariat et prestation indépendante, dont travail personnel et contrôle."
+    },
+    "gb5": {
+      "country": "GB",
+      "t": "National Careers Service, Personal trainer",
+      "u": "https://nationalcareers.service.gov.uk/job-profiles/personal-trainer",
+      "fact": "En Angleterre, plusieurs parcours dont l’apprentissage de niveau 3. Premiers secours avec réanimation courants."
+    },
+    "us5": {
+      "country": "US",
+      "t": "US Bureau of Labor Statistics, Fitness Trainers and Instructors",
+      "u": "https://www.bls.gov/ooh/personal-care-and-service/fitness-trainers-and-instructors.htm",
+      "fact": "Les exigences varient selon le poste. Les employeurs privilégient la certification, ainsi que les premiers secours, la RCP et le défibrillateur. Le salaire annuel médian de 47 160 USD en mai 2025 pour les entraîneurs et instructeurs de fitness exclut les indépendants (enquête OEWS)."
+    },
+    "ca5": {
+      "country": "CA",
+      "t": "Job Bank, Certified personal trainer requirements in Canada",
+      "u": "https://www.jobbank.gc.ca/marketreport/requirements/24579/ca",
+      "fact": "Certification liée à l’activité ou aux premiers secours habituellement demandée selon le poste."
+    },
+    "ca5a": {
+      "country": "CA",
+      "t": "CSEP, Certified Personal Trainer prerequisites",
+      "u": "https://csep.ca/csep-certification/csep-cpt/csep-cpt-application-requirements-and-certification-process/",
+      "fact": "La voie CSEP-CPT demande notamment l’équivalent de deux années ou de 60 crédits d’études postsecondaires dans un domaine pertinent."
+    },
+    "ie5": {
+      "country": "IE",
+      "t": "Ireland Active, Qualifications and professional standards for personal trainers",
+      "u": "https://irelandactive.ie/news/ireland-active-ceo-highlights-importance-of-qualifications-and-professional-standards-for-personal-trainers/",
+      "fact": "L’organisation du secteur recommande des qualifications reconnues puis l’inscription auprès de REPs Ireland."
+    },
+    "ie5a": {
+      "country": "IE",
+      "t": "REPs Ireland, Find a trainer",
+      "u": "https://repsireland.ie/find-trainer/",
+      "fact": "Annuaire professionnel pour contrôler une inscription en Irlande."
+    },
+    "gb6": {
+      "country": "GB",
+      "t": "Business.gov.uk, How to get insurance for small businesses",
+      "u": "https://www.business.gov.uk/support/regulations-and-licensing/insuring-your-business/",
+      "fact": "Responsabilité de l’employeur, responsabilité civile et indemnisation des erreurs professionnelles à distinguer."
+    },
+    "us6a": {
+      "country": "US",
+      "t": "NAIC, Small business insurance",
+      "u": "https://content.naic.org/consumer/small-business.htm",
+      "fact": "Portée de la responsabilité civile commerciale, limites du contrat d’habitation pour le travail à domicile."
+    },
+    "ca6": {
+      "country": "CA",
+      "t": "BDC, What business insurance do you need?",
+      "u": "https://www.bdc.ca/en/articles-tools/business-strategy-planning/manage-business/what-business-insurance-do-you-need",
+      "fact": "Responsabilité civile de l’entreprise et erreurs ou omissions dans la prestation."
+    },
+    "ie6": {
+      "country": "IE",
+      "t": "Local Enterprise Office Kildare, Starting a new business",
+      "u": "https://www.localenterprise.ie/kildare/faqs/i-have-an-idea-for-a-new-business-where-do-i-start-/",
+      "fact": "Repérage des risques pour le public, l’employeur et les produits vendus."
+    },
+    "gb7": {
+      "country": "GB",
+      "t": "GOV.UK, Online selling",
+      "u": "https://www.gov.uk/online-and-distance-selling-for-businesses/online-selling",
+      "fact": "Confirmation de commande et accord préalable pour téléchargement ou diffusion immédiate avec reconnaissance de la perte du droit d’annuler."
+    },
+    "gb7a": {
+      "country": "GB",
+      "t": "Competition and Markets Authority, Cancelling goods or services",
+      "u": "https://www.gov.uk/government/publications/cancelling-goods-or-services-guide-for-consumers/cancelling-goods-or-services",
+      "fact": "Proportion des frais d’annulation avec la perte directe de l’entreprise."
+    },
+    "gb7b": {
+      "country": "GB",
+      "t": "GOV.UK, Distance selling",
+      "u": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+      "fact": "Informations précontractuelles, durée des paiements et copie conservable du contrat."
+    },
+    "us7a": {
+      "country": "US",
+      "t": "FTC, Negative options and online subscriptions",
+      "u": "https://www.ftc.gov/business-guidance/blog/2016/09/negative-options-make-them-positive",
+      "fact": "ROSCA, information sur les conditions essentielles avant les données de paiement, accord exprès éclairé et arrêt simple des prélèvements."
+    },
+    "ca7": {
+      "country": "CA",
+      "t": "Ontario, Joining a gym or fitness club",
+      "u": "https://www.ontario.ca/page/joining-gym-or-fitness-club",
+      "fact": "Délai de dix jours après réception du contrat écrit pour les adhésions visées aux salles de l’Ontario, circonstances particulières en préouverture."
+    },
+    "ca7a": {
+      "country": "CA",
+      "t": "Competition Bureau Canada, Drip pricing",
+      "u": "https://competition-bureau.canada.ca/en/deceptive-marketing-practices/drip-pricing",
+      "fact": "Risque d’un prix annoncé inaccessible en raison de frais fixes obligatoires, distinction des taxes imposées à l’acheteur."
+    },
+    "ie7": {
+      "country": "IE",
+      "t": "CCPC, Problems with services and cancelling contracts",
+      "u": "https://www.ccpc.ie/consumer-advice/consumer-rights/cancelling-a-service-or-contract",
+      "fact": "Distinguer souscription à distance et en personne, conditions de résiliation et recours en cas de problème."
+    },
+    "ie7a": {
+      "country": "IE",
+      "t": "Your Europe, Distance and off-premises selling",
+      "u": "https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/ecommerce-distance-selling/",
+      "fact": "Règles européennes de vente à distance, 14 jours pour les prestations concernées, exception de loisirs à date déterminée et téléchargement immédiat."
+    },
+    "gb8": {
+      "country": "GB",
+      "t": "ICO, Special category data",
+      "u": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/a-guide-to-lawful-basis/special-category-data/",
+      "fact": "Base légale et condition supplémentaire de l’article 9 pour les données sensibles, examen de nécessité."
+    },
+    "us8": {
+      "country": "US",
+      "t": "HHS, Covered entities and business associates",
+      "u": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+      "fact": "Champ d’application de HIPAA selon le rôle de l’entité et sa relation avec une entité couverte."
+    },
+    "us8a": {
+      "country": "US",
+      "t": "FTC, Complying with the Health Breach Notification Rule",
+      "u": "https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0",
+      "fact": "Rôle de l’entreprise dans les dossiers de santé personnels et obligations de certains services numériques hors HIPAA."
+    },
+    "ca8": {
+      "country": "CA",
+      "t": "Office of the Privacy Commissioner of Canada, PIPEDA principles",
+      "u": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/",
+      "fact": "Limitation de la collecte, finalité, consentement, durée de conservation et sécurité lorsqu’une organisation relève de la LPRPDE."
+    },
+    "ie8": {
+      "country": "IE",
+      "t": "Data Protection Commission, Special category data",
+      "u": "https://dataprotection.ie/en/organisations/know-your-obligations/lawful-processing/special-category-data",
+      "fact": "Les données de santé relèvent de l’article 9 du RGPD et des conditions spécifiques de traitement."
+    },
+    "ie8a": {
+      "country": "IE",
+      "t": "Data Protection Commission, Lawful processing",
+      "u": "https://www.dataprotection.ie/en/organisations/know-your-obligations/lawful-processing",
+      "fact": "Choisir une base légale de l’article 6 adaptée à la finalité du traitement."
+    },
+    "gb9": {
+      "country": "GB",
+      "t": "HCPC, Regulated professions and protected titles",
+      "u": "https://www.hcpc-uk.org/public/which-professions-do-hcpc-regulate/",
+      "fact": "L’usage des titres dietitian et dietician nécessite une inscription auprès du HCPC."
+    },
+    "us9": {
+      "country": "US",
+      "t": "Florida Department of Health, Dietitian and nutritionist licensure",
+      "u": "https://www.floridahealth.gov/licensing-regulations/regulated-professions/dietitian-nutritionist/licensing/",
+      "fact": "Parcours local de demande de licence et conditions propres aux professions diététiques et nutritionnelles en Floride."
+    },
+    "ca9": {
+      "country": "CA",
+      "t": "College of Dietitians of Ontario, Use of the dietitian title",
+      "u": "https://collegeofdietitians.org/programs/registration/dietitian-a-restricted-title/",
+      "fact": "Usage du titre de diététiste et présentation au public en Ontario."
+    },
+    "ie9": {
+      "country": "IE",
+      "t": "CORU, Registration and protected titles",
+      "u": "https://www.coru.ie/health-and-social-care-professionals/registration/registration-faqs/registration-faqs/",
+      "fact": "Les appellations dietitian et dietician sont protégées en Irlande."
+    }
+  },
+  "guides": {
+    "coach-sportif-auto-entrepreneur": [
+      "gb1",
+      "us1",
+      "ca1",
+      "ie1"
+    ],
+    "coach-sportif-bic-ou-bnc": [
+      "gb1",
+      "us1",
+      "ca1",
+      "ie1",
+      "ie2",
+      "gb4"
+    ],
+    "coach-sportif-tva": [
+      "gb2",
+      "us2b",
+      "ca2",
+      "ie2"
+    ],
+    "facture-coach-sportif": [
+      "gb3",
+      "us3",
+      "ca3",
+      "ie3"
+    ],
+    "coach-sportif-sans-diplome": [
+      "gb5",
+      "us5",
+      "ca5",
+      "ca5a",
+      "ie5"
+    ],
+    "carte-professionnelle-educateur-sportif": [
+      "gb5",
+      "us5",
+      "ca5",
+      "ca5a",
+      "ie5",
+      "ie5a"
+    ],
+    "assurance-coach-sportif": [
+      "gb6",
+      "us6a",
+      "ca6",
+      "ie6"
+    ],
+    "comment-devenir-coach-sportif": [
+      "gb5",
+      "us5",
+      "ca5",
+      "ie5"
+    ],
+    "bpjeps-af-ou-cqp": [
+      "gb5",
+      "us5",
+      "ca5a",
+      "ie5",
+      "ie5a"
+    ],
+    "cgv-coach-sportif": [
+      "gb7a",
+      "gb7b",
+      "us7a",
+      "ca7",
+      "ie7",
+      "ie7a"
+    ],
+    "contrat-coach-sportif-client": [
+      "gb7a",
+      "gb7b",
+      "us7a",
+      "ca7",
+      "ie7"
+    ],
+    "rgpd-donnees-sante-coach-sportif": [
+      "gb8",
+      "us8",
+      "us8a",
+      "ca8",
+      "ie8",
+      "ie8a"
+    ],
+    "coach-sportif-nutrition-droit": [
+      "gb9",
+      "us9",
+      "ca9",
+      "ie9"
+    ],
+    "reglementation-vente-programme-sportif": [
+      "gb7",
+      "us7a",
+      "ca7a",
+      "ie7a"
+    ],
+    "site-internet-coach-sportif": [
+      "gb7b",
+      "us7a",
+      "ca7a",
+      "ie7a"
+    ],
+    "coach-independant-en-salle": [
+      "gb4",
+      "us4",
+      "ca4a",
+      "ie4"
+    ],
+    "combien-gagne-coach-sportif-independant": [
+      "gb1",
+      "us1",
+      "us5",
+      "ca1",
+      "ie1"
+    ],
+    "vendre-programme-sportif-en-ligne": [
+      "gb7",
+      "us7a",
+      "ca7a",
+      "ie7a"
+    ]
+  }
+}

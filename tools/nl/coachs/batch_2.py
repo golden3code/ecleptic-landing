@@ -249,7 +249,7 @@ ENTRIES = [
 <p>Gratis neemt geen enkel lichamelijk risico weg. Bereid de proeftraining voor als een gewone training:</p>
 <ul>
 <li><strong>Je verzekering:</strong> als zzp'er ben je wettelijk alleen verplicht een basiszorgverzekering te hebben; een beroepsaansprakelijkheidsverzekering is niet wettelijk verplicht. Heb je er een, vraag je verzekeraar dan of proeftrainingen gedekt zijn.</li>
-<li><strong>Gezondheid:</strong> HAS, de Franse nationale gezondheidsautoriteit, raadt een zelf in te vullen vragenlijst aan voor iedereen die wil beginnen of meer wil gaan doen vanaf matige intensiteit, en zegt dat een bewegingsprofessional die kan aanbieden. Antwoordt de klant op een vraag met ja, dan interpreteer je dat niet: dan is eerst een medisch advies aan te raden. Bij tekenen die op een ziekte wijzen, raadt HAS aan te wachten en een arts te raadplegen. De gids over <a href="/coachs/questionnaire-sante-avant-le-sport-client.html">de gezondheidsvragenlijst</a> beschrijft de aanpak.</li>
+<li><strong>Gezondheid:</strong> HAS, de Haute Autorité de Santé, raadt een zelf in te vullen vragenlijst aan voor iedereen die wil beginnen of meer wil gaan doen vanaf matige intensiteit, en zegt dat een bewegingsprofessional die kan aanbieden. Antwoordt de klant op een vraag met ja, dan interpreteer je dat niet: dan is eerst een medisch advies aan te raden. Bij tekenen die op een ziekte wijzen, raadt HAS aan te wachten en een arts te raadplegen. De gids over <a href="/coachs/questionnaire-sante-avant-le-sport-client.html">de gezondheidsvragenlijst</a> beschrijft de aanpak.</li>
 <li><strong>Gegevens:</strong> bewaar je de antwoorden, dan bewaar je gezondheidsgegevens. Die vallen onder de bijzondere persoonsgegevens: je mag ze in principe niet verwerken, tenzij je klant daar uitdrukkelijk toestemming voor geeft voor een duidelijk omschreven doel. Vraag die toestemming apart van je algemene voorwaarden. Toezicht houdt de Autoriteit Persoonsgegevens (in België de Gegevensbeschermingsautoriteit).</li>
 </ul>
 
@@ -396,7 +396,7 @@ ENTRIES = [
 <li><strong>Het evenement:</strong> een halve dag sport, handig om bekend te worden.</li>
 </ul>
 <p>Welke vorm je ook kiest, maak het voorstel makkelijk te kopen: wat je zou doen, voor wie het openstaat, hoeveel weken de test duurt en de prijs per sessie. Stel groepssessies open voor alle medewerkers, ongeacht hun soort contract en de duur ervan.</p>
-<p>In augustus 2025 raadde Anses, het Franse agentschap voor voedselveiligheid, milieu en gezondheid op het werk, aan om lang zitten te onderbreken, ook op het werk: voor volwassenen 3 tot 5 minuten wandelen met lage tot matige intensiteit, met het beste effect elke 30 minuten. Het agentschap beschrijft een matige verbetering van metabole waarden. Blijf bij dat bewijsniveau, en beloof geen daling van het ziekteverzuim die je niet kunt aantonen.</p>
+<p>In augustus 2025 raadde Anses, het agentschap voor voedselveiligheid, milieu en gezondheid op het werk, aan om lang zitten te onderbreken, ook op het werk: voor volwassenen 3 tot 5 minuten wandelen met lage tot matige intensiteit, met het beste effect elke 30 minuten. Het agentschap beschrijft een matige verbetering van metabole waarden. Blijf bij dat bewijsniveau, en beloof geen daling van het ziekteverzuim die je niet kunt aantonen.</p>
 <p>Schrijf voor het eerste contact naar de persoon die verantwoordelijk is voor HR of vitaliteit op het werk. Zeg wie je bent en maak het makkelijk om verdere berichten te weigeren.</p>
 
 <h2>Wat vraag je voor bedrijfsfitness?</h2>

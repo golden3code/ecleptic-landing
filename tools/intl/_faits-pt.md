@@ -686,3 +686,42 @@ Notes de méthode
     sur le DOU ni sur le site du CONFEF (contrôle anti-robot).
 15. Brésil, conservation : « garder 5 ans » est une simplification ; la loi dit « jusqu'à la
     prescription », avec des délais de 5 ans qui ne partent pas tous de la même date.
+
+## Compléments du 22 décembre 2026 pour les guides professionnels
+
+Sources publiques consultées le 22 décembre 2026. Pour les règles ci-dessous, distinguer la personne physique de la société, le contrat avec un consommateur de la prestation à une entreprise et le pays d'exercice du pays du client. Ne pas étendre les règles nationales à une vente transfrontalière sans vérification.
+
+### Brésil
+
+- BR-F19 · Facturation des services. L'émission de la NFS-e nationale par un autonome personne physique dépend de la législation municipale. Le service national demande les informations du client, du service et du montant. Aucun calendrier universel pour tous les autonomes n'en est déduit.
+  https://www.gov.br/pt-br/servicos/emitir-nota-fiscal-de-servico-eletronica?id=20995
+- BR-F20 · Carnê-leão. Les revenus du travail autonome payés par une personne morale n'entrent pas dans le paiement du carnê-leão. Ce n'est pas une exonération. Pour le MEI, vérifier la colonne des métiers autorisés de l'annexe XI de la résolution CGSN 140/2018, et non le seul code CNAE. Ne pas emprunter un intitulé différent de l'activité réelle. Voir aussi BR-F14. Les listes évoluent.
+  https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/pagamento/carne-leao/deducoes
+  https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual_Desenquadramento_SIMEI.pdf
+  Le CREF13/BA confirme l'exclusion des personal trainers et renvoie à la résolution de 2017. L'information est à recouper avec la liste en vigueur avant inscription, sans étendre cette conclusion à un autre métier.
+  https://www.cref13.org.br/cref13/profissional-de-educacao-fisica-nao-pode-ser-mei/
+- BR-F21 · Information du public. La vérification d'un cours dans le registre fédéral e-MEC et celle de l'inscription professionnelle au CREF sont deux démarches distinctes. En exemple régional uniquement, le CREF3/SC décrit une recherche par nom. Aucune validité nationale unique de la carte physique n'est déduite.
+  https://portal.mec.gov.br/conselho-nacional-de-educacao/atos-normativos--sumulas-pareceres-e-resolucoes/400-secretarias-112877938/seres-regulacao-e-supervisao-da-educacao-superio-1288707557/18540-perguntas-frequentes-seres
+  https://crefsc.org.br/quer-confirmar-o-registro-do-profissional-acesse-o-cref-online/
+- BR-F22 · RC. La Susep présente l'assurance de responsabilité civile professionnelle pour les dommages aux tiers liés à l'exercice professionnel, selon les garanties contractuelles. Ce guide ne tranche pas l'obligation légale pour un personal trainer indépendant (BR-F2).
+  https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/seguros-previdencia-e-capitalizacao/seguros/seguro-responsabilidade-civil
+- BR-F23 · Nutrition. Loi 8.234/1991, art. 1 et 3 VII et VIII. L'assistance et l'éducation nutritionnelles auprès d'individus et de groupes dans les contextes visés, et l'assistance diétothérapique visée, relèvent des actes réservés des nutritionnistes. La seule qualification en éducation physique ne justifie pas une prise en charge nutritionnelle individualisée. Ne pas assimiler toute conversation à un acte réservé.
+  https://www2.camara.leg.br/legin/fed/lei/1991/lei-8234-17-setembro-1991-363145-publicacaooriginal-1-pl.html
+- BR-F24 · Commerce en ligne. Le décret 7.962/2013, art. 2, 4 et 5, cité en BR-F6, encadre aussi l'identification du professionnel, les coordonnées, le prix et les frais, les conditions, les restrictions, la correction avant validation, la confirmation et la mise à disposition du contrat. Pour les contrats avec un consommateur.
+
+### Portugal
+
+- PT-F19 · Ouverture et assurance. Pour l'activité régulière à son compte, ouverture aux Finanças. Le portail gouvernemental rappelle l'obligation d'assurance accidents du travail du travailleur indépendant. À distinguer de l'assurance de l'installation sportive et de la RC professionnelle. Le régime spécial de l'acte isolé n'est pas traité ici.
+  https://www.gov.pt/guias/trabalhar-por-conta-propria-guia-para-trabalhadores-independentes/abrir-atividade-e-prestacao-de-servicos
+- PT-F20 · Installations sportives visées par la loi 39/2012. Le technicien planifie et prescrit sous coordination et supervision du directeur technique. L'installation a une obligation d'assurance et d'affichage de cette information (art. 17). Vérifier la version consolidée citée en PT-F1. Ne pas transposer à toutes les prestations à distance. Le titre numérique TPTEF s'obtient auprès de l'IPDJ via PRODesporto, pour cinq ans renouvelables avec formation continue. Pour les différents parcours admissibles et titres étrangers, consulter la fiche IPDJ de PT-F1.
+  https://diariodarepublica.pt/dr/detalhe/lei/39-2012-174777
+  Assurance des usagers. L'article 14 du décret-loi 10/2009 prévoit un contrat d'assurance sportive au bénéfice des clients des entités prestataires de services sportifs, avec adhésion lors de l'inscription ou de la contractualisation. Vérifier la situation d'un élève ayant contracté directement avec un intervenant extérieur. Ne pas en déduire une garantie de RC pour le professionnel.
+  https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2009-66413575
+- PT-F21 · Article 58 du Code de la TVA, à lire avec PT-F13. Pour les personnes établies au Portugal, la sortie du régime à cause du chiffre d'affaires intervient l'année suivante en cas de dépassement ordinaire ou dès le dépassement de plus de 25 % de la limite annuelle. D'autres motifs de sortie existent. Pour la prestation facturée avant l'encaissement, la rubrique officielle des reçus verts de PT-F14 distingue fatura puis recibo de la fatura-recibo lorsque le paiement coïncide avec l'émission.
+  https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva58.aspx
+- PT-F22 · Statut de l'Ordem dos Nutricionistas, art. 61-A. Évaluation, diagnostic, prescription, intervention et suivi alimentaires et nutritionnels, sous réserve d'autres autorisations légales. Le texte distingue les actions de communication et d'éducation visées aux paragraphes 4 et 5. Aucune permission générale de prescrire pour un technicien de sport.
+  https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2015-835638830-835643208
+- PT-F23 · Données de santé. RGPD, art. 5 à 7, 9, 12, 15 et 32, voir aussi U1 à U7. Vérifier la base générale et la dérogation pour données sensibles. Réponse au plus tard dans le mois, avec prolongation possible sous conditions et information de la personne dans le premier mois.
+  https://eur-lex.europa.eu/eli/reg/2016/679/pt
+  https://www.cnpd.pt/cidadaos/direitos/
+- PT-F24 · Services et contenus numériques. Décret-loi 24/2014, art. 4, 10, 15 et 16, cité en PT-F6. Distinguer une prestation à distance et un contenu numérique sans support matériel. Pour le contenu numérique payant livré avant la fin du délai, vérifier le consentement exprès préalable, la reconnaissance de la perte du droit et la confirmation du professionnel. Pour le service payant, distinguer la demande expresse de commencement et les conditions de perte du droit une fois le service entièrement exécuté. Ne pas qualifier tous les cours de loisirs à date déterminée.

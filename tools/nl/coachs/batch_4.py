@@ -310,7 +310,7 @@ ENTRIES = [
 <p>Kijk ook naar je abonnement. Betaal je per jaar, of loopt er nog een verbintenis, dan bespaar je niet per se door te vroeg op te zeggen. Vaak laat je de overstap het best samenvallen met je verlengingsdatum.</p>
 
 <h2>Welke gegevens exporteer je, en in welk formaat?</h2>
-<p>Maak eerst een lijst van wat je echt gebruikt: klantdossiers, lopende trainingsschema's, de geschiedenis van gewichten, metingen, voortgangsrapporten, facturen. Zoek daarna wat je contract over vertrekken zegt. Hier volgen drie voorbeelden uit gepubliceerde contracten, één van My PT Hub en twee van Franse aanbieders:</p>
+<p>Maak eerst een lijst van wat je echt gebruikt: klantdossiers, lopende trainingsschema's, de geschiedenis van gewichten, metingen, voortgangsrapporten, facturen. Zoek daarna wat je contract over vertrekken zegt. Hier volgen drie voorbeelden uit gepubliceerde contracten, één van My PT Hub en twee van andere softwareaanbieders:</p>
 
 <div class="tablewrap"><table>
 <caption>Bron: gepubliceerde voorwaarden, bekeken op 31 oktober 2026. Versies van 8 juli 2026 (AZEOO), 23 maart 2026 (Gymkee) en 19 november 2025 (My PT Hub).</caption>
@@ -398,7 +398,7 @@ ENTRIES = [
 <p>Noteer de reactietijd, de taal en vooral de kwaliteit: begrepen ze jouw situatie, of kreeg je een algemene link? Controleer ook of dit kanaal openblijft zodra je een abonnement hebt. Een reactietijd op een website is een cijfer van de aanbieder: alleen je eigen test telt.</p>
 
 <h2>Wat lees je in het contract voordat je je vastlegt?</h2>
-<p>Lees de FAQ, en daarna het contract. Vier voorbeelden laten zien hoe sterk de voorwaarden verschillen, en geen ervan geldt als regel. Eén komt van My PT Hub, de andere drie van Franse aanbieders:</p>
+<p>Lees de FAQ, en daarna het contract. Vier voorbeelden laten zien hoe sterk de voorwaarden verschillen, en geen ervan geldt als regel. Eén komt van My PT Hub, de andere drie van andere softwareaanbieders:</p>
 
 <div class="tablewrap"><table>
 <caption>Bron: gepubliceerde voorwaarden en FAQ's, bekeken op 31 oktober 2026. Versies van 8 juli 2026 (AZEOO), 7 december 2025 (Ekklo), 23 maart 2026 (Gymkee) en 19 november 2025 (My PT Hub).</caption>

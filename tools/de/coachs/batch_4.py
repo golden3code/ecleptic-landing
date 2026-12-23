@@ -306,7 +306,7 @@ ENTRIES = [
 <p>Schau dir auch deinen Tarif an. Zahlst du jährlich oder läuft noch eine Mindestlaufzeit, spart eine zu frühe Kündigung nicht unbedingt Geld. Oft ist es am besten, den Wechsel auf das Verlängerungsdatum zu legen.</p>
 
 <h2>Welche Daten solltest du exportieren, und in welchem Format?</h2>
-<p>Liste zuerst auf, was du wirklich nutzt: Kundenakten, laufende Trainingspläne, Verlauf der Trainingsgewichte, Messwerte, Berichte, Rechnungen. Such dann, was dein Vertrag zum Ausstieg sagt. Hier drei Beispiele aus veröffentlichten Verträgen, eines von My PT Hub und zwei von französischen Anbietern:</p>
+<p>Liste zuerst auf, was du wirklich nutzt: Kundenakten, laufende Trainingspläne, Verlauf der Trainingsgewichte, Messwerte, Berichte, Rechnungen. Such dann, was dein Vertrag zum Ausstieg sagt. Hier drei Beispiele aus veröffentlichten Verträgen, eines von My PT Hub und zwei von anderen Softwareanbietern:</p>
 
 <div class="tablewrap"><table>
 <caption>Quelle: veröffentlichte Bedingungen, geprüft am 31. Oktober 2026. Fassungen vom 8. Juli 2026 (AZEOO), 23. März 2026 (Gymkee) und 19. November 2025 (My PT Hub).</caption>
@@ -394,7 +394,7 @@ ENTRIES = [
 <p>Notiere die Antwortzeit, die Sprache und vor allem die Qualität: Hat man deine Situation verstanden, oder bekommst du einen allgemeinen Link? Prüf auch, ob dieser Kanal nach dem Abschluss des Abos offen bleibt. Eine Antwortzeit auf einer Website ist eine Zahl des Anbieters: Nur dein eigener Test zählt.</p>
 
 <h2>Was solltest du im Vertrag lesen, bevor du dich bindest?</h2>
-<p>Lies die FAQ, dann den Vertrag. Vier Beispiele zeigen, wie stark die Bedingungen schwanken, und keines davon ist die Regel. Eines stammt von My PT Hub, die anderen drei von französischen Anbietern:</p>
+<p>Lies die FAQ, dann den Vertrag. Vier Beispiele zeigen, wie stark die Bedingungen schwanken, und keines davon ist die Regel. Eines stammt von My PT Hub, die anderen drei von anderen Softwareanbietern:</p>
 
 <div class="tablewrap"><table>
 <caption>Quelle: veröffentlichte Bedingungen und FAQs, geprüft am 31. Oktober 2026. Fassungen vom 8. Juli 2026 (AZEOO), 7. Dezember 2025 (Ekklo), 23. März 2026 (Gymkee) und 19. November 2025 (My PT Hub).</caption>

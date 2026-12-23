@@ -1,0 +1,62 @@
+{
+  "nom": "Kahunas",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://kahunas.io/pricing",
+    "2": "https://kahunas.io/features/metrics",
+    "3": "https://kahunas.io/features/nutrition",
+    "4": "https://kahunas.io/features/workouts",
+    "5": "https://kahunas.io/features/recipes",
+    "6": "https://kahunas.io/features/supplement-plans",
+    "7": "https://kahunas.io/features/assistant",
+    "8": "https://kahunas.io/features/calendar",
+    "9": "https://kahunas.io/features/payments",
+    "10": "https://kahunas.io/features/wearables",
+    "11": "https://kahunas.io/blog/exercise-library-for-personal-trainers",
+    "12": "https://pipeline.kahunas.io/en/feature-requests/679c94c54375cef4d1ae433d",
+    "13": "https://early-access.kahunas.io/legal/privacy-policy.html",
+    "14": "https://kahunas.io/trust/health-data",
+    "15": "https://kahunas.io/blog/kahunas-2-0"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "De 3 à 24 places, 5 USD par place. De 25 à 49, 2,50 USD. De 50 à 99, 2 USD. Si le palier suivant revient moins cher ou au même prix, il s’applique.",
+    "base": "Mensuel HT, forfait couvrant au moins cet effectif",
+    "exemples": {
+      "5": "5 places · 25 USD",
+      "10": "10 places · 50 USD",
+      "20": "25 places · 62,50 USD",
+      "40": "50 places · 100 USD"
+    },
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "5 places / 10 places / 25 places / 50 places",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[15,14,13],"texte":"Score de bien-être issu des bilans.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"L’élève suit son Health Aura Score sur 12 semaines. La disponibilité du score de préparation reste à confirmer."},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[2,10],"texte":"Bilans et synchronisation avec les applis de santé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[12],"texte":"Saisie en photo annoncée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Saisie de repas en photo annoncée comme terminée sur la feuille de route."},
+    "croisements": {"sources":[2],"texte":"Historique des mesures et des bilans.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[4],"texte":"Plus de 1 700 vidéos d’exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[11],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"L’éditeur conseille de classer les exercices par matériel."},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[5],"texte":"Recettes avec portions et macros dès 25 places.","pays":"Non indiqué sur son site","palier":"Dès 25 places","date":"2026-12-22"},
+    "complements": {"sources":[6],"texte":"Plans de compléments dans l’appli.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-22"},
+    "assistants": {"sources":[7],"texte":"Whim intégré à partir de 50 places.","pays":"Non indiqué sur son site","palier":"Dès 50 places","date":"2026-12-22"},
+    "outils": {"sources":[7],"texte":"Synthèse de suivi, programmes et nutrition.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "plafond": {"sources":[1],"texte":"250 crédits IA par mois et par entreprise.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-22","detail":"250 crédits IA par mois et par entreprise. Recharges payantes."},
+    "agenda": {"sources":[8],"texte":"Calendrier interne, sans synchronisation Google Agenda.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-22"},
+    "paiements": {"sources":[9],"texte":"Liens de paiement et vente de packs inclus.","pays":"Non indiqué sur son site","palier":"Toutes les offres","date":"2026-12-22"},
+    "profil": {"sources":[9],"texte":"Page de tarifs et offres.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"14 jours.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Automatisations à 25 places, Whim à 50 et marque blanche à 200.","pays":"Non indiqué sur son site","palier":"5 places / 10 places / 25 places / 50 places","date":"2026-12-22"},
+    "appli": {"sources":[4,6],"texte":"Appli pour suivre ses séances et consulter ses plans.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"Dès 3 places. Paliers jusqu’à 1 000 et plus.","pays":"Non indiqué sur son site","palier":"5 places / 10 places / 25 places / 50 places","date":"2026-12-22"}
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "nom": "AZEOO",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://azeoo.com/tarifs",
+    "2": "https://azeoo.com/",
+    "3": "https://support.azeoo.com/fr/article/presentation-fiche-client-1omquh1/",
+    "4": "https://azeoo.com/logiciel-coaching",
+    "5": "https://support.azeoo.com/fr/article/la-bibliotheque-de-recettes-171vxxj/",
+    "6": "https://support.azeoo.com/fr/article/presentation-du-module-nutrition-y0kn4q/",
+    "7": "https://support.azeoo.com/fr/article/creer-un-plan-alimentaire-avec-lintelligence-artificielle-ia-1ywn191/",
+    "8": "https://azeoo.com/logiciel-reservation",
+    "9": "https://azeoo.com/lp-vsl",
+    "10": "https://support.azeoo.com/fr/article/ajouter-editer-supprimer-ou-dupliquer-un-programme-1scwp71/",
+    "11": "https://support.azeoo.com/fr/article/pages-web-dabonnements-z21qls/",
+    "12": "https://azeoo.com/azeoo-lp-quiz-branding"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Essential sans engagement, par mois HT, 11 € pour 5 clients, 29 € pour 15, 49 € pour 30 et 71 € pour 50. Professional à 119 € HT par mois.",
+    "base": "Mensuel HT",
+    "exemples": {
+      "5": "Essential 5 · 11 €",
+      "10": "Essential 15 · 29 €",
+      "20": "Essential 30 · 49 €",
+      "40": "Essential 50 · 71 €"
+    },
+    "marche": "Site francophone",
+    "pays": "Non indiqué sur son site",
+    "palier": "Essential 5 / Essential 15 / Essential 30 / Essential 50",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[3],"texte":"Suivi du sommeil sur la fiche client.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "croisements": {"sources":[3],"texte":"Sommeil, stress, activité et composition corporelle.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[1],"texte":"Plus de 1 200 exercices personnalisables.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[4],"texte":"Séances avec ou sans matériel.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[10],"texte":"Badminton, football, natation et yoga, entre autres.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "recettes": {"sources":[1,5],"texte":"Plus de 2 000 recettes selon les tarifs.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Plus de 2 000 recettes selon les tarifs. L’aide en indique plus de 1 800."},
+    "complements": {"sources":[6],"texte":"Ajout de compléments dans les aliments.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "assistants": {"sources":[7],"texte":"Assistant IA intégré.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "outils": {"sources":[7],"texte":"Modification des menus et génération d’une semaine de repas.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "plafond": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "agenda": {"sources":[8],"texte":"Calendrier interne. Synchronisation externe non précisée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Planning de réservation dans l’appli. Synchronisation externe non précisée."},
+    "paiements": {"sources":[1],"texte":"Stripe, carte et prélèvement SEPA.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[11],"texte":"Page publique des abonnements.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[8],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Choix d’un coach dans la structure. Annuaire public non précisé."},
+    "essai": {"sources":[9,12],"texte":"14 jours sans carte (page Branding).","pays":"Non indiqué sur son site","palier":"Branding pour la durée","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Réservation dès Professional. Appli à ta marque en Customized.","pays":"Non indiqué sur son site","palier":"Essential 5 / Essential 15 / Essential 30 / Essential 50","date":"2026-12-22"},
+    "appli": {"sources":[1],"texte":"iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"5, 15, 30 ou 50 en Essential. Sans plafond en Customized.","pays":"Non indiqué sur son site","palier":"Essential / Professional / Customized","date":"2026-12-22","detail":"Professional affiche deux plafonds selon la rubrique, 5 000 et illimité."}
+  }
+}

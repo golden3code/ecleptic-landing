@@ -1,9 +1,337 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ecleptic.health/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ecleptic.health/science.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ecleptic.health/coachs.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ecleptic.health/articles/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://ecleptic.health/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/science.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/tarifs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/articles/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/programmes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/suivi/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/paiements/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/nutrition/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/agenda/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/messagerie/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/bilans/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/page-publique/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/appli/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/equipe/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/fonctionnalites/integrations/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/ia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/ia/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/ia/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/ia/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/pour/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/pour/independants/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/pour/en-ligne/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/pour/salles-et-studios/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/pour/preparation-physique/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/pour/ecoles/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/nouveautes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/outils/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/outils/revenus/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/outils/tarif-horaire/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/outils/seuils-tva-urssaf/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/changer-de-console/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/pricing/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/programs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/client-tracking/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/payments/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/nutrition/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/bookings/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/messages/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/check-ins/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/public-page/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/client-app/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/teams/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/features/integrations/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/ai/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/ai/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/ai/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/ai/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/for/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/for/independent-trainers/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/for/online-coaches/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/for/gyms-and-studios/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/for/strength-and-conditioning/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/for/schools/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/whats-new/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/tools/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/tools/income/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/tools/hourly-rate/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/tools/french-vat-and-contributions/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/switch-platforms/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/precios/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/programas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/seguimiento/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/pagos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/nutricion/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/reservas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/mensajes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/evaluaciones/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/pagina-publica/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/app/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/equipo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/funciones/integraciones/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/ia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/ia/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/ia/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/ia/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/para/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/para/autonomos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/para/entrenadores-online/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/para/gimnasios/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/para/preparacion-fisica/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/para/escuelas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/novedades/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/herramientas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/herramientas/ingresos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/herramientas/tarifa-por-hora/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/herramientas/iva-francia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/cambiar-de-plataforma/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/preise/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/trainingsplaene/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/betreuung/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/zahlungen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/ernaehrung/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/termine/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/nachrichten/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/check-ins/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/webseite/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/kunden-app/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/team/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/funktionen/integrationen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/ki/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/ki/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/ki/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/ki/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/fuer/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/fuer/selbststaendige/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/fuer/online-coaches/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/fuer/fitnessstudios/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/fuer/athletiktrainer/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/fuer/schulen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/neuigkeiten/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/rechner/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/rechner/einkommen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/rechner/stundensatz/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/rechner/umsatzsteuer-frankreich/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/anbieterwechsel/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/prezzi/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/programmi/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/monitoraggio/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/pagamenti/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/nutrizione/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/prenotazioni/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/messaggi/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/valutazioni/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/pagina-pubblica/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/app/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/team/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/funzioni/integrazioni/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/ia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/ia/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/ia/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/ia/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/per/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/per/liberi-professionisti/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/per/coach-online/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/per/palestre/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/per/preparazione-atletica/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/per/scuole/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/novita/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/strumenti/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/strumenti/reddito/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/strumenti/tariffa-oraria/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/strumenti/iva-francia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/cambiare-piattaforma/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/prijzen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/trainingsschemas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/voortgang/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/betalingen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/voeding/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/boekingen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/berichten/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/evaluaties/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/website/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/klantenapp/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/team/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/functies/integraties/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/ai/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/ai/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/ai/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/ai/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/voor/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/voor/zelfstandigen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/voor/online-coaches/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/voor/sportscholen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/voor/conditietrainers/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/voor/opleidingen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/nieuws/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/rekentools/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/rekentools/inkomen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/rekentools/uurtarief/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/rekentools/btw-frankrijk/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/overstappen/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/precos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/programas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/acompanhamento/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/pagamentos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/nutricao/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/agendamentos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/mensagens/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/avaliacoes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/pagina-publica/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/sport-map/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/app/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/equipe/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/funcionalidades/integracoes/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ia/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ia/claude/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ia/chatgpt/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ia/gemini/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/para/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/para/autonomos/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/para/personal-online/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/para/academias/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/para/preparacao-fisica/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/para/escolas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/demo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/novidades/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ferramentas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ferramentas/renda/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ferramentas/valor-hora/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/ferramentas/iva-franca/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/mudar-de-plataforma/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/everfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/ptdistinction/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/gymkee/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/hexfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/fitdistance/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/azeoo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/kahunas/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/hubfit/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/virtuagym/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/mypthub/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/truecoach/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/fitlog/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/articles/sommeil-profond-comment-augmenter.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/articles/courbatures-que-faire.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/articles/sieste-ideale-duree.html</loc><lastmod>2026-09-30</lastmod></url>
@@ -88,7 +416,7 @@
   <url><loc>https://ecleptic.health/articles/humeur/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/articles/contexte/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/articles/energie/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ecleptic.health/coachs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/guides/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/application-coach-sportif-gratuite-ou-payante.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/excel-whatsapp-logiciel-coaching.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/seance-annulee-regles-coach.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -163,10 +491,9 @@
   <url><loc>https://ecleptic.health/comparatifs/alternative-a-oura.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/comparatifs/alternative-a-athlytic.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/comparatifs/application-sommeil-iphone.html</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://ecleptic.health/en/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ecleptic.health/en/science.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://ecleptic.health/en/coaches.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://ecleptic.health/en/journal/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://ecleptic.health/en/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/en/science.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/en/journal/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/how-to-get-more-deep-sleep.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/sore-muscles-how-to-recover-faster.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/ideal-nap-length.html</loc><lastmod>2026-09-30</lastmod></url>
@@ -251,7 +578,7 @@
   <url><loc>https://ecleptic.health/en/journal/mood/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/context/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/energy/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ecleptic.health/en/coaches/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/guides/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/free-or-paid-coaching-app.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/spreadsheets-vs-coaching-software.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/client-cancellation-policy.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -259,23 +586,41 @@
   <url><loc>https://ecleptic.health/en/coaches/virtual-training-sessions.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-read-client-readiness.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-get-client-reviews-and-referrals.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/can-personal-trainers-give-nutrition-advice.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/corporate-fitness-coaching.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-qualifications.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/monthly-client-progress-report.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/client-health-data-privacy.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-raise-your-personal-training-rates.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/how-to-become-a-personal-trainer.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/self-employed-personal-trainer-gym.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-training-client-contract.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-coach-clients-remotely.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-terms-and-conditions.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/selling-workout-plans-online-rules.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/free-or-paid-trial-session.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/personal-training-packages-or-monthly-plans.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-insurance.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/client-retention-for-personal-trainers.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-website.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/how-to-sell-workout-programs-online.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-invoice.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-write-a-client-training-program.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-vat-sales-tax.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/online-coaching-pricing.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/fitness-tests-for-new-clients.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/instagram-for-personal-trainers.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/verify-personal-trainer-credentials.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/how-much-do-independent-personal-trainers-make.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/pre-exercise-health-questionnaire.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/google-business-profile-for-personal-trainers.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-training-business-income.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-start-online-coaching.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/personal-trainer-without-certification.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/first-session-fitness-assessment.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-to-get-personal-training-clients.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/how-much-to-charge-as-a-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/self-employed-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/client-intake-form-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/en/about.html</loc><lastmod>2026-09-30</lastmod></url>
   <url><loc>https://ecleptic.health/en/data/</loc><lastmod>2026-09-30</lastmod></url>
@@ -315,23 +660,41 @@
   <url><loc>https://ecleptic.health/es/entrenadores/entrenamiento-por-videollamada.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/estado-forma-cliente-antes-sesion.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/resenas-recomendaciones-entrenador-personal.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/entrenador-personal-consejos-nutricion-limites.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/entrenador-personal-para-empresas.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/tsaf-grado-cafd-entrenador-personal.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/informe-mensual-progreso-cliente.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/rgpd-datos-salud-entrenador-personal.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/subir-tarifas-entrenador-personal.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/como-ser-entrenador-personal-espana.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/entrenador-autonomo-trabajar-gimnasio.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/contrato-entrenador-personal-cliente.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/seguimiento-clientes-a-distancia.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/condiciones-generales-entrenador-personal.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/requisitos-legales-vender-planes-entrenamiento.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/sesion-de-prueba-entrenador-personal.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/bono-sesiones-o-cuota-mensual.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/seguro-responsabilidad-civil-entrenador-personal.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/fidelizar-clientes-entrenador-personal.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/web-entrenador-personal-contenidos.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/vender-programa-entrenamiento-online.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/factura-entrenador-personal-datos-obligatorios.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/plan-entrenamiento-personalizado-cliente.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/iva-entrenador-personal-tipo-exenciones.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/precio-entrenamiento-online.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/tests-fisicos-cliente-nuevo.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/instagram-entrenador-personal.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/registro-profesional-entrenador-personal.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/cuanto-gana-entrenador-personal-autonomo.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/cuestionario-salud-antes-del-ejercicio.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/perfil-empresa-google-entrenador-personal.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/epigrafe-iae-entrenador-personal.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/como-empezar-entrenador-personal-online.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/entrenador-personal-sin-titulo.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/valoracion-inicial-primera-sesion.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/conseguir-clientes-entrenador-personal.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/cuanto-cobrar-entrenador-personal.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ecleptic.health/es/entrenadores/alta-autonomo-entrenador-personal.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/es/entrenadores/ficha-cliente-entrenador-personal.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/coaching-app-kostenlos-oder-kostenpflichtig.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -341,23 +704,41 @@
   <url><loc>https://ecleptic.health/de/personal-trainer/personal-training-per-videocall.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/tagesform-kunden-einschaetzen.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/bewertungen-empfehlungen-personal-trainer.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/ernaehrungsberatung-personal-trainer-grenzen.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/firmenfitness-personal-trainer.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/trainerlizenz-b-oder-a-personal-trainer.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/monatlicher-fortschrittsbericht-kunden.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/gesundheitsdaten-personal-trainer-dsgvo.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/preise-erhoehen-personal-trainer.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/personal-trainer-werden-deutschland.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/selbststaendiger-personal-trainer-fitnessstudio.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/vertrag-personal-training-kunden.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/kunden-aus-der-ferne-betreuen.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/agb-personal-trainer-formulieren.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/trainingsplaene-online-verkaufen-recht.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/probetraining-kostenlos-oder-bezahlt.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/paket-oder-monatsabo-personal-training.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/berufshaftpflicht-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/kundenbindung-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/website-personal-trainer-erstellen.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/trainingsprogramm-online-verkaufen.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/rechnung-schreiben-personal-trainer.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/trainingsplan-fuer-kunden-erstellen.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/umsatzsteuer-kleinunternehmer-personal-trainer.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/online-coaching-preise.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/fitnesstests-neue-kunden.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/instagram-personal-trainer-kunden.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/personal-trainer-qualifikation-nachweisen.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/verdienst-selbststaendiger-personal-trainer.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/gesundheitsfragebogen-vor-dem-training.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/google-unternehmensprofil-personal-trainer.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/personal-trainer-gewerbe-oder-freiberufler.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/online-coaching-starten-personal-trainer.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/personal-trainer-ohne-lizenz.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/eingangscheck-erstgespraech-personal-training.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/kunden-gewinnen-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/stundensatz-personal-trainer-berechnen.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ecleptic.health/de/personal-trainer/personal-trainer-selbststaendig-machen.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/de/personal-trainer/kundenakte-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/app-personal-trainer-gratis-o-a-pagamento.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -367,23 +748,41 @@
   <url><loc>https://ecleptic.health/it/personal-trainer/allenamento-in-videochiamata.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/valutare-stato-di-forma-cliente.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/recensioni-passaparola-personal-trainer.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/personal-trainer-alimentazione-limiti.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/fitness-aziendale-personal-trainer.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/laurea-corso-personal-trainer-scelta.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/report-mensile-progressi-cliente.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/gdpr-dati-salute-personal-trainer.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/aumentare-prezzi-personal-trainer.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/come-diventare-personal-trainer-italia.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/personal-trainer-autonomo-palestra-accordo.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/contratto-personal-trainer-cliente.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/seguire-clienti-a-distanza.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/condizioni-generali-servizi-personal-trainer.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/vendere-schede-allenamento-online-regole.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/lezione-di-prova-personal-trainer.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/pacchetti-abbonamento-personal-trainer.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/assicurazione-responsabilita-civile-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/fidelizzare-clienti-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/sito-web-personal-trainer-contenuti.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/vendere-programma-allenamento-online.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/fattura-elettronica-personal-trainer.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/scheda-allenamento-personalizzata-cliente.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/iva-personal-trainer-regime-forfettario.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/prezzo-coaching-online.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/test-fisici-nuovo-cliente.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/instagram-per-personal-trainer.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/tesserino-personal-trainer-verificare-qualifica.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/quanto-guadagna-personal-trainer-autonomo.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/questionario-salute-attivita-fisica.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/profilo-attivita-google-personal-trainer.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/codice-ateco-personal-trainer.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/coaching-online-come-iniziare.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/personal-trainer-senza-laurea-requisiti.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/valutazione-iniziale-primo-incontro-cliente.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/come-trovare-clienti-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/quanto-far-pagare-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ecleptic.health/it/personal-trainer/aprire-partita-iva-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/it/personal-trainer/scheda-cliente-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/gratis-of-betaalde-app-personal-trainer.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -393,23 +792,41 @@
   <url><loc>https://ecleptic.health/nl/personal-trainer/training-via-videogesprek.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/dagvorm-klant-inschatten.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/reviews-en-aanbevelingen-personal-trainer.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/voedingsadvies-geven-als-personal-trainer.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/bedrijfsfitness-personal-trainer.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/opleiding-personal-trainer-kiezen.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/maandelijks-voortgangsrapport-klant.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/avg-gezondheidsgegevens-personal-trainer.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/tarieven-verhogen-personal-trainer.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/personal-trainer-worden-nederland.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/zelfstandig-personal-trainer-sportschool.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/overeenkomst-personal-trainer-klant.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/klanten-op-afstand-begeleiden.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/algemene-voorwaarden-personal-trainer.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/regels-online-trainingsschema-verkopen.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/proeftraining-gratis-of-betaald.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/strippenkaart-of-abonnement-personal-training.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/aansprakelijkheidsverzekering-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/klantbehoud-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/website-personal-trainer-maken.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/online-trainingsprogramma-verkopen.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/factuur-maken-personal-trainer.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/persoonlijk-trainingsschema-maken-klant.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/btw-personal-trainer-tarieven-kor.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/tarief-online-coaching.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/instagram-voor-personal-trainers.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/diploma-personal-trainer-controleren.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/inkomen-zelfstandig-personal-trainer.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/gezondheidsvragenlijst-sporten-klant.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/google-bedrijfsprofiel-personal-trainer.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/personal-trainer-inkomstenbelasting-ondernemer.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/beginnen-met-online-coaching.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/personal-trainer-zonder-diploma.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/intake-nieuwe-klant-personal-trainer.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/klanten-werven-als-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/uurtarief-personal-trainer-berekenen.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/personal-trainer/personal-trainer-zzp-starten.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/nl/personal-trainer/klantdossier-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/app-para-personal-trainer-gratuito-ou-pago.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -419,22 +836,40 @@
   <url><loc>https://ecleptic.health/pt/personal-trainer/aula-por-videochamada-personal.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/prontidao-do-aluno-antes-do-treino.html</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/avaliacoes-indicacoes-personal-trainer.html</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-pode-passar-dieta.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-para-empresas.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/formacao-curso-personal-trainer.html</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/relatorio-mensal-evolucao-aluno.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/dados-saude-alunos-lgpd-rgpd-personal.html</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/como-aumentar-preco-aula-personal.html</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/como-ser-personal-trainer.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-autonomo-academia.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/contrato-personal-trainer-aluno.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/acompanhar-alunos-a-distancia.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/termos-condicoes-personal-trainer.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/regras-venda-planilha-treino-online.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/aula-experimental-personal-trainer.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/pacote-de-aulas-ou-plano-mensal.html</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/seguro-personal-trainer-responsabilidade-civil.html</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/fidelizar-alunos-personal-trainer.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/site-personal-trainer-o-que-colocar.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/como-vender-treinos-online.html</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/nota-fiscal-personal-trainer-recibos-verdes.html</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/como-montar-treino-personalizado-aluno.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-iss-iva-isencao.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/quanto-cobrar-consultoria-online.html</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/testes-fisicos-aluno-novo.html</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/instagram-para-personal-trainer.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/consultar-registro-cref-titulo-personal-trainer.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/quanto-ganha-personal-trainer-autonomo.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/questionario-de-saude-antes-do-treino.html</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/perfil-empresa-google-personal-trainer.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-imposto-renda-atividade.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/como-montar-consultoria-online.html</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-sem-diploma.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/primeira-avaliacao-fisica-aluno-novo.html</loc><lastmod>2026-12-04</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/como-conseguir-alunos-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/quanto-cobrar-personal-trainer.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/personal-trainer/personal-trainer-autonomo-como-comecar.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://ecleptic.health/pt/personal-trainer/ficha-do-aluno-personal-trainer.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>

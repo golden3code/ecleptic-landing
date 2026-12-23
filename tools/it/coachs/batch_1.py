@@ -100,7 +100,7 @@ ENTRIES = [
 <li><strong>20 minuti, il movimento.</strong> Due o tre test semplici, con riscaldamento se il protocollo lo prevede.</li>
 <li><strong>10 minuti, i passi successivi.</strong> Riassumi e fai la tua proposta.</li>
 </ol>
-<p>I <a href="/coachs/tests-physiques-nouveau-client.html">test fisici</a> fissano un punto di partenza. Aspettano se il questionario o la conversazione sollevano una domanda sulla salute. Al primo incontro tieni un margine: niente di massimale con una persona che hai appena conosciuto, e nessun test che spetta a un medico. La Haute Autorité de Santé (HAS), l'autorità sanitaria francese, ricorda che il test da sforzo con analisi dei gas si svolge in strutture specializzate, con medici formati.</p>
+<p>I <a href="/coachs/tests-physiques-nouveau-client.html">test fisici</a> fissano un punto di partenza. Aspettano se il questionario o la conversazione sollevano una domanda sulla salute. Al primo incontro tieni un margine: niente di massimale con una persona che hai appena conosciuto, e nessun test che spetta a un medico. La Haute Autorité de Santé (HAS), l'autorità sanitaria, ricorda che il test da sforzo con analisi dei gas si svolge in strutture specializzate, con medici formati.</p>
 
 <h2>Quali domande fare a un nuovo cliente?</h2>
 <p>Domande aperte, e un cliente che parla più di te:</p>
@@ -157,7 +157,7 @@ ENTRIES = [
         "seo_title": "Questionario sulla salute: cosa chiedere al cliente",
         "description": "Questionario sulla salute prima dell'attività fisica: cosa chiedere al cliente, certificato medico, limiti del PAR-Q+ e cosa fare se risponde sì.",
         "body": """
-<p>La risposta breve: un <strong>questionario sulla salute prima dell'attività fisica</strong> chiede dell'attività attuale, delle malattie note, dei sintomi nuovi e dell'intensità desiderata. Che sia obbligatorio dipende dal contesto in cui lavori, ma lo strumento è utile in ogni caso. La Haute Autorité de Santé (HAS), l'autorità sanitaria francese, raccomanda un questionario autosomministrato a chiunque voglia iniziare o aumentare un'attività di intensità almeno moderata, e indica che un professionista dell'attività fisica può proporlo. Se un cliente risponde sì, non interpreti: lo indirizzi al medico prima di iniziare.</p>
+<p>La risposta breve: un <strong>questionario sulla salute prima dell'attività fisica</strong> chiede dell'attività attuale, delle malattie note, dei sintomi nuovi e dell'intensità desiderata. Che sia obbligatorio dipende dal contesto in cui lavori, ma lo strumento è utile in ogni caso. La Haute Autorité de Santé (HAS), l'autorità sanitaria, raccomanda un questionario autosomministrato a chiunque voglia iniziare o aumentare un'attività di intensità almeno moderata, e indica che un professionista dell'attività fisica può proporlo. Se un cliente risponde sì, non interpreti: lo indirizzi al medico prima di iniziare.</p>
 
 <h2>Il personal trainer deve chiedere un questionario o un certificato medico?</h2>
 <p>In Italia, dal 2013, la legge non chiede più il certificato medico per l'attività ludico-motoria, cioè quella per il proprio benessere di chi non è tesserato con federazioni o enti sportivi, e nessuna norma nazionale ti obbliga a chiederlo a questi clienti. Il certificato non agonistico annuale serve invece a chi si allena nelle attività organizzate dal CONI o da società sportive affiliate. Come scelta pratica, puoi comunque chiedere un questionario o un certificato medico e scriverlo nel contratto con il cliente: sarà una tua condizione, non un obbligo di legge.</p>
@@ -202,7 +202,7 @@ ENTRIES = [
 </ul>
 """,
         "faq": [
-            {"q": "Il PAR-Q+ è obbligatorio?", "a": "Dipende dal contesto in cui lavori. La Haute Autorité de Santé, l'autorità sanitaria francese, raccomanda un questionario autosomministrato di questo tipo prima di iniziare o aumentare un'attività almeno moderata. I termini del PAR-Q+ vietano di modificarlo o di inserirlo in uno strumento online senza autorizzazione scritta."},
+            {"q": "Il PAR-Q+ è obbligatorio?", "a": "Dipende dal contesto in cui lavori. La Haute Autorité de Santé, l'autorità sanitaria, raccomanda un questionario autosomministrato di questo tipo prima di iniziare o aumentare un'attività almeno moderata. I termini del PAR-Q+ vietano di modificarlo o di inserirlo in uno strumento online senza autorizzazione scritta."},
             {"q": "Il personal trainer può chiedere il certificato medico?", "a": "Come scelta pratica puoi chiederlo e scriverlo nel tuo contratto, ma sarà una tua condizione, non un obbligo di legge. Per l'attività ludico-motoria di chi non è tesserato la legge non lo chiede più dal 2013, mentre il certificato non agonistico annuale serve a chi si allena nelle attività organizzate dal CONI o da società sportive affiliate. Se le risposte del cliente richiedono un parere medico, aspettalo prima di iniziare."},
             {"q": "Cosa fare se un cliente risponde sì al questionario sulla salute?", "a": "Non interpretare la risposta e non rassicurare. È raccomandato un parere medico prima di iniziare, e un cliente con segni o sintomi che fanno pensare a una malattia rimanda l'attività e va dal suo medico. Annota la data, poi adatta la seduta quando il cliente ti conferma il parere ricevuto ed eventuali limiti."},
         ],
@@ -226,7 +226,7 @@ ENTRIES = [
 <p>La risposta breve: non ho trovato nessuna batteria di test ufficiale. Come <strong>test fisici per un nuovo cliente</strong>, scegline tre o quattro legati al suo obiettivo: uno per la resistenza, uno per la parte inferiore del corpo, uno per la parte superiore, e un test di equilibrio se il suo profilo lo richiede. Servono a confrontare il cliente con sé stesso. Non fanno nessuna diagnosi.</p>
 
 <h2>Quali test fisici scegliere per ogni cliente?</h2>
-<p>La Haute Autorité de Santé (HAS), l'autorità sanitaria francese, descrive nel dettaglio i test da campo più comuni e ricorda che nessun test misura da solo la forza o la flessibilità di tutto il corpo. La tabella unisce i suoi riferimenti ad alcuni studi.</p>
+<p>La Haute Autorité de Santé (HAS), l'autorità sanitaria, descrive nel dettaglio i test da campo più comuni e ricorda che nessun test misura da solo la forza o la flessibilità di tutto il corpo. La tabella unisce i suoi riferimenti ad alcuni studi.</p>
 <div class="tablewrap"><table>
 <caption>Fonte: HAS 2022; Holland 2014; Jones 1999; Penry 2011.</caption>
 <thead><tr><th>Capacità</th><th>Test</th><th>Profilo</th><th>Cosa sapere</th></tr></thead>
@@ -274,7 +274,7 @@ ENTRIES = [
 """,
         "faq": [
             {"q": "Quale test fisico far fare a un principiante?", "a": "Il test del cammino in 6 minuti per la resistenza, le alzate dalla sedia in 30 secondi per le gambe e, se serve, un massimale su 10-15 ripetizioni. Sono test facili da dosare. Rileggi sempre il questionario sulla salute prima di iniziare."},
-            {"q": "Il test di Ruffier è affidabile?", "a": "È un indicatore semplice, poco preciso per stimare la forma cardiorespiratoria. In uno studio su 81 adulti sani spiegava il 15% della variabilità. Non compare nella tabella dei test della Haute Autorité de Santé, l'autorità sanitaria francese."},
+            {"q": "Il test di Ruffier è affidabile?", "a": "È un indicatore semplice, poco preciso per stimare la forma cardiorespiratoria. In uno studio su 81 adulti sani spiegava il 15% della variabilità. Non compare nella tabella dei test della Haute Autorité de Santé, l'autorità sanitaria."},
             {"q": "Ogni quanto ripetere i test fisici a un cliente?", "a": "Non ho trovato nessuna frequenza ufficiale. La cosa più logica è ripeterli alla fine di un blocco di allenamento, nelle stesse condizioni, per confrontare il cliente con sé stesso."},
         ],
         "sources": [

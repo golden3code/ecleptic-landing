@@ -1,0 +1,62 @@
+{
+  "nom": "Ekklo",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://www.ekklo.com/fr/tarifs",
+    "2": "https://www.ekklo.com/fr",
+    "3": "https://www.ekklo.com/fr/ia-coach-sportif",
+    "4": "https://www.ekklo.com/fr/integrations/google-health",
+    "5": "https://www.ekklo.com/integrations/apple-health",
+    "6": "https://www.ekklo.com/fr/changelog",
+    "7": "https://www.ekklo.com/features/exercise-library",
+    "8": "https://www.ekklo.com/features/recipes",
+    "9": "https://www.ekklo.com/fr/mcp",
+    "10": "https://www.ekklo.com/integrations/google-calendar",
+    "11": "https://find.ekklo.com/",
+    "12": "https://www.ekklo.com/fr/logiciel-coach-sportif-ia",
+    "13": "https://www.ekklo.com/fr/pour/coach-independant",
+    "14": "https://www.ekklo.com/fr/features/mobile-app",
+    "15": "https://www.ekklo.com/fr/meilleure-application-coach-sportif"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Pro couvre jusqu’à 50 élèves pour 59 € HT par mois.",
+    "base": "Mensuel HT",
+    "exemples": {
+      "5": "Starter · 29 €",
+      "10": "Pro · 59 €",
+      "20": "Pro · 59 €",
+      "40": "Pro · 59 €"
+    },
+    "marche": "Site francophone",
+    "pays": "Non indiqué sur son site",
+    "palier": "Starter / Pro / Business",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[4,5],"texte":"Google Health et Apple Santé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[6],"texte":"Analyse de la photo par IA.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "croisements": {"sources":[5],"texte":"Sommeil et activité via Apple Santé.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[7],"texte":"Bibliothèque et création de tes exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[7],"texte":"Filtres par équipement et groupe musculaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[8,1],"texte":"Recettes à choisir et à personnaliser.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[3,12],"texte":"Claude, ChatGPT et Gemini.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "outils": {"sources":[9,3],"texte":"Programmes, nutrition, dossiers et messages.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "plafond": {"sources":[1],"texte":"Pro mensuel. 1 000 appels par jour, 5 000 par mois.","pays":"Non indiqué sur son site","palier":"Pro","date":"2026-12-22","detail":"En Pro, 60 appels par minute. Avec la facturation annuelle, 10 000 appels par mois."},
+    "agenda": {"sources":[10],"texte":"Google Agenda.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[1],"texte":"Paiements Stripe et factures automatisées.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[1,13],"texte":"Offres, tarifs et réservation directe.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[11],"texte":"Recherche de coachs par ville et discipline.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "essai": {"sources":[2],"texte":"14 jours sans carte.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Migration incluse en Pro. Automatisations en Business.","pays":"Non indiqué sur son site","palier":"Starter / Pro / Business","date":"2026-12-22"},
+    "appli": {"sources":[1,14,15],"texte":"Téléchargement gratuit sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Personnalisation en option en Business."},
+    "effectifs": {"sources":[1],"texte":"5, 50 ou de 100 à 500 clients actifs.","pays":"Non indiqué sur son site","palier":"Starter / Pro / Business","date":"2026-12-22"}
+  }
+}

@@ -104,7 +104,7 @@ ENTRIES = [
 <li><strong>20 Minuten, Bewegung.</strong> Zwei oder drei einfache Tests, mit Aufwärmen, wenn das Protokoll es vorsieht.</li>
 <li><strong>10 Minuten, die nächsten Schritte.</strong> Du fasst zusammen und machst deinen Vorschlag.</li>
 </ol>
-<p><a href="/coachs/tests-physiques-nouveau-client.html">Fitnesstests</a> legen einen Ausgangswert fest. Sie warten, wenn der Fragebogen oder das Gespräch eine gesundheitliche Frage aufwirft. Lass beim ersten Termin Spielraum: nichts Maximales mit jemandem, den du gerade kennenlernst, und kein Test, der in ärztliche Hände gehört. Die französische Gesundheitsbehörde HAS weist darauf hin, dass Belastungstests mit Atemgasanalyse (Spiroergometrie) in spezialisierten Einrichtungen stattfinden, mit eigens geschulten Ärzten.</p>
+<p><a href="/coachs/tests-physiques-nouveau-client.html">Fitnesstests</a> legen einen Ausgangswert fest. Sie warten, wenn der Fragebogen oder das Gespräch eine gesundheitliche Frage aufwirft. Lass beim ersten Termin Spielraum: nichts Maximales mit jemandem, den du gerade kennenlernst, und kein Test, der in ärztliche Hände gehört. Die Haute Autorité de Santé (HAS) weist darauf hin, dass Belastungstests mit Atemgasanalyse (Spiroergometrie) in spezialisierten Einrichtungen stattfinden, mit eigens geschulten Ärzten.</p>
 
 <h2>Welche Fragen stellst du im Erstgespräch?</h2>
 <p>Offene Fragen, und ein Kunde, der mehr redet als du:</p>
@@ -160,7 +160,7 @@ ENTRIES = [
         "title": "Gesundheitsfragebogen vor dem Training: Was fragst du ab?",
         "description": "Gesundheitsfragebogen vor dem Training: was du als Personal Trainer abfragst, was beim PAR-Q+ zu beachten ist und was tun, wenn ein Kunde mit Ja antwortet.",
         "body": """
-<p>Die kurze Antwort: Ein <strong>Gesundheitsfragebogen vor dem Training</strong> fragt nach der aktuellen Aktivität, bekannten Erkrankungen, neuen Symptomen und der angestrebten Intensität. Eine deutsche Vorschrift, die ihn verlangt, habe ich nicht gefunden, was nicht beweist, dass es keine gibt. Nützlich ist das Werkzeug in jedem Fall. Die französische Gesundheitsbehörde HAS empfiehlt einen selbst auszufüllenden Fragebogen für alle, die eine Aktivität von mindestens mittlerer Intensität beginnen oder steigern wollen, und hält fest, dass Bewegungsfachleute ihn anbieten können. Antwortet ein Kunde mit Ja, deutest du nichts: Du verweist ihn vor dem Start an einen Arzt.</p>
+<p>Die kurze Antwort: Ein <strong>Gesundheitsfragebogen vor dem Training</strong> fragt nach der aktuellen Aktivität, bekannten Erkrankungen, neuen Symptomen und der angestrebten Intensität. Eine deutsche Vorschrift, die ihn verlangt, habe ich nicht gefunden, was nicht beweist, dass es keine gibt. Nützlich ist das Werkzeug in jedem Fall. Die Haute Autorité de Santé (HAS) empfiehlt einen selbst auszufüllenden Fragebogen für alle, die eine Aktivität von mindestens mittlerer Intensität beginnen oder steigern wollen, und hält fest, dass Bewegungsfachleute ihn anbieten können. Antwortet ein Kunde mit Ja, deutest du nichts: Du verweist ihn vor dem Start an einen Arzt.</p>
 
 <h2>Brauchen Personal Trainer einen Gesundheitsfragebogen oder ein Attest?</h2>
 <p>Eine Vorschrift, die das für Personal Training in Deutschland verlangt, habe ich nicht gefunden; dass es keine gibt, ist damit aber nicht bewiesen. Fest steht: In Deutschland brauchst du als Personal Trainer keine gesetzlich vorgeschriebene Ausbildung oder Lizenz; Krankheiten feststellen, heilen oder lindern darfst du als Nicht-Arzt aber nur mit einer Erlaubnis nach dem Heilpraktikergesetz. Unabhängig von jeder Pflicht kannst du einen Fragebogen oder ein ärztliches Attest in der Regel in deiner Vereinbarung mit dem Kunden zur Bedingung machen. Und prüf, ob deine Berufshaftpflicht abdeckt, was du anbietest.</p>
@@ -205,7 +205,7 @@ ENTRIES = [
 </ul>
 """,
         "faq": [
-            {"q": "Ist der PAR-Q+ Pflicht?", "a": "Eine Vorschrift, die ihn in Deutschland verlangt, habe ich nicht gefunden, ihr Fehlen ist damit aber nicht bewiesen. Die französische Gesundheitsbehörde HAS empfiehlt einen solchen selbst auszufüllenden Fragebogen, bevor jemand eine Aktivität von mindestens mittlerer Intensität beginnt oder steigert. Die Nutzungsbedingungen des PAR-Q+ verbieten, ihn ohne schriftliche Erlaubnis zu verändern oder in ein Online-Werkzeug einzubauen."},
+            {"q": "Ist der PAR-Q+ Pflicht?", "a": "Eine Vorschrift, die ihn in Deutschland verlangt, habe ich nicht gefunden, ihr Fehlen ist damit aber nicht bewiesen. Die Haute Autorité de Santé (HAS) empfiehlt einen solchen selbst auszufüllenden Fragebogen, bevor jemand eine Aktivität von mindestens mittlerer Intensität beginnt oder steigert. Die Nutzungsbedingungen des PAR-Q+ verbieten, ihn ohne schriftliche Erlaubnis zu verändern oder in ein Online-Werkzeug einzubauen."},
             {"q": "Darf ein Personal Trainer ein ärztliches Attest verlangen?", "a": "Ja, in der Regel kannst du es in deiner Vereinbarung mit dem Kunden zur Bedingung machen. Eine deutsche Vorschrift, die es verlangt, habe ich nicht gefunden. Machen die Antworten im Fragebogen einen ärztlichen Rat nötig, wartest du ihn vor dem Start ab."},
             {"q": "Was tun, wenn ein Kunde im Gesundheitsfragebogen mit Ja antwortet?", "a": "Deute die Antwort nicht und beruhige nicht. Vor dem Start wird ein ärztlicher Rat empfohlen, und wer Anzeichen oder Symptome einer Erkrankung hat, pausiert und geht zu seinem Arzt. Notiere das Datum und passe an, sobald dein Kunde dir den Rat und etwaige Grenzen bestätigt."},
         ],
@@ -229,7 +229,7 @@ ENTRIES = [
 <p>Die kurze Antwort: Eine offizielle Testbatterie für <strong>Fitnesstests mit neuen Kunden</strong> habe ich nicht gefunden. Wähl drei oder vier Tests passend zum Ziel: einen für die Ausdauer, einen für den Unterkörper, einen für den Oberkörper und einen Gleichgewichtstest, wenn das Profil es verlangt. Sie vergleichen deinen Kunden mit sich selbst. Eine Diagnose stellen sie nicht.</p>
 
 <h2>Welche Fitnesstests passen zu welchem Kunden?</h2>
-<p>Die französische Gesundheitsbehörde HAS beschreibt die gängigsten Feldtests und weist darauf hin, dass kein einzelner Test die Kraft oder die Beweglichkeit des ganzen Körpers misst. Die Tabelle verbindet ihre Richtwerte mit einigen Studien.</p>
+<p>Die Haute Autorité de Santé (HAS) beschreibt die gängigsten Feldtests und weist darauf hin, dass kein einzelner Test die Kraft oder die Beweglichkeit des ganzen Körpers misst. Die Tabelle verbindet ihre Richtwerte mit einigen Studien.</p>
 <div class="tablewrap"><table>
 <caption>Quelle: HAS 2022; Holland 2014; Jones 1999; Penry 2011.</caption>
 <thead><tr><th>Fähigkeit</th><th>Test</th><th>Profil</th><th>Was du wissen solltest</th></tr></thead>
@@ -277,7 +277,7 @@ ENTRIES = [
 """,
         "faq": [
             {"q": "Welcher Fitnesstest eignet sich für Anfänger?", "a": "Der 6-Minuten-Gehtest für die Ausdauer, der 30-Sekunden-Aufstehtest für die Beine und bei Bedarf ein 10- bis 15-RM. Diese Tests lassen sich leicht dosieren. Lies vor dem Start immer den Gesundheitsfragebogen noch einmal."},
-            {"q": "Ist der Ruffier-Test zuverlässig?", "a": "Er ist ein einfacher Anhaltspunkt, der die kardiorespiratorische Fitness nur ungenau schätzt. In einer Studie mit 81 gesunden Erwachsenen erklärte er 15 % der Variabilität. In der Testtabelle der französischen Gesundheitsbehörde HAS taucht er nicht auf."},
+            {"q": "Ist der Ruffier-Test zuverlässig?", "a": "Er ist ein einfacher Anhaltspunkt, der die kardiorespiratorische Fitness nur ungenau schätzt. In einer Studie mit 81 gesunden Erwachsenen erklärte er 15 % der Variabilität. In der Testtabelle der Haute Autorité de Santé (HAS) taucht er nicht auf."},
             {"q": "Wie oft sollte man einen Kunden erneut testen?", "a": "Eine offizielle Häufigkeit habe ich nicht gefunden. Am logischsten testest du am Ende eines Trainingsblocks erneut, unter denselben Bedingungen, um deinen Kunden mit sich selbst zu vergleichen."},
         ],
         "sources": [

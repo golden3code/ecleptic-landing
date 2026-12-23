@@ -1,0 +1,60 @@
+{
+  "nom": "Trainerize",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://www.trainerize.com/pricing/",
+    "2": "https://help.trainerize.com/hc/en-us/articles/360033938972-Tracking-and-Measuring-Client-Progress",
+    "3": "https://www.trainerize.com/features/fitmetrics/",
+    "4": "https://www.trainerize.com/blog/trainerize-plans-and-pricing-explained/",
+    "5": "https://help.trainerize.com/hc/en-us/articles/53936407675796-FitMetrics-FAQ",
+    "6": "https://help.trainerize.com/hc/en-us/articles/360058683772-Sharing-Meal-Photos-In-App",
+    "7": "https://help.trainerize.com/hc/en-us/articles/208689196-How-Do-I-Search-for-Exercises",
+    "8": "https://www.trainerize.com/blog/trainerize-update-introducing-google-calendar-sync/",
+    "9": "https://help.trainerize.com/hc/en-us/articles/34700636273300-What-Happens-If-Your-Subscription-Payment-Fails",
+    "10": "https://www.trainerize.com/free-trial/",
+    "11": "https://help.trainerize.com/hc/en-us/articles/4401807494676-What-Cardio-Activities-Can-Be-Tracked-On-the-ABC-Trainerize-Apple-Watch-App",
+    "12": "https://help.trainerize.com/hc/en-us/articles/208689016-How-to-Download-the-ABC-Trainerize-App",
+    "13": "https://resources.trainerize.com/faq"
+  },
+  "tarif": {
+    "sources": [
+      4
+    ],
+    "texte": "Basic gratuit pour 1 élève. Par mois en USD avant taxes, 25 pour 5, 50 pour 15, 79 pour 30 et 135 pour 50. Options en supplément.",
+    "base": "Mensuel avant taxes",
+    "exemples": {
+      "5": "Pro 5 · 25 USD",
+      "10": "Pro 15 · 50 USD",
+      "20": "Pro 30 · 79 USD",
+      "40": "Pro 50 · 135 USD"
+    },
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "Pro 5 / Pro 15 / Pro 30 / Pro 50",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[5],"texte":"WHOOP ou Oura via FitMetrics.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[2],"texte":"Saisie manuelle ou synchronisation.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Saisie manuelle ou synchronisation avec les appareils compatibles."},
+    "photo": {"sources":[6,3],"texte":"Analyse de la photo par IA avec FitMetrics.","pays":"Non indiqué sur son site","palier":"Analyse avec FitMetrics","date":"2026-12-22"},
+    "croisements": {"sources":[2,5],"texte":"Tableau de suivi et données de récupération avec FitMetrics.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[4],"texte":"Plus de 2 400 vidéos dès la formule gratuite.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[7],"texte":"Filtres par équipement et groupe musculaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[11],"texte":"Course, marche, vélo, rameur et elliptique sur Apple Watch.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "recettes": {"sources":[1],"texte":"Plus de 2 400 recettes avec l’option de nutrition avancée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "complements": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[3,5],"texte":"Claude et ChatGPT via FitMetrics.","pays":"Non indiqué sur son site","palier":"FitMetrics","date":"2026-12-22","detail":"FitMetrics, 149 USD par mois pour un site, puis 0,01 USD par appel MCP et 0,10 USD par action IA."},
+    "outils": {"sources":[3],"texte":"Plus de 220 actions avec FitMetrics.","pays":"Non indiqué sur son site","palier":"FitMetrics","date":"2026-12-22"},
+    "plafond": {"sources":[5,3],"texte":"149 USD par mois + frais à l’usage avec FitMetrics.","pays":"Non indiqué sur son site","palier":"FitMetrics","date":"2026-12-22","detail":"FitMetrics, 149 USD par mois pour un site, puis 0,01 USD par appel MCP et 0,10 USD par action IA."},
+    "agenda": {"sources":[8],"texte":"Google Agenda.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[1],"texte":"Paiements Stripe en option sur Grow et Pro.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[1],"texte":"Profil et boutique Trainerize.me.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[9],"texte":"Annuaire Trainerize.me hors formule gratuite.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "essai": {"sources":[10,1],"texte":"30 jours sans carte. Offre gratuite pour un élève.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1],"texte":"Nutrition avancée, vidéo et paiement en option sur Grow et Pro.","pays":"Non indiqué sur son site","palier":"Pro 5 / Pro 15 / Pro 30 / Pro 50","date":"2026-12-22"},
+    "appli": {"sources":[1,12,13],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[4],"texte":"1, 2, puis de 5 à 200 en Pro. Studio pour 500 ou 1 000.","pays":"Non indiqué sur son site","palier":"Pro 5 / Pro 15 / Pro 30 / Pro 50","date":"2026-12-22"}
+  }
+}

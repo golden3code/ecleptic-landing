@@ -1,0 +1,59 @@
+{
+  "nom": "HubFit",
+  "date": "2026-12-22",
+  "sources": {
+    "1": "https://hubfit.com/pricing",
+    "2": "https://hubfit.com/",
+    "3": "https://hubfit.com/help/articles/account/wearables",
+    "4": "https://hubfit.com/help/articles/library/training",
+    "5": "https://hubfit.com/help/articles/library/nutrition",
+    "6": "https://hubfit.com/blog/everfit-alternatives",
+    "7": "https://hubfit.com/help/articles/automations/hubfit-ai",
+    "8": "https://hubfit.com/help/articles/manage/packages",
+    "9": "https://hubfit.com/changelog/hubfit-mcp",
+    "10": "https://hubfit.com/solutions/nutrition-coaching",
+    "11": "https://hubfit.com/help/articles/automations/mcp",
+    "12": "https://hubfit.com/platform/mcp"
+  },
+  "tarif": {
+    "sources": [
+      1
+    ],
+    "texte": "Deux clients gratuits. Hors promotion, Plus à 49 $ par mois pour 50 clients et Pro à 99 $ pour 100. Ultra à partir de 149 $ par mois.",
+    "base": "Mensuel hors promotion, taxes à vérifier",
+    "exemples": {
+      "5": "Plus · 49 $",
+      "10": "Plus · 49 $",
+      "20": "Plus · 49 $",
+      "40": "Plus · 49 $"
+    },
+    "marche": "Site international",
+    "pays": "Non indiqué sur son site",
+    "palier": "Plus",
+    "date": "2026-12-22"
+  },
+  "criteres": {
+    "forme": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "age": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recuperation": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "sommeil": {"sources":[3],"texte":"Apple Santé et Health Connect.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "photo": {"sources":[5],"texte":"Jusqu’à 4 photos par repas.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Photos et légendes dans le journal alimentaire."},
+    "croisements": {"sources":[3,2],"texte":"Historique des appareils et bilans périodiques.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "exercices": {"sources":[1,4],"texte":"Plus de 5 000 exercices et création de tes exercices.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "machines": {"sources":[4],"texte":"Filtres par équipement et groupe musculaire.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "sports": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "recettes": {"sources":[1,5],"texte":"Plus de 5 000 recettes modifiables.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "complements": {"sources":[1,10],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "assistants": {"sources":[11,1],"texte":"Claude, ChatGPT, Gemini, Grok, Muse et Perplexity dès Plus.","pays":"Non indiqué sur son site","palier":"Dès Plus","date":"2026-12-22"},
+    "outils": {"sources":[7,11],"texte":"Bilans, séances et nutrition.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Bilans, séances et nutrition. Création assistée dans le navigateur."},
+    "plafond": {"sources":[7],"texte":"IA intégrée. 150 crédits par mois en Pro, 250 en Ultra.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22","detail":"Système de crédits pour l’IA intégrée. Quota MCP non précisé."},
+    "agenda": {"sources":[11,12],"texte":"Google Agenda par un connecteur séparé dans l’assistant.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "paiements": {"sources":[8],"texte":"Paiements Stripe et historique des factures.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "profil": {"sources":[8],"texte":"Page publique des forfaits avec lien de paiement.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "annuaire": {"sources":[1,2,3],"texte":"Non indiqué sur son site","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-20"},
+    "essai": {"sources":[1],"texte":"Deux clients gratuits, sans limite de durée.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "fonctions": {"sources":[1,7,11],"texte":"Assistants reliés dès Plus. IA intégrée dès Pro.","pays":"Non indiqué sur son site","palier":"Plus / Pro / Ultra","date":"2026-12-22"},
+    "appli": {"sources":[1],"texte":"Gratuite sur iOS et Android.","pays":"Non indiqué sur son site","palier":"Non indiqué sur son site","date":"2026-12-22"},
+    "effectifs": {"sources":[1],"texte":"2, 50, 100 ou plus avec Ultra.","pays":"Non indiqué sur son site","palier":"Plus / Pro / Ultra","date":"2026-12-22","detail":"2, 50, 100 puis jusqu’à 500 et plus en Ultra."}
+  }
+}

@@ -1,0 +1,275 @@
+/* Bandeau commun aux pages Coach et aux guides qui gardent la typographie du Journal. */
+.skip { position:absolute; left:8px; top:-80px; background:var(--bg); z-index:20 }
+.skip:focus { top:10px }
+.bandeau {
+  --bar:76px; --gris-menu:#d4d4d4; --cuivre:#da8c52;
+  position:relative; z-index:10; background:#0b0a08; color:white;
+  font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+}
+.bandeau a { text-decoration:none; color:inherit }
+.bandeau :focus-visible { outline:2px solid white; outline-offset:2px }
+.bandeau .top,.bandeau nav,.bandeau .rubrique { display:flex; align-items:center }
+.bandeau .top,.bandeau .panel .wrap { padding:0; width:min(1096px,100% - 64px); max-width:none; margin:auto }
+.bandeau .top { min-height:var(--bar) }
+:is(.bandeau,footer) .brand {
+  display:flex; align-items:center; gap:.68em; font-size:15px; font-weight:300; text-transform:uppercase;
+  letter-spacing:.42em; white-space:nowrap; color:var(--text,#c9c1b0);
+}
+:is(.bandeau,footer) .brand b { font-weight:300; color:var(--gold) }
+:is(.bandeau,footer) .brand:is(:hover,:focus-visible) { color:var(--gold) }
+:is(.bandeau,footer) .brand img { width:30px }
+.bandeau .brand { margin-right:27px }
+.bandeau nav {
+  flex:1; gap:0; color:inherit; font-size:18px; font-weight:600; line-height:1.3;
+  text-transform:none; letter-spacing:-.006em;
+}
+.bandeau .toggle,.bandeau summary::-webkit-details-marker { display:none }
+.bandeau summary { cursor:pointer; list-style:none }
+.bandeau summary::after { display:none }
+.bandeau :is(nav>a,.rubrique>a,summary) {
+  display:flex; align-items:center; padding:4px 12px; min-height:32px; color:var(--gris-menu);
+}
+.bandeau :is(nav>a,.rubrique>a)[aria-current] { color:var(--cuivre) }
+.bandeau .rubrique summary { width:12px; margin-left:-12px; padding:0; justify-content:center }
+.bandeau .rubrique summary:focus-visible::after { display:block; content:"⌄"; margin:0 }
+.bandeau .panel {
+  position:absolute; inset:100% 0 auto; background:#0b0a08;
+  box-shadow:0 18px 36px #0007; padding:22px 0 34px; max-height:calc(100dvh - var(--bar)); overflow:auto;
+}
+.bandeau .panel .wrap { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 40px }
+.bandeau .panel .label,.bandeau .panel .link { font-size:11px; letter-spacing:.22em; text-transform:uppercase }
+.bandeau .panel .label { font-weight:400; color:white; margin:0 0 16px }
+.bandeau .panel a { display:block; padding:9px 0; font-size:18px; font-weight:600; color:white; letter-spacing:0 }
+.bandeau .panel .entree-menu { display:flex; align-items:center; gap:14px; padding-block:12px; font-size:clamp(16px,1.6vw,18px) }
+.bandeau .panel .entree-menu + .link { margin:16px 0 0 48px }
+.bandeau .picto-menu {
+  box-sizing:border-box; width:34px; height:34px; flex:none; padding:6px;
+  fill:none; stroke:var(--face); stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round;
+}
+/* Les guides ont le même bandeau, mais ne chargent pas la feuille des pages Coach. */
+#contenu > article { overflow-wrap:anywhere }
+/* Conserver l’animation lettre par lettre des titres, y compris les mots composés très longs. */
+#contenu > article h1 .w { max-width:100%; white-space:normal }
+@media (max-width:480px) {
+  #contenu > article:is(:lang(de),:lang(nl)) { hyphens:auto; hyphenate-limit-chars:12 4 4 }
+}
+.bandeau .honey { --face:#ffc24b }
+.bandeau .ivory { --face:#ffe7b9 }
+.bandeau .copper { --face:#da8c52 }
+.bandeau .amber { --face:#f9a526 }
+.bandeau .panel small { display:block; font-size:13px; font-weight:400; color:var(--gris-menu) }
+.bandeau .panel a:hover { color:var(--gold); text-decoration:underline; text-underline-offset:4px }
+.bandeau .panel .entree-menu:is(:hover,:focus-visible) { color:var(--gold); text-decoration:none }
+/* La hauteur reste commune aux trois rubriques pendant le passage de l’une à l’autre. */
+@property --hauteur-panneau {
+  syntax:"<length>"; inherits:true; initial-value:0px;
+}
+@keyframes entree-rubrique { from { opacity:0 } to { opacity:1 } }
+@media (min-width:1001px) and (hover:hover) {
+  .bandeau .rubrique { min-height:var(--bar) }
+  .bandeau .rubrique>a { position:relative; isolation:isolate }
+  .bandeau .rubrique>a::before {
+    content:""; position:absolute; inset:0; z-index:-1; border-radius:24px;
+    background:var(--cuivre); opacity:0;
+  }
+  .bandeau .rubrique:has(details[open])>a::before { opacity:.2 }
+  .bandeau.deroulant { --courbe-menu:cubic-bezier(.8,.05,.2,.95) }
+  .bandeau.deroulant::before,.bandeau.deroulant::after {
+    content:""; position:absolute; inset:100% 0 auto; z-index:-1; pointer-events:none;
+  }
+  .bandeau.deroulant::before {
+    height:100dvh; opacity:0; visibility:hidden; background:#0008;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  }
+  .bandeau.deroulant.deplie::before { opacity:1; visibility:visible; pointer-events:auto }
+  .bandeau.deroulant::after {
+    height:var(--hauteur-panneau); max-height:calc(100dvh - var(--bar)); background:#0b0a08;
+  }
+  .bandeau.deroulant .panel {
+    height:var(--hauteur-panneau); padding:0; background:none; box-shadow:none;
+    scrollbar-width:none; overscroll-behavior:contain;
+  }
+  .bandeau.deroulant .panel .wrap { padding:24px 0 36px }
+  @media (prefers-reduced-motion:no-preference) {
+    body:not(.still) .bandeau.deroulant { transition:--hauteur-panneau .35s var(--courbe-menu) }
+    body:not(.still) .bandeau.deroulant::before {
+      transition:opacity .35s var(--courbe-menu),visibility .35s;
+    }
+    body:not(.still) .bandeau .rubrique>a::before { transition:opacity .35s var(--courbe-menu) }
+    body:not(.still) .bandeau.deroulant .rubrique details[open] .wrap {
+      animation:entree-rubrique .35s .2s backwards;
+    }
+  }
+}
+@media (min-width:1280px) {
+  .bandeau .top,.bandeau .panel .wrap { width:calc(100% - 184px); max-width:1282px }
+}
+.languages { position:relative; margin-left:auto }
+.languages summary,.languages a { display:flex; align-items:center; gap:8px }
+.languages>div {
+  position:absolute; top:calc(100% + 10px); left:0; padding:6px; min-width:154px;
+  max-height:calc(100dvh - var(--bar)); overflow:auto; background:#0b0a08;
+  border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 30px #0007;
+}
+.languages a { font-size:16px; padding:0 10px; min-height:44px; border-radius:8px; white-space:nowrap }
+.languages a:hover,.languages a:focus-visible { background:#ffffff0d; color:white }
+.languages a[aria-current] { color:var(--cuivre) }
+.code-langue { width:20px; font-size:12px; text-align:center }
+.flag { width:20px; height:20px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 1px #fff3 }
+.flag-fr { background:linear-gradient(to right,#002395 33.33%,white 33.33% 66.67%,#ed2939 66.67%) }
+.flag-en { background:repeating-linear-gradient(#b31942 0 7.692%,white 7.692% 15.385%) }
+.flag-en::before {
+  content:""; display:block; width:54%; height:54%;
+  background:radial-gradient(circle,#fff .55px,transparent .8px) 0 0 / 2.5px 2.5px #0a3161;
+}
+.bandeau .top>.btn {
+  display:inline-flex; align-items:center; position:relative; overflow:hidden; width:auto; white-space:nowrap;
+  margin:0 0 0 6px; min-height:32px; padding:0 12px; border:none; border-radius:24px;
+  font:600 16px/24px Inter,"Helvetica Neue",Arial,sans-serif; letter-spacing:-.011em; text-transform:none;
+  background:var(--cuivre); color:#0b0a08; transition:none;
+}
+@media (hover:hover) {
+  .bandeau :is(nav>a,.rubrique>a,summary):not([aria-current]):hover { color:white }
+  .bandeau .top>.btn:hover { background:#d47833 }
+}
+.bandeau .top>.btn:active { background:#c66b29 }
+@keyframes reflet-texte { from { background-position:100% 0 } to { background-position:0 0 } }
+@keyframes reflet-essai {
+  from { translate:-160% 0; opacity:0 }
+  4%,96% { opacity:1 }
+  to { translate:460% 0; opacity:0 }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  @supports (background-clip:text) or (-webkit-background-clip:text) {
+    body:not(.still) .bandeau :is(nav>a,.rubrique>a,summary):not([aria-current]):hover {
+      color:transparent;
+      background:linear-gradient(108deg,var(--gris-menu) 44%,#fff 50%,var(--gris-menu) 56%) 0 0 / 300% 100% no-repeat;
+      -webkit-background-clip:text; background-clip:text; animation:reflet-texte .9s ease-out;
+    }
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body:not(.still) .bandeau .top>.btn {
+    transition:background-color 150ms ease-in-out,translate .2s cubic-bezier(.34,1.45,.5,1),scale .2s ease-out,box-shadow .25s ease;
+  }
+  body:not(.still) .bandeau .top>.btn:active { scale:.96 }
+  @media (hover:hover) {
+    body:not(.still) .bandeau .top>.btn:hover { translate:0 -1px; box-shadow:0 8px 24px #d9a44147 }
+    body:not(.still) .bandeau .top>.btn:hover::after {
+      content:""; position:absolute; inset:0 auto 0 0; width:30%; pointer-events:none; opacity:0;
+      background:linear-gradient(90deg,transparent,#ffffff80,transparent); transform:skewX(-18deg);
+      animation:reflet-essai .9s ease-out;
+    }
+  }
+}
+@media (min-width:1001px) {
+  .bandeau .brand,.bandeau .top>.btn { flex-shrink:0 }
+  .bandeau nav>a { white-space:nowrap }
+}
+@media (min-width:1001px) and (max-width:1140px) {
+  .bandeau :is(nav>a,.rubrique>a,summary) { padding-inline:8px }
+  .bandeau .brand { margin-right:12px }
+  .bandeau .top { width:calc(100% - 40px) }
+}
+@media (min-width:1001px) and (max-width:1070px) {
+  .bandeau .brand { letter-spacing:.24em }
+  .bandeau nav { font-size:16px }
+  .bandeau .top>.btn { font-size:15px; padding-inline:10px }
+}
+@media (max-width:1000px), (hover:none) {
+  .bandeau summary::after { content:"⌄"; display:block; margin-left:auto }
+  .bandeau details[open] summary::after { transform:rotate(180deg) }
+  .bandeau .rubrique summary { width:44px; height:44px; margin:0 }
+  .bandeau .rubrique summary::after { margin:0 }
+}
+/* Laisser la place des trois chevrons tactiles sur les tablettes en paysage. */
+@media (hover:none) and (min-width:1001px) and (max-width:1420px) {
+  .bandeau .top { width:calc(100% - 32px) }
+  .bandeau .brand { margin-right:8px }
+  .bandeau :is(nav>a,summary) { padding-inline:6px }
+  .bandeau .rubrique>a { padding-inline:4px 0 }
+}
+@media (hover:none) and (min-width:1001px) and (max-width:1200px) {
+  .bandeau .brand { font-size:clamp(13px,2vw - 7px,15px); letter-spacing:clamp(.10em,2.2vw - 20.5px,.42em) }
+  .bandeau nav { font-size:16px }
+}
+@media (max-width:1000px) {
+  .bandeau { --bar:66px; max-height:100dvh; overflow:auto }
+  .bandeau .top { flex-wrap:wrap }
+  :is(.bandeau,footer) .brand { font-size:12px; letter-spacing:.29em }
+  .bandeau .brand { height:var(--bar); margin-right:auto }
+  .bandeau .top>.btn { font-size:15px }
+  .js .bandeau .toggle {
+    display:block; order:1; position:relative; font-size:0; width:44px; height:44px; padding:0;
+    margin:0 -10px 0 6px; color:inherit; background:none; border:none; cursor:pointer;
+  }
+  .bandeau .toggle::before,.bandeau .toggle::after {
+    content:""; position:absolute; width:16px; height:2px; left:14px; top:21px; background:currentColor;
+  }
+  .bandeau .toggle::before { box-shadow:0 6px,0 -6px }
+  .bandeau .toggle[aria-expanded=true]::before { transform:rotate(45deg); box-shadow:none }
+  .bandeau .toggle[aria-expanded=true]::after { transform:rotate(-45deg) }
+  .bandeau nav { flex:0 0 100%; flex-direction:column; align-items:stretch; order:2; padding:12px 0 20px }
+  .js .bandeau .toggle[aria-expanded=false]+nav { display:none }
+  .bandeau :is(nav>a,.rubrique>a,summary) { min-height:48px; padding-inline:0 }
+  .bandeau .rubrique { display:block; position:relative }
+  .bandeau .rubrique>a { position:absolute; inset:0 44px auto 0 }
+  .bandeau .rubrique summary { margin-left:auto }
+  .bandeau .rubrique summary::after { margin-left:auto }
+  .languages { margin-left:0 }
+  .languages>div { position:static; box-shadow:none; margin-bottom:8px; max-height:none }
+  .bandeau:has(.top>.languages[open]) { overflow:visible }
+  .top>.languages summary { justify-content:center; min-width:40px; font-size:15px; font-weight:600; gap:4px }
+  .top>.languages summary::after { margin:0 }
+  .top>.languages>div {
+    position:absolute; top:calc(100% + 9px); right:-20px; left:auto; max-height:calc(100dvh - var(--bar));
+    width:max-content; max-width:calc(100vw - 28px); box-sizing:border-box;
+  }
+  .top>.languages a { white-space:normal }
+  .bandeau .panel { position:static; max-height:none; box-shadow:none; padding:8px 0 22px 12px }
+  .bandeau .panel .wrap { width:100%; grid-template-columns:1fr; gap:12px }
+  .bandeau .panel .label { margin-bottom:8px }
+  .bandeau .panel a { font-size:16px; padding:12px 0 }
+  .bandeau .panel .entree-menu { padding-block:9px; gap:12px }
+  .bandeau .picto-menu { width:30px; height:30px; padding:5px }
+  .bandeau .panel .entree-menu + .link { margin:6px 0 0 42px }
+  .bandeau .panel small { margin-top:2px }
+}
+@media (max-width:760px) {
+  .js .bandeau { position:sticky; top:0 }
+}
+@media (max-width:420px) {
+  .bandeau .top { width:calc(100% - 32px) }
+}
+@media (max-width:495px) {
+  .top>.languages summary .flag { display:none }
+  .bandeau .top { width:calc(100% - 24px) }
+  .bandeau .brand { letter-spacing:.14em; gap:.4em }
+  .bandeau .top>.btn { font-size:14px; padding-inline:9px; margin-left:2px }
+  .js .bandeau .toggle { margin-left:0 }
+}
+@media (max-width:389px) {
+  .bandeau .top>.btn { padding-inline:10px; font-size:14px }
+}
+@media (max-width:369px) {
+  .bandeau:lang(fr) .brand { gap:.4em }
+}
+@media (max-width:365px) {
+  .bandeau .top { width:calc(100% - 24px) }
+  .bandeau .brand { letter-spacing:clamp(.08em,6vw - 18.5px,.29em); gap:.4em }
+  .bandeau .top>.btn { padding-inline:9px }
+}
+@media (max-width:379px) {
+  .bandeau .brand { font-size:11px; letter-spacing:.08em }
+  .bandeau .brand img { width:24px }
+  .bandeau .top>.btn { font-size:13px; padding-inline:7px }
+}
+@media (max-width:349px) {
+  .bandeau .top { width:calc(100% - 16px) }
+  .bandeau .brand { letter-spacing:.025em; gap:.3em }
+  .bandeau .brand img { width:20px }
+  .top>.languages summary { min-width:35px; font-size:14px }
+  .bandeau .top>.btn { padding-inline:6px; font-size:12px }
+  .js .bandeau .toggle { margin-right:-6px; width:36px }
+  .bandeau .toggle::before,.bandeau .toggle::after { left:10px }
+}
