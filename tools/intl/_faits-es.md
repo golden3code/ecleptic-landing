@@ -516,3 +516,51 @@ aucune consulta vinculante n'a pu être lue sur le site officiel. Le quota de re
     sur la vérification, avis sur des achats ou usages des 30 jours précédents).
 16. Le guide Importass donne 31,40 % alors que les taux 2026 de l'Orden PJC/297/2026 totalisent
     31,50 % : ne pas mélanger les deux chiffres.
+
+## Complément du 22 décembre 2026 · Activité indépendante, qualification et vente
+
+Sources publiques consultées le 22/12/2026. Vérifier de nouveau les textes en vigueur avant publication, notamment les régimes transitoires. Les exemples de gestion chiffrés sont fictifs.
+
+- En Espagne, le régime commun distingue la déclaration préalable via le modèle 036 et l’affiliation au RETA selon les conditions de l’activité. L’IAE distingue trois sections. Une personne physique est exonérée du paiement mais doit déclarer ses activités. Les paiements fractionnés dépendent notamment des retenues professionnelles, y compris au démarrage. Aucun numéro de rubrique ne se déduit du seul intitulé « entrenador personal ».
+  - Seguridad Social. Guía práctica de trabajo autónomo · https://portal.seg-social.gob.es/wps/portal/importass/importass/Colectivos/Trabajo+Autonomo/guia
+  - Agencia Tributaria. Modelo 036 · https://sede.agenciatributaria.gob.es/Sede/ayuda/calendario-contribuyente/calendario-contribuyente-2026/informacion-sobre-presentacion-modelos-no-periodicos/modelo-036.html
+  - Agencia Tributaria. ¿Tengo que presentar declaración del IAE? · https://sede.agenciatributaria.gob.es/Sede/declaraciones-informativas-otros-impuestos-tasas/impuesto-sobre-actividades-economicas/tengo-que-presentar-declaracion-iae.html
+  - Agencia Tributaria. Clasificación de las actividades · https://sede.agenciatributaria.gob.es/Sede/eu_es/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/2-impuesto-sobre-actividades-economicas/2_1-modelos/2_1_3-clasificacion-actividades.html
+  - Agencia Tributaria. Pagos fraccionados · https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/3-impuesto-sobre-renta-personas-fisicas/3_7-pagos-fraccionados.html
+
+- Péninsule et Baléares, opérations intérieures ordinaires d’un indépendant. Le taux général est de 21 %. L’exonération sportive de l’article 20.Uno.13º est réservée à des prestataires énumérés. La franchise des petites entreprises décrite par l’AEAT pour d’autres pays ne vaut pas en droit espagnol. Ne pas étendre aux opérations transfrontières ni aux Canaries, Ceuta et Melilla.
+  - Agencia Tributaria. Tipos impositivos de IVA · https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html
+  - Ley 37/1992 del IVA, artículos 20 y 90 · https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740
+  - Agencia Tributaria. Identificación para realizar operaciones con otros empresarios dentro de la UE · https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-comercio-exterior/identificacion-realizar-operaciones-otros-empresarios-ue.html
+
+- Espagne, facture complète. Numéro et série le cas échéant, dates, identités et adresses, NIF de l’émetteur et du destinataire dans les cas requis, opérations, prix hors taxe, remises, base, taux et taxe séparée. Rectification selon l’article 15. Le décret de 2026 sur la facturation électronique entre entreprises fixe une application différée en fonction du volume et de l’entrée en vigueur de l’arrêté prévu. Ne pas confondre vente au particulier et opération professionnelle.
+  - Real Decreto 1619/2012. Reglamento de facturación, artículos 6, 11 y 15 · https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696
+  - Agencia Tributaria. Contenido de las facturas · https://sede.agenciatributaria.gob.es/Sede/iva/facturacion-registro/facturacion-iva/contenido-facturas.html
+  - Real Decreto 238/2026. Facturación electrónica entre empresarios y profesionales · https://www.boe.es/eli/es/rd/2026/03/25/238
+
+- Exemples territoriaux, sans généralisation. À Madrid, préparation physique et entraînement personnel relèvent des articles 10 et 16, avec communication préalable et assurance professionnelle sous réserve des exceptions applicables. Au Pays basque, lire les articles 8, 12 et 18 sur le monitor, le titre supérieur adapté au profil, les démarches et l’identification des auteurs de programmes en ligne. En Catalogne, article 8 sur le registre ou le collège. TodoFP décrit la formation, sans remplacer la loi régionale.
+  - Comunidad de Madrid. Ley 6/2016 de ordenación del ejercicio de las profesiones del deporte · https://www.boe.es/buscar/act.php?id=BOE-A-2017-3069
+  - País Vasco. Ley 8/2022 sobre acceso y ejercicio de profesiones de la actividad física y del deporte · https://www.boe.es/buscar/act.php?id=BOE-A-2022-14085
+  - Cataluña. Ley 3/2008 del ejercicio de las profesiones del deporte · https://www.boe.es/buscar/act.php?id=BOE-A-2008-9292
+  - TodoFP. Técnico Superior en Acondicionamiento Físico · https://www.todofp.es/que-estudiar/familias-profesionales/actividades-fisicas-deportivas/acondicionamiento-fisico.html
+
+- Espagne, article 73. L’assurance de responsabilité civile couvre, dans les limites du contrat et de la loi, le risque d’une obligation d’indemniser un tiers pour un fait prévu. Contrôler chaque activité et les exclusions. Les obligations de souscription dépendent notamment du territoire.
+  - Ley 50/1980 de Contrato de Seguro, artículos 8 y 73 · https://www.boe.es/buscar/act.php?id=BOE-A-1980-22501
+
+- Espagne, vente aux particuliers. Articles 60, 80 à 87, 97, 98 et 102 à 108 du texte sur les consommateurs. Informations précontractuelles, contrôle des clauses, rétractation ordinaire de quatorze jours et exceptions distinctes pour services et contenu numérique payants. Ne pas présumer que toute séance datée bénéficie de l’exception de loisirs. Loi 34/2002, articles 10, 21, 22, 27 et 28, identification, communications commerciales, traceurs et commande en ligne. La liberté des conventions est encadrée par l’article 1255 du Code civil.
+  - Real Decreto Legislativo 1/2007. Defensa de los consumidores y usuarios · https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555
+  - Ley 34/2002 de servicios de la sociedad de la información y de comercio electrónico · https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758
+  - Código Civil, artículos 1255 y 1258 · https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763
+
+- Espagne. Loi 44/2003, article 7.2.g, rôle sanitaire des diététiciens-nutritionnistes pour adapter l’alimentation aux besoins physiologiques et pathologiques. Les recommandations générales de l’AESAN visent la population. Par prudence renvoyer les demandes individuelles de régime au professionnel compétent, sans déduire une interdiction générale de parler d’alimentation.
+  - Ley 44/2003 de ordenación de las profesiones sanitarias, artículo 7 · https://www.boe.es/buscar/act.php?id=BOE-A-2003-21340
+  - AESAN. Recomendaciones dietéticas y de actividad física · https://www.aesan.gob.es/es/nutricion/recomendaciones-dieteticas
+
+- Union européenne et Espagne. Base de l’article 6 et condition de l’article 9 à documenter séparément pour les données de santé. Principe de minimisation, information, retrait, accès, sécurité et registre selon les articles 5, 7, 12, 13, 28, 30 et 32. L’AEPD précise le consentement explicite. Devoir de confidentialité de la loi organique 3/2018.
+  - AEPD. Bases de legitimación para las categorías especiales de datos · https://www.aepd.es/preguntas-frecuentes/2-tus-obligaciones-como-responsable-del-tratamiento/5-bases-legitimadoras-del-tratamiento/FAQ-0215-cuales-son-las-bases-de-legitimacion-para-el-tratamiento-de-las-categorias-especiales-de-datos
+  - Reglamento (UE) 2016/679 de protección de datos, artículos 5 a 9, 12, 13, 28, 30 y 32 · https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807&lang=es
+  - Ley Orgánica 3/2018 de protección de datos personales y garantía de los derechos digitales · https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673
+
+- Espagne. Les deux articles premiers distinguent le travail organisé pour son propre compte et la prestation salariée sous l’organisation et la direction d’autrui. Les faits priment dans l’analyse à confier au spécialiste, aucun indice isolé ne tranche.
+  - Ley 20/2007 del Estatuto del trabajo autónomo, artículo 1 · https://www.boe.es/buscar/act.php?id=BOE-A-2007-13409
+  - Estatuto de los Trabajadores, artículo 1 · https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430

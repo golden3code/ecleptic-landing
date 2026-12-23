@@ -212,3 +212,53 @@ Recherche du 09/11/2026. Sources lues directement : Normattiva (textes « vigent
 13. **« Le chinesiologo est une profession de santé avec un ordre. »** C'est faux à ce jour. Le projet A.C. 2506 (2025) n'est qu'une proposition.
 
 Note de méthode : le quota de recherches web a été atteint en fin de travail. Le numéro du testo unico « adempimenti e accertamento » (F16) et les lois régionales (F1, F18) n'ont donc pas pu être recherchés davantage.
+
+## Complément du 22 décembre 2026 · Activité indépendante, qualification et vente
+
+Sources publiques consultées le 22/12/2026. Vérifier de nouveau les textes en vigueur avant publication, notamment les régimes transitoires. Les exemples de gestion chiffrés sont fictifs.
+
+- Italie, activité habituelle indépendante. Déclaration de début d’activité dans les trente jours selon les règles de 2026 et numéro de TVA sur la page d’accueil. ISTAT distingue le personal trainer indépendant (85.51.09), l’enseignement indépendant du pilates et la gestion du centre. Le coefficient de rentabilité dépend des règles de correspondance applicables à l’année. Pour une activité libérale sans caisse dédiée, vérifier la Gestione separata auprès de l’INPS. Ne pas généraliser à la gestion d’une entreprise.
+  - DPR 633/1972, art. 35. Dichiarazione di inizio attività · https://def.giustiziatributaria.gov.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+35&codiceOrdinamento=0000000000000350000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B75A4827C-3766-4ECC-9C45-00C8D6CDC552%7D#page=1
+  - ISTAT. ATECO 2025, struttura e note esplicative, voce 85.51.09 · https://www.istat.it/wp-content/uploads/2025/10/Ateco-2025.-2.-Struttura-e-note-Ebook.pdf#page=541
+  - ISTAT. ATECO 2025, note sulle attività dei centri di fitness · https://www.istat.it/wp-content/uploads/2025/10/Ateco-2025.-2.-Struttura-e-note-Ebook.pdf#page=573
+  - INPS. Iscrizione liberi professionisti · https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.iscrizione-liberi-professionisti-50169.iscrizione-liberi-professionisti.html
+  - Agenzia delle Entrate. Modello Redditi PF 2026, istruzioni sul regime forfetario · https://infoprecompilata.agenziaentrate.gov.it/portale/documents/d/guest/pf3_istruzioni_2026.pdf#page=45
+
+- Italie, service ordinaire de personal training facturé aux particuliers. Taux normal de 22% en régime ordinaire. Le régime forfaitaire est soumis à une limite de 85.000 € et à des conditions supplémentaires. En cas de dépassement de 100.000 €, sortie en cours d’année selon la circulaire 32/E, qui traite aussi de la facture électronique à compter de 2024. Facture ordinaire via le SdI, code 0000000 pour le consommateur final, copie de courtoisie, contrôle des avis de rejet. Les articles de 2026 devront être relus au changement d’année.
+  - DPR 633/1972, art. 16. Aliquote dell’imposta · https://def.giustiziatributaria.gov.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+16&codiceOrdinamento=0000000000000160000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B75A4827C-3766-4ECC-9C45-00C8D6CDC552%7D#page=1
+  - Agenzia delle Entrate. Circolare 32/E del 5 dicembre 2023 sul regime forfetario · https://agenziaentrate.gov.it/portale/documents/20143/5718712/Circolare_n_32_Regime%2Bforfetario_05_12_2023.pdf/23d1370d-6bba-0eb7-70b8-d1d24d5a1c0f
+  - DPR 633/1972, art. 21. Fatturazione delle operazioni · https://def.giustiziatributaria.gov.it/DocTribFrontend/executePrintArticolo.do?articolo=Articolo+21&codiceOrdinamento=0000000000000210000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000&id=%7B75A4827C-3766-4ECC-9C45-00C8D6CDC552%7D#page=1
+  - Agenzia delle Entrate. La fattura elettronica e i servizi gratuiti · https://www1.agenziaentrate.gov.it/web_app_entrate/fatturazione_elettronica.html/addtohome/guide-gallery.html
+  - Agenzia delle Entrate. Specifiche tecniche operative del Sistema di Interscambio · https://agenziaentrate.gov.it/portale/documents/d/guest/allegato-a-specifiche-tecniche-vers-1-10#page=34
+
+- Italie, articles 25, 41 et 42 du décret 36/2021. L-22 au titre de base, règle de coordination pour les activités payantes en salle sous réserve des exceptions et des règles territoriales, qualifications de discipline à contrôler auprès des organismes compétents. La liste du CONI identifie les fédérations, elle ne valide pas à elle seule une formation commerciale. Le cursus universitaire cité illustre un établissement. Vérifier la nature exacte du rapport pour le travail sportif.
+  - D.lgs. 36/2021, art. 41. Chinesiologo e manager dello sport · https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=41&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=10&atto.codiceRedazionale=21G00043&atto.dataPubblicazioneGazzetta=2021-03-18
+  - Gazzetta Ufficiale. D.lgs. 36/2021, artt. 41 e 42 · https://www.gazzettaufficiale.it/eli/gu/2021/03/18/67/sg/pdf#page=22
+  - Gazzetta Ufficiale. Correttivo del 2022 al decreto legislativo 36/2021 · https://www.gazzettaufficiale.it/eli/gu/2022/11/02/256/sg/pdf#page=20
+  - CONI. Federazioni sportive nazionali · https://www.coni.it/it/federazioni-sportive-nazionali.html
+  - Università di Roma Foro Italico. Piano di studi in Scienze Motorie e Sportive · https://www.uniroma4.it/index.php/piano-di-studi/
+  - D.lgs. 36/2021, art. 25. Lavoratore sportivo · https://www.normattiva.it/atto/caricaDettaglioAtto?atto.articolo.numero=25&atto.codiceRedazionale=21G00043&atto.dataPubblicazioneGazzetta=2021-03-18
+
+- Italie, distinguer la couverture des dommages à des tiers (article 1917 du Code civil), l’obligation des professions relevant du décret 137/2012 et le régime accidents pour salariés sportifs. La seule dénomination de personal trainer ne permet pas de trancher une obligation générale.
+  - DPR 137/2012. Professioni regolamentate e assicurazione professionale · https://www.gazzettaufficiale.it/eli/gu/2012/08/14/189/sg/pdf#page=5
+  - Codice civile, articolo 1917. Assicurazione della responsabilità civile · https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.codiceRedazionale=042U0262&art.dataPubblicazioneGazzetta=1942-04-04&art.flagTipoArticolo=2&art.idArticolo=1917&art.idGruppo=236&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.progressivo=0&art.versione=1
+  - INAIL. Assicurazione per lavoratori sportivi subordinati · https://www.inail.it/portale/it/inail-comunica/avvisi/avviso.2023.10.lavoratori-subordinati-sportivi-e-titolari-di-rapporti-di-collaborazione-coordinata-e-continuativa-di-carattere-amministrativo-gestionale-assicurazione-dal-1-luglio-2023.html
+
+- Italie, consommateurs. Délai ordinaire de quatorze jours pour les prestations conclues à distance, exceptions distinctes pour le contenu numérique payé et le service complètement exécuté. Fonction de rétractation pour les contrats conclus par interface en ligne concernés par la réforme de juin 2026. Pour les contrats de services à durée déterminée avec renouvellement automatique, avertir trente jours avant l’échéance selon l’article 65-bis. Contrôle du déséquilibre contractuel, notamment pour la sortie, le prix et la responsabilité.
+  - MIMIT. Diritto di recesso · https://www.mimit.gov.it/it/mercato-e-consumatori/tutela-del-consumatore/diritti-del-consumatore/diritto-di-recesso
+  - Gazzetta Ufficiale. Modifiche alle eccezioni al diritto di recesso, art. 59 del Codice del consumo · https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.codiceRedazionale=23G00033&atto.dataPubblicazioneGazzetta=2023-03-18&atto.tipoProvvedimento=DECRETO+LEGISLATIVO
+  - Gazzetta Ufficiale. Funzione di recesso per i contratti a distanza, art. 54-bis del Codice del consumo · https://www.gazzettaufficiale.it/eli/gu/2026/01/08/5/sg/pdf#page=39
+  - Gazzetta Ufficiale. Legge 214/2023, art. 14, rinnovo automatico · https://www.gazzettaufficiale.it/eli/gu/2023/12/30/303/sg/pdf#page=11
+  - AGCM. Diritto a clausole non vessatorie · https://convienesaperlo.agcm.it/diritto/diritto-a-clausole-non-vessatorie/
+  - AGCM. Provvedimento sui rinnovi degli abbonamenti in palestra · https://www.agcm.it/media/comunicati-stampa/2025/6/PS12879
+  - AGCM. Un decalogo utile · https://www.agcm.it/pubblicazioni/dettaglio?id=903a85d2-4e2e-4e1c-b251-7c30a1a8a006&parent=Vademecum&parentUrl=%2Fpubblicazioni%2Fmini-guide
+
+- Italie et UE, données de santé. Base de licéité et dérogation distinctes, registre des traitements, information et accès. Le Code italien interdit la diffusion de données de santé auprès de destinataires indéterminés. Pour le suivi de navigation, distinguer les traceurs techniques du profilage.
+  - Garante per la protezione dei dati personali. Codice in materia di protezione dei dati personali, art. 2-septies · https://www.garanteprivacy.it/documents/10160/0/Codice%2Bin%2Bmateria%2Bdi%2Bprotezione%2Bdei%2Bdati%2Bpersonali%2B%28Testo%2Bcoordinato%29.pdf/b1787d6b-6bce-07da-a38f-3742e3888c1d?version=14.0
+  - Garante per la protezione dei dati personali. Regolamento europeo 2016/679 · https://www.garanteprivacy.it/documents/10160/0/Regolamento%2BUE%2B2016%2B679.%2BArricchito%2Bcon%2Briferimenti%2Bai%2BConsiderando%2BAggiornato%2Balle%2Brettifiche%2Bpubblicate%2Bsulla%2BGazzetta%2BUfficiale%2B%2Bdell%27Unione%2Beuropea%2B127%2Bdel%2B23%2Bmaggio%2B2018.pdf/1bd9bde0-d074-4ca8-b37d-82a3478fd5d3?version=1.9
+  - Garante per la protezione dei dati personali. Registro delle attività di trattamento · https://www.garanteprivacy.it/registro-delle-attivita-di-trattamento
+  - Garante per la protezione dei dati personali. FAQ sui cookie · https://www.garanteprivacy.it/faq/cookie
+
+- Italie, les conseils publics du CREA s’adressent à la population générale. Le profil de diététicien relève des professions sanitaires. Par prudence renvoyer les demandes individuelles à un professionnel de santé habilité selon son rôle, sans étendre les compétences de l’entraîneur.
+  - CREA. Linee guida per una sana alimentazione · https://sapermangiare.an.crea.gov.it/483/linee-guida.html
+  - Gazzetta Ufficiale. Professione sanitaria del dietista · https://www.gazzettaufficiale.it/eli/gu/2018/01/04/3/so/1/sg/pdf#page=89
