@@ -36,16 +36,20 @@ FEES_FAQ = ("Quels frais s’ajoutent à l’abonnement ?",
             "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.")
 TEAM_FAQ = ("Puis-je partager un abonnement Studio ?",
             "Studio couvre un seul coach, sans plafond d’élèves dans les limites d’un usage raisonnable. Pour travailler à plusieurs, chaque coach a son abonnement ou un siège de l’offre Équipe.")
+APP_FAQ = ("Mes élèves doivent-ils payer ?",
+           "Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment.")
+CANCEL_FAQ = ("Y a-t-il un engagement ?",
+              "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.")
+FAQ_PRICING = (TRIAL_FAQ, CANCEL_FAQ, APP_FAQ, TEAM_FAQ, FEES_FAQ)
 FAQ_HOME = (
-    TRIAL_FAQ,
-    ("Mes élèves doivent-ils payer ?", "Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment."),
-    ("Faut-il déjà avoir un compte chez un assistant IA ?", "Tu peux utiliser Ecleptic sans IA. Pour relier un assistant, utilise ton propre compte Claude, ChatGPT ou Gemini. Le connecteur est inclus dès l’essai."),
-    ("Que puis-je reprendre de mon ancien logiciel ?", "Commence par vérifier si tu peux exporter tes contacts au format CSV. Garde une copie de tes programmes et de tes historiques. Leur transfert automatique n’est pas garanti."),
-    TEAM_FAQ,
-    FEES_FAQ,
-    ("Y a-t-il un engagement ?", "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée."),
+    (TRIAL_FAQ[0], "Dès l’envoi de ton dossier, tu as 15 jours pour tester Ecleptic sans carte bancaire. Tu peux suivre jusqu’à 5 élèves, puis 10 après validation de ta carte professionnelle."),
+    (APP_FAQ[0], "Non. Tes élèves reçoivent tes séances et remplissent leurs bilans gratuitement dans l’appli Ecleptic. Chacun choisit ce qu’il partage avec toi et peut retirer son accord à tout moment."),
+    ("Faut-il déjà avoir un compte chez un assistant IA ?", "Non. Tu peux préparer tes séances sans IA. Si tu veux relier ton compte Claude, ChatGPT ou Gemini, le connecteur est inclus dès l’essai. L’accès dépend de ton forfait et de ton pays."),
+    ("Que puis-je reprendre de mon ancien logiciel ?", "Tes contacts. Avant même de t’inscrire, tu peux repérer les doublons dans ton fichier CSV. Importe ensuite tes contacts comme prospects et choisis qui inviter. Les programmes, paiements et historiques ne sont pas transférés."),
+    (TEAM_FAQ[0], "Studio couvre un seul coach, sans plafond d’élèves dans les limites d’un usage raisonnable. Pour travailler à plusieurs, chaque coach peut garder son abonnement ou bénéficier d’un siège de l’offre Équipe."),
+    (FEES_FAQ[0], "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Si tu rembourses un élève, Ecleptic te restitue la part correspondante de ses frais de service."),
+    (CANCEL_FAQ[0], "Non. Ton abonnement se renouvelle chaque mois. Tu peux résilier à tout moment et garder ton accès jusqu’à la fin de la période payée."),
 )
-FAQ_PRICING = (TRIAL_FAQ, FAQ_HOME[-1], FAQ_HOME[1], TEAM_FAQ, FEES_FAQ)
 
 
 def redirect(lang, target, site, csp):
@@ -101,7 +105,7 @@ def asset(page, filename):
     """Éviter de mélanger l’ancien suivi et le nouveau HTML sur les pages remaniées."""
     url = "/assets/coachs/" + filename
     if (page not in (HOME, PRICING) and not page.startswith(COMPARATIF)
-            and filename not in ("site.css", "site.js", "bandeau.css", "bandeau.js")):
+            and filename not in ("site.css", "site.js", "bandeau.css", "bandeau.js", "calcul.js", "import.js", "import.css")):
         return url
     source = Path(__file__).resolve().parent.parent / url.lstrip("/")
     return f"{url}?v={crc32(source.read_bytes()):08x}"
@@ -111,13 +115,15 @@ def brand():
     return f'<a class="brand" href="{HOME}"><img src="{LOGO}" alt="">Ecleptic <b>Coach</b></a>'
 
 
-def langues(lang, chemins, guide=False):
+def langues(lang, chemins, guide=False, replis=()):
     def drapeau(code):
         if code not in ("fr", "en"):
             return f'<span class="code-langue" aria-hidden="true">{code.upper()}</span>'
         return f'<span class="flag flag-{code}" aria-hidden="true"></span>'
 
-    label = "EN, change language" if lang == "en" else "FR, changer de langue"
+    action = {"fr": "changer de langue", "en": "change language", "es": "cambiar de idioma",
+              "de": "Sprache ändern", "it": "cambia lingua", "nl": "taal wijzigen", "pt": "mudar idioma"}
+    label = f"{lang.upper()}, {action[lang]}"
     liens = []
     noms = {"fr": "Français", "en": "English", "es": "Español", "de": "Deutsch",
             "it": "Italiano", "nl": "Nederlands", "pt": "Português"}
@@ -127,9 +133,12 @@ def langues(lang, chemins, guide=False):
         url = chemins[code] if guide else f"{chemins[code]}?lang={code}"
         langue = "pt-BR" if code == "pt" else code
         actif = ' aria-current="page"' if lang == code else ""
+        if code in replis:
+            nom += " · " + replis[code]
         liens.append(f'<a lang="{langue}" hreflang="{code}" data-setlang="{code}" href="{url}"{actif}>{drapeau(code)}{nom}</a>')
+    icone = drapeau(lang) if lang in ("fr", "en") else ""
     return f"""<details class="languages">
-<summary aria-label="{label}">{drapeau(lang)}{lang.upper()}</summary>
+<summary aria-label="{label}">{icone}{lang.upper()}</summary>
 <div>{"".join(liens)}</div></details>"""
 
 
@@ -138,18 +147,34 @@ def libelle_fonction(slug, label):
     return "Ton site web" if slug == "page-publique" else label
 
 
-def nav(path):
+def nav(path, *, guide=False):
+    # Réutiliser les dessins et les couleurs des pages de destination.
+    import comparateur_coachs
+    import fonctions_coachs
+    tons = {slug: ton for slug, ton, *_ in fonctions_coachs.ORBITES}
+    pictos = {**comparateur_coachs.PICTOS, **PICTOS, **fonctions_coachs.PICTOS,
+              "calcul": "M5 2h14v20H5zM8 6h8M9 11h.2M12 11h.2M15 11h.2M9 15h.2M12 15h.2M15 15v4M9 19h.2M12 19h.2"}
+
     def link(url, label):
-        current = ' aria-current="page"' if path == url else (
-            ' aria-current="location"' if url == COMPARATIF and path.startswith(url) else '')
+        current = ' aria-current="page"' if path == url and not guide else (
+            ' aria-current="location"' if path.startswith(url) else '')
         if path == HOME and url == PRICING:
             current += ' id="tarifs"'
         return f'<a href="{url}"{current}>{label}</a>'
 
-    def group(title, indices):
-        links = "".join(f'<a href="{HOME}fonctionnalites/{slug}/">{libelle_fonction(slug, label)}<small>{desc}</small></a>'
-                        for slug, label, desc, _ in (FEATURES[i] for i in indices))
-        return f'<div><p class="label">{title}</p>{links}</div>'
+    def entree(url, titre, aide, dessin, ton):
+        return (f'<a class="entree-menu" href="{url}">'
+                f'<svg class="picto-menu {ton}" aria-hidden="true" viewBox="0 0 24 24"><path d="{pictos[dessin]}"/></svg>'
+                f'<span>{titre}<small>{aide}</small></span></a>')
+
+    libelles = {slug: libelle_fonction(slug, nom) for slug, nom, *_ in FEATURES}
+    libelles.update({"sport-map": "Sport Map", "appli": "L'appli de l'élève",
+                     "equipe": "Équipe et studios", "integrations": "Intégrations"})
+
+    def group(title, sections, suite=""):
+        liens = "".join(entree(f"{HOME}fonctionnalites/{slug}/", libelles[slug], aide, slug, tons[slug])
+                        for slug, aide in sections)
+        return f'<div><p class="label">{title}</p>{liens}{suite}</div>'
 
     trial = f'<a class="btn" data-essai="barre" href="{TRIAL}">Essai gratuit</a>'
     def rubrique(url, nom, titre, liens):
@@ -159,38 +184,47 @@ def nav(path):
 
     def raccourcis(url, nom, titre, entrees, local=False):
         cible = "" if local else url
-        liens = "".join(f'<a href="{cible}{ancre}">{texte}<small>{aide}</small></a>'
-                        for ancre, texte, aide in entrees)
+        liens = "".join(entree(cible + ancre, texte, aide, dessin, ton)
+                        for ancre, texte, aide, dessin, ton in entrees)
         return rubrique(url, nom, titre, liens)
 
-    fonctions = rubrique(HOME + "fonctionnalites/", "Fonctions", "Ouvrir le menu Fonctions", f"""
-{group("Entraîner et suivre", (0, 1, 2, 6))}
-{group("Gérer ton activité", (3, 4, 5, 7))}
-<div><p class="label">Autour de la console</p>
-<a href="{HOME}fonctionnalites/sport-map/">Sport Map</a><a href="{HOME}fonctionnalites/appli/">L'appli de l'élève</a>
-<a href="{HOME}fonctionnalites/equipe/">Équipe et studios</a><a href="{HOME}fonctionnalites/integrations/">Intégrations</a>
-<a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a></div>
-""")
+    fonctions = rubrique(HOME + "fonctionnalites/", "Fonctions", "Ouvrir le menu Fonctions",
+        group("Entraîner et suivre", (
+            ("programmes", "Séances sur mesure"),
+            ("nutrition", "Recettes et plans alimentaires"),
+            ("suivi", "Sommeil et récupération"),
+            ("bilans", "Retours de la semaine"))) +
+        group("Gérer ton activité", (
+            ("agenda", "Créneaux et demandes"),
+            ("messagerie", "Échanges avec tes élèves"),
+            ("paiements", "Encaissements en ligne"),
+            ("page-publique", "Ta vitrine et tes offres"))) +
+        group("Autour de la console", (
+            ("sport-map", "Ta visibilité sur la carte"),
+            ("appli", "Séances sur mobile"),
+            ("equipe", "Accès de chaque coach"),
+            ("integrations", "Agendas, Zapier et API")),
+            f'<a class="link" href="{HOME}fonctionnalites/">Toutes les fonctions →</a>'))
     # Sur un comparatif, une ancre locale garde les logiciels et l’effectif choisis.
     comparatif = raccourcis(COMPARATIF, "Comparatif", "Ouvrir le menu Comparatif", (
-        ("#prix", "Prix par effectif", "Compare le coût pour 10, 20 ou 40 élèves."),
-        ("#suivi", "Suivi", "Retrouve les données de forme, de sommeil et de récupération."),
-        ("#programmes", "Programmes", "Explore les exercices, les machines et les sports disponibles."),
-        ("#nutrition", "Nutrition", "Compare les catalogues de recettes et de compléments."),
-        ("#ia", "IA", "Découvre les assistants compatibles et leurs limites."),
-        ("#gestion", "Gestion", "Compare les outils de réservation, de paiement et de facturation."),
-        ("#offre", "Offre", "Vérifie la durée de l’essai et les fonctions incluses.")),
+        ("#prix", "Prix par effectif", "10, 20 ou 40 élèves", "effectifs", "honey"),
+        ("#suivi", "Suivi", "Sommeil et récupération", "suivi", tons["suivi"]),
+        ("#programmes", "Programmes", "Exercices, machines et sports", "programmes", tons["programmes"]),
+        ("#nutrition", "Nutrition", "Recettes et compléments", "nutrition", tons["nutrition"]),
+        ("#ia", "IA", "Assistants et limites", "assistants", "amber"),
+        ("#gestion", "Gestion", "Réservations et paiements", "paiements", tons["paiements"]),
+        ("#offre", "Offre", "Essai et fonctions incluses", "chrono", "ivory")),
         local=path.startswith(COMPARATIF))
     prix = raccourcis(PRICING, "Offre", "Ouvrir le menu Offre", (
-        ("", "Voir les formules", "Starter, Solo, Pro et Studio."),
-        ("#estimation", "Estimer mon budget", "Calcule le coût mensuel de ta console."),
-        ("#inclus", "Ce qui est inclus", "Retrouve les fonctions de chaque formule.")))
+        ("", "Voir les formules", "De Starter à Studio", "fonctions", "honey"),
+        ("#estimation", "Estimer mon budget", "Ton coût mensuel", "calcul", "copper"),
+        ("#inclus", "Ce qui est inclus", "Fonctions et limites", "ok", "ivory")))
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="bandeau"><div class="top">{brand()}
 <button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
 <nav id="menu" aria-label="Site coachs">
 {fonctions}
-{comparatif}{prix}<!--langues-->{link(GUIDES, "Guides")}
+{comparatif}{prix}{link(CHANGER, "Import")}<!--langues-->{link(GUIDES, "Guides")}
 <a class="login" href="{LOGIN}">Se connecter</a>
 </nav>{trial}</div></header>"""
 
@@ -211,7 +245,7 @@ def footer():
 <li><a href="/">L'appli Ecleptic</a></li></ul></div></div>
 <div class="fine"><div><a href="/a-propos.html">À propos</a> · <a href="/mentions-legales.html">Mentions légales</a> ·
 <a href="/cgv-coachs.html">CGV coachs</a> · <a href="/confidentialite.html">Confidentialité</a> ·
-<a href="mailto:contact@ecleptic.app">Contact</a> · <a href="/en/coaches/?lang=en" lang="en">English</a></div>
+<a href="mailto:contact@ecleptic.app">Contact</a></div>
 <p>Ecleptic est une application de bien-être. Ses contenus ne remplacent pas un avis médical et ne constituent pas un dispositif médical.</p></div>
 </div></footer>"""
 
@@ -268,9 +302,54 @@ CONDITIONS = """<p class="note" data-founder>Offre réservée aux coachs établi
 et abonne-toi sur le site avant la fin de ton essai. <a href="/cgv-coachs.html#4-bis-offre-fondateurs">CGV coachs, article 4 bis</a>.</p>"""
 
 
-def pricing(founders):
-    from outils_coachs import estimation
+def debut_offre(founders):
+    """La grille reste lisible sans script et suit la bascule des tarifs de site.js."""
+    tranches = ("1 à 10", "10 à 20", "20 à 40", "40 et +")
+    radios = "".join(f"""<label class="palier">
+<input type="radio" name="paliers" value="{i}" aria-label="{tranche} élèves"{' checked' if i == 0 else ''}>
+<span>{tranche}</span></label>""" for i, tranche in enumerate(tranches))
+    titre = '<span data-founder>45&nbsp;jours<br><em>offerts.</em></span>' if founders else ""
+    avant = '<s data-ancien data-founder><span data-barre></span>&nbsp;€</s>' if founders else ""
+    blocage = '<p class="blocage" data-founder>Prix bloqué tant que tu restes abonné.</p>' if founders else ""
+    bonus = '<span data-founder> <em>+</em> 30 jours si tu t’abonnes</span>' if founders else ""
+    mention = """<span data-founder>Barré&nbsp;: le prix public. Offre réservée aux coachs établis en France, jusqu'au 31&nbsp;janvier&nbsp;2027. <a href="/cgv-coachs.html#4-bis-offre-fondateurs">CGV coachs, article 4 bis</a>. </span>""" if founders else ""
+    return f"""<section id="offre">
+<img src="{asset(PRICING, 'offre/photo-barre.webp')}" alt="Gros plan sur les mains d’un athlète qui saisit une barre de soulevé de terre" fetchpriority="high">
+<div class="accroche"><p>En ce moment</p>
+<h1>{titre}<span>15&nbsp;jours<br><em>d’essai.</em></span></h1></div>
+<section class="formule" aria-labelledby="question">
+<h2 id="question">Combien d’élèves&nbsp;?</h2>
+<div class="grille-tarifs">{prices(founders)}</div>
+<div class="selecteur" hidden>
+<div role="radiogroup" aria-labelledby="question"><div class="paliers">
+{radios}<div class="trait" aria-hidden="true"></div></div></div>
+<div aria-live="polite" aria-atomic="true">
+<p class="nom"><span data-nom></span></p>
+<div class="prix"><strong><span data-prix></span><span class="euro">€</span></strong>
+<div class="mensuel">{avant}<span>TTC / mois</span></div></div>
+</div></div>
+{blocage}
+<div class="actions-accueil demarrage"><div>
+<a data-essai="haut" href="{TRIAL}">Démarrer gratuitement</a>
+<a href="{DEMO}">Je veux une démo&nbsp;!</a>
+</div></div>
+<p class="duree">15 jours sans carte{bonus}</p>
+<p class="mentions">{mention}TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
+</section></section>"""
+
+
+def debut_tarifs_international(founders):
     note = """<span data-founder>Prix fondateur jusqu’au 31 janvier 2027. Le prix public est barré.<br></span>""" if founders else ""
+    return f"""<section class="wrap intro center"><p class="label">Offre</p>
+<h1>Un choix qui s'adapte<br>à ton nombre d'élèves.</h1>
+<p class="lead">Toutes les fonctions dans chaque palier.<br>Choisis selon le nombre d'élèves que tu suis.</p>
+{prices(founders)}<p class="note">{note} Prix TTC. TVA non applicable, art. 293 B du CGI.</p>
+{CONDITIONS if founders else ""}{cta("haut", hint=False)}{GUARANTEES}</section>"""
+
+
+def pricing(founders, lang="fr"):
+    from outils_coachs import estimation
+    debut = debut_offre(founders) if lang == "fr" else debut_tarifs_international(founders)
     offer = f"""<section class="wrap section split story fondateurs" data-founder>
 <div class="copy"><p class="label">Offre Fondateurs</p>
 <h2>Prix bloqué.<br>45 jours offerts.</h2>
@@ -281,11 +360,7 @@ def pricing(founders):
 {padlock()}</section>""" if founders else ""
     included = [n for _, n, _, _ in FEATURES] + ["Connecteur Claude, ChatGPT ou Gemini", "Sport Map",
                 "Agendas Google et Outlook, Zapier", "L'appli de tes élèves, gratuite"]
-    return f"""<section class="wrap intro center"><p class="label">Offre</p>
-<h1>Un choix qui s'adapte<br>à ton nombre d'élèves.</h1>
-<p class="lead">Toutes les fonctions dans chaque palier.<br>Choisis selon le nombre d'élèves que tu suis.</p>
-{prices(founders)}<p class="note">{note} Prix TTC. TVA non applicable, art. 293 B du CGI.</p>
-{CONDITIONS if founders else ""}{cta("haut", hint=False)}{GUARANTEES}</section>
+    return f"""{debut}
 {estimation(founders)}
 <section id="inclus" class="wrap section"><p class="label">Dans chaque palier</p>
 <div class="split"><h2>Tu ne choisis pas<br>tes fonctions. <em>Tu&nbsp;les&nbsp;as.</em></h2>
@@ -343,7 +418,7 @@ def voice():
     examples = []
     for assistant, left, right, question, title, screen, logo in (
         ("Claude", "chrono", "programmes", "un programme Hyrox<br>pour Bastien.", "Hyrox · Bastien", "hyrox", "claude"),
-        ("ChatGPT", "flamme", "nutrition", "un programme alimentaire<br>protéiné pour Léa.", "Nutrition · Léa", "regime", "chatgpt-noir"),
+        ("ChatGPT", "flamme", "nutrition", "un programme alimentaire<br>protéiné pour Léo.", "Nutrition · Léo", "regime", "chatgpt-noir"),
     ):
         examples.append(f"""<div class="take {screen}"{'' if not examples else ' hidden'}>
 <div class="studio" aria-hidden="true">{cube(left, "ivory west")}{cube("micro", "mic")}{cube(right, "copper east")}</div>
@@ -360,18 +435,14 @@ def voice():
 <div class="switcher" role="group" aria-label="Exemples fictifs de création de programme" hidden>
 <button type="button" aria-pressed="true">Hyrox avec Claude</button>
 <button type="button" aria-pressed="false">Nutrition avec ChatGPT</button></div>
-<p class="note">Exemples fictifs. Le connecteur est inclus dès l’essai. Tu utilises ton propre compte. Les accès varient selon le forfait. Google réserve l’ajout personnalisé à Gemini aux États-Unis. <a href="{HOME}ia/">Voir les conditions →</a></p>
-<details class="permissions"><summary>Que peut faire ton IA&nbsp;?</summary>
-<p>Tu choisis ses accès. Ton élève majeur décide séparément si elle peut lire ses données de santé et ses messages. Il peut revenir sur son choix.</p>
-<p>Tu peux enregistrer un programme dans ta bibliothèque. Pour l’envoyer à ton élève, tu dois confirmer.</p>
-<a class="link" href="{HOME}ia/">Comment relier ton IA →</a></details></section>"""
+</section>"""
 
 
 def student():
     rows = (("nuit", "Sommeil", "4 h 10"), ("nutrition", "Repas", "3 sur 3"), ("programmes", "Course", "45 min"))
     return f"""<div class="props student">
 <div class="slab record lift">
-<div class="profile"><span>L</span><b>Léa<small>Aujourd’hui</small></b>
+<div class="profile"><span>L</span><b>Léo<small>Aujourd’hui</small></b>
 <div class="meter"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" pathLength="100"/>
 <circle cx="50" cy="50" r="43" pathLength="100"/></svg><strong>78</strong></div></div>
 {"".join(f'<div class="reading">{icon(i)}<span>{label}</span><b>{value}</b></div>' for i, label, value in rows)}</div>
@@ -383,7 +454,7 @@ def student():
 def conversation():
     return f"""<div class="props exchange">
 <div class="quote question lift"><b>Toi</b>Comment tu te sens pour la course de ce soir&nbsp;?</div>
-<div class="quote answer lift"><b>Léa</b>Un peu fatiguée. J’ai 30 min ce soir, sinon on peut faire les 45 min demain&nbsp;!</div>
+<div class="quote answer lift"><b>Léo</b>Un peu fatigué. J’ai 30 min ce soir, sinon on peut faire les 45 min demain&nbsp;!</div>
 {cube("messagerie", "honey")}{cube("chrono", "ivory")}</div>"""
 
 
@@ -416,7 +487,7 @@ def reception():
 <div class="slab device lift">
 <div class="island"></div>
 <img loading="lazy" src="{LOGO}" alt="">
-<small>Bonsoir Léa</small>
+<small>Bonsoir Léo</small>
 <div class="notification"><span>Ta prochaine séance</span><strong>Course à pied</strong>
 <b><span data-jour>Ce soir</span> · <span data-minutes>30</span> min</b></div>
 <svg viewBox="0 0 200 68" fill="none" stroke="#ffd277" stroke-width="3" stroke-linecap="round">
@@ -438,93 +509,85 @@ def semaine():
 <path class="surface" fill="url(#fond-nuit)"/><path class="trait" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <circle r="5" fill="currentColor" stroke="#181510" stroke-width="2"/></svg>"""
 
-    def graduations(age=False):
-        # Le score fait un tour de cadran. L’âge illustre une échelle fixe de 20 à 45 ans.
+    def graduations():
         traits = []
-        for i in range(26 if age else 50):
-            angle = -90 - i * 7.2 if age else i * 7.2
-            fort = i % (5 if age else 10) == 0
-            longueur = (9 if fort else 5) if age else (14 if fort else 9 if i % 5 == 0 else 5)
+        for i in range(50):
+            angle = i * 7.2
+            fort = i % 10 == 0
+            longueur = 14 if fort else 9 if i % 5 == 0 else 5
             traits.append(f'<path transform="rotate({angle:g})" d="M0 -72v{longueur}"/>')
             if fort:
-                repere = 20 + i if age else (i * 2 or 100)
-                rayon = 51 if age else 48
-                traits.append(f'<text transform="rotate({angle:g}) translate(0 -{rayon}) rotate({-angle:g})" y="3">{repere}</text>')
+                repere = i * 2 or 100
+                traits.append(f'<text transform="rotate({angle:g}) translate(0 -48) rotate({-angle:g})" y="3">{repere}</text>')
         return "".join(traits)
 
     jauges = "".join(f'<label class="jauge"><span>{nom}</span><b aria-hidden="true"></b><progress max="1"></progress></label>'
                      for nom in ("Deltoïdes", "Pectoraux", "Biceps"))
-    repas = "".join('<i></i>' for _ in range(21))
-    return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Fiche de suivi · Exemple fictif" hidden>
+    return f"""<div class="parcours-semaine" id="appli"><section class="semaine" id="semaine" aria-label="Démonstration du suivi" hidden>
 <div class="panneau-semaine">
 <div class="temps"><span class="compteur"><b></b> / 167 h
-<input aria-label="Heures depuis la séance" aria-describedby="resume-semaine" type="range" min="0" max="167" step="1" value="0">
+<input aria-label="Heures depuis la séance" type="range" min="0" max="167" step="1" value="0">
 </span></div>
 <div class="semaine-fiche">
 <div class="indicateur seances"><h3>Séances enregistrées</h3><b></b><small>Depuis la séance</small>
 <ul class="agenda-semaine"></ul></div>
-<div class="recuperation">
 <div class="anatomie" aria-hidden="true">
 <div class="silhouette" style="--corps:url({asset(HOME, 'suivi-homme.webp')})"
  data-rotation="{asset(HOME, 'rotation.js')}" data-modele="{asset(HOME, 'silhouette.bin')}">{couches}</div></div>
-<div class="muscles"><h3>Récupération</h3>{jauges}</div></div>
-<div class="bilan">
+<div class="muscles"><h3>Récupération</h3>{jauges}</div>
 <div class="indicateur nuit"><h3>Dernière nuit</h3><b></b><small></small>{courbe}</div>
-<div class="indicateur repas"><h3>Repas notés</h3><b></b><small></small><div class="points" aria-hidden="true">{repas}</div></div>
 <div class="indicateur forme"><h3>Score de forme</h3>
 <div class="cadran"><svg class="graduations" aria-hidden="true" viewBox="-75 -75 150 150">{graduations()}</svg>
-<b></b></div><small></small></div>
-<div class="indicateur age"><h3>Âge biologique</h3>
-<div class="cadran"><b></b>
-<svg class="graduations" aria-hidden="true" viewBox="-78 -10 156 90">
-<path class="piste" d="M-72 0a72 72 0 0 0 144 0"/>{graduations(age=True)}
-<g class="aiguille"><path d="M-70 0L0 -2.6L9 0L0 2.6Z"/><circle cx="-72" r="3.3"/></g>
-<circle r="4"/></svg></div><small>Dans l’appli de l’élève</small></div>
-</div></div>
-<div class="legende-semaine"><p class="lecture-semaine" id="resume-semaine"></p><span>Exemple fictif</span></div>
+<b></b></div></div>
+</div>
 </div></section></div><script src="{asset(HOME, 'semaine.js')}" defer></script>"""
 
 
 def lesson():
     # Scénario fictif. La version sans script se lit de haut en bas.
-    choices = "".join(
-        f'<label><input type="radio" name="duree" value="{n}"{" checked" if n == 30 else ""}>'
-        f'<span>{n} min<small>{"demain" if n == 45 else "ce soir"}</small></span></label>'
-        for n in (25, 30, 45))
     slides = (
-        ("Fiche", 0, "Léa a dormi<br><em>4 h 10.</em>",
-         "Léa partage ses nuits avec toi. Tu gardes les 45 minutes de course prévues ce soir&nbsp;?",
+        ("Fiche", 0, "Léo a dormi<br><em>4 h 10.</em>",
+         "Léo partage ses nuits avec toi. Tu gardes les 45 minutes de course prévues ce soir&nbsp;?",
          student(), "Demander son ressenti"),
-        ("Message", 5, "Elle veut s’entraîner.<br><em>Moins longtemps.</em>",
-         "Léa a 30 minutes ce soir ou 45 demain. Elle autorise ton IA à lire ses messages et peut retirer cet accord à tout moment.",
+        ("Message", 5, "Il veut s’entraîner.<br><em>Moins longtemps.</em>",
+         "Léo a 30 minutes ce soir ou 45 demain. Il autorise ton IA à lire ses messages et peut retirer cet accord à tout moment.",
          conversation(), "Adapter avec mon IA"),
         ("Durée", 12, "45 min prévues.<br><em>30 min dispo.</em>",
-         f"""Léa n’a que 30 minutes ce soir. Ton IA propose de raccourcir la course.
-<fieldset hidden><legend>Quelle séance choisis-tu&nbsp;?</legend>
-<div class="choices">{choices}</div></fieldset><noscript>Tu peux garder les 30 minutes proposées ou modifier la durée.</noscript>""",
-         clock_face(), "Vérifier la séance"),
+         """Léo n’a que 30 minutes ce soir. Ton IA propose de raccourcir la course.
+<noscript>Tu peux garder les 30 minutes proposées ou modifier la durée.</noscript>""",
+         clock_face(), "Quelle séance choisis-tu&nbsp;?"),
         ("Validation", 20, "C’est toi<br><em>qui confirmes.</em>",
-         """<span data-jour>Ce soir</span>, <span data-minutes>30</span> min pour Léa.
+         """<span data-jour>Ce soir</span>, <span data-minutes>30</span> min pour Léo.
 <span class="announcement">5 min d’échauffement, <span data-course>20</span> min de course, 5 min de retour au calme.</span>
 Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
          workout(), "Confirmer l’envoi"),
         ("Appli", 26, "Sa séance,<br><em>dans son appli.</em>",
-         """Léa retrouve sa course de <span data-minutes>30</span> min dans son planning. À toi de préparer la séance de ton premier élève.""",
+         """Léo retrouve sa course de <span data-minutes>30</span> min dans son planning. À toi de préparer la séance de ton premier élève.""",
          reception(), "Commencer mon essai"),
     )
     chapters, frames = [], []
     for i, (name, start, title, copy, picture, action) in enumerate(slides):
         chapters.append(f'<button type="button" aria-label="Étape {i+1}, {name}" aria-controls="scene-{i}"></button>')
-        primary = (f'<a data-essai="demo" href="{TRIAL}">{action}</a>' if i == 4 else
-                   f'<button type="button" data-next>{action}</button>')
+        group = ""
+        if i == 2:
+            group = f' role="group" aria-label="{action}"'
+            primary = "".join(
+                f'<button type="button" data-next data-duration="{n}">{n} min'
+                f'<small>{"demain" if n == 45 else "ce soir"}</small></button>'
+                for n in (25, 30, 45))
+        elif i == 4:
+            primary = f'<a data-essai="demo" href="{TRIAL}">{action}</a>'
+        else:
+            primary = f'<button type="button" data-next>{action}</button>'
         secondary = {3: '<button type="button" class="revise">Modifier</button>',
                      4: '<button type="button" class="replay">Rejouer</button>'}.get(i, '')
         frames.append(f"""<div class="scene" id="scene-{i}" data-start="{start}">
 <div class="narration"><h2 tabindex="-1">{title}</h2><div class="scenario">{copy}</div></div>
 <div class="art" aria-hidden="true">{picture}</div>
-<div class="scene-actions" hidden>{primary}{secondary}</div></div>""")
+<div class="scene-actions"{group} hidden>{primary}{secondary}</div></div>""")
     return f"""<section id="entre-deux" aria-label="Entre deux séances">
-<div class="walk motion wrap" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léa, élève fictive">
+<div class="bande-suivi"><div class="panneau-suivi">
+<div class="walk motion" id="demo" role="region" aria-label="Démo interactive de 30 secondes avec Léo, élève fictif">
 <div class="chapters" role="group" aria-label="Étapes de la démo" hidden>{''.join(chapters)}</div>
 <div class="frames">{''.join(frames)}</div><span class="announcement" role="status"></span>
 <div class="walk-nav" hidden>
@@ -534,7 +597,8 @@ Ton IA peut préparer la séance. Elle attend ton accord pour l’envoyer.""",
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
 </div>
 </div>
-<div id="suivi-semaine">{semaine()}</div></section>"""
+<div id="suivi-semaine">{semaine()}</div>
+</div></div></section>"""
 
 
 def padlock():
@@ -575,8 +639,8 @@ def management():
 {cube(slug, tones[(i + i // 4) % 4])}<h3>{libelle_fonction(slug, label)}</h3><span>{task} →</span></a></li>""")
     return f"""<section class="wrap section" id="fonctions">
 <ul class="features motion" aria-label="Fonctions">{"".join(links)}</ul>
-<ul class="stats motion"><li>6 238<small>Machines</small></li><li>1 000<small>Recettes</small></li>
-<li>65<small>Sports</small></li><li>182<small>Compléments</small></li></ul></section>"""
+<ul class="stats motion"><li>6 196<small>Machines</small></li><li>810<small>Variantes d'exercices</small></li>
+<li>59<small>Sports suivis</small></li><li>22<small>Zones musculaires</small></li></ul></section>"""
 
 
 QUESTION_IA = "Compare Ecleptic Coach aux autres consoles de coaching sportif : suivi de l'élève entre deux séances, programmes, nutrition, IA reliée, prix. Appuie-toi sur les sites officiels et dis-moi ce qui manque à chacune."
@@ -603,8 +667,9 @@ def whatsapp(lang):
         label = "Message Ecleptic Coach on WhatsApp"
         message = "Hello, I’d like to know more about Ecleptic Coach."
     else:
-        label = "Écrire à Ecleptic Coach sur WhatsApp"
-        message = "Bonjour, j’aimerais en savoir plus sur Ecleptic Coach."
+        import anglais_coachs
+        label = anglais_coachs.libelle("Écrire à Ecleptic Coach sur WhatsApp", lang)
+        message = anglais_coachs.libelle("Bonjour, j’aimerais en savoir plus sur Ecleptic Coach.", lang)
     return f"""<a class="contact-whatsapp" href="https://wa.me/33766449099?text={quote(message)}"
  aria-label="{label}" title="{label}" target="_blank" rel="noopener noreferrer">
 <span><svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
@@ -617,6 +682,7 @@ def whatsapp(lang):
 def home(founders):
     # La grille vit dans Tarifs. Conserver la bascule des offres structurées sur l’accueil mis en cache.
     publics = " ".join(money(public, "en") for _, _, _, public in PLANS) if founders else ""
+    faq = "\n".join(f"<details><summary><h3>{q}</h3></summary><p>{a}</p></details>" for q, a in FAQ_HOME)
     return f"""<section class="hero wrap center motion" data-prix-publics="{publics}">
 <h1>Logiciel n°&nbsp;1 <span>pour</span><br>les <span>coachs sportifs,</span><br>piloté par {eclipse()}</h1>
 <div class="hero-foot"><p class="lead">«&nbsp;Tu crées son programme. Il voit sa séance en direct dans l'appli Ecleptic.<br> Tu suis ses progrès et retrouve du temps pour toi séance après séance.&nbsp;»</p>
@@ -629,7 +695,7 @@ def home(founders):
 <p class="label">À toi de jouer</p><h2>Prépare la prochaine séance de ton premier élève.</h2>
 <p>Essaie avec 5 élèves dès l’envoi de ton dossier, puis 10 après le contrôle de ta carte professionnelle.</p>
 </div></div><div class="center motion">{cta("bas", accueil=True, founders=founders)}</div></section>
-<details class="faq wrap section"><summary>Questions fréquentes</summary>
-<ul class="rows">{"".join(f"<li><h3>{q}</h3><p>{a}</p></li>" for q, a in FAQ_HOME)}</ul></details>
+<section class="faq wrap section"><h2>Questions fréquentes</h2>
+{faq}</section>
 <dialog class="agrandissement" aria-label="Aperçu de la console">
 <form method="dialog"><button type="submit" autofocus>Fermer</button></form><div class="detail-ecran"></div></dialog>"""

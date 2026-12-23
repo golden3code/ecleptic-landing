@@ -16,36 +16,54 @@ IA = "/assistant-ia-coachs.html"
 SUIVI = C.HOME + "#entre-deux"
 CATALOGUE = C.HOME + "#fonctions"
 
-# Une ligne par question. Les nombres proviennent du relevé du 18 décembre.
+# Une seule grille pour toutes les sélections. Catalogue embarqué du 22 décembre,
+# hors références masquées et catégories de sports.
+ASSISTANTS = "Claude, ChatGPT et Gemini."
+CATALOGUE_APPLI = "Comptage dans le catalogue de l’appli."
+PRECISIONS = {
+    "forme": "Sur la fiche de l’élève, avec son accord.",
+    "sommeil": "Nuits sur la fiche élève. Saisie sans bracelet, phases avec une montre compatible.",
+    "photo": "Une analyse par jour dans l’appli gratuite. L’élève choisit de partager ses photos avec toi.",
+    "exercices": "Bibliothèque et création de tes exercices.",
+    "recettes": CATALOGUE_APPLI,
+    "complements": CATALOGUE_APPLI,
+    "assistants": "Le connecteur est inclus dès l’essai. Tu utilises ton propre compte chez le fournisseur. Les accès dépendent de son offre et de ton pays.",
+    "outils": "Séances, nutrition, bilans et agenda. Tu choisis les droits.",
+    "plafond": "60 appels par minute et 5 000 par jour, dont 200 écritures au maximum. Limites communes aux assistants.",
+    "annuaire": "Sport Map, sur inscription avec carte professionnelle vérifiée.",
+    "essai": "15 jours sans carte bancaire. 5 élèves, puis 10 après vérification de la carte professionnelle.",
+    "effectifs": "10, 20, 40 ou sans plafond pour un coach, sous réserve d’un usage raisonnable.",
+    "prix": "Sur les paiements en ligne, ajoute 1 % de frais de service et les frais Stripe. Pour 2 000 € encaissés, cela représente 20 € en plus de l’abonnement, avant Stripe.",
+}
 GROUPES = (
     ("suivi", 'Entre deux<span class="precision-suivi"> séances</span>', (
-        ("forme", "Score de forme", "Sur la fiche de l’élève, avec son accord.", SUIVI),
+        ("forme", "Score de forme", "Calculé par Ecleptic, même sans montre.", "/methode/readiness-score.html"),
         ("age", "Âge biologique", "Estimation dans l’appli de l’élève.", "/methode/age-biologique.html"),
-        ("recuperation", "Récupération en 3D", "Muscle par muscle sur le corps en 3D.", C.HOME + "#appli"),
-        ("sommeil", "Sommeil", "Nuits sur la fiche élève. Saisie sans bracelet, phases avec une montre compatible.", SUIVI),
-        ("photo", "Repas en photo", "L’élève ajoute la photo dans son appli.", C.HOME + "#appli"),
+        ("recuperation", "Récupération en 3D", "Muscle par muscle, sur 22 zones.", C.HOME + "#appli"),
+        ("sommeil", "Sommeil", "Saisie manuelle ou synchronisation.", C.HOME + "fonctionnalites/appli/"),
+        ("photo", "Repas en photo", "Analyse de la photo par IA.", "/confidentialite.html"),
         ("croisements", "Données rapprochées", "Sommeil, alimentation et séances sur une même fiche.", SUIVI))),
     ("programmes", "Programmes", (
-        ("exercices", "Exercices", "Bibliothèque et création de tes exercices.", IA),
-        ("machines", "Machines", "6 238 machines référencées.", CATALOGUE),
-        ("sports", "Sports", "65 sports suivis.", CATALOGUE))),
+        ("exercices", "Exercices", "810 variantes et tes propres exercices.", CATALOGUE),
+        ("machines", "Machines", "6 196 machines référencées.", CATALOGUE),
+        ("sports", "Sports", "59 sports suivis.", CATALOGUE))),
     ("nutrition", "Nutrition", (
-        ("recettes", "Recettes", "1 000 recettes.", CATALOGUE),
-        ("complements", "Compléments", "182 compléments référencés.", CATALOGUE))),
+        ("recettes", "Recettes", "1 000 recettes.", C.HOME + "fonctionnalites/nutrition/"),
+        ("complements", "Compléments", "182 compléments référencés.", None))),
     ("ia", "Ton IA", (
-        ("assistants", "Assistants reliés", "Claude, ChatGPT et Gemini selon le compte et le pays.", C.HOME + "ia/"),
-        ("outils", "Outils accessibles", "Séances, nutrition, bilans et agenda. Tu choisis les droits.", IA),
-        ("plafond", "Limites d’usage", "60 appels par minute et 5 000 par jour, dont 200 écritures au maximum. Limites communes aux assistants.", IA))),
+        ("assistants", "Assistants reliés", ASSISTANTS, C.HOME + "ia/"),
+        ("outils", "Outils accessibles", "Séances, nutrition, bilans et agenda.", IA),
+        ("plafond", "Limites d’usage", "5 000 appels par jour, dont 200 écritures.", IA))),
     ("gestion", "Ton activité", (
         ("agenda", "Agenda relié", "Google Agenda et Outlook.", IA),
-        ("paiements", "Paiements et factures", "Factures et paiements en ligne. 1 % de frais de service en plus des frais Stripe.", C.PRICING),
-        ("profil", "Page publique", "Tes offres et demandes de rendez-vous.", C.HOME + "#sport-map"),
-        ("annuaire", "Annuaire", "Sport Map, sur inscription avec carte professionnelle vérifiée.", "/cgv-coachs.html"))),
+        ("paiements", "Paiements et factures", "Paiements et factures. 1 % + frais Stripe.", C.PRICING),
+        ("profil", "Page publique", "Tes offres et demandes de rendez-vous.", C.HOME + "fonctionnalites/page-publique/"),
+        ("annuaire", "Annuaire", "Sport Map. Recherche par proximité.", C.HOME + "fonctionnalites/sport-map/"))),
     ("offre", "L’offre", (
-        ("essai", "Essai", "15 jours sans carte bancaire. 5 élèves, puis 10 après vérification de la carte professionnelle.", C.PRICING),
-        ("fonctions", "Fonctions par palier", "Toutes les fonctions dans chaque palier individuel. Limites de stockage selon l’offre.", C.PRICING),
-        ("appli", "Appli de l’élève", "Gratuite sur iPhone et Android.", C.HOME + "#appli"),
-        ("effectifs", "Élèves par palier", "10, 20, 40 ou sans plafond pour un coach, sous réserve d’un usage raisonnable.", C.PRICING))),
+        ("essai", "Essai", "15 jours sans carte bancaire.", C.PRICING),
+        ("fonctions", "Fonctions par palier", "Toutes dès Starter. Vidéos et stockage selon le palier.", C.PRICING),
+        ("appli", "Appli de l’élève", "Gratuite sur iOS et Android.", C.PRICING),
+        ("effectifs", "Élèves par palier", "10, 20, 40 ou sans plafond pour un coach.", C.PRICING))),
 )
 
 
@@ -91,7 +109,16 @@ def selection(slug, position):
 <ul aria-label="Choisir le logiciel à comparer">{''.join(liens)}</ul></details>"""
 
 
-def references(fiche, valeur, libelle):
+def details(jour, precision, contenu, *, gemini=False):
+    note = f'<span>{escape(precision)}</span>' if precision else ""
+    if gemini:
+        note += ('<span>Gemini réserve l’ajout d’applications personnalisées aux États-Unis. '
+                 '<a href="https://support.google.com/gemini/answer/17209137" rel="noreferrer">Conditions de Google ↗</a></span>')
+    return (f'<details class="releve"><summary>Détails</summary>{note}'
+            f'<span>Sources · {jour}</span>{contenu}</details>')
+
+
+def references(fiche, valeur, libelle, *, gemini=False):
     liens = []
     for numero in valeur["sources"]:
         url = fiche["sources"][str(numero)]
@@ -100,9 +127,14 @@ def references(fiche, valeur, libelle):
         liens.append(f'<a href="{escape(url)}" rel="noreferrer" aria-label="{label}" title="{label}">{numero}</a>')
     jour = date.fromisoformat(valeur["date"]).strftime("%d/%m/%Y")
     pays, palier = (escape(valeur[k]) for k in ("pays", "palier"))
-    return (f'<details class="releve"><summary>Sources · {jour}</summary>'
-            f'<span>Pays de l’offre · {pays}<br>Palier · {palier}</span>'
-            f'<span class="refs">{"".join(liens)}</span></details>')
+    perimetre = f'<span>Pays de l’offre · {pays}<br>Palier · {palier}</span>'
+    return details(jour, valeur.get("detail"), perimetre + f'<span class="refs">{"".join(liens)}</span>', gemini=gemini)
+
+
+def sources_ecleptic(cle, question, source):
+    lien = (f'<span><a href="{source}" aria-label="{question}, source Ecleptic">{question}</a> ↗</span>'
+            if source else "")
+    return details("22/12/2026", PRECISIONS.get(cle), lien, gemini=cle == "assistants" and "Gemini" in ASSISTANTS)
 
 
 def assistants(texte):
@@ -138,7 +170,8 @@ def montants(fiche, fondateurs):
 
 def apercu_prix(marques, fondateurs):
     mention = '<span data-founder> · Fondateur</span>' if fondateurs else ''
-    cellules = [f'<td>{montants(None, fondateurs)}<small>Mensuel TTC{mention} · France</small></td>']
+    refs = sources_ecleptic("prix", "Tarifs", C.PRICING)
+    cellules = [f'<td>{montants(None, fondateurs)}<small>Mensuel TTC{mention} · France</small>{refs}</td>']
     for slug in marques:
         fiche = FICHES[slug]
         tarif = fiche["tarif"]
@@ -156,13 +189,14 @@ def panorama(fondateurs):
         nom = escape(fiche["nom"]) if fiche else "Ecleptic"
         lien = chemin(slug) if fiche else C.PRICING
         base = "France · Mensuel TTC"
-        sources = ""
         if fiche:
             tarif = fiche["tarif"]
             base = escape(tarif["marche"] + " · " + tarif["base"])
             sources = references(fiche, tarif, "Prix " + nom)
-        elif fondateurs:
-            base += '<span data-founder> · Fondateur</span>'
+        else:
+            sources = sources_ecleptic("prix", "Tarifs", C.PRICING)
+            if fondateurs:
+                base += '<span data-founder> · Fondateur</span>'
         lignes.append(f"""<tr data-editeur="{slug}"><th scope="row"><a href="{lien}">{logo(slug)}{nom} ↗</a></th>
 <td>{montants(fiche, fondateurs)}</td><td>{base}{sources}</td></tr>""")
     return f"""<section class="section panorama par-effectif" id="prix">
@@ -212,7 +246,8 @@ def reponse(slug, cle, question):
     valeur = fiche["criteres"][cle]
     texte = (escape(valeur["texte"]) if valeur["texte"] != "Non indiqué sur son site" else
              '<span class="inconnu">Non indiqué sur son site</span>')
-    liens = references(fiche, valeur, question + " " + escape(fiche["nom"]))
+    liens = references(fiche, valeur, question + " " + escape(fiche["nom"]),
+                       gemini=cle == "assistants" and "Gemini" in valeur["texte"])
     return f'<td>{assistants(texte) if cle == "assistants" else texte}{liens}</td>'
 
 
@@ -252,7 +287,7 @@ def tableau(marques, fondateurs):
                 nous = assistants(nous)
             corps.append(f"""<tr class="critere" data-critere="{cle}"><th scope="row">
 <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="{PICTOS[cle]}"/></svg>{question}</th>
-<td>{nous}<a class="preuve" href="{source}" aria-label="{question}, source Ecleptic">↗</a></td>
+<td>{nous}{sources_ecleptic(cle, question, source)}</td>
 {''.join(reponse(slug, cle, question) for slug in marques)}</tr>""")
         corps.append('</tbody>')
     return f"""<table class="consoles" id="tableau">
@@ -280,7 +315,8 @@ def page(slug, fondateurs):
     nom = escape(fiche["nom"])
     titre = (f'Ecleptic vs {fiche["nom"]} – prix et fonctionnalités' if slug else
              "Comparateur de consoles coach – 14 logiciels de coaching sportif")
-    intro = fiche["introduction"] if slug else "Choisissez deux logiciels pour les comparer avec Ecleptic"
+    intro = (f"Que proposent Ecleptic et {fiche['nom']} pour 10, 20 ou 40 élèves ?" if slug else
+             "Choisis deux consoles à comparer avec Ecleptic sur 22 critères.")
     description = (intro if slug else
                    "Compare avec Ecleptic le suivi, les programmes et les tarifs de 14 logiciels de coaching sportif pour 10, 20 ou 40 élèves.")
     lettres = "".join(f'<i style="--i:{i}">{escape(c)}</i>' for i, c in enumerate(fiche["nom"]))
@@ -299,7 +335,7 @@ def page(slug, fondateurs):
 <p class="hors-ecran" role="status"></p>
 {tableau(marques, fondateurs)}
 </div>
-<p class="note methode">Consultations des 19 et 20/12/2026. La langue du site et la devise ne garantissent pas le pays de l’offre. Les numéros ouvrent leurs sources, les flèches celles d’Ecleptic. « Non indiqué sur son site » signifie que nous n’avons pas trouvé l’information dans les pages consultées. La fonction peut exister. <a href="mailto:contact@ecleptic.app">Signaler une correction</a></p>
+<p class="note methode">Ouvre « Détails » pour voir les conditions et les sources datées. « Non indiqué sur son site » signifie que les pages consultées ne précisent pas ce point. La fonction peut exister. <a href="mailto:contact@ecleptic.app">Signaler une correction</a></p>
 {prix(marques, fondateurs) if slug else panorama(fondateurs)}
 <section class="center section"><h2>Le mieux, c’est d’essayer.</h2>{C.cta("bas")}</section>
 </div>"""

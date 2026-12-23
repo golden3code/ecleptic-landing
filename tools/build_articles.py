@@ -92,7 +92,7 @@ ARTICLE_IDX = {a["slug"]: a for a in ARTICLES_ALL}
 # prévenir » (e-mail prérempli), même si le site français est ouvert. Le portugais vise le Portugal
 # (vague 1) et le Brésil (vague 3) : à n'ouvrir qu'en connaissance de cause.
 COACH_INTL_LIVE = {"es": False, "de": False, "it": False, "nl": False, "pt": False}
-INTL_BUILT = I.INTL_LIVE and I.EN_LIVE  # les 5 langues renvoient vers le site anglais
+INTL_BUILT = I.INTL_LIVE and I.EN_LIVE
 
 
 def coach_open(lang):
@@ -125,7 +125,6 @@ def _load_coachs():
 COACH_ALL = _load_coachs()
 COACHS = sorted((a for a in COACH_ALL if date.fromisoformat(a["date"]) <= TODAY),
                 key=lambda a: a["date"], reverse=True)
-COACH_MORE_SOON = any(date.fromisoformat(a["date"]) > TODAY for a in COACH_ALL)
 LIVE_SLUGS |= {a["slug"] for a in COACHS}
 ARTICLE_IDX.update({a["slug"]: a for a in COACH_ALL})
 COACH_TOPICS = ["Statut et droit", "Métier", "Clients", "Tarifs et revenus", "En ligne", "Logiciels", "Formation"]
@@ -838,9 +837,15 @@ def article_path(a, lang):
 
 
 def coach_hub_path(lang):
-    if lang in I.INTL_LANGS:
-        return "/%s/%s/" % (lang, I.INTL_HUB[lang])
-    return C.GUIDES if lang == "fr" else anglais.chemin(C.GUIDES)
+    return anglais.chemin(C.GUIDES, lang)
+
+
+def langues_coachs():
+    return I.ALL_LANGS if INTL_BUILT else LANGS_BUILT()
+
+
+def variantes_coachs(path):
+    return {l: anglais.chemin(path, l) for l in langues_coachs() if path != C.GUIDES or coach_live(l)}
 
 
 def coach_live(lang):
@@ -885,7 +890,7 @@ def home_path(lang):
 def localize_href(href, lang):
     """Lien interne écrit en chemin français → chemin de la langue demandée.
     Renvoie None si la cible n'existe pas (pas encore publiée ou pas traduite)."""
-    if lang in I.INTL_LANGS:  # 5 langues : seuls les guides coachs y existent
+    if lang in I.INTL_LANGS:
         m = re.match(r"^/(?:articles|coachs)/([a-z0-9-]+)\.html(#.*)?$", href)
         if m:
             p = article_path(ARTICLE_IDX.get(m.group(1)), lang) if ARTICLE_IDX.get(m.group(1)) else None
@@ -893,6 +898,8 @@ def localize_href(href, lang):
         if re.match(r"^/(?:articles|methode|donnees|comparatifs|outils)/", href):
             return None
         base, _, frag = href.partition("#")
+        if base.startswith(C.HOME):
+            return anglais.chemin(base, lang) + ("#" + frag if frag else "")
         return (I.STATIC[base] + ("#" + frag if frag else "")) if base in I.STATIC else href
     m = re.match(r"^/(?:articles|coachs)/([a-z0-9-]+)\.html(#.*)?$", href)
     if m:
@@ -984,10 +991,12 @@ def head_i18n(fr_path, en_path):
 def head_i18n_alts(alts, auto=True):
     """Comme head_i18n, pour une page qui peut exister dans plus de deux langues : tant
     qu'aucune des 5 langues n'est publiée, la sortie est celle de head_i18n à l'octet près."""
+    if not auto:
+        # L'adresse d'un guide ou d'une page Coach prime sur la langue du navigateur.
+        return I.alt_links_multi(alts, SITE) + "\n" + I.ROUTER_JS_MULTI_MANUAL
     if not any(alts.get(l) for l in I.INTL_LANGS):
         return head_i18n(alts.get("fr"), alts.get("en"))
-    router = I.ROUTER_JS_MULTI if auto else I.ROUTER_JS_MULTI_MANUAL
-    return I.alt_links_multi(alts, SITE) + "\n" + router
+    return I.alt_links_multi(alts, SITE) + "\n" + I.ROUTER_JS_MULTI
 
 
 def nav_scripts(lang="fr"):
@@ -1382,14 +1391,14 @@ def article_page(a, others, lang="fr"):
     CU = COACH_UI[lang]
     heading = CU["reward_h2"] if coach else U(lang, "reward_h2")
     pitch = (CU["reward_p_live"] if coach_open(lang) else CU["reward_p_wait"]) if coach else U(lang, "reward_p")
-    guide = coach and lang in ("fr", "en")
+    guide = coach
     if guide:
         task, fr, en = parcours.famille(a["slug"])
-        heading = en if lang == "en" else fr
+        heading = en if lang == "en" else anglais.libelle(fr, lang)
         links = [(task, "Voir le parcours", "Explore the workflow"),
                  (parcours.F + "appli/", "Partage côté élève", "Client sharing settings"),
                  (C.PRICING + "#estimation", "Estimer les frais", "Estimate fees")]
-        pitch = " · ".join(f'<a class="gold" href="{anglais.chemin(url) if lang == "en" else url}">{en if lang == "en" else fr}</a>'
+        pitch = " · ".join(f'<a class="gold" href="{anglais.chemin(url, lang)}">{en if lang == "en" else anglais.libelle(fr, lang)}</a>'
                            for url, fr, en in links)
     return """<!doctype html>
 <html lang="%(htmllang)s">
@@ -1447,7 +1456,7 @@ def article_page(a, others, lang="fr"):
         "icons": HEAD_ICONS, "metarobots": META_ROBOTS, "catlink": catlink,
         "byline": author_line(lang, v["date"], modified(v)), "sources": sources_block(v.get("sources"), lang),
         "url": url, "jsonld": jsonld, "faqjsonld": faqjsonld, "faqblock": faqblock,
-        "og_image": og_image, "hero": hero, "reveal": reveal, "i18n": head_i18n_alts(alts),
+        "og_image": og_image, "hero": hero, "reveal": reveal, "i18n": head_i18n_alts(alts, auto=not guide),
         "bandeau": coach_nav_assets() if guide else "",
         "contenu": ' id="contenu"' if guide else "",
         "nav": coach_nav(C.GUIDES, lang, alts, guide=True) if guide else nav("coachs" if coach else "articles", lang, alt_fr, alt_en, alts),
@@ -1729,8 +1738,7 @@ COACH_UI = {
         "nav": "Coachs", "label": "Pour les coachs sportifs",
         "cta_article": "Commencer mon essai",
         "g_label": "Les guides", "g_h2": "Pour développer ton quotidien de coach",
-        "g_p": "Statut, clients, tarifs, suivi : des réponses directes, avec leurs sources officielles.",
-        "g_more": " De nouveaux guides chaque jour.", "all": "Tout",
+        "all": "Tout",
         "seo": "Coach sportif indépendant : guides et outils",
         "desc": "Statut, clients, tarifs, suivi : des guides sourcés pour les coachs sportifs indépendants, et un espace pour suivre tes élèves entre deux séances.",
         "reward_label": "Pour les coachs", "reward_h2": "Suis tes élèves<br>entre deux séances.",
@@ -1768,8 +1776,7 @@ COACH_UI = {
         "o_note": "Per month, with no extra charge per client. Prices in euros, before tax: the price that applies to you is shown before you pay. Free trial, no card needed. In France, the trial lasts 15 days. On payments you receive from your clients, a 1% service fee, on top of Stripe's fees.",
         "o_terms": "International coach terms of sale", "o_href": "/cgv-coachs-international-en.html",
         "g_label": "Guides", "g_h2": "Build your day-to-day coaching practice",
-        "g_p": "Clients, pricing, follow-up: direct answers with their sources.",
-        "g_more": " A new guide every few days.", "all": "All",
+        "all": "All",
         "e_label": "Opening", "e_h2": "Hear about it the day it opens.",
         "e_p": "We'll write to you once, when the coach space opens.",
         "e_label_live": "Coach space", "e_h2_live": "Follow your clients between sessions.",
@@ -1817,9 +1824,8 @@ COACH_UI = {
                    ("Equipo · 44,99 € + 14,99 € por entrenador", "El Studio del responsable, más 14,99 € por cada entrenador cubierto por el equipo. Asistentes gratis, 2 por entrenador.")],
         "o_note": "Precios al mes, sin suplemento por cliente. En euros, sin impuestos: el precio que te corresponde se muestra antes de pagar. Prueba de 14 días sin tarjeta. Sobre los pagos que recibes de tus clientes, una comisión de servicio del 1 %, además de las comisiones de Stripe.",
         "o_terms": "Condiciones de venta (en francés)", "o_href": "/cgv-coachs.html",
-        "g_label": "Guías", "g_h2": "Lo que un entrenador independiente<br>debe saber<span class=\"gold\">.</span>",
-        "g_p": "Clientes, tarifas, seguimiento: respuestas directas, con sus fuentes.",
-        "g_more": " Nuevas guías cada semana.", "all": "Todo",
+        "g_label": "Guías", "g_h2": "Impulsa tu día a día como entrenador",
+        "all": "Todo",
         "e_label": "Apertura", "e_h2": "Entérate el día que abra.",
         "e_p": "Te escribiremos una sola vez, cuando abra el espacio coach.",
         "e_label_live": "Espacio coach", "e_h2_live": "Sigue a tus clientes entre sesión y sesión.",
@@ -1864,9 +1870,8 @@ COACH_UI = {
                    ("Team · 44,99 € + 14,99 € pro Coach", "Das Studio des Leiters, plus 14,99 € für jeden Coach, den das Team abdeckt. Assistenten kostenlos, 2 pro Coach.")],
         "o_note": "Preise pro Monat, ohne Aufpreis pro Kunde. In Euro, ohne Steuern: Dein Preis wird vor der Zahlung angezeigt. 14 Tage testen, ohne Karte. Auf Zahlungen, die du von deinen Kunden erhältst, eine Servicegebühr von 1 %, zusätzlich zu den Gebühren von Stripe.",
         "o_terms": "Verkaufsbedingungen (auf Französisch)", "o_href": "/cgv-coachs.html",
-        "g_label": "Leitfäden", "g_h2": "Was ein selbstständiger Coach<br>wissen muss<span class=\"gold\">.</span>",
-        "g_p": "Kunden, Preise, Betreuung: direkte Antworten mit ihren Quellen.",
-        "g_more": " Jede Woche neue Leitfäden.", "all": "Alle",
+        "g_label": "Ratgeber", "g_h2": "So gestaltest du deinen Traineralltag",
+        "all": "Alle",
         "e_label": "Eröffnung", "e_h2": "Erfahre es am Tag der Eröffnung.",
         "e_p": "Wir schreiben dir ein einziges Mal, wenn der Coach-Bereich öffnet.",
         "e_label_live": "Coach-Bereich", "e_h2_live": "Begleite deine Kunden zwischen zwei Einheiten.",
@@ -1911,9 +1916,8 @@ COACH_UI = {
                    ("Team · 44,99 € + 14,99 € per coach", "Lo Studio del responsabile, più 14,99 € per ogni coach coperto dal team. Assistenti gratuiti, 2 per coach.")],
         "o_note": "Prezzi al mese, senza supplemento per cliente. In euro, tasse escluse: il prezzo che ti riguarda è mostrato prima del pagamento. Prova di 14 giorni senza carta. Sui pagamenti che ricevi dai tuoi clienti, una commissione di servizio dell'1 %, oltre alle commissioni di Stripe.",
         "o_terms": "Condizioni di vendita (in francese)", "o_href": "/cgv-coachs.html",
-        "g_label": "Le guide", "g_h2": "Cosa deve sapere<br>un coach indipendente<span class=\"gold\">.</span>",
-        "g_p": "Clienti, tariffe, monitoraggio: risposte dirette, con le loro fonti.",
-        "g_more": " Nuove guide ogni settimana.", "all": "Tutte",
+        "g_label": "Le guide", "g_h2": "Come migliorare il tuo lavoro di ogni giorno",
+        "all": "Tutte",
         "e_label": "Apertura", "e_h2": "Sappilo il giorno in cui apre.",
         "e_p": "Ti scriviamo una sola volta, all'apertura dell'area coach.",
         "e_label_live": "Area coach", "e_h2_live": "Segui i tuoi clienti tra una seduta e l'altra.",
@@ -1958,9 +1962,8 @@ COACH_UI = {
                    ("Team · € 44,99 + € 14,99 per coach", "De Studio van de beheerder, plus € 14,99 voor elke coach die het team dekt. Assistenten gratis, 2 per coach.")],
         "o_note": "Prijzen per maand, zonder toeslag per klant. In euro, zonder belasting: jouw prijs zie je vóór de betaling. 14 dagen proberen, zonder kaart. Op betalingen die je van je klanten ontvangt, servicekosten van 1 %, bovenop de kosten van Stripe.",
         "o_terms": "Verkoopvoorwaarden (in het Frans)", "o_href": "/cgv-coachs.html",
-        "g_label": "Gidsen", "g_h2": "Wat een zelfstandige coach<br>moet weten<span class=\"gold\">.</span>",
-        "g_p": "Klanten, tarieven, begeleiding: directe antwoorden, met hun bronnen.",
-        "g_more": " Elke week nieuwe gidsen.", "all": "Alles",
+        "g_label": "Gidsen", "g_h2": "Haal meer uit je werk als trainer",
+        "all": "Alles",
         "e_label": "Opening", "e_h2": "Hoor het op de dag van de opening.",
         "e_p": "We schrijven je één keer, bij de opening van de coachruimte.",
         "e_label_live": "Coachruimte", "e_h2_live": "Begeleid je klanten tussen twee sessies.",
@@ -2005,9 +2008,8 @@ COACH_UI = {
                    ("Equipe · 44,99 € + 14,99 € por coach", "O Studio do gestor, mais 14,99 € por cada coach coberto pela equipe. Assistentes grátis, 2 por coach.")],
         "o_note": "Preços por mês, sem adicional por aluno. Em euros, sem impostos: o preço que vale para você aparece antes do pagamento. Teste de 14 dias sem cartão. Sobre os pagamentos que você recebe dos seus alunos, uma taxa de serviço de 1 %, além das taxas da Stripe.",
         "o_terms": "Condições de venda (em francês)", "o_href": "/cgv-coachs.html",
-        "g_label": "Guias", "g_h2": "O que um coach independente<br>precisa saber<span class=\"gold\">.</span>",
-        "g_p": "Alunos, preços, acompanhamento: respostas diretas, com suas fontes.",
-        "g_more": " Novos guias toda semana.", "all": "Todos",
+        "g_label": "Guias", "g_h2": "Melhore seu dia a dia como personal trainer",
+        "all": "Todos",
         "e_label": "Abertura", "e_h2": "Saiba no dia em que abrir.",
         "e_p": "Vamos escrever para você uma única vez, na abertura do espaço coach.",
         "e_label_live": "Espaço coach", "e_h2_live": "Acompanhe seus alunos entre um treino e outro.",
@@ -2061,40 +2063,57 @@ def coach_nav_assets():
 <script src="{C.asset(C.HOME, "bandeau.js")}" defer></script>"""
 
 
-def coach_nav(path, lang, alts=None, guide=False):
-    header = C.nav(path)
-    if lang == "en":
-        header = anglais.traduire(header)
-    chemins = {"fr": path, "en": anglais.chemin(path)}
+def acces_coach(contenu, lang):
+    """La traduction du site n'ouvre pas les inscriptions dans un nouveau pays."""
+    if coach_open(lang):
+        return contenu
+    contenu = re.sub(r'<a class="login"[^>]*>[^<]*</a>', "", contenu)
+    href = coach_cta_href(lang)
+    label = anglais.libelle("Me prévenir", lang)
+    return re.sub(r'(<a [^>]*href=")' + re.escape(C.TRIAL) + r'("[^>]*>)[^<]*',
+                  lambda m: m[1] + href + m[2] + label, contenu)
+
+
+def coach_nav(path, lang, alts, guide=False):
+    header = acces_coach(anglais.traduire(C.nav(path, guide=guide), lang), lang)
+    chemins = dict(alts)
+    replis = {}
     if guide:
-        # Conserver les destinations du Journal quand un guide n'a pas encore de traduction.
-        chemins = {"fr": "/", "en": "/en/"}
-    chemins.update(alts or {})
-    return header.replace("<!--langues-->", C.langues(lang, chemins, guide))
+        # Le menu peut proposer la liste locale. Le référencement ne cite que les traductions de cet article.
+        for code, liste in variantes_coachs(C.GUIDES).items():
+            if code not in chemins:
+                chemins[code] = liste
+                replis[code] = COACH_UI[code]["g_label"]
+    return header.replace("<!--langues-->", C.langues(lang, chemins, guide, replis))
 
 
 def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang="fr"):
-    en = lang == "en"
-    url = SITE + (anglais.chemin(path) if en else path)
+    alts = alts or variantes_coachs(path)
+    url = SITE + alts[lang]
     header = coach_nav(path, lang, alts)
-    footer = C.footer()
+    footer = anglais.traduire(C.footer(), lang)
+    import_assets = (f'<link rel="stylesheet" href="{C.asset(path, "import.css")}">'
+                     f'<script defer src="{C.asset(path, "import.js")}"></script>') if path == C.CHANGER else ""
     demo_css = f'<link rel="stylesheet" href="{C.asset(path, "demo.css")}">' if path == C.HOME else ""
     demo_js = f'<script src="{C.asset(path, "demo.js")}" defer></script>' if path == C.HOME else ""
     fonctions_assets = ""
+    offre_assets = ""
+    if path == C.PRICING and lang == "fr":
+        offre_assets = f"""
+<link rel="stylesheet" href="{C.asset(path, 'offre/offre.css')}">
+<script src="{C.asset(path, 'offre/offre.js')}" defer></script>"""
     comparatif_css = comparatif_js = ""
     if path.startswith(C.COMPARATIF):
         comparatif_css = f'<link rel="stylesheet" href="{C.asset(path, "comparatif.css")}">'
         comparatif_js = f'<script src="{C.asset(path, "comparatif.js")}" defer></script>'
-    if en:
-        footer = anglais.traduire(footer).replace('/en/coaches/?lang=en" lang="en"', path + '?lang=fr" lang="fr"')
-        if path != C.GUIDES:
-            body = anglais.traduire(body)
-            title, description = anglais.meta(path, title, description, body)
-            faq = [(anglais.texte(q), anglais.texte(a)) for q, a in faq]
+    if lang != "fr" and path != C.GUIDES:
+        guides = {article_path(a, "fr"): article_path(a, lang) for a in coach_live(lang)}
+        body = anglais.traduire(body, lang, guides)
+        title, description = anglais.meta(path, title, description, body, lang)
+        faq = [(anglais.libelle(q, lang), anglais.libelle(a, lang)) for q, a in faq]
         if path == C.COMPARATIF:
             extra = (comparateur.collection(SITE, title, description, PUBLISHER_LD),)
-    else:
-        footer = footer.replace('/en/coaches/?lang=en', anglais.chemin(path) + '?lang=en')
+    body = acces_coach(body, lang)
     if path == C.HOME:
         body += C.whatsapp(lang)
     if path == parcours.F:
@@ -2102,20 +2121,19 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
         fonctions_assets = f"""
 <link rel="stylesheet" href="{C.asset(C.HOME, 'fonctions.css')}">
 <script src="{C.asset(C.HOME, 'fonctions.js')}" defer></script>"""
-    seo = html.escape(title if path.startswith(C.COMPARATIF) else title + " — Ecleptic Coach")
+    seo = html.escape(title if path.startswith(C.COMPARATIF) or "Ecleptic Coach" in title else title + " — Ecleptic Coach")
     graph = C.schema(SITE, path, title, faq, TODAY <= C.END) + list(extra)
-    if en:
-        anglais.structure(graph, SITE)
+    if lang != "fr":
+        anglais.structure(graph, SITE, lang)
     if path != C.GUIDES:
         related = [a for a in coach_live(lang) if parcours.famille(a["slug"])[0] == path]
         if related:
-            heading = "Related guides" if en else "Guides associés"
+            heading = "Related guides" if lang == "en" else anglais.libelle("Guides associés", lang)
             items = "".join(f'<li><a href="{article_path(a, lang)}">{html.escape(article_view(a, lang)["title"])} →</a></li>' for a in related)
             body += f'<section class="wrap section"><h2 class="label">{heading}</h2><ul class="lines">{items}</ul></section>'
-    languages = head_i18n_alts(alts, auto=False) if alts else I.alt_links_multi(
-        {"fr": path, "en": anglais.chemin(path)} if "en" in LANGS_BUILT() else {"fr": path}, SITE)
+    languages = head_i18n_alts(alts, auto=False)
     return f"""<!doctype html>
-<html lang="{lang}"><head>
+<html lang="{html_lang(lang)}"><head>
 <meta charset="utf-8">
 {CSP}
 <meta name="referrer" content="{'no-referrer' if path == C.CHANGER else 'strict-origin-when-cross-origin'}">
@@ -2133,10 +2151,10 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 {ld(graph)}
 {languages}
 <link rel="stylesheet" href="{C.asset(path, 'site.css')}">{demo_css}{coach_nav_assets()}{fonctions_assets}
-{'<link rel="stylesheet" href="/assets/coachs/import.css"><script defer src="/assets/coachs/import.js"></script>' if path == C.CHANGER else ''}
+{import_assets}
 {comparatif_css}
 <script src="{C.asset(path, 'site.js')}" defer></script>{demo_js}
-{comparatif_js}
+{comparatif_js}{offre_assets}
 </head>
 <body class="{'home' if path == C.HOME else 'interior'}">
 {header}
@@ -2148,22 +2166,12 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
 
 
 def coach_hub(lang="fr"):
-    """Page d'accueil de la rubrique coachs : présentation de l'espace coach, puis guides
-    publiés, du plus récent au plus ancien, filtrables par sujet."""
+    """Guides disponibles dans cette langue, filtrables par sujet."""
     u = COACH_UI[lang]
     path = coach_hub_path(lang)
     url = SITE + path
     arts = coach_live(lang)
-    alts = {"fr": coach_hub_path("fr")}
-    if "en" in LANGS_BUILT() and coach_live("en"):
-        alts["en"] = coach_hub_path("en")
-    for l in I.INTL_LANGS:
-        if coach_live(l):
-            alts[l] = coach_hub_path(l)
-    alt_fr, alt_en = alts.get("fr"), alts.get("en")
-    open_ = coach_open(lang)
-    more_soon = (COACH_MORE_SOON if lang in ("fr", "en")
-                 else any(s not in {a["slug"] for a in arts} for s in INTL_COACH_DATE[lang]))
+    alts = variantes_coachs(C.GUIDES)
     topics = [d for d in COACH_TOPICS if any(cat(a) == d for a in arts)]
     cards = "\n".join(entry_card(a, lang).replace('data-cat="%s"' % html.escape(article_view(a, lang)["cat_name"]),
                                                   'data-cat="%s"' % html.escape(cat(a), quote=True)) for a in arts)
@@ -2173,126 +2181,19 @@ def coach_hub(lang="fr"):
          "mainEntity": {"@type": "ItemList", "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": SITE + article_path(a, lang)} for i, a in enumerate(arts)]}},
     ]
-    if lang in ("fr", "en"):
-        intro = u["g_p"] + (u["g_more"] if more_soon else "")
-        filters = [("", u["all"])] + [(d, theme_name(d, lang)) for d in topics]
-        buttons = "\n".join(
-            f'<button type="button" data-topic="{html.escape(topic)}" aria-pressed="{str(not topic).lower()}">{html.escape(label)}</button>'
-            for topic, label in filters)
-        filter_label = "Filtrer par sujet" if lang == "fr" else "Filter by topic"
-        closing = "Suis tes élèves entre deux séances." if lang == "fr" else "Follow clients between sessions."
-        cta = C.cta("bas") if lang == "fr" else anglais.traduire(C.cta("bas"))
-        body = f"""<section class="wrap intro">
+    filters = [("", u["all"])] + [(d, theme_name(d, lang)) for d in topics]
+    buttons = "\n".join(
+        f'<button type="button" data-topic="{html.escape(topic)}" aria-pressed="{str(not topic).lower()}">{html.escape(label)}</button>'
+        for topic, label in filters)
+    filter_label = "Filter by topic" if lang == "en" else anglais.libelle("Filtrer par sujet", lang)
+    closing = "Follow clients between sessions." if lang == "en" else anglais.libelle("Suis tes élèves entre deux séances.", lang)
+    cta = anglais.traduire(C.cta("bas"), lang)
+    body = f"""<section class="wrap intro">
 <p class="label">{u['g_label']}</p><h1>{u['g_h2']}</h1>
-<p class="lead">{intro}</p>{I.switcher_multi(lang, alts)}
 <div class="chips" role="group" aria-label="{filter_label}">{buttons}</div>
 <div class="journal">{cards}</div></section>
 <section class="wrap section center"><h2>{closing}</h2>{cta}</section>"""
-        return coach_page(C.GUIDES, u["seo"], u["desc"], body, extra=jsonld, alts=alts, lang=lang)
-    chips = "\n".join(['<a class="on" href="#" data-topic="">%s</a>' % u["all"]] +
-                      ['<a href="#" data-topic="%s">%s</a>' % (html.escape(d, quote=True), html.escape(theme_name(d, lang)))
-                       for d in topics])
-    trial = f'<a class="btn" data-essai="haut" href="{C.TRIAL}">Start my trial</a>' if lang == "en" else ""
-    scripts = '<script src="/assets/coachs/site.js" defer></script>' if lang == "en" else ""
-    # Les invitations anglaises doivent rester sur la page qui propose l'inscription.
-    languages = head_i18n_alts(alts, auto=lang != "en")
-    features = "\n".join('    <div><h2>%s</h2><p>%s</p></div>' % (html.escape(t), html.escape(d)) for t, d in u["features"])
-    offers = "\n".join('    <div><h2>%s</h2><p>%s</p></div>' % (html.escape(t), html.escape(d)) for t, d in u["offers"])
-    return """<!doctype html>
-<html lang="%(htmllang)s">
-<head>
-<meta charset="utf-8">
-%(csp)s
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-%(icons)s
-%(metarobots)s
-<title>%(seo)s</title>
-<meta name="description" content="%(desc)s">
-<link rel="canonical" href="%(url)s">
-<meta property="og:title" content="%(seo)s">
-<meta property="og:description" content="%(desc)s">
-<meta property="og:type" content="website">
-<meta property="og:url" content="%(url)s">
-%(ogimg)s
-%(jsonld)s
-%(i18n)s
-<link rel="stylesheet" href="/assets/site.css">
-</head>
-<body>
-%(nav)s
-<main class="wrap-wide">
-  <section class="chero">
-    <span class="label">%(label)s</span>
-    <h1 class="display">%(h1)s</h1>
-    <p>%(lead)s</p>
-    <div class="crow">
-      <a class="btn gold" href="%(href)s" onclick="track('coach_cta_click',{place:'hero',lang:'%(lang)s'})">%(cta)s</a>%(trial)s%(hint)s
-    </div>
-  </section>
-  <div class="crule"></div>
-  <section class="csec">
-    <span class="label">%(f_label)s</span>
-    <div class="cgrid">
-%(features)s
-    </div>
-    <p class="clead">%(api)s <a href="%(api_href)s">%(api_link)s</a></p>
-    <p class="cconsent"><span class="gold">%(consent_b)s</span> %(consent)s</p>
-  </section>
-  <div class="crule"></div>
-  <section class="csec">
-    <span class="label">%(o_label)s</span>
-    <div class="cgrid">
-%(offers)s
-    </div>
-    <p class="cconsent">%(o_note)s <a href="%(o_href)s">%(o_terms)s</a></p>
-  </section>
-  <div class="crule"></div>
-  <section class="csec cguides">
-    <span class="label">%(g_label)s</span>
-    <h2 class="display">%(g_h2)s</h2>
-    <p class="clead">%(g_p)s</p>
-    <div class="chips">
-%(chips)s
-    </div>
-    <div class="journal">
-%(cards)s
-    </div>
-  </section>
-  <div class="reward noafter">
-    <span class="label">%(e_label)s</span>
-    <h2>%(e_h2)s</h2>
-    <p>%(e_p)s</p>
-    <a class="btn gold" href="%(href)s" onclick="track('coach_cta_click',{place:'end',lang:'%(lang)s'})">%(cta)s</a>
-  </div>
-</main>
-%(footer)s
-%(posthog)s
-<script>track('coach_hub_view',{lang:'%(lang)s'});
-document.querySelectorAll('.chips a').forEach(function(c){c.addEventListener('click',function(e){
-  e.preventDefault();var t=c.getAttribute('data-topic');
-  document.querySelectorAll('.chips a').forEach(function(x){x.classList.toggle('on',x===c)});
-  document.querySelectorAll('.cguides .entry').forEach(function(x){x.hidden=!!t&&x.getAttribute('data-cat')!==t});
-})});</script>
-%(navscripts)s
-</body>
-</html>
-""" % {"lang": lang, "htmllang": html_lang(lang), "csp": CSP, "metarobots": META_ROBOTS, "icons": HEAD_ICONS,
-       "seo": html.escape(title_tag(u["seo"])),
-       "desc": html.escape(u["desc"], quote=True), "url": url, "ogimg": og_image_tags("/assets/og/journal.jpg"),
-       "jsonld": ld(jsonld), "i18n": languages, "nav": nav("coachs", lang, alt_fr, alt_en, alts),
-       "label": u["label"], "h1": u["h1"], "lead": html.escape(u["lead"] + ("" if open_ else u["soon"])),
-       "href": coach_cta_href(lang), "cta": coach_cta_text(lang),
-       "hint": "" if open_ else '\n      <span class="chint">%s</span>' % html.escape(u["hint"]),
-       "f_label": u["f_label"], "features": features, "consent_b": html.escape(u["consent_b"]), "consent": html.escape(u["consent"]),
-       "api": html.escape(u["api"]), "api_link": html.escape(u["api_link"]), "api_href": u["api_href"],
-       "o_label": u["o_label"], "offers": offers, "o_note": html.escape(u["o_note"]),
-       "o_terms": html.escape(u["o_terms"]), "o_href": u["o_href"],
-       "g_label": u["g_label"], "g_h2": u["g_h2"], "g_p": html.escape(u["g_p"] + (u["g_more"] if more_soon else "")),
-       "chips": chips, "cards": cards,
-       "e_label": u["e_label_live" if open_ else "e_label"], "e_h2": html.escape(u["e_h2_live" if open_ else "e_h2"]),
-       "e_p": html.escape(u["e_p_live" if open_ else "e_p"]),
-       "footer": footer(lang), "posthog": coach_posthog() if lang == "en" else POSTHOG, "trial": trial, "navscripts": nav_scripts(lang) + scripts}
+    return coach_page(C.GUIDES, u["seo"], u["desc"], body, extra=jsonld, alts=alts, lang=lang)
 
 
 def theme_page(d, lang="fr"):
@@ -3535,6 +3436,12 @@ def llms_txt():
             cs = coach_live(lang)
             if cs:
                 out.append("\n## %s · %s\n" % (U(lang, "lang_name"), COACH_UI[lang]["label"]))
+                for path, titre, body in parcours.ressources():
+                    if path != C.GUIDES:
+                        label = anglais.libelle(titre, lang) if not body else anglais.meta(path, titre, "", anglais.traduire(body, lang), lang)[0]
+                        out.append(f"- [{label}]({SITE}{anglais.chemin(path, lang)})")
+                for slug, fiche in comparateur.FICHES.items():
+                    out.append(f"- [Ecleptic vs {fiche['nom']}]({SITE}{anglais.chemin(comparateur.chemin(slug), lang)})")
                 out.append("- [%s](%s%s): %s" % (COACH_UI[lang]["seo"], SITE, coach_hub_path(lang), COACH_UI[lang]["desc"]))
                 out += ["- [%s](%s%s): %s" % (article_view(a, lang)["title"], SITE, article_path(a, lang), article_view(a, lang)["description"])
                         for a in cs]
@@ -3599,8 +3506,10 @@ def sitemap():
                ("%s/articles/" % SITE, git_lastmod("articles/index.html"))]
     paths = [path for path, _, _, _ in parcours.pages()]
     paths += [comparateur.chemin(slug) for slug in ("", *comparateur.MARQUES)]
-    if "en" in LANGS_BUILT():
-        paths += [anglais.chemin(path) for path in [C.HOME, C.PRICING] + paths]
+    originaux = [C.HOME, C.PRICING] + paths
+    for lang in langues_coachs():
+        if lang != "fr":
+            paths.extend(anglais.chemin(path, lang) for path in originaux)
     for path in paths:
         entries.append((SITE + path, git_lastmod(path[1:] + "index.html") or git_lastmod("coachs/index.html")))
     for lang in LANGS_BUILT():
@@ -3664,6 +3573,25 @@ def _purge(dirpath, keep):
                 os.remove(os.path.join(dirpath, fn))
 
 
+def ecrire_site_coachs(root, lang):
+    """Toutes les pages commerciales, avec leurs propres adresses et la même navigation."""
+    founders = TODAY <= C.END
+    def write_coach(path, title, desc, body, faq=(), extra=()):
+        target = anglais.chemin(path, lang)
+        _write(root, target[1:] + "index.html", coach_page(path, title, desc, body, faq, extra, lang=lang))
+    write_coach(C.HOME, "Logiciel pour coach sportif", "Suis la récupération de tes élèves et adapte leur prochaine séance. Relie Claude, ChatGPT ou Gemini à ta console. 15 jours d’essai sans carte.",
+                C.home(founders), C.FAQ_HOME)
+    write_coach(C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
+                C.pricing(founders, lang), C.FAQ_PRICING)
+    for entry in parcours.pages(founders):
+        write_coach(*entry)
+    for slug in ("", *comparateur.MARQUES):
+        path = comparateur.chemin(slug)
+        titre, description, contenu = comparateur.page(slug, founders)
+        extra = () if slug else (comparateur.collection(SITE, titre, description, PUBLISHER_LD),)
+        write_coach(path, titre, description, contenu, extra=extra)
+
+
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     unknown = [s for s in SEO_TITLES if s not in {a["slug"] for a in ARTICLES_ALL}]
@@ -3705,24 +3633,7 @@ def main():
         _write(root, COACH_REDIRECTS[lang][1:], C.redirect(lang, COACH_HOME[lang], SITE, CSP))
         cdir = os.path.join(root, COACH_HOME[lang].strip("/"))
         _purge(cdir, {os.path.basename(article_path(a, lang)) for a in cs} | {"index.html"})
-        if lang in ("fr", "en"):
-            founders = TODAY <= C.END
-            def write_coach(path, title, desc, body, faq=(), extra=()):
-                target = path if lang == "fr" else anglais.chemin(path)
-                _write(root, target[1:] + "index.html", coach_page(path, title, desc, body, faq, extra, lang=lang))
-            if lang == "en":
-                anglais.EXTERNES.update({article_path(a, "fr"): article_path(a, "en") for a in cs})
-            write_coach(C.HOME, "Logiciel pour coach sportif", "Suis la récupération de tes élèves et adapte leur prochaine séance. Relie Claude, ChatGPT ou Gemini à ta console. 15 jours d’essai sans carte.",
-                        C.home(founders), C.FAQ_HOME)
-            write_coach(C.PRICING, "Tarifs du logiciel pour coach sportif", "Compare les quatre paliers Ecleptic Coach, de 10 élèves au suivi sans plafond. Toutes les fonctions incluses. 15 jours d’essai sans carte bancaire.",
-                        C.pricing(founders), C.FAQ_PRICING)
-            for entry in parcours.pages(founders):
-                write_coach(*entry)
-            for slug in ("", *comparateur.MARQUES):
-                path = comparateur.chemin(slug)
-                titre, description, contenu = comparateur.page(slug, founders)
-                extra = () if slug else (comparateur.collection(SITE, titre, description, PUBLISHER_LD),)
-                write_coach(path, titre, description, contenu, extra=extra)
+        ecrire_site_coachs(root, lang)
         for i, a in enumerate(cs):
             _write(root, article_path(a, lang).lstrip("/"), article_page(a, cs[i + 1:] + cs[:i], lang))
         if cs:
@@ -3749,6 +3660,8 @@ def main():
                 _write(root, tool_path(t, lang).lstrip("/"), tool_page(t, lang))
         _write(root, "assets/" + ("nav-data.js" if lang == "fr" else "nav-data-en.js"), nav_data(lang))
     for lang in I.INTL_LANGS:  # 5 langues : rubrique coachs seulement
+        if INTL_BUILT:
+            ecrire_site_coachs(root, lang)
         cs = coach_live(lang)
         _purge(os.path.join(root, coach_hub_path(lang).strip("/")),
                {os.path.basename(article_path(a, lang)) for a in cs} | ({"index.html"} if cs else set()))

@@ -1,4 +1,4 @@
-"""Index interactif des fonctions, commun aux deux langues du site Coach."""
+"""Index interactif des fonctions du site Coach."""
 import html
 import math
 from pathlib import Path
@@ -33,49 +33,61 @@ PICTOS = {
 }
 
 
-def icone(slug, ton):
-    if slug not in PICTOS:
-        return C.cube(slug, ton)
-    return (f'<span aria-hidden="true" class="cube lift {ton}">'
-            f'<svg class="glyph" viewBox="0 0 24 24"><path d="{PICTOS[slug]}"/></svg></span>')
+def icone(slug):
+    dessin = PICTOS[slug] if slug in PICTOS else C.PICTOS[slug]
+    return ('<svg aria-hidden="true" class="glyph picto-fonction" viewBox="-5 -5 34 34">'
+            f'<path id="dessin-{slug}" d="{dessin}"/><use href="#dessin-{slug}"/></svg>')
 
 
 def positions(i):
-    """Coordonnées finales et trois points de passage de la spirale d'entrée."""
-    style = []
-    for numero, fraction in (("", 1), (1, .22), (2, .48), (3, .74)):
-        angle = math.tau * i / len(ORBITES) - math.pi / 2 - 1.5 * math.pi * (1 - fraction)
-        x = 50 + 40.4 * fraction * math.cos(angle)
-        y = 50 + 40.4 * fraction * math.sin(angle)
-        style.append(f"--x{numero}:{x:.4f}%;--y{numero}:{y:.4f}%;")
-    return "".join(style)
+    """Position finale sur le cercle, avant étirement horizontal sur ordinateur."""
+    angle = math.tau * i / len(ORBITES) - math.pi / 2
+    x = 50 + 40.4 * math.cos(angle)
+    y = 50 + 40.4 * math.sin(angle)
+    # Les noms partent de Programmes et avancent vers la gauche, à rebours de la liste.
+    rang = (-i) % len(ORBITES)
+    return f"--x:{x:.4f}%;--y:{y:.4f}%;--rang:{rang};"
+
+
+TITRES = {
+    "fr": ("Nos", "fonctions", "Les douze fonctions", "Ouvrir la fiche"),
+    "en": ("Our", "features", "The twelve features", "Open feature page for"),
+    "es": ("Nuestras", "funciones", "Las doce funciones", "Ver función"),
+    "de": ("Unsere", "Funktionen", "Die zwölf Funktionen", "Funktion öffnen"),
+    "it": ("Le nostre", "funzioni", "Le dodici funzioni", "Apri la scheda"),
+    "nl": ("Onze", "functies", "De twaalf functies", "Bekijk functie"),
+    "pt": ("Nossos", "recursos", "Os doze recursos", "Ver recurso"),
+}
+COURTS = {
+    "es": ("Planes", "Nutrición", "Progreso", "Agenda", "Mensajes", "Pagos", "Revisión", "Tu web", "Sport Map", "App", "Equipo", "Conexiones"),
+    "de": ("Pläne", "Ernährung", "Betreuung", "Termine", "Chat", "Zahlungen", "Check-ins", "Website", "Sport Map", "App", "Team", "Dienste"),
+    "it": ("Schede", "Nutrizione", "Progressi", "Agenda", "Messaggi", "Pagamenti", "Verifiche", "Sito", "Sport Map", "App", "Team", "Integrazioni"),
+    "nl": ("Schema’s", "Voeding", "Volgen", "Agenda", "Berichten", "Betalen", "Evaluatie", "Je site", "Sport Map", "App", "Team", "Koppelingen"),
+    "pt": ("Treinos", "Nutrição", "Evolução", "Agenda", "Mensagens", "Cobrança", "Avaliações", "Seu site", "Sport Map", "App", "Equipe", "Integrações"),
+}
 
 
 def index(lang):
-    en = lang == "en"
-    titre = ("Our", "features") if en else ("Nos", "fonctions")
-    mobile = ("Ecleptic", "features") if en else ("Fonctions", "Ecleptic")
-    groupe = "The twelve features" if en else "Les douze fonctions"
-    ouvrir = "Open feature page for" if en else "Ouvrir la fiche"
+    titre = TITRES[lang]
+    groupe, ouvrir = titre[2:]
+    mobile = ("Ecleptic", "features") if lang == "en" else (titre[1].capitalize(), "Ecleptic")
     ciel = (Path(__file__).parent / "coachs/etoiles.svg").read_text(encoding="utf-8")
     liens = []
     for i, (slug, ton, court_fr, court_en) in enumerate(ORBITES):
         chemin = parcours.F + slug + "/"
         nom = parcours.FONCTIONS[slug][0]
-        if en:
-            chemin = anglais.chemin(chemin)
-            nom = anglais.TEXTES.get(nom, nom)
-        if slug == "page-publique":
-            nom = "Your website" if en else "Ton site web"
-        nom = html.escape(nom)
-        court = court_en if en else court_fr
+        chemin = anglais.chemin(chemin, lang)
+        nom = html.escape(anglais.libelle(C.libelle_fonction(slug, nom), lang))
+        court = COURTS[lang][i] if lang in COURTS else (court_en if lang == "en" else court_fr)
+        # La troisième position est proche du bord. Le lecteur d'écran garde le nom complet.
+        long = court if slug == "suivi" and lang in ("de", "pt") else nom
         selection = ""
         if slug == "suivi":
             selection = ' class="choisie"'
             depart, libelle = chemin, nom
-        liens.append(f'<li style="{positions(i)}"><a{selection} data-fonction="{slug}" '
-                     f'aria-label="{nom}" href="{chemin}">{icone(slug, ton)}'
-                     f'<span class="nom"><span class="long">{nom}</span>'
+        liens.append(f'<li class="{ton}" style="{positions(i)}"><a{selection} data-fonction="{slug}" '
+                     f'aria-label="{nom}" href="{chemin}">{icone(slug)}'
+                     f'<span class="nom"><span class="long">{long}</span>'
                      f'<span class="court">{court}</span></span></a></li>')
     points = "\n".join(liens)
     return f"""<div class="fonctions">

@@ -187,7 +187,7 @@ def index_droits():
 <p>Dans Réglages › Assistants IA, consulte l’action, l’objet, la date et l’assistant. Tu peux annuler une création pendant 30 jours et couper la connexion à tout moment.</p></div>
 <div><p class="label">Limites partagées</p><p>Tes assistants se partagent 60 appels par minute et 5 000 par jour. Par jour, la limite est de 200 écritures, 30 messages aux élèves et 50 changements d’agenda.</p>
 <p>L’assistant ne peut ni encaisser ni rembourser un paiement.</p><a class="link" href="/assistant-ia-coachs.html">Tous les droits et limites →</a></div></div>
-<div class="suite"><a class="link" href="{C.HOME}#demo">Adapter la séance de Léa →</a><a class="link" href="{F}integrations/">Autres intégrations →</a></div></section>"""
+<div class="suite"><a class="link" href="{C.HOME}#demo">Adapter la séance de Léo →</a><a class="link" href="{F}integrations/">Autres intégrations →</a></div></section>"""
 
 
 POUR = C.HOME + "pour/"
@@ -198,7 +198,7 @@ METIERS = {
         "Tu peux commencer par l’agenda. Les frais de service s’appliquent aux paiements que tu encaisses dans Ecleptic.",
         ("agenda", "paiements"), "coach-independant-en-salle"),
     "en-ligne": ("Coach en ligne", "Suis les séances même quand tu n’es pas là.",
-        "Le vendredi, demande à Léa quelles séances elle a pu terminer. Relis son bilan avant d’ajuster le programme de lundi.",
+        "Le vendredi, demande à Léo quelles séances il a pu terminer. Relis son bilan avant d’ajuster le programme de lundi.",
         "Mon élève ne porte pas de montre. Que puis-je suivre ?",
         "Partez des séances réalisées et du ressenti. L’élève peut saisir sa nuit et choisit les informations qu’il partage.",
         ("suivi", "bilans"), "coaching-sportif-en-ligne-comment-faire"),
@@ -212,7 +212,7 @@ METIERS = {
         "Garde la décision avec l’athlète. Confronte son ressenti, la charge prévue et ce qu’il a choisi de partager avant de modifier la séance.",
         ("programmes", "suivi"), "tests-physiques-nouveau-client"),
     "ecoles": ("Écoles de coaching", "Fais travailler une promotion sur un cas fictif.",
-        "Projette la séance de Léa. Chaque stagiaire justifie sa variante, puis le groupe vérifie le destinataire et discute du partage.",
+        "Projette la séance de Léo. Chaque stagiaire justifie sa variante, puis le groupe vérifie le destinataire et discute du partage.",
         "Faut-il ouvrir le dossier d’un vrai élève ?",
         "La démo de 30 secondes fonctionne sans compte. Utilise ses données fictives et ne projette aucun dossier personnel.",
         ("programmes", "bilans"), "bilan-forme-premier-rendez-vous"),
@@ -228,13 +228,13 @@ def metiers():
         body += index((F + k + "/", *FONCTIONS[k][:2]) for k in tasks)
         body += f"""<section class="wrap parcours"><div class="split"><h2>{q}</h2><div><p>{answer}</p>
 <a class="link" href="/coachs/{guide}.html">Lire le guide →</a></div></div>
-<div class="suite"><a class="link" href="{C.HOME}#demo">Essayer avec Léa →</a><a class="link" href="{C.DEMO}">Réserver une démo →</a></div></section>"""
+<div class="suite"><a class="link" href="{C.HOME}#demo">Essayer avec Léo →</a><a class="link" href="{C.DEMO}">Réserver une démo →</a></div></section>"""
         yield POUR + slug + "/", "Logiciel de coaching · " + name, case, body
     desc = "Choisis une tâche à voir ensemble pendant 25 minutes. Prépare tes questions et garde les dossiers de tes élèves confidentiels."
     yield C.DEMO, "Réserver une démo de 25 minutes", desc, (
         intro("Démo", "", "Découvre la console<br><em>en 25 minutes.</em>", desc,
               f'<div class="cta"><a class="btn filled" rel="noreferrer" href="{C.CALENDRIER}">Choisir mon créneau ↗</a></div>')
-        + index(((C.HOME + "#demo", "30 secondes avec Léa", "Adapte la séance d’une élève fictive sans rendez-vous."),
+        + index(((C.HOME + "#demo", "30 secondes avec Léo", "Adapte la séance d’un élève fictif sans rendez-vous."),
                  (C.PRICING, "Préparer mon essai", "Consulte les conditions et les frais selon ton effectif."))))
     desc = "Retrouve les dernières sorties d’Ecleptic et ce qu’elles changent dans le suivi de tes élèves."
     yield C.HOME + "nouveautes/", "Nouveautés de la console et de l’appli", desc, (
@@ -276,54 +276,118 @@ def ressources():
         yield C.HOME + (slug + "/" if slug else ""), title, ""
 
 
+def depot_csv(cle, aide):
+    """Un même dépôt pour les trois choix, avec un fichier et un aperçu par catégorie."""
+    limites = {
+        "contacts": "2 Mo max. · 500 contacts",
+        "programmes": "2 Mo max. · 500 lignes + en-têtes",
+        "profil": "2 Mo max. · 1 ligne + en-têtes",
+    }
+    contacts = cle == "contacts"
+    modele = ' href="/assets/coachs/exemple-contacts.csv"' if contacts else ""
+
+    def identifiant(nom):
+        return f' id="{nom}-csv"' if contacts else ""
+
+    return f"""<p class="consigne-csv">{aide}</p>
+<label class="zone-csv"{identifiant("zone")}>
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+Dépose ou choisis un fichier CSV
+<input type="file"{identifiant("fichier")} accept=".csv,text/csv">
+<span>{limites[cle]}</span></label>
+<div class="actions-csv exemples-csv">
+<button type="button" class="essayer"{identifiant("exemple")}>Essayer un exemple</button>
+<a{modele} download>Télécharger l’exemple ↓</a></div>"""
+
+
+def fiche_csv(cle, aide, champs):
+    """Les champs choisis servent à une fiche de travail locale, jamais à l’import des contacts."""
+    profil = cle == "profil"
+    indication = ("Associe au moins une colonne à un champ de ton profil." if profil else
+                  "Associe au moins une colonne à Programme, Séance ou Exercice.")
+    erreur = ('<p class="erreur-profil" role="alert" hidden>Garde uniquement les en-têtes et la ligne de ton profil.</p>'
+              if profil else "")
+    libelles = "".join(f'<label>{nom}<select data-champ="{champ}"></select></label>'
+                       for champ, nom in champs)
+    return f"""<div id="{cle}-csv" class="fiche-csv" hidden>
+{depot_csv(cle, aide)}
+<p role="status"></p>{erreur}
+<div class="lecture-csv" hidden>
+<p class="indication" hidden>{indication}</p>
+<details><summary>Vérifier les colonnes</summary><div class="colonnes-csv">{libelles}</div></details>
+<p class="bilan" aria-live="polite">Lignes retenues <strong></strong></p>
+<p class="ecarts" hidden>Lignes à vérifier <span></span></p>
+<div class="resultat" hidden>
+<label>Texte à reprendre dans ta console<textarea readonly rows="8" spellcheck="false"></textarea></label>
+<button type="button" class="btn enregistrer">Enregistrer la fiche (.txt)</button>
+</div>
+<button type="button" class="link effacer">Effacer cet aperçu</button>
+</div></div>"""
+
+
 def changement():
-    import math
-    from comparateur_coachs import MARQUES
-    tuiles = []
-    for i, marque in enumerate(MARQUES):
-        angle = math.tau * (i + .5) / len(MARQUES)
-        x, y = 50 + 47 * math.sin(angle), 50 - 45 * math.cos(angle)
-        tuiles.append(f'<i style="left:{x:.2f}%;top:{y:.2f}%;--angle:{i % 5 * 6 - 12}deg">'
-                       f'<img src="/assets/coachs/marques/{marque}.png" alt=""></i>')
-    desc = "Vérifie les colonnes et les doublons de ton fichier CSV dans ton navigateur, avant de créer ton compte."
+    from comparateur_coachs import MARQUES, logo
+    marques = "".join(logo(marque) for marque in MARQUES)
+    desc = "Exporte tes données en CSV. Prépare tes contacts à importer et crée des fiches pour tes programmes et ton profil."
+    contacts = depot_csv("contacts", "Noms, e-mails et téléphones uniquement. Retire les notes et les données de santé.")
+    programmes = fiche_csv("programmes", "Une ligne par exercice ou séance, sans nom d’élève ni donnée de santé.", (
+        ("programme", "Programme"), ("objectif", "Objectif"), ("semaine", "Semaine"), ("jour", "Jour"),
+        ("seance", "Séance"), ("sport", "Sport"), ("exercice", "Exercice"), ("series", "Séries"),
+        ("repetitions", "Répétitions"), ("charge", "Charge"), ("duree", "Durée"), ("repos", "Repos"),
+        ("tempo", "Tempo"), ("consignes", "Consignes")))
+    profil = fiche_csv("profil", "Garde ton profil professionnel, sans identifiants de connexion ni justificatifs.", (
+        ("prenom", "Prénom"), ("nom", "Nom"), ("affichage", "Nom affiché"), ("titre", "Titre professionnel"),
+        ("bio", "Bio"), ("presentation", "Présentation"), ("methode", "Méthode"), ("public", "Public accompagné"),
+        ("specialites", "Spécialités"), ("langues", "Langues"), ("ville", "Ville"), ("code", "Code postal"),
+        ("site", "Site web"), ("instagram", "Instagram"), ("youtube", "YouTube"), ("tiktok", "TikTok")))
     corps = f"""<section class="wrap passage transfert">
 <nav aria-label="Fil d’Ariane"><a href="{C.HOME}">Coachs</a> / Changer de console</nav>
-<div class="orbite center"><div aria-hidden="true">{''.join(tuiles)}</div>
-<div class="arrivee"><img src="{C.LOGO}" alt="Ecleptic Coach" width="56" height="56">
-<h1>Change de console.<br><em>Garde tes contacts.</em></h1>
-<p>{desc}</p><a class="link" href="#depot">Vérifier mon fichier ↓</a></div></div>
-<p class="note center">Les marques illustrent des logiciels de coaching. Aucun export de ces éditeurs n’a été testé.</p>
-<div id="depot"><h2>Quels contacts peux-tu reprendre ?</h2>
-<p>Garde uniquement les noms, e-mails et numéros de téléphone. Retire les notes et les données de santé avant de choisir le fichier.</p>
+<div class="arrivee center">
+<div class="embleme"><img src="{C.LOGO}" alt="Ecleptic Coach" width="264" height="264"></div>
+<h1>Tu choisirais encore<br><em>le même logiciel ?</em></h1>
+<p>Exporte tes données en CSV depuis ton ancien logiciel.</p>
+<div class="choix-import">
+<a class="btn filled" href="#depot">Choisir mes données ↓</a>
+<div class="bande-marques">
+<div class="defilement" aria-hidden="true"><div>{marques}</div><div>{marques}</div></div>
+</div></div></div>
+<div id="depot"><h2 id="titre-depot">Que veux-tu récupérer ?</h2>
+<div id="choix-csv" role="group" aria-labelledby="titre-depot" hidden>
+<button type="button" aria-pressed="true" aria-controls="contacts-csv">Contacts</button>
+<button type="button" aria-pressed="false" aria-controls="programmes-csv">Programmes</button>
+<button type="button" aria-pressed="false" aria-controls="profil-csv">Profil du coach</button>
+</div>
+<div id="contacts-csv">
 <div id="local-csv" hidden>
-<label id="zone-csv">Dépose ton fichier CSV ici ou choisis-le sur ton appareil.
-<input type="file" id="fichier-csv" accept=".csv,text/csv">
-<span>2 Mo · 500 lignes de contacts · Virgule, point-virgule ou tabulation</span></label>
-<div class="actions-csv"><button id="exemple-csv" class="btn" type="button">Essayer avec 42 contacts fictifs</button>
-<a href="/assets/coachs/exemple-contacts.csv" download>Télécharger l’exemple ↓</a></div>
+{contacts}
 <p role="status" id="etat-csv"></p>
-<div id="lecture-csv" hidden>
+<div id="lecture-csv" class="lecture-csv" hidden>
 <label><input type="checkbox" id="entetes-csv"> La première ligne contient les noms des colonnes</label>
-<div id="colonnes-csv"></div>
+<div id="colonnes-csv" class="colonnes-csv"></div>
 <h3 id="bilan-csv" aria-live="polite"></h3>
 <p id="ecarts-csv"></p>
 <div id="apercu-csv"></div>
 <details id="exceptions-csv"><summary>Lignes à vérifier</summary><ul></ul></details>
-<button type="button" class="link" id="effacer-csv">Effacer cet aperçu</button>
-</div></div>
-<noscript>Active JavaScript pour vérifier le fichier dans ton navigateur.</noscript>
-<p class="note">Le fichier reste dans cet onglet. Si tu le fermes ou si ton téléphone le recharge, sélectionne à nouveau le fichier.</p>
+<div id="sauvegarde-csv" hidden>
+<p>Enregistre les contacts retenus puis sélectionne ce fichier dans la console à l’inscription.</p>
+<button type="button" class="btn" id="exporter-csv">Enregistrer les contacts (.csv)</button>
 </div>
-<h2>Du contact à l’élève actif</h2>
-{steps(("Crée ton compte dans un autre onglet et termine ton dossier.",
-        "Dans la console, sélectionne de nouveau le fichier. Vérifie les contacts, confirme ton autorisation et valide l’import en prospects.",
-        "Choisis ensuite qui inviter. L’aperçu ne crée aucun élève et n’envoie aucune invitation."))}
-<p>Si les 42 contacts sont acceptés, tu obtiens 42 prospects. En France, l’essai permet de suivre 5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</p>
-<p>La console contrôle les places restantes, les personnes déjà inscrites et les désinscriptions. Les programmes, paiements et historiques ne sont pas repris.</p>
+<button type="button" class="link effacer" id="effacer-csv">Effacer cet aperçu</button>
+</div></div></div>
+{programmes}
+{profil}
+<noscript>Active JavaScript pour vérifier le fichier dans ton navigateur.</noscript>
+<p class="note">Tes fichiers restent sur ton appareil. Rien n’est envoyé automatiquement.</p>
+<div class="actions-csv suite-csv"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a>
+<a href="{C.DEMO}">Réserver une démo de 25 min →</a></div>
 <div id="reprise-csv" hidden>
 <label><input type="checkbox" id="accord-csv"> Je confirme que je peux transmettre les coordonnées sélectionnées à mon compte Ecleptic.</label>
 <button type="button" class="btn" id="transmettre-csv" disabled>Transmettre les contacts pour vérification</button></div>
 <p id="suivi-csv" role="status"></p>
-<div class="actions-csv"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a>
-<a href="{C.DEMO}">Réserver une démo de 25 min →</a></div></section>"""
+<details class="suite-import">
+<summary>Dans ta nouvelle console</summary>
+<p>Confirme que tu peux enregistrer tes contacts comme prospects, puis choisis qui inviter. Recopie tes programmes et ton profil à partir des fiches enregistrées.</p>
+<p>Si les 42 contacts sont acceptés, tu obtiens 42 prospects. En France, l’essai permet de suivre 5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</p>
+<p>La console vérifie les places disponibles, les doublons et les désinscriptions. Les paiements et les historiques restent sur ton ancien logiciel.</p>
+</details></div></section>"""
     return C.CHANGER, "Changer de console avec un fichier CSV", desc, corps

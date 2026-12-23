@@ -36,7 +36,7 @@ def calcul(slug, fields, founders=False):
     plans = escape(json.dumps(C.PLANS)) if slug == "abonnement" else ""
     return f"""<div class="calcul wrap" data-calcul="{slug}" data-plans="{plans}">
 <div>{''.join(inputs)}</div><output aria-live="polite"></output><noscript>Active JavaScript pour calculer dans ton navigateur.</noscript></div>
-<script src="/assets/coachs/calcul.js" defer></script>"""
+<script src="{C.asset(C.PRICING, 'calcul.js')}" defer></script>"""
 
 
 def estimation(founders):
