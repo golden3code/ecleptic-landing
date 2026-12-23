@@ -39,36 +39,30 @@
   function alt(l){return document.querySelector('link[rel="alternate"][hreflang="'+l+'"]')}
   var m=location.search.match(/[?&]lang=(fr|en|es|de|it|nl|pt)\b/),want=m?m[1]:null;
   if(want)setLang(want);
-  if(!want){try{var s=ls.getItem('ecleptic.lang'),s2=ls.getItem('ecleptic.lang2');want=(s==='en'&&s2)?s2:s}catch(_){}}
-  if(!want){
-    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
-    var l0=(langs[0]||'').slice(0,2).toLowerCase();
-    for(var i=0;i<langs.length;i++){var li=(langs[i]||'').slice(0,2).toLowerCase();if(li==='fr'||li==='en')break;if(X.indexOf(li)>=0){want=li;break}}
-    if(!want){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
-    want=(l0==='fr'||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en'}
-  }
-  if(X.indexOf(want)>=0&&!alt(want))want='en';
-  if(want===page)return;
-  var a=alt(want);
-  if(!a)return;
-  var q=location.search.replace(/([?&])lang=(fr|en|es|de|it|nl|pt)\b&?/,'$1').replace(/[?&]$/,'');
-  location.replace(a.href+q+location.hash);
 }catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/coachs/bandeau.css?v=a9eba8fa">
+<script src="/assets/coachs/bandeau.js?v=36153e50" defer></script>
 </head>
 <body>
-<nav class="site">
-  <a class="logo" href="/en/">Ecleptic</a>
-  <div class="links">
-    <a href="/en/">Home</a>
-    <a href="/en/journal/">Journal</a>
-    <a href="/en/science.html">Science-Based</a>
-    <a href="/nl/personal-trainer/" class="on">Coaches</a>
-    <span class="langsw"><a href="/coachs/fideliser-clients-coaching-sportif.html" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/coaches/client-retention-for-personal-trainers.html" hreflang="en" lang="en" data-setlang="en">EN</a><a href="/es/entrenadores/fidelizar-clientes-entrenador-personal.html" hreflang="es" lang="es" data-setlang="es">ES</a><a href="/de/personal-trainer/kundenbindung-personal-trainer.html" hreflang="de" lang="de" data-setlang="de">DE</a><a href="/it/personal-trainer/fidelizzare-clienti-personal-trainer.html" hreflang="it" lang="it" data-setlang="it">IT</a><a href="/nl/personal-trainer/klantbehoud-personal-trainer.html" hreflang="nl" lang="nl" data-setlang="nl" class="on" aria-current="true">NL</a><a href="/pt/personal-trainer/fidelizar-alunos-personal-trainer.html" hreflang="pt" lang="pt-BR" data-setlang="pt">PT</a></span>
-  </div>
-</nav>
-<main class="wrap">
+<a class="skip" href="#contenu">Naar de inhoud</a>
+<header class="bandeau"><div class="top"><a class="brand" href="/nl/ecleptic-coach/"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="">Ecleptic <b>Coach</b></a>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
+<nav id="menu" aria-label="Website voor trainers">
+<div class="rubrique"><a href="/nl/ecleptic-coach/functies/">Functies</a>
+<details><summary aria-label="Functiemenu openen"></summary>
+<div class="panel"><div class="wrap"><div><p class="label">Training en begeleiding</p><a class="entree-menu" href="/nl/ecleptic-coach/functies/trainingsschemas/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Trainingsschema’s<small>Trainingen op maat</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/voeding/"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Voeding<small>Recepten en voedingsschema’s</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/voortgang/"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5h4L9.5 6l4.5 12 2.5-5.5H21"/></svg><span>Voortgang van klanten<small>Slaap en herstel</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/evaluaties/"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v16H5zM9 5V3h6v2M9 13l2 2 4-5"/></svg><span>Check-ins en vragenlijsten<small>Wekelijkse feedback</small></span></a></div><div><p class="label">Je bedrijf beheren</p><a class="entree-menu" href="/nl/ecleptic-coach/functies/boekingen/"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Agenda en boekingen<small>Tijden en aanvragen</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/berichten/"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>Berichten<small>Gesprekken met klanten</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/betalingen/"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Betalingen en facturen<small>Online betalingen</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/website/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 3q7 9 0 18-7-9 0-18"/></svg><span>Je website<small>Je profiel en je aanbod</small></span></a></div><div><p class="label">Meer dan je dashboard</p><a class="entree-menu" href="/nl/ecleptic-coach/functies/sport-map/"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0zM9.5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span>Sport Map<small>Je profiel op de kaart</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/klantenapp/"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2.5h8q2 0 2 2v15q0 2-2 2H8q-2 0-2-2v-15q0-2 2-2M11 18.5h2M10.5 5h3"/></svg><span>App voor klanten<small>Trainingen op je telefoon</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/team/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 4a3.5 3.5 0 0 1 0 6.7M17 13.5A5 5 0 0 1 22 18v1"/></svg><span>Teams en studio’s<small>Eigen toegang per trainer</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/functies/integraties/"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Koppelingen<small>Agenda’s, Zapier en API</small></span></a><a class="link" href="/nl/ecleptic-coach/functies/">Alle functies →</a></div></div></div></details></div>
+<div class="rubrique"><a href="/nl/ecleptic-coach/vergelijken/">Vergelijken</a>
+<details><summary aria-label="Vergelijkingsmenu openen"></summary>
+<div class="panel"><div class="wrap"><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#prix"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M2 21a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15q4 1 4 6"/></svg><span>Prijzen per aantal klanten<small>10, 20 of 40 klanten</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#suivi"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5h4L9.5 6l4.5 12 2.5-5.5H21"/></svg><span>Begeleiding<small>Slaap en herstel</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#programmes"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Trainingsschema’s<small>Oefeningen, apparaten en sporten</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#nutrition"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Voeding<small>Recepten en supplementen</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#ia"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9zM19 2v6M16 5h6"/></svg><span>AI<small>Assistenten en limieten</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#gestion"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Beheer<small>Boekingen en betalingen</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/vergelijken/#offre"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg><span>Abonnementen<small>Proefperiode en functies</small></span></a></div></div></details></div><div class="rubrique"><a href="/nl/ecleptic-coach/prijzen/">Abonnementen</a>
+<details><summary aria-label="Abonnementenmenu openen"></summary>
+<div class="panel"><div class="wrap"><a class="entree-menu" href="/nl/ecleptic-coach/prijzen/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Bekijk abonnementen<small>Van Starter tot Studio</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/prijzen/#estimation"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M9 11h.2M12 11h.2M15 11h.2M9 15h.2M12 15h.2M15 15v4M9 19h.2M12 19h.2"/></svg><span>Mijn kosten schatten<small>Je maandelijkse kosten</small></span></a><a class="entree-menu" href="/nl/ecleptic-coach/prijzen/#inclus"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Wat is inbegrepen<small>Functies en limieten</small></span></a></div></div></details></div><a href="/nl/ecleptic-coach/overstappen/">Import</a><details class="languages">
+<summary aria-label="NL, taal wijzigen">NL</summary>
+<div><a lang="fr" hreflang="fr" data-setlang="fr" href="/coachs/fideliser-clients-coaching-sportif.html"><span class="flag flag-fr" aria-hidden="true"></span>Français</a><a lang="en" hreflang="en" data-setlang="en" href="/en/coaches/client-retention-for-personal-trainers.html"><span class="flag flag-en" aria-hidden="true"></span>English</a><a lang="es" hreflang="es" data-setlang="es" href="/es/entrenadores/fidelizar-clientes-entrenador-personal.html"><span class="code-langue" aria-hidden="true">ES</span>Español</a><a lang="de" hreflang="de" data-setlang="de" href="/de/personal-trainer/kundenbindung-personal-trainer.html"><span class="code-langue" aria-hidden="true">DE</span>Deutsch</a><a lang="it" hreflang="it" data-setlang="it" href="/it/personal-trainer/fidelizzare-clienti-personal-trainer.html"><span class="code-langue" aria-hidden="true">IT</span>Italiano</a><a lang="nl" hreflang="nl" data-setlang="nl" href="/nl/personal-trainer/klantbehoud-personal-trainer.html" aria-current="page"><span class="code-langue" aria-hidden="true">NL</span>Nederlands</a><a lang="pt-BR" hreflang="pt" data-setlang="pt" href="/pt/personal-trainer/fidelizar-alunos-personal-trainer.html"><span class="code-langue" aria-hidden="true">PT</span>Português</a></div></details><a href="/nl/personal-trainer/" aria-current="location">Gidsen</a>
+
+</nav><a class="btn" data-essai="barre" href="mailto:contact@ecleptic.app?subject=%5BNL%5D%20Coachruimte%3A%20laat%20het%20me%20weten%20bij%20de%20opening&amp;body=Hallo%2C%0A%0AIk%20ben%20coach%20en%20wil%20graag%20weten%20wanneer%20de%20coachruimte%20opent.%0A%0ABedankt">Laat me weten</a></div></header>
+<main class="wrap" id="contenu">
 <article>
   <header>
     <span class="label"><a class="gold" href="/nl/personal-trainer/">Het vak</a> &nbsp;&middot;&nbsp; 12 december 2026 &nbsp;&middot;&nbsp; 4 min</span>
@@ -172,15 +166,15 @@
   </section>
   <div class="reward">
     <span class="label">Voor coaches</span>
-    <h2>Begeleid je klanten<br>tussen twee sessies.</h2>
-    <p>Programma's, klantdossiers, agenda en berichten op één plek. De coachruimte van Ecleptic opent binnenkort.</p>
+    <h2>Houd contact tussen trainingen</h2>
+    <p><a class="gold" href="/nl/ecleptic-coach/functies/berichten/">Bekijk de stappen</a> · <a class="gold" href="/nl/ecleptic-coach/functies/klantenapp/">Wat de klant deelt</a> · <a class="gold" href="/nl/ecleptic-coach/prijzen/#estimation">Bereken de kosten</a></p>
     <a class="btn gold" href="mailto:contact@ecleptic.app?subject=%5BNL%5D%20Coachruimte%3A%20laat%20het%20me%20weten%20bij%20de%20opening&amp;body=Hallo%2C%0A%0AIk%20ben%20coach%20en%20wil%20graag%20weten%20wanneer%20de%20coachruimte%20opent.%0A%0ABedankt" onclick="track('article_cta_click',{article:'fideliser-clients-coaching-sportif',lang:'nl'})">Laat het me weten bij de opening</a>
   </div>
   <div class="next">
     <span class="label">Lees verder</span>
-<a href="/nl/personal-trainer/persoonlijk-trainingsschema-maken-klant.html">Persoonlijk trainingsschema maken voor een klant: de methode</a>
-<a href="/nl/personal-trainer/tarief-online-coaching.html">Tarieven voor online coaching: hoeveel vraag je?</a>
-<a href="/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html">Nulmeting bij een nieuwe klant: welke testen kies je?</a>
+<a href="/nl/personal-trainer/website-personal-trainer-maken.html">Wat zet je op je website als personal trainer?</a>
+<a href="/nl/personal-trainer/online-trainingsprogramma-verkopen.html">Hoe verkoop je online een trainingsprogramma?</a>
+<a href="/nl/personal-trainer/factuur-maken-personal-trainer.html">Hoe maak je als personal trainer een factuur?</a>
   </div>
 </article>
 </main>
@@ -191,12 +185,16 @@
   </div>
 </footer>
 <script>
+if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+  window.track = function () {};
+} else {
   var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
   if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
   function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+}
 </script>
 <script>track('article_view',{article:'fideliser-clients-coaching-sportif',lang:'nl'});</script>
-
+<script src="/assets/stores.js" defer></script>
 </body>
 </html>

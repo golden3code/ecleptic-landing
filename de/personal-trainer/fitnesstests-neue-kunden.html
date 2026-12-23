@@ -39,36 +39,30 @@
   function alt(l){return document.querySelector('link[rel="alternate"][hreflang="'+l+'"]')}
   var m=location.search.match(/[?&]lang=(fr|en|es|de|it|nl|pt)\b/),want=m?m[1]:null;
   if(want)setLang(want);
-  if(!want){try{var s=ls.getItem('ecleptic.lang'),s2=ls.getItem('ecleptic.lang2');want=(s==='en'&&s2)?s2:s}catch(_){}}
-  if(!want){
-    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']);
-    var l0=(langs[0]||'').slice(0,2).toLowerCase();
-    for(var i=0;i<langs.length;i++){var li=(langs[i]||'').slice(0,2).toLowerCase();if(li==='fr'||li==='en')break;if(X.indexOf(li)>=0){want=li;break}}
-    if(!want){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}
-    want=(l0==='fr'||['Europe/Paris','Europe/Monaco','America/Martinique','America/Guadeloupe','America/Cayenne','America/St_Barthelemy','America/Marigot','America/Miquelon','Indian/Reunion','Indian/Mayotte','Pacific/Noumea','Pacific/Tahiti','Pacific/Marquesas','Pacific/Gambier','Pacific/Wallis','Indian/Kerguelen','Africa/Casablanca','Africa/El_Aaiun','Africa/Algiers','Africa/Tunis','Africa/Abidjan','Africa/Dakar','Africa/Bamako','Africa/Ouagadougou','Africa/Niamey','Africa/Conakry','Africa/Lome','Africa/Porto-Novo','Africa/Douala','Africa/Libreville','Africa/Brazzaville','Africa/Kinshasa','Africa/Lubumbashi','Africa/Bangui','Africa/Ndjamena','Africa/Nouakchott','Africa/Djibouti','Africa/Kigali','Africa/Bujumbura','Indian/Antananarivo','Indian/Comoro','Indian/Mahe','Indian/Mauritius','America/Port-au-Prince'].indexOf(tz)>=0)?'fr':'en'}
-  }
-  if(X.indexOf(want)>=0&&!alt(want))want='en';
-  if(want===page)return;
-  var a=alt(want);
-  if(!a)return;
-  var q=location.search.replace(/([?&])lang=(fr|en|es|de|it|nl|pt)\b&?/,'$1').replace(/[?&]$/,'');
-  location.replace(a.href+q+location.hash);
 }catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/coachs/bandeau.css?v=a9eba8fa">
+<script src="/assets/coachs/bandeau.js?v=36153e50" defer></script>
 </head>
 <body>
-<nav class="site">
-  <a class="logo" href="/en/">Ecleptic</a>
-  <div class="links">
-    <a href="/en/">Start</a>
-    <a href="/en/journal/">Journal</a>
-    <a href="/en/science.html">Science-Based</a>
-    <a href="/de/personal-trainer/" class="on">Coaches</a>
-    <span class="langsw"><a href="/coachs/tests-physiques-nouveau-client.html" hreflang="fr" lang="fr" data-setlang="fr">FR</a><a href="/en/coaches/fitness-tests-for-new-clients.html" hreflang="en" lang="en" data-setlang="en">EN</a><a href="/es/entrenadores/tests-fisicos-cliente-nuevo.html" hreflang="es" lang="es" data-setlang="es">ES</a><a href="/de/personal-trainer/fitnesstests-neue-kunden.html" hreflang="de" lang="de" data-setlang="de" class="on" aria-current="true">DE</a><a href="/it/personal-trainer/test-fisici-nuovo-cliente.html" hreflang="it" lang="it" data-setlang="it">IT</a><a href="/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html" hreflang="nl" lang="nl" data-setlang="nl">NL</a><a href="/pt/personal-trainer/testes-fisicos-aluno-novo.html" hreflang="pt" lang="pt-BR" data-setlang="pt">PT</a></span>
-  </div>
-</nav>
-<main class="wrap">
+<a class="skip" href="#contenu">Zum Inhalt</a>
+<header class="bandeau"><div class="top"><a class="brand" href="/de/ecleptic-coach/"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="">Ecleptic <b>Coach</b></a>
+<button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menü <span aria-hidden="true">☰</span></button>
+<nav id="menu" aria-label="Website für Trainer">
+<div class="rubrique"><a href="/de/ecleptic-coach/funktionen/">Funktionen</a>
+<details><summary aria-label="Funktionsmenü öffnen"></summary>
+<div class="panel"><div class="wrap"><div><p class="label">Training und Betreuung</p><a class="entree-menu" href="/de/ecleptic-coach/funktionen/trainingsplaene/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Trainingspläne<small>Individuelle Einheiten</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/ernaehrung/"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Ernährung<small>Rezepte und Ernährungspläne</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/betreuung/"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5h4L9.5 6l4.5 12 2.5-5.5H21"/></svg><span>Kundenbetreuung<small>Schlaf und Erholung</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/check-ins/"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v16H5zM9 5V3h6v2M9 13l2 2 4-5"/></svg><span>Check-ins und Fragebögen<small>Wöchentliches Feedback</small></span></a></div><div><p class="label">Organisation</p><a class="entree-menu" href="/de/ecleptic-coach/funktionen/termine/"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Kalender und Buchungen<small>Termine und Anfragen</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/nachrichten/"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>Nachrichten<small>Chats mit Kunden</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/zahlungen/"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Zahlungen und Rechnungen<small>Onlinezahlungen</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/webseite/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M12 3q7 9 0 18-7-9 0-18"/></svg><span>Deine Website<small>Dein Profil und deine Angebote</small></span></a></div><div><p class="label">Rund ums Dashboard</p><a class="entree-menu" href="/de/ecleptic-coach/funktionen/sport-map/"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0zM9.5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0"/></svg><span>Sport Map<small>Dein Eintrag auf der Karte</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/kunden-app/"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2.5h8q2 0 2 2v15q0 2-2 2H8q-2 0-2-2v-15q0-2 2-2M11 18.5h2M10.5 5h3"/></svg><span>Kunden-App<small>Training unterwegs</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/team/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 4a3.5 3.5 0 0 1 0 6.7M17 13.5A5 5 0 0 1 22 18v1"/></svg><span>Teams und Studios<small>Eigener Zugang pro Trainer</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/funktionen/integrationen/"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg><span>Integrationen<small>Kalender, Zapier und API</small></span></a><a class="link" href="/de/ecleptic-coach/funktionen/">Alle Funktionen →</a></div></div></div></details></div>
+<div class="rubrique"><a href="/de/ecleptic-coach/vergleich/">Vergleich</a>
+<details><summary aria-label="Vergleichsmenü öffnen"></summary>
+<div class="panel"><div class="wrap"><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#prix"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0M2 21a7 6 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 15q4 1 4 6"/></svg><span>Preise nach Kundenzahl<small>10, 20 oder 40 Kunden</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#suivi"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12.5h4L9.5 6l4.5 12 2.5-5.5H21"/></svg><span>Betreuung<small>Schlaf und Erholung</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#programmes"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"/></svg><span>Trainingspläne<small>Übungen, Geräte und Sportarten</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#nutrition"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"/></svg><span>Ernährung<small>Rezepte und Supplemente</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#ia"><svg class="picto-menu amber" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9zM19 2v6M16 5h6"/></svg><span>KI<small>Assistenten und Limits</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#gestion"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg><span>Verwaltung<small>Buchungen und Zahlungen</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/vergleich/#offre"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 14a7 7 0 1 0 14 0 7 7 0 1 0-14 0M12 14v-4M10 3h4M12 3v4M17 8l2-2"/></svg><span>Tarife<small>Testphase und Funktionen</small></span></a></div></div></details></div><div class="rubrique"><a href="/de/ecleptic-coach/preise/">Tarife</a>
+<details><summary aria-label="Tarifmenü öffnen"></summary>
+<div class="panel"><div class="wrap"><a class="entree-menu" href="/de/ecleptic-coach/preise/"><svg class="picto-menu honey" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Tarife ansehen<small>Von Starter bis Studio</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/preise/#estimation"><svg class="picto-menu copper" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h14v20H5zM8 6h8M9 11h.2M12 11h.2M15 11h.2M9 15h.2M12 15h.2M15 15v4M9 19h.2M12 19h.2"/></svg><span>Kosten schätzen<small>Deine monatlichen Kosten</small></span></a><a class="entree-menu" href="/de/ecleptic-coach/preise/#inclus"><svg class="picto-menu ivory" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>Das ist enthalten<small>Funktionen und Grenzen</small></span></a></div></div></details></div><a href="/de/ecleptic-coach/anbieterwechsel/">Import</a><details class="languages">
+<summary aria-label="DE, Sprache ändern">DE</summary>
+<div><a lang="fr" hreflang="fr" data-setlang="fr" href="/coachs/tests-physiques-nouveau-client.html"><span class="flag flag-fr" aria-hidden="true"></span>Français</a><a lang="en" hreflang="en" data-setlang="en" href="/en/coaches/fitness-tests-for-new-clients.html"><span class="flag flag-en" aria-hidden="true"></span>English</a><a lang="es" hreflang="es" data-setlang="es" href="/es/entrenadores/tests-fisicos-cliente-nuevo.html"><span class="code-langue" aria-hidden="true">ES</span>Español</a><a lang="de" hreflang="de" data-setlang="de" href="/de/personal-trainer/fitnesstests-neue-kunden.html" aria-current="page"><span class="code-langue" aria-hidden="true">DE</span>Deutsch</a><a lang="it" hreflang="it" data-setlang="it" href="/it/personal-trainer/test-fisici-nuovo-cliente.html"><span class="code-langue" aria-hidden="true">IT</span>Italiano</a><a lang="nl" hreflang="nl" data-setlang="nl" href="/nl/personal-trainer/nulmeting-nieuwe-klant-testen.html"><span class="code-langue" aria-hidden="true">NL</span>Nederlands</a><a lang="pt-BR" hreflang="pt" data-setlang="pt" href="/pt/personal-trainer/testes-fisicos-aluno-novo.html"><span class="code-langue" aria-hidden="true">PT</span>Português</a></div></details><a href="/de/personal-trainer/" aria-current="location">Ratgeber</a>
+
+</nav><a class="btn" data-essai="barre" href="mailto:contact@ecleptic.app?subject=%5BDE%5D%20Coach-Bereich%3A%20Bitte%20Bescheid%20geben%2C%20wenn%20er%20%C3%B6ffnet&amp;body=Hallo%2C%0A%0Aich%20bin%20Coach%20und%20m%C3%B6chte%20erfahren%2C%20wann%20der%20Coach-Bereich%20%C3%B6ffnet.%0A%0ADanke">Benachrichtigen</a></div></header>
+<main class="wrap" id="contenu">
 <article>
   <header>
     <span class="label"><a class="gold" href="/de/personal-trainer/">Der Beruf</a> &nbsp;&middot;&nbsp; 8. Dezember 2026 &nbsp;&middot;&nbsp; 4 Min.</span>
@@ -179,15 +173,15 @@
   </section>
   <div class="reward">
     <span class="label">Für Coaches</span>
-    <h2>Begleite deine Kunden<br>zwischen zwei Einheiten.</h2>
-    <p>Programme, Kundenakten, Kalender und Nachrichten an einem Ort. Der Coach-Bereich von Ecleptic öffnet bald.</p>
+    <h2>Bereite den nächsten Check-in vor</h2>
+    <p><a class="gold" href="/de/ecleptic-coach/funktionen/check-ins/">Ablauf ansehen</a> · <a class="gold" href="/de/ecleptic-coach/funktionen/kunden-app/">Freigaben der Kunden</a> · <a class="gold" href="/de/ecleptic-coach/preise/#estimation">Kosten berechnen</a></p>
     <a class="btn gold" href="mailto:contact@ecleptic.app?subject=%5BDE%5D%20Coach-Bereich%3A%20Bitte%20Bescheid%20geben%2C%20wenn%20er%20%C3%B6ffnet&amp;body=Hallo%2C%0A%0Aich%20bin%20Coach%20und%20m%C3%B6chte%20erfahren%2C%20wann%20der%20Coach-Bereich%20%C3%B6ffnet.%0A%0ADanke" onclick="track('article_cta_click',{article:'tests-physiques-nouveau-client',lang:'de'})">Sag mir Bescheid, wenn er öffnet</a>
   </div>
   <div class="next">
     <span class="label">Weiterlesen</span>
 <a href="/de/personal-trainer/instagram-personal-trainer-kunden.html">Instagram für Personal Trainer: Was wirklich Kunden bringt</a>
-<a href="/de/personal-trainer/gesundheitsfragebogen-vor-dem-training.html">Gesundheitsfragebogen vor dem Training: Was fragst du ab?</a>
-<a href="/de/personal-trainer/google-unternehmensprofil-personal-trainer.html">Google-Unternehmensprofil für Personal Trainer: in deiner Stadt gefunden werden</a>
+<a href="/de/personal-trainer/personal-trainer-qualifikation-nachweisen.html">Welche Nachweise brauche ich als Personal Trainer?</a>
+<a href="/de/personal-trainer/verdienst-selbststaendiger-personal-trainer.html">Wie viel verdient ein selbstständiger Personal Trainer?</a>
   </div>
 </article>
 </main>
@@ -198,12 +192,16 @@
   </div>
 </footer>
 <script>
+if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+  window.track = function () {};
+} else {
   var POSTHOG_KEY="phc_wzjqudiS3KH7MeMii8h6HmUR2onfQR5iasjhAs53AL2B";
   if(POSTHOG_KEY){!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init(POSTHOG_KEY,{api_host:"https://eu.i.posthog.com",disable_surveys:true,persistence:"memory"});}
   function track(ev,props){if(window.posthog&&POSTHOG_KEY)posthog.capture(ev,props||{});}
   (function(){try{var r=(document.referrer||'').toLowerCase(),m=location.search.match(/[?&]utm_source=([^&#]+)/),u=m?decodeURIComponent(m[1]).toLowerCase():'',s=r+' '+u,src=/chatgpt|openai/.test(s)?'chatgpt':/perplexity/.test(s)?'perplexity':/claude\.ai|anthropic/.test(s)?'claude':/gemini\.google|bard\.google/.test(s)?'gemini':/copilot|bing\.com\/chat/.test(s)?'copilot':/chat\.mistral|mistral\.ai/.test(s)?'mistral':/you\.com/.test(s)?'you':/deepseek/.test(s)?'deepseek':/meta\.ai/.test(s)?'meta':'';if(src){if(window.posthog&&posthog.register_once)posthog.register_once({first_ai_source:src});track('ai_referral',{source:src,page:location.pathname});}}catch(e){}})();
+}
 </script>
 <script>track('article_view',{article:'tests-physiques-nouveau-client',lang:'de'});</script>
-
+<script src="/assets/stores.js" defer></script>
 </body>
 </html>
