@@ -665,7 +665,7 @@ Un battement de plus un matin ne veut rien dire. **Plusieurs battements de plus,
 
 - **Une infection qui démarre :** ton corps mobilise ses défenses et le cœur accélère, parfois avant que tu ne te sentes malade.
 
-Si ta fréquence reste élevée plusieurs jours de suite, commence par passer ces causes en revue avant de pousser l'entraînement.
+Si ta fréquence reste [élevée plusieurs jours de suite](https://ecleptic.health/articles/frequence-cardiaque-repos-elevee.html), commence par passer ces causes en revue avant de pousser l'entraînement.
 
 ## Comment Ecleptic la lit
 
@@ -1279,6 +1279,91 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 - Mifflin M. D., St Jeor S. T. et al. (1990), nouvelle équation du métabolisme de repos chez l'adulte sain, *American Journal of Clinical Nutrition*. [doi:10.1093/ajcn/51.2.241](https://doi.org/10.1093/ajcn/51.2.241)
 - Hall K. D. et al. (2011), quantification de l'effet d'un déséquilibre énergétique sur le poids, *The Lancet*. [doi:10.1016/S0140-6736(11)60812-X](https://doi.org/10.1016/S0140-6736(11)60812-X)
+
+---
+
+# Fréquence cardiaque au repos élevée : les causes les plus fréquentes
+
+URL : https://ecleptic.health/articles/frequence-cardiaque-repos-elevee.html
+Thème : Readiness · Auteur : Auguste Phily-Priou · Publié le 2026-12-23
+
+Fréquence cardiaque au repos élevée : déshydratation, stress, infection, caféine, chaleur, surmenage ou alcool. Les causes fréquentes, et quand consulter.
+
+La réponse courte : une **fréquence cardiaque au repos élevée** a presque toujours une cause banale et passagère : **déshydratation, stress, infection qui démarre, caféine, chaleur, alcool la veille ou fatigue accumulée**. Le vrai repère n'est pas un chiffre magique mais **ton écart à ta normale** : plusieurs battements au-dessus, plusieurs matins de suite, c'est un signal à écouter.
+
+Au-delà de 100 battements par minute au calme, ou avec des symptômes comme des palpitations, un essoufflement ou un malaise, on sort du simple bien-être : c'est l'affaire d'un médecin.
+
+## À partir de quand la fréquence cardiaque au repos est-elle trop élevée ?
+
+Chez l'adulte, la fourchette standard va de 60 à 100 bpm, et les sportifs d'endurance descendent souvent sous 60. Mais la « normale » change énormément d'une personne à l'autre : dans une étude de 2020 portant sur 92 457 adultes équipés d'un bracelet, la moyenne était de 65 bpm, avec des valeurs individuelles allant de 40 à 109 bpm. Tous les repères sont dans notre article sur [la fréquence cardiaque au repos normale](https://ecleptic.health/articles/frequence-cardiaque-repos-normale.html). Deux seuils sont à distinguer :
+
+- **Le seuil absolu :** au-dessus de 100 bpm, au calme et de façon durable, on parle de tachycardie — c'est le seuil retenu par la Heart Rhythm Society américaine. Ça ne relève plus du bien-être : ça mérite un avis médical.
+
+- **Le seuil personnel :** si ta normale est à 52 et que tu te réveilles à 60, tu restes « dans les normes »… mais ton corps te dit qu'il est sous pression. Chez une même personne, la fréquence de repos reste plutôt stable d'une semaine à l'autre, selon la même étude : c'est ce décalage de plusieurs battements, sur plusieurs matins, qui compte au quotidien.
+
+## Pourquoi ton cœur bat-il plus vite au repos ?
+
+Les causes les plus fréquentes, souvent cumulées :
+
+- **La déshydratation :** quand le volume de sang baisse, le cœur compense en battant plus vite pour maintenir le débit. Une journée chaude ou une grosse séance sans assez boire suffisent.
+
+- **Le stress :** le système sympathique, celui de l'alerte, accélère le cœur. Une période tendue au travail se lit très bien dans tes données du matin.
+
+- **Une infection :** la fréquence de repos peut monter avant même les premiers symptômes. Dans une étude de 2020 menée avec des montres connectées, une hausse anormale par rapport à la normale de chacun aurait permis de repérer 63 % des cas de Covid-19 avant les symptômes. La fièvre l'accélère encore.
+
+- **La caféine :** à forte dose ou chez les personnes sensibles, elle accélère le cœur ; prise tard, elle abîme aussi ta nuit. D'où l'intérêt de savoir [quand arrêter le café avant de dormir](https://ecleptic.health/articles/cafe-et-sommeil-combien-de-temps-avant.html).
+
+- **La chaleur :** pour évacuer la chaleur, le corps envoie plus de sang vers la peau et le cœur accélère. Une chambre surchauffée suffit à faire grimper la valeur nocturne.
+
+- **Le surmenage :** une charge d'entraînement qui dépasse ta récupération peut maintenir le cœur de repos au-dessus de sa base plusieurs jours d'affilée.
+
+- **L'alcool :** il fait monter la fréquence cardiaque en début de nuit, proportionnellement à la dose. Selon une étude finlandaise de 2018 sur 4 098 salariés, c'est en moyenne +1,4 bpm après une petite dose, +4 après une dose modérée et +8,7 après une forte dose.
+
+## Pourquoi ta fréquence cardiaque reste-t-elle élevée la nuit ?
+
+Pendant le sommeil, le cœur devrait ralentir franchement. Quand il reste haut, les coupables se trouvent souvent dans la soirée : un verre de trop, un dîner copieux et tardif, une séance intense juste avant de dormir, une chambre trop chaude. Ces nuits-là, la HRV chute souvent en même temps : les deux signaux racontent la même histoire, celle d'un corps qui n'a pas réussi à passer en mode récupération.
+
+## Comment faire baisser ta fréquence cardiaque au repos ?
+
+- **À court terme :** bois régulièrement, dors à heures fixes, garde la chambre fraîche, évite l'alcool et le café tardif. Si une infection couve, repose-toi plutôt que de t'entraîner, et suis les règles pour [reprendre le sport après une maladie](https://ecleptic.health/articles/reprendre-le-sport-apres-maladie.html).
+
+- **À long terme :** l'endurance régulière, surtout à intensité facile, rend le cœur plus efficace. Il éjecte plus de sang à chaque battement, donc il peut battre moins vite au repos. Une méta-analyse de 2018 (191 études) le confirme : l'endurance fait baisser la fréquence cardiaque de repos, chez les femmes comme chez les hommes. Compte plusieurs semaines à quelques mois pour voir la tendance baisser.
+
+- **Au quotidien :** la respiration lente et de vraies coupures dans la journée aident à calmer un système nerveux qui tourne en surrégime.
+
+## Quand faut-il consulter un médecin ?
+
+Cet article parle de bien-être, pas de diagnostic. Consulte si ta fréquence cardiaque au repos reste **au-dessus de 100 bpm** au calme, si elle monte sans explication pendant plus de quelques jours, ou si tu ressens des **palpitations**, un **rythme irrégulier**, un essoufflement inhabituel ou des vertiges. Certaines causes médicales, comme un trouble de la thyroïde, une anémie ou l'effet d'un médicament, ne se devinent pas : elles se vérifient. Et une **douleur dans la poitrine** ou un **malaise** n'attendent pas : appelle le 15 ou le 112.
+
+## Ce qu'il faut retenir
+
+- Juge ta fréquence cardiaque au repos contre ta propre normale : plusieurs battements au-dessus, plusieurs matins de suite, c'est un signal.
+
+- Causes fréquentes : déshydratation, stress, infection, caféine, chaleur, surmenage et alcool, souvent cumulés.
+
+- Au-delà de 100 bpm au calme, ou avec palpitations, essoufflement ou malaise, consulte un médecin.
+
+## Questions fréquentes
+
+### Une fréquence cardiaque de 90 au repos, est-ce normal ?
+
+C'est dans la fourchette standard de 60 à 100 bpm chez l'adulte. Mais si ta normale est nettement plus basse, une hausse durable mérite qu'on en cherche la cause : déshydratation, stress, infection ou manque de sommeil. Avec des palpitations, un essoufflement ou un malaise, consulte un médecin.
+
+### Le stress peut-il augmenter la fréquence cardiaque au repos ?
+
+Oui : le stress active le système nerveux sympathique, qui accélère le cœur. Une période tendue peut maintenir ta fréquence de repos plusieurs battements au-dessus de ta normale pendant des jours. Le sommeil, la respiration lente et de vraies coupures aident à la faire redescendre.
+
+### La déshydratation fait-elle monter le rythme cardiaque ?
+
+Oui : quand le volume de sang diminue, le cœur bat plus vite pour maintenir le débit. C'est net après une journée chaude ou une grosse séance sans assez boire. Une fois bien réhydraté, le rythme revient généralement vite à ta normale.
+
+## Sources
+
+- Quer G, Gouda P, Galarnyk M, Topol EJ, Steinhubl SR. Inter- and intraindividual variability in daily resting heart rate and its associations with age, sex, sleep, BMI, and time of year: retrospective, longitudinal cohort study of 92,457 adults. *PLoS One*. 2020. — https://doi.org/10.1371/journal.pone.0227709
+- Sheldon RS, Grubb BP 2nd, Olshansky B, et al. 2015 Heart Rhythm Society expert consensus statement on the diagnosis and treatment of postural tachycardia syndrome, inappropriate sinus tachycardia, and vasovagal syncope. *Heart Rhythm*. 2015. — https://doi.org/10.1016/j.hrthm.2015.03.029
+- Mishra T, Wang M, Metwally AA, et al. Pre-symptomatic detection of COVID-19 from smartwatch data. *Nat Biomed Eng*. 2020. — https://doi.org/10.1038/s41551-020-00640-6
+- Pietilä J, Helander E, Korhonen I, et al. Acute effect of alcohol intake on cardiovascular autonomic regulation during the first hours of sleep in a large real-world sample of Finnish employees: observational study. *JMIR Ment Health*. 2018. — https://doi.org/10.2196/mental.9519
+- Reimers AK, Knapp G, Reimers CD. Effects of exercise on the resting heart rate: a systematic review and meta-analysis of interventional studies. *J Clin Med*. 2018. — https://doi.org/10.3390/jcm7120503
 
 ---
 
