@@ -88,8 +88,8 @@
   background:var(--gold); transform:rotate(-9deg);
 }
 #offre .mensuel>span { font-size:17px; word-spacing:.08em }
-#offre .blocage, #offre .duree { color:var(--text); line-height:1.5 }
-#offre .blocage { margin-top:var(--espace) }
+#offre .duree { color:var(--text); line-height:1.5 }
+
 #offre .demarrage { margin-top:calc(2 * var(--espace)); width:100% }
 #offre .demarrage>div { display:flex; align-items:center; justify-content:space-between; gap:12px }
 #offre .demarrage a { white-space:nowrap }
@@ -109,13 +109,6 @@
 #offre .plans li>div { margin-top:12px; padding:0; border:0; font-size:18px }
 #offre .plans li>div::before { display:none }
 
-@keyframes offreA { from { opacity:.15; transform:translateY(5px) } }
-@keyframes offreB { from { opacity:.15; transform:translateY(5px) } }
-@media (prefers-reduced-motion:no-preference) {
-  #offre .trait { transition:transform .32s cubic-bezier(.3,.7,.2,1) }
-  #offre .palier span { transition:color .2s }
-  #offre .prix { animation-duration:.24s; animation-timing-function:ease-out }
-}
 @media (max-width:1000px) {
   /* Le lien de démo passe sous le bouton et occupe sa propre ligne. */
   #offre { --bar:66px; --espace:clamp(0px,(100svh - 555px) / 15,20px) }
@@ -156,8 +149,8 @@
   #offre .euro { font-size:calc(1em * 40 / 70) }
   #offre .mensuel { gap:14px }
   #offre .mensuel s { font-size:18px }
-  #offre .mensuel>span, #offre .blocage, #offre .duree { font-size:14px }
-  #offre .blocage { margin-top:calc(4px + .4 * var(--espace)) }
+  #offre .mensuel>span, #offre .duree { font-size:14px }
+
   #offre .demarrage { margin-top:calc(6px + .7 * var(--espace)) }
   #offre .demarrage>div { gap:calc(.3 * var(--espace)) }
   #offre a[data-essai] { min-height:calc(50px + .7 * var(--espace)); padding-block:calc(12px + .2 * var(--espace)); font-size:19px; max-width:none }
@@ -172,7 +165,7 @@
   #offre .formule { width:calc(100% - 24px) }
   #offre .accroche { left:12px }
   #offre h1 { font-size:clamp(24px,10svh - 28px,34px) }
-  #offre .blocage, #offre .duree { font-size:13px; line-height:1.3 }
+  #offre .duree { font-size:13px; line-height:1.3 }
   #offre .mentions { font-size:11.5px }
   #offre .palier { height:36px }
   #offre .prix strong { font-size:clamp(40px,20svh - 60px,56px) }
@@ -191,10 +184,372 @@
   #offre .nom { font-size:clamp(10px,3svh,13px) }
   #offre .prix strong { font-size:clamp(32px,20svh - 32px,84px) }
   #offre .mensuel s { font-size:clamp(14px,4svh,20px) }
-  #offre .mensuel>span, #offre .blocage, #offre .duree { font-size:clamp(12px,3.2svh,min(2.4vw,15px)); line-height:1.25 }
+  #offre .mensuel>span, #offre .duree { font-size:clamp(12px,3.2svh,min(2.4vw,15px)); line-height:1.25 }
   #offre .demarrage { margin-top:calc(4px + var(--espace)) }
   #offre .demarrage>div { flex-direction:row; gap:8px }
   #offre a[data-essai] { flex:1; min-width:0; min-height:clamp(34px,10svh,60px); padding:6px; font-size:clamp(13px,2.4vw,20px) }
   #offre .demarrage a+a { padding:4px 0; margin:0; font-size:clamp(12px,2vw,16px) }
   #offre .mentions { margin-top:calc(3px + var(--espace)); font-size:clamp(10.5px,3svh,12px); line-height:1.25 }
+}
+
+#offre h1 .ligne-offre { display:inline-block; vertical-align:top }
+@media (prefers-reduced-motion:no-preference) {
+  #offre .palier span { transition:color .2s }
+  #offre > img {
+    transform-origin:44% 58%;
+    animation:recul-photo 1.8s cubic-bezier(.19,.62,.22,1);
+  }
+  #offre h1 .ligne-offre { animation:lever-titre .76s cubic-bezier(.18,.79,.24,1) backwards }
+  #offre h1 em.ligne-offre { animation-delay:.14s }
+  #offre .trait {
+    animation:ancrer-palier .65s cubic-bezier(.22,.74,.2,1) backwards;
+    transition:transform .47s cubic-bezier(.21,.85,.25,1.095);
+  }
+  @keyframes recul-photo {
+    from { transform:scale(1.06) }
+    to { transform:scale(1) }
+  }
+  @keyframes lever-titre {
+    from { translate:0 100%; clip-path:inset(0 -8% 100%) }
+    to { translate:0 0; clip-path:inset(-8%) }
+  }
+  @keyframes ancrer-palier {
+    0% { scale:.12 1 }
+    68% { scale:1.04 1 }
+    100% { scale:1 }
+  }
+}
+
+/* Proportions des grands panneaux de l’accueil. */
+.ruban-offre,.choix-final,.questions-offre {
+  --unite:clamp(16px,15.077px + .25641vw,20px);
+  --bord:calc(5 * var(--unite)); --retrait:calc(4 * var(--unite));
+  --rayon:calc(2 * var(--unite)); --cuivre:#da8c52;
+}
+@media (max-width:1199px) {
+  .ruban-offre,.choix-final { --bord:calc(3 * var(--unite)); --retrait:var(--rayon) }
+}
+@media (max-width:991px) {
+  .ruban-offre,.choix-final { --bord:var(--rayon) }
+}
+@media (max-width:575px) {
+  .ruban-offre,.choix-final { --bord:var(--unite); --retrait:var(--unite) }
+}
+.ruban-offre { padding:calc(3 * var(--unite)) var(--bord); background:var(--cuivre); scroll-margin-top:-90px }
+.panneau-offre {
+  max-width:1440px; margin:auto; padding:var(--retrait) var(--retrait) 0;
+  background:var(--bg); border-radius:var(--rayon); box-shadow:0 12px 32px rgb(65 36 0 / 18%);
+}
+.duo-offre {
+  width:100%; max-width:1136px; margin:auto; display:grid;
+  grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr); gap:4%; align-items:center;
+}
+.duo-offre h2,.questions-offre h2 {
+  text-transform:none; font-size:clamp(35px,3.98vw,62px); font-weight:700;
+  letter-spacing:-.055em; line-height:1.04; text-wrap:balance;
+}
+.texte-offre { container-type:inline-size }
+@media (min-width:761px) {
+  .duo-offre .texte-offre h2 { font-size:min(11.65cqw,3.98vw,62px) }
+}
+.texte-offre h2 em { color:var(--cuivre) }
+.texte-offre .label { font-size:11px; color:var(--text); margin-bottom:22px }
+.points-de-vue:not([hidden]) { display:flex; gap:28px; margin-block:clamp(18px,2.4vw,36px) 20px }
+.points-de-vue button {
+  position:relative; padding:10px 0; font-size:16px; font-weight:500; color:var(--text);
+  border-bottom:1px solid var(--line); min-height:46px;
+}
+.points-de-vue button[aria-pressed=true] { border-color:var(--gold); color:var(--gold) }
+.points-de-vue button:hover { color:var(--ink) }
+.explication { display:grid; line-height:1.55; color:var(--text); font-size:clamp(16px,1.38vw,19px); font-weight:300 }
+.explication p { grid-area:1/1; max-width:41ch; text-wrap:pretty }
+.explication p[hidden] { display:block; visibility:hidden }
+.tout-inclus {
+  margin:var(--retrait) auto 0; max-width:1136px;
+  padding-bottom:calc(2.5 * var(--unite));
+}
+.tout-inclus .inventaire {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 36px;
+  font-size:16px; line-height:1.45; color:var(--text);
+}
+.inventaire li { display:flex; align-items:baseline; gap:12px; border-top:1px solid var(--line); padding:14px 0 }
+.inventaire li::before {
+  content:""; flex:none; width:10px; height:5px; transform:translateY(-3px) rotate(-45deg);
+  border:solid var(--cuivre); border-width:0 0 1.7px 1.7px;
+}
+.tout-inclus .note { max-width:95ch; font-size:14px }
+.tout-inclus .link { display:block; width:fit-content; margin:18px 0 8px auto }
+@media (min-width:761px) {
+  .tout-inclus { display:grid; grid-template-columns:1fr auto; column-gap:36px; align-items:center }
+  .tout-inclus .inventaire { grid-column:1/-1 }
+  .tout-inclus .link { grid-area:2/2; margin-block:18px 0; padding-block:10px }
+  .tout-inclus .note { grid-area:2/1; margin-top:18px }
+}
+.tout-inclus a:focus-visible { outline-offset:3px }
+
+/* Une même séance fictive sur deux écrans. Les six vignettes viennent
+   de la capture Hyrox de la console, sans altérer la capture d’origine. */
+.exemple-offre,.visuel-formule { container-type:inline-size }
+/* Un angle commun garde les deux écrans sur la même trajectoire,
+   même quand le sens s’inverse en cours de mouvement. */
+@property --tour-ecrans {
+  syntax:"<angle>";
+  inherits:false;
+  initial-value:0deg;
+}
+.materiel {
+  position:relative; isolation:isolate; font-size:1cqw; height:84em; user-select:none;
+  --tour-ecrans:0deg;
+  --rayon-tour:15em;
+  --avance:calc((1 - cos(var(--tour-ecrans))) / 2);
+  --ecart:sin(var(--tour-ecrans));
+}
+[data-cote="eleve"] .materiel { --tour-ecrans:180deg }
+.console-offre {
+  position:absolute; z-index:2; width:81em; left:1em; top:5.8em; padding:1.4em;
+  background:linear-gradient(116deg,#76726b,#262622 13%,#4b4744 55%,#191916 95%);
+  border-radius:5em; color:white; transform:perspective(220em) rotateY(9deg) rotateZ(-6deg);
+  box-shadow:inset 0 .23em .28em #fff7, inset .23em 0 .3em #fff3, 0 1em #1d1b18, 0 1.25em #34302b,0 4em 8em #000a;
+}
+.barre-console {
+  background:#242320; border-radius:1.26em 1.26em 0 0; display:flex; align-items:center;
+  gap:.52em; padding:.82em 1.4em; font-size:2em; font-weight:400; letter-spacing:.22em; color:#ece2ce;
+}
+.barre-console img { width:2.1em }
+.barre-console span { color:var(--gold); margin-right:auto }
+.barre-console i { height:.65em; width:.65em; border-radius:50%; background:#79746b }
+.programme-offre { padding:3em 4.5em 2em; border-radius:0 0 3.5em 3.5em; background:#12110f }
+.programme-offre strong,.photo-course strong { display:block; font-size:4.6em; line-height:1.2; letter-spacing:-.04em; font-weight:500 }
+.programme-offre>small,.photo-course small { display:block; font-size:2.55em; color:#bdb9b0; margin:.19em 0 .82em }
+.exercices>div { display:flex; align-items:center; gap:2.6em; height:7.95em; border-top:1px solid #fff2 }
+.exercices i {
+  flex:none; width:6em; height:6em; border-radius:1em;
+  background:#1e1e1e url("/assets/coachs/pub-console-hyrox.webp") 40.78% calc((723 + 94 * var(--exercice)) / 1238 * 100%) / 3174.6% auto no-repeat;
+}
+.exercices span { font-size:2.9em; letter-spacing:-.01em }
+.exercices small { margin-left:auto; font-size:2.5em; color:var(--text) }
+.console-offre .exercices>div:last-child { display:none }
+.mobile-offre {
+  position:absolute; z-index:1; right:3em; top:50%; translate:0 -50%; width:35em; padding:.58em; border-radius:5.6em;
+  background:linear-gradient(119deg,#ffdeb1,#7b654e 20%,#ddceb4 38%,#463d34 60%,#bca98f 83%,#73634e);
+  transform:perspective(210em) rotateY(-12deg) rotateZ(9deg) scale(.9);
+  box-shadow:inset -.14em .14em .16em #fff8, .3em .1em #63533f, .7em .4em #352b22, -2em 3em 6em #000b;
+}
+.ecran-offre { border:1.12em solid #030303; border-radius:5.1em; overflow:hidden; background:#171613; color:white }
+.photo-course {
+  padding:0 2.45em 1.3em; display:flex; flex-direction:column; justify-content:flex-end;
+  position:relative; isolation:isolate; height:24em; background:#24211f;
+}
+.photo-course::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(0deg,#171613 0%,transparent 90%),url("/assets/articles/640/courir-tous-les-jours.jpg") 52% 50% / cover;
+  filter:saturate(.6);
+}
+.photo-course>span { position:absolute; top:.83em; left:33%; width:34%; height:2.5em; border-radius:4em; background:black }
+.photo-course strong { font-size:4.2em; font-weight:650 }
+.photo-course small { margin:.12em 0 0; font-size:2.18em; color:var(--ink) }
+.mobile-offre .exercices { padding:0 2em }
+.mobile-offre .exercices>div { gap:1.25em; height:6em }
+.mobile-offre .exercices i { width:4.5em; height:4.5em; border-radius:.8em }
+.mobile-offre .exercices span { font-size:1.98em; line-height:1.1; max-width:7em }
+.mobile-offre .exercices small { font-size:1.78em; white-space:nowrap; color:#d5c9b9 }
+.lancer { display:block; text-align:center; font-size:2.18em; background:#ffbe50; color:var(--bg); border-radius:4em; font-weight:650; margin:.55em 1em 1.45em; padding:.48em 0 }
+.materiel button {
+  position:absolute; inset:0; width:100%; height:100%; padding:0; border-radius:inherit;
+  touch-action:manipulation;
+}
+.materiel button[aria-pressed=true] { cursor:default }
+.confirmation-offre {
+  pointer-events:none;
+  position:absolute; z-index:3; left:6em; bottom:6em; display:flex; align-items:center;
+  padding:2em 3.4em; gap:2.5em; border-radius:4.2em; background:linear-gradient(142deg,#fff7e6,#eedcc2);
+  color:#22170d; transform:rotate(-4deg); line-height:1.32;
+  box-shadow:inset 0 .22em .15em white,0 .75em #b3a28c,0 2.6em 4em #0008;
+}
+.confirmation-offre img { width:8em; padding:1.25em; background:#181511; border-radius:2.2em }
+.confirmation-offre small { display:block; font-size:2.4em; font-weight:500; color:#665543 }
+.confirmation-offre span { font-weight:650; font-size:3.4em; letter-spacing:-.03em }
+.confirmation-offre svg { width:4.7em; color:#ffcb6b; background:#3d250c; border-radius:50%; padding:.75em }
+[data-cote="eleve"] .console-offre { z-index:1; transform:perspective(220em) rotateY(9deg) rotateZ(-8deg) scale(.78); opacity:.52 }
+[data-cote="eleve"] .mobile-offre { z-index:2; transform:translateX(-15em) rotate(3deg) scale(1.12) }
+[data-cote="eleve"] .confirmation-offre { transform:translate(-6em,-3em) rotate(-6deg) scale(.86) }
+
+/* Deux arcs presque horizontaux. Les écrans s’écartent avant de changer de plan. */
+@supports (opacity:sin(90deg)) {
+  .materiel .console-offre {
+    z-index:calc(2 - var(--avance));
+    transform:translate(calc(-1 * var(--rayon-tour) * var(--ecart)),calc(2em * var(--ecart)))
+              perspective(220em) rotateY(calc(9deg + 25deg * var(--ecart)))
+              rotateZ(calc(-6deg - 2deg * var(--avance)))
+              scale(calc(1 - .22 * var(--avance) - .16 * var(--ecart)));
+    opacity:calc(1 - .48 * var(--avance));
+  }
+  .materiel .mobile-offre {
+    z-index:calc(1 + var(--avance));
+    /* Compenser la perspective du téléphone lorsqu’il est à l’arrière. */
+    transform:translate(calc((var(--rayon-tour) + 1em) * var(--ecart) - 15em * var(--avance)),calc(-2em * var(--ecart) - .36em * (1 - var(--avance))))
+              perspective(210em) rotateY(calc(-12deg + 12deg * var(--avance) - 29deg * var(--ecart)))
+              rotateZ(calc(9deg - 6deg * var(--avance) - 2deg * var(--ecart)))
+              scale(calc(.9 + .22 * var(--avance) - .13 * var(--ecart)));
+  }
+}
+
+.fondateurs .copy { container-type:inline-size }
+.fondateurs .copy h2 { font-size:clamp(23px,8.7cqw,46px) }
+
+/* Le pied gauche de l’anse reste engagé pendant la fermeture. */
+.visuel-cadenas { width:100%; container-type:inline-size }
+.fondateurs .lock .slab { --ombre:transparent }
+.fondateurs .shackle { height:33%; transform-origin:10% 100% }
+.fondateurs .bolt::before,.fondateurs .bolt::after { content:none }
+.fondateurs .bolt { display:grid; place-items:center }
+.fondateurs .bolt svg { display:block; height:69%; width:auto; fill:#442500 }
+
+/* Questions et choix de la formule */
+.questions-offre {
+  margin-block:calc(6 * var(--unite)); display:grid; grid-template-columns:37% 1fr;
+  align-items:start; column-gap:6%;
+}
+.questions-offre h2 { font-size:clamp(35px,3.8vw,56px) }
+.comparaison,.modifier {
+  display:inline-flex; align-items:center; gap:10px; text-decoration:underline;
+  text-underline-offset:4px; min-height:44px; margin-top:20px; font-size:16px; font-weight:500;
+}
+.comparaison { color:var(--cuivre); text-decoration:none }
+.comparaison span { font-size:1.3em }
+.comparaison:hover { color:var(--ink) }
+.reponses { border-bottom:1px solid var(--line) }
+.reponses details { border-top:1px solid var(--line) }
+.reponses summary {
+  display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:44px;
+  font-size:clamp(17px,1.42vw,20px); font-weight:400; line-height:1.4; letter-spacing:-.012em; padding:var(--unite) 0;
+}
+.reponses summary::after {
+  content:""; flex:none; margin:0; width:14px; height:14px; color:var(--cuivre);
+  background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;
+}
+.reponses [open] summary::after { transform:none; background-size:100% 1.5px,0 0 }
+.reponses p { max-width:64ch; padding:0 12px var(--unite) 0; color:var(--text); font-weight:300; text-wrap:pretty }
+.choix-final {
+  width:min(1440px,100% - 2 * var(--bord)); margin:calc(6 * var(--unite)) auto 0; background:#391f11;
+  padding:calc(4 * var(--unite)) var(--retrait); border-radius:var(--rayon);
+}
+.fondateurs + .choix-final { margin-top:calc(8 * var(--unite)) }
+.choix-final #estimation { scroll-margin-top:calc(4 * var(--unite) + 76px) }
+.choix-final .duo-offre { grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:8% }
+.texte-final h2 { color:var(--cuivre); font-size:clamp(38px,4.6vw,67px) }
+.prix-final { font-weight:300; font-size:clamp(28px,2.4vw,36px); letter-spacing:-.03em; margin:24px 0 6px }
+.prix-final span:last-child { font-size:16px; letter-spacing:0; color:#f3dec9 }
+.rappel { margin-top:4px; max-width:39ch; color:#f4e3d3; font-weight:300; font-size:clamp(16px,1.34vw,19px); line-height:1.5; text-wrap:pretty }
+.texte-final .actions-accueil { margin-top:30px }
+.texte-final .demarrage a[data-essai] { width:min(100%,388px); min-height:clamp(60px,5.3vw,74px); font-size:clamp(19px,1.85vw,24px) }
+.modifier { font-size:15px; color:var(--ink); margin-top:9px; text-decoration-color:#ecceaf88 }
+.visuel-formule { padding:0; width:100%; align-self:center }
+.carte-formule {
+  width:88cqw; margin:8cqw auto; aspect-ratio:600/372;
+  position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;
+  padding:6.5cqw; font-size:1cqw; color:#ffe6c4;
+  border-radius:4.7em; transform:perspective(220em) rotateY(12deg) rotateX(7deg) rotateZ(-9deg);
+  background:linear-gradient(125deg,#382c25 0%,#1a1512 39%,#0e0b0a 65%,#261910);
+  box-shadow:inset 0 0 0 .22em #ffe6bf66,inset .12em .26em .16em #eed5af99,
+    0 .4em #160e0b,0 .63em #ac7c54, 0 1.1em #170d08, 0 4em 5em -2em #120501bc;
+}
+.gravure { position:absolute; inset:0; z-index:-1; display:block; width:100%; height:100%; border-radius:inherit }
+.marque-carte {
+  display:flex; align-items:center; gap:.68em; font-weight:300; text-transform:uppercase;
+  font-size:2.55em; letter-spacing:.34em; line-height:1;
+}
+.marque-carte b { font-weight:400; color:#f7b467 }
+.marque-carte img { width:2.4em }
+.denomination strong {
+  display:block; font-family:"Plus Jakarta Sans",sans-serif; font-size:9em; line-height:1.25;
+  font-weight:300; letter-spacing:-.045em; color:#fff1da;
+}
+.denomination span { display:block; margin-top:.3em; font-size:3.3em; color:#f3bb86; font-weight:400 }
+.choix-final .visuel-formule[hidden]+.texte-final { grid-column:1/-1; text-align:center }
+.choix-final .visuel-formule[hidden]+.texte-final .rappel { margin:20px auto }
+main+footer { margin-top:clamp(48px,5vw,86px) }
+
+@media (max-width:999px) {
+  .duo-offre h2 { font-size:clamp(30px,3.88vw,40px) }
+  .questions-offre { grid-template-columns:32% 1fr; gap:5% }
+  .tout-inclus .inventaire { grid-template-columns:1fr 1fr }
+  .choix-final .duo-offre { gap:6% }
+}
+@media (max-width:760px) {
+  .ruban-offre { scroll-margin-top:-24px }
+  .panneau-offre { padding-top:calc(2.4 * var(--unite)) }
+  .duo-offre,.choix-final .duo-offre,.questions-offre { grid-template-columns:minmax(0,1fr); gap:0 }
+  .duo-offre h2,.questions-offre h2 { font-size:clamp(27px,8.35vw,46px) }
+  .texte-offre,.texte-final { text-align:center }
+  .texte-offre .label { font-size:10px; letter-spacing:.25em; margin-bottom:16px }
+  .points-de-vue:not([hidden]) { justify-content:center; margin:16px 0 12px }
+  .explication p,.rappel { margin-inline:auto; max-width:38ch; text-wrap:balance }
+  .exemple-offre { width:min(100%,400px); margin:20px auto 0 }
+  .tout-inclus { margin-top:20px; padding-bottom:calc(2 * var(--unite)) }
+  .questions-offre { margin-block:calc(4 * var(--unite)); gap:22px }
+  .questions-offre h2 br { display:none }
+  .questions-offre h2 { font-size:clamp(28px,7.6vw,40px) }
+  .comparaison { margin-top:6px; font-size:15px }
+  .choix-final { margin-top:calc(4 * var(--unite)); padding-block:calc(2 * var(--unite)) calc(1.5 * var(--unite)) }
+  .visuel-cadenas { max-width:440px; margin:36px auto 0 }
+  .fondateurs + .choix-final { margin-top:calc(6 * var(--unite)) }
+  .visuel-formule { max-width:390px; margin:0 auto 26px }
+  .texte-final h2 { font-size:clamp(32px,9vw,44px) }
+  .prix-final { margin:14px 0 6px }
+  .texte-final .actions-accueil { margin-top:24px }
+}
+@media (max-width:575px) {
+  .materiel { --rayon-tour:10.5em }
+  .tout-inclus .inventaire { grid-template-columns:1fr }
+  .inventaire li { font-size:15px; padding-block:10px }
+}
+@media (max-width:359px) {
+  .panneau-offre,.choix-final { padding-inline:14px }
+  .texte-offre h2 { font-size:8.1vw }
+  .texte-final .demarrage a[data-essai] { padding-inline:10px; font-size:18px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .materiel { transition:--tour-ecrans .9s cubic-bezier(.32,0,.24,1) }
+  .confirmation-offre { transition:transform .75s cubic-bezier(.22,.75,.22,1) }
+  .points-de-vue button { transition:color .2s,border-color .2s }
+  .explication p:not([hidden]) { animation:apparition-offre .28s ease-out }
+  .lock .en-attente .shackle { transform:rotate(-25deg) }
+  .lock .ferme .shackle { animation:fermeture-anse .76s both }
+  .lock .ferme .bolt { animation:declic .32s .46s }
+  @keyframes fermeture-anse {
+    0%,24% { transform:rotate(-25deg); animation-timing-function:cubic-bezier(.58,0,.8,.42) }
+    65% { transform:rotate(0) translateY(3%) }
+    81% { transform:rotate(0) translateY(-2%) }
+    100% { transform:rotate(0) translateY(0) }
+  }
+  @keyframes declic {
+    20% { transform:translateY(3.5%) }
+    56% { transform:translateY(-1.5%) }
+  }
+  /* Le reflet traverse la gravure sous le nom de la formule. */
+  .carte-formule {
+    --angle-entree:perspective(220em) rotateY(-29deg) rotateX(-11deg) rotateZ(-3deg);
+    transition:transform .65s cubic-bezier(.22,.75,.22,1);
+  }
+  .visuel-formule.en-attente .carte-formule { transform:var(--angle-entree); transition:none }
+  .visuel-formule.revelee .carte-formule { animation:pivot-carte 1.65s cubic-bezier(.23,.7,.21,1) }
+  .visuel-formule.revelee .carte-formule::after {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:linear-gradient(112deg,transparent 16%, #f7bd7710 35%, #ffe1b835 46%,
+      #ffefce42 49%, #ffdeaf18 53%, #ffc17a0d 63%, transparent 82%);
+    animation:reflet-carte 1.45s cubic-bezier(.22,.54,.32,1) both;
+  }
+  @keyframes pivot-carte { from { transform:var(--angle-entree) } }
+  @keyframes reflet-carte {
+    from { translate:-100% 0 }
+    to { translate:100% 0 }
+  }
+  @media (hover:hover) {
+    .lock .slab { transition:scale .28s ease-out }
+    .lock .slab:hover { scale:1.05 }
+    .visuel-formule:hover .carte-formule { transform:perspective(220em) rotateY(3deg) rotateX(2deg) rotateZ(-3deg) }
+  }
+  @keyframes apparition-offre { from { opacity:.4; translate:0 4px } }
 }
