@@ -282,16 +282,11 @@ def champs_fiche(cle, champs):
     return f'<template id="{cle}-csv">{libelles}</template>'
 
 
-INTRO_IMPORT = "Importe tes contacts ou commence directement sur Ecleptic."
+INTRO_IMPORT = "Prépare tes contacts ou commence sans fichier."
 INTRO_IMPORT_ATTENTE = "Prépare tes contacts ou demande à être prévenu à l’ouverture d’Ecleptic."
 
 
 def changement():
-    from comparateur_coachs import FICHES
-    ordre = ("trainerize", "truecoach", "everfit", "hexfit", "ekklo", "ptdistinction", "gymkee",
-             "fitdistance", "azeoo", "kahunas", "hubfit", "virtuagym", "mypthub", "fitlog")
-    marques = "".join(f'<img src="/assets/coachs/marques/{slug}.png" width="26" height="26" '
-                      f'alt="{FICHES[slug]["nom"]}">' for slug in ordre)
     desc = "Exporte tes données en CSV. Prépare tes contacts à importer et crée des fiches pour tes programmes et ton profil."
     programmes = champs_fiche("programmes", (
         ("programme", "Programme"), ("objectif", "Objectif"), ("semaine", "Semaine"), ("jour", "Jour"),
@@ -303,24 +298,24 @@ def changement():
         ("bio", "Bio"), ("presentation", "Présentation"), ("methode", "Méthode"), ("public", "Public accompagné"),
         ("specialites", "Spécialités"), ("langues", "Langues"), ("ville", "Ville"), ("code", "Code postal"),
         ("site", "Site web"), ("instagram", "Instagram"), ("youtube", "YouTube"), ("tiktok", "TikTok")))
-    corps = f"""<section class="wrap passage transfert">
-<nav aria-label="Fil d’Ariane"><a href="{C.HOME}">Coachs</a> / Changer de console</nav>
-<div class="arrivee center">
-<h1>Ta nouvelle console.<br><em>Tu commences avec qui ?</em></h1>
-<p>{INTRO_IMPORT}</p>
-</div>
+    corps = f"""<section class="wrap transfert">
 <div id="depot">
+<div class="arrivee">
+<h1>Ta nouvelle <em>console<span>.</span></em></h1>
+<p>{INTRO_IMPORT}</p>
+<a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a>
+</div>
 <div id="accueil-csv" hidden>
 <label class="zone-csv" id="zone-csv">
 <span class="lueur-csv" aria-hidden="true"><i></i></span>
 <span class="embleme"><img src="{C.LOGO}" alt="Ecleptic Coach" width="148" height="148"></span>
 <span class="ordinateur">Dépose ton export ici</span>
 <span class="telephone">Choisis ton export</span>
-<span class="formats ordinateur">ou <span class="accent">choisis tes fichiers</span> · CSV, plusieurs d’un coup · 2 Mo et 500 lignes par fichier</span>
+<span class="choisir ordinateur">ou <span class="accent">choisis tes fichiers</span></span>
+<span class="formats ordinateur">CSV · Plusieurs fichiers · 2 Mo et 500 lignes par fichier</span>
 <span class="formats telephone">CSV, plusieurs fichiers d’un coup<br>2 Mo et 500 lignes par fichier</span>
 <input id="fichier-csv" type="file" multiple accept=".csv,text/csv" aria-label="Choisir tes fichiers CSV">
 </label>
-<div class="marques-csv"><span>Depuis</span><div>{marques}</div></div>
 </div>
 <noscript>Active JavaScript pour vérifier le fichier dans ton navigateur.</noscript>
 <section id="lecture-csv" aria-labelledby="titre-csv" hidden>
@@ -331,10 +326,11 @@ def changement():
 <ul id="fichiers-csv"></ul>
 <p id="manuel-csv" hidden>Enregistre les contacts retenus puis sélectionne ce fichier dans la console à l’inscription.</p>
 </section>
-<div class="center"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a></div>
-<p class="note-csv avant-csv">Ton fichier reste sur ton appareil jusqu’à ta confirmation. Retire les notes et les données de santé.</p>
-<p class="note-csv apres-csv">Tes fichiers restent sur ton appareil jusqu’à ta confirmation. Retire les notes et les données de santé.</p>
+<div class="note-csv">
+<p>Tes fichiers restent sur ton appareil.<br>Retire les notes et les données de santé.</p>
 <p id="suivi-csv" role="status"></p>
+</div>
+</div>
 {programmes}
 {profil}
 <details class="suite-import">
@@ -342,5 +338,5 @@ def changement():
 <p>Confirme que tu peux enregistrer tes contacts comme prospects, puis choisis qui inviter. Recopie tes programmes et ton profil à partir des fiches enregistrées.</p>
 <p>Si les 42 contacts sont acceptés, tu obtiens 42 prospects. En France, l’essai permet de suivre 5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</p>
 <p>La console vérifie les places disponibles, les doublons et les désinscriptions. Les paiements et les historiques restent sur ton ancien logiciel.</p>
-</details></div></section>"""
+</details></section>"""
     return C.CHANGER, "Changer de console avec un fichier CSV", desc, corps

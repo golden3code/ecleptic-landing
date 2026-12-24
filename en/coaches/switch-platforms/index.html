@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/assets/coachs/site.css?v=15e82ff0">
 <link rel="stylesheet" href="/assets/coachs/bandeau.css?v=ffb36f47">
 <script src="/assets/coachs/bandeau.js?v=36153e50" defer></script>
-<link rel="stylesheet" href="/assets/coachs/import.css?v=19c8d98b"><script defer src="/assets/coachs/import.js?v=08146bbb"></script>
+<link rel="stylesheet" href="/assets/coachs/import.css?v=fb67efcc"><script defer src="/assets/coachs/import.js?v=02ec4f88"></script>
 
 <script src="/assets/coachs/site.js?v=429c44c1" defer></script>
 
@@ -64,24 +64,24 @@
 <div><a lang="fr" hreflang="fr" data-setlang="fr" href="/coachs/changer-de-console/?lang=fr"><span class="flag flag-fr" aria-hidden="true"></span>Français</a><a lang="en" hreflang="en" data-setlang="en" href="/en/coaches/switch-platforms/?lang=en" aria-current="page"><span class="flag flag-en" aria-hidden="true"></span>English</a><a lang="es" hreflang="es" data-setlang="es" href="/es/ecleptic-coach/cambiar-de-plataforma/?lang=es"><span class="flag flag-es" aria-hidden="true"></span>Español</a><a lang="de" hreflang="de" data-setlang="de" href="/de/ecleptic-coach/anbieterwechsel/?lang=de"><span class="flag flag-de" aria-hidden="true"></span>Deutsch</a><a lang="it" hreflang="it" data-setlang="it" href="/it/ecleptic-coach/cambiare-piattaforma/?lang=it"><span class="flag flag-it" aria-hidden="true"></span>Italiano</a><a lang="nl" hreflang="nl" data-setlang="nl" href="/nl/ecleptic-coach/overstappen/?lang=nl"><span class="flag flag-nl" aria-hidden="true"></span>Nederlands</a><a lang="pt-BR" hreflang="pt" data-setlang="pt" href="/pt/ecleptic-coach/mudar-de-plataforma/?lang=pt"><span class="flag flag-pt" aria-hidden="true"></span>Português</a></div></details><a href="/en/coaches/guides/">Guides</a>
 <a class="login" href="https://coach.ecleptic.health/connexion">Sign in</a>
 </nav><a class="btn" data-essai="barre" href="https://coach.ecleptic.health/connexion?inscription=1">Free trial</a></div></header>
-<main id="contenu"><section class="wrap passage transfert">
-<nav aria-label="Breadcrumb"><a href="/en/coaches/">Coaches</a> / Switch platforms</nav>
-<div class="arrivee center">
-<h1>Your new dashboard.<br><em>Who’s first?</em></h1>
-<p>Import your contacts or get started on Ecleptic right away.</p>
-</div>
+<main id="contenu"><section class="wrap transfert">
 <div id="depot">
+<div class="arrivee">
+<h1>Your new <em>dashboard<span>.</span></em></h1>
+<p>Prepare your contacts or start without a file.</p>
+<a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="https://coach.ecleptic.health/connexion?inscription=1">Create my account ↗</a>
+</div>
 <div id="accueil-csv" hidden>
 <label class="zone-csv" id="zone-csv">
 <span class="lueur-csv" aria-hidden="true"><i></i></span>
 <span class="embleme"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="Ecleptic Coach" width="148" height="148"></span>
 <span class="ordinateur">Drop your export here</span>
 <span class="telephone">Choose your export</span>
-<span class="formats ordinateur">or <span class="accent">choose your files</span> · Multiple CSV files at once · 2 MB and 500 rows per file</span>
+<span class="choisir ordinateur">or <span class="accent">choose your files</span></span>
+<span class="formats ordinateur">CSV · Multiple files · 2 MB and 500 rows per file</span>
 <span class="formats telephone">Multiple CSV files at once<br>2 MB and 500 rows per file</span>
 <input id="fichier-csv" type="file" multiple accept=".csv,text/csv" aria-label="Choose your CSV files">
 </label>
-<div class="marques-csv"><span>From</span><div><img src="/assets/coachs/marques/trainerize.png" width="26" height="26" alt="Trainerize"><img src="/assets/coachs/marques/truecoach.png" width="26" height="26" alt="TrueCoach"><img src="/assets/coachs/marques/everfit.png" width="26" height="26" alt="Everfit"><img src="/assets/coachs/marques/hexfit.png" width="26" height="26" alt="Hexfit"><img src="/assets/coachs/marques/ekklo.png" width="26" height="26" alt="Ekklo"><img src="/assets/coachs/marques/ptdistinction.png" width="26" height="26" alt="PT Distinction"><img src="/assets/coachs/marques/gymkee.png" width="26" height="26" alt="Gymkee"><img src="/assets/coachs/marques/fitdistance.png" width="26" height="26" alt="Fit’Distance"><img src="/assets/coachs/marques/azeoo.png" width="26" height="26" alt="AZEOO"><img src="/assets/coachs/marques/kahunas.png" width="26" height="26" alt="Kahunas"><img src="/assets/coachs/marques/hubfit.png" width="26" height="26" alt="HubFit"><img src="/assets/coachs/marques/virtuagym.png" width="26" height="26" alt="Virtuagym"><img src="/assets/coachs/marques/mypthub.png" width="26" height="26" alt="My PT Hub"><img src="/assets/coachs/marques/fitlog.png" width="26" height="26" alt="Fitlog"></div></div>
 </div>
 <noscript>Enable JavaScript to check the file in your browser.</noscript>
 <section id="lecture-csv" aria-labelledby="titre-csv" hidden>
@@ -92,10 +92,11 @@
 <ul id="fichiers-csv"></ul>
 <p id="manuel-csv" hidden>Save the selected contacts, then choose that file in your dashboard when signing up.</p>
 </section>
-<div class="center"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="https://coach.ecleptic.health/connexion?inscription=1">Create my account ↗</a></div>
-<p class="note-csv avant-csv">Your file stays on your device until you confirm. Remove notes and health data.</p>
-<p class="note-csv apres-csv">Your files stay on your device until you confirm. Remove notes and health data.</p>
+<div class="note-csv">
+<p>Your files stay on your device.<br>Remove notes and health data.</p>
 <p id="suivi-csv" role="status"></p>
+</div>
+</div>
 <template id="programmes-csv"><span data-champ="programme">Program</span><span data-champ="objectif">Goal</span><span data-champ="semaine">Week</span><span data-champ="jour">Day</span><span data-champ="seance">Workout</span><span data-champ="sport">Sport</span><span data-champ="exercice">Exercise</span><span data-champ="series">Sets</span><span data-champ="repetitions">Reps</span><span data-champ="charge">Load</span><span data-champ="duree">Duration</span><span data-champ="repos">Rest</span><span data-champ="tempo">Tempo</span><span data-champ="consignes">Instructions</span></template>
 <template id="profil-csv"><span data-champ="prenom">First name</span><span data-champ="nom">Last name</span><span data-champ="affichage">Display name</span><span data-champ="titre">Job title</span><span data-champ="bio">Bio</span><span data-champ="presentation">About me</span><span data-champ="methode">Method</span><span data-champ="public">Target audience</span><span data-champ="specialites">Specialties</span><span data-champ="langues">Languages</span><span data-champ="ville">City</span><span data-champ="code">Postal code</span><span data-champ="site">Website</span><span data-champ="instagram">Instagram</span><span data-champ="youtube">YouTube</span><span data-champ="tiktok">TikTok</span></template>
 <details class="suite-import">
@@ -103,7 +104,7 @@
 <p>Confirm that you have permission to save your contacts as leads, then choose who to invite. Copy your programs and profile from your saved notes.</p>
 <p>If all 42 contacts are accepted, you’ll have 42 leads. In France, the trial allows 5 active clients, then 10 after professional credentials are verified.</p>
 <p>Your dashboard checks for available space, duplicates and opt-outs. Payments and past records stay on your previous platform.</p>
-</details></div></section></main>
+</details></section></main>
 <footer><div class="wrap">
 <div class="cols"><div><a class="brand" href="/en/coaches/"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="">Ecleptic <b>Coach</b></a><p>Software for fitness coaches.<br>An app for their clients.</p></div>
 <div><h2 class="label">Features</h2><ul><li><a href="/en/coaches/features/programs/">Programs</a></li><li><a href="/en/coaches/features/nutrition/">Nutrition</a></li><li><a href="/en/coaches/features/client-tracking/">Client tracking</a></li><li><a href="/en/coaches/features/bookings/">Calendar and bookings</a></li><li><a href="/en/coaches/features/messages/">Messages</a></li><li><a href="/en/coaches/features/payments/">Payments and invoices</a></li></ul></div>

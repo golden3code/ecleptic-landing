@@ -652,59 +652,6 @@ function animerDepot(zone) {
   return effacer;
 }
 
-function animerMarques(liste) {
-  const reduire = matchMedia('(prefers-reduced-motion: reduce)');
-  const logos = Array.from(liste.children);
-  const affichees = [];
-  let parite = Math.floor(Math.random()*2), reserve = [];
-  function afficherSuivante() {
-    // Tirer sans remise dans les colonnes paires puis impaires, ou l’inverse.
-    // Au changement de série, éviter les voisines des trois logos encore visibles.
-    if (!reserve.length) {
-      reserve = logos.map((_, i) => i).filter(i => i % 2 === parite);
-      parite = 1 - parite;
-    }
-    const libres = reserve.filter(i => affichees.every(j => Math.abs(i-j) > 1));
-    const choix = libres.length ? libres : reserve;
-    const prochaine = choix[Math.floor(Math.random()*choix.length)];
-    reserve.splice(reserve.indexOf(prochaine), 1);
-    affichees.push(prochaine);
-    logos[prochaine].classList.add('affichee');
-    return logos[prochaine];
-  }
-  for (let i = 0; i < 4; i++) afficherSuivante();
-  if (!liste.animate) return;
-  let visible = true, minuterie, fondu;
-  function programmer() {
-    clearTimeout(minuterie);
-    fondu?.cancel();
-    if (visible && !document.hidden && !reduire.matches) {
-      minuterie = setTimeout(remplacer, fondu ? 130 : 620);
-    }
-  }
-  function remplacer() {
-    const actuelle = logos[affichees[0]];
-    fondu = actuelle.animate({opacity:[1,0]}, {duration:240, easing:'ease-in', fill:'forwards'});
-    fondu.onfinish = () => {
-      actuelle.classList.remove('affichee');
-      affichees.shift();
-      fondu.cancel();
-      const suivante = afficherSuivante();
-      fondu = suivante.animate({opacity:[0,1]}, {duration:320, easing:'ease-out'});
-      fondu.onfinish = programmer;
-    };
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entree]) => {
-      visible = entree.isIntersecting;
-      programmer();
-    }).observe(liste);
-  }
-  document.addEventListener('visibilitychange', programmer);
-  reduire.addEventListener('change', programmer);
-  programmer();
-}
-
 function initialiserImport() {
   const t = textesImport[document.documentElement.lang.split('-')[0]] || textesImport.fr;
   const q = id => document.getElementById(id+'-csv');
@@ -715,7 +662,6 @@ function initialiserImport() {
   }
   const accueil = q('accueil'), zone = q('zone'), fichier = q('fichier'), lecture = q('lecture');
   const effacerSurvol = animerDepot(zone);
-  animerMarques(accueil.querySelector('.marques-csv div'));
   const compte = q('compte'), inscription = compte.textContent, suivi = q('suivi');
   const liste = q('fichiers'), titre = q('titre');
   const erreurs = {...t.erreurs, taille:t.limite, profil:t.profilUnique, aucune:t.aucune};
