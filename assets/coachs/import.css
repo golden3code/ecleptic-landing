@@ -114,14 +114,24 @@
 .colonnes-csv select { display:block; width:100%; margin-top:4px }
 #manuel-csv { font-size:16px; margin-top:24px; color:var(--text); text-wrap:pretty }
 .suite-import { border-top:1px solid var(--line); font-size:16px; color:var(--text) }
-.suite-import summary { display:flex; justify-content:space-between; align-items:center; color:var(--ink); padding-block:22px }
-.suite-import summary::after {
-  content:""; width:9px; height:9px; margin:0 6px 6px 16px;
-  border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg);
+.suite-import summary {
+  display:flex; justify-content:space-between; align-items:center; color:var(--ink);
+  font-size:clamp(22px,2.1vw,30px); font-weight:300; letter-spacing:-.025em; padding-block:22px;
 }
-.suite-import[open] summary::after { transform:rotate(225deg); margin-block:6px 0 }
+.suite-import summary::after {
+  content:""; flex:none; width:20px; height:20px; margin-left:16px; color:var(--gold);
+  background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+             linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;
+}
+.suite-import[open] summary::after { background-size:100% 1.5px,0 0; transform:none }
 .suite-import summary:hover { color:var(--gold) }
-.suite-import p { max-width:70ch; margin-bottom:14px }
+.suite-import dl { margin:0; border-bottom:1px solid var(--line) }
+.suite-import dl div {
+  display:grid; grid-template-columns:30% 1fr; gap:4%; align-items:baseline;
+  padding:21px 0; border-top:1px solid var(--line); line-height:1.5;
+}
+.suite-import dt { color:var(--ink); font-size:1.18em; letter-spacing:-.015em }
+.suite-import dd { margin:0; text-wrap:pretty }
 @media (max-width:1120px) {
   .transfert { width:calc(100% - 96px) }
   .note-csv { font-size:14px }
@@ -151,4 +161,6 @@
   #fichiers-csv { margin-top:17px }
   #manuel-csv { font-size:15px; margin-top:17px }
   .suite-import { font-size:15px }
+  .suite-import summary { line-height:1.25; padding-block:20px }
+  .suite-import dl div { grid-template-columns:1fr; gap:5px; padding-block:17px }
 }

@@ -327,7 +327,7 @@ def changement():
 <p id="manuel-csv" hidden>Enregistre les contacts retenus puis sélectionne ce fichier dans la console à l’inscription.</p>
 </section>
 <div class="note-csv">
-<p>Tes fichiers restent sur ton appareil.<br>Retire les notes et les données de santé.</p>
+<p>Tes fichiers restent sur ton appareil.</p>
 <p id="suivi-csv" role="status"></p>
 </div>
 </div>
@@ -335,8 +335,12 @@ def changement():
 {profil}
 <details class="suite-import">
 <summary>Dans ta nouvelle console</summary>
-<p>Confirme que tu peux enregistrer tes contacts comme prospects, puis choisis qui inviter. Recopie tes programmes et ton profil à partir des fiches enregistrées.</p>
-<p>Si les 42 contacts sont acceptés, tu obtiens 42 prospects. En France, l’essai permet de suivre 5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</p>
-<p>La console vérifie les places disponibles, les doublons et les désinscriptions. Les paiements et les historiques restent sur ton ancien logiciel.</p>
+<dl>
+<div><dt>Tes contacts</dt><dd>Confirme que tu peux les ajouter à tes prospects. Tu choisis qui inviter.</dd></div>
+<div><dt>Vérifications</dt><dd>Ecleptic vérifie les places disponibles, les doublons et les désinscriptions.</dd></div>
+<div><dt>Programmes et profil</dt><dd>Recopie-les dans ta console à partir des fiches enregistrées.</dd></div>
+<div><dt>Paiements et historiques</dt><dd>Ils restent sur ton ancien logiciel.</dd></div>
+<div><dt>Essai en France</dt><dd>5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</dd></div>
+</dl>
 </details></section>"""
     return C.CHANGER, "Changer de console avec un fichier CSV", desc, corps
