@@ -618,6 +618,87 @@ function corrections(f, libelles, t, actualiser) {
   return bloc;
 }
 
+function animerDepot(zone) {
+  const lueur = zone.querySelector('.lueur-csv i');
+  const reduire = matchMedia('(prefers-reduced-motion: reduce)');
+  let image = 0, x, y;
+  function placer() {
+    image = 0;
+    const cadre = zone.getBoundingClientRect();
+    lueur.style.transform = 'translate(-50%,-50%) translate('+(x-cadre.left)+'px,'+(y-cadre.top)+'px)';
+  }
+  function suivre(e) {
+    if (e.pointerType === 'touch') return;
+    zone.classList.add('pointee');
+    if (reduire.matches) return;
+    x = e.clientX;
+    y = e.clientY;
+    if (!image) image = requestAnimationFrame(placer);
+  }
+  function effacer() {
+    cancelAnimationFrame(image);
+    image = 0;
+    zone.classList.remove('pointee');
+  }
+  zone.addEventListener('pointerenter', suivre);
+  zone.addEventListener('pointermove', suivre);
+  zone.addEventListener('pointerleave', effacer);
+  zone.addEventListener('pointercancel', effacer);
+  zone.addEventListener('dragover', e => { e.preventDefault(); suivre(e); });
+  zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) effacer(); });
+  zone.addEventListener('drop', effacer);
+  window.addEventListener('blur', effacer);
+  window.addEventListener('scroll', effacer, {passive:true});
+  return effacer;
+}
+
+function animerMarques(liste) {
+  const reduire = matchMedia('(prefers-reduced-motion: reduce)');
+  const logos = Array.from(liste.children);
+  const tirer = elements => elements[Math.floor(Math.random()*elements.length)];
+  // Chaque marque garde sa colonne. Une seule marque par tiers de la ligne.
+  const groupes = [0,1,2].map(i => {
+    const marques = logos.slice(Math.round(i*logos.length/3), Math.round((i+1)*logos.length/3));
+    const actuelle = tirer(marques);
+    actuelle.classList.add('affichee');
+    return {marques, actuelle, reserve:[]};
+  });
+  if (!liste.animate) return;
+  let visible = true, minuterie, fondu, dernier;
+  function programmer() {
+    clearTimeout(minuterie);
+    fondu?.cancel();
+    if (visible && !document.hidden && !reduire.matches) {
+      minuterie = setTimeout(remplacer, 1200 + Math.random()*1000);
+    }
+  }
+  function remplacer() {
+    const groupe = tirer(groupes.filter(g => g !== dernier));
+    if (!groupe.reserve.length) groupe.reserve = groupe.marques.filter(m => m !== groupe.actuelle);
+    const suivante = tirer(groupe.reserve);
+    fondu = groupe.actuelle.animate({opacity:[1,0]}, {duration:420, easing:'ease-in', fill:'forwards'});
+    fondu.onfinish = () => {
+      groupe.actuelle.classList.remove('affichee');
+      fondu.cancel();
+      groupe.actuelle = suivante;
+      groupe.reserve = groupe.reserve.filter(m => m !== suivante);
+      dernier = groupe;
+      suivante.classList.add('affichee');
+      fondu = suivante.animate({opacity:[0,1]}, {duration:520, easing:'ease-out'});
+      fondu.onfinish = programmer;
+    };
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entree]) => {
+      visible = entree.isIntersecting;
+      programmer();
+    }).observe(liste);
+  }
+  document.addEventListener('visibilitychange', programmer);
+  reduire.addEventListener('change', programmer);
+  programmer();
+}
+
 function initialiserImport() {
   const t = textesImport[document.documentElement.lang.split('-')[0]] || textesImport.fr;
   const q = id => document.getElementById(id+'-csv');
@@ -627,6 +708,8 @@ function initialiserImport() {
     libelles[type] = Object.fromEntries([...champs].map(c => [c.dataset.champ, c.textContent]));
   }
   const accueil = q('accueil'), zone = q('zone'), fichier = q('fichier'), lecture = q('lecture');
+  const effacerSurvol = animerDepot(zone);
+  animerMarques(accueil.querySelector('.marques-csv div'));
   const compte = q('compte'), inscription = compte.textContent, suivi = q('suivi');
   const liste = q('fichiers'), titre = q('titre');
   const erreurs = {...t.erreurs, taille:t.limite, profil:t.profilUnique, aucune:t.aucune};
@@ -805,16 +888,14 @@ function initialiserImport() {
     fichiers = analyses;
     fichiers.forEach(creerLigne);
     actualiser();
+    effacerSurvol();
     accueil.hidden = true;
     lecture.hidden = false;
     titre.focus({preventScroll:true});
   }
   fichier.onchange = () => charger(fichier.files);
-  zone.ondragover = e => { e.preventDefault(); zone.classList.add('survol'); };
-  zone.ondragleave = () => zone.classList.remove('survol');
   zone.ondrop = e => {
     e.preventDefault();
-    zone.classList.remove('survol');
     charger(e.dataTransfer.files);
   };
   q('changer').onclick = () => { vider(); fichier.focus(); };

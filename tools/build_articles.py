@@ -2107,6 +2107,8 @@ def coach_page(path, title, description, body, faq=(), extra=(), alts=None, lang
         comparatif_css = f'<link rel="stylesheet" href="{C.asset(path, "comparatif.css")}">'
         comparatif_js = f'<script src="{C.asset(path, "comparatif.js")}" defer></script>'
     if lang != "fr" and path != C.GUIDES:
+        if path == C.CHANGER and not coach_open(lang):
+            body = body.replace(parcours.INTRO_IMPORT, parcours.INTRO_IMPORT_ATTENTE)
         guides = {article_path(a, "fr"): article_path(a, lang) for a in coach_live(lang)}
         body = anglais.traduire(body, lang, guides)
         title, description = anglais.meta(path, title, description, body, lang)

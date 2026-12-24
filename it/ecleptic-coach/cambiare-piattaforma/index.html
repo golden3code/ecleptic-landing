@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/assets/coachs/site.css?v=15e82ff0">
 <link rel="stylesheet" href="/assets/coachs/bandeau.css?v=ffb36f47">
 <script src="/assets/coachs/bandeau.js?v=36153e50" defer></script>
-<link rel="stylesheet" href="/assets/coachs/import.css?v=5f777839"><script defer src="/assets/coachs/import.js?v=ca505aea"></script>
+<link rel="stylesheet" href="/assets/coachs/import.css?v=19c8d98b"><script defer src="/assets/coachs/import.js?v=67d9dc3c"></script>
 
 <script src="/assets/coachs/site.js?v=429c44c1" defer></script>
 
@@ -67,12 +67,13 @@
 <main id="contenu"><section class="wrap passage transfert">
 <nav aria-label="Percorso di navigazione"><a href="/it/ecleptic-coach/">Personal trainer</a> / Cambia piattaforma</nav>
 <div class="arrivee center">
-<h1>Sceglieresti ancora<br><em>lo stesso software?</em></h1>
-<p>Esporta i tuoi dati in CSV dal software precedente.</p>
+<h1>La tua nuova console.<br><em>Con chi inizi?</em></h1>
+<p>Prepara i tuoi contatti o chiedi di ricevere un avviso quando Ecleptic sarà disponibile.</p>
 </div>
 <div id="depot">
 <div id="accueil-csv" hidden>
 <label class="zone-csv" id="zone-csv">
+<span class="lueur-csv" aria-hidden="true"><i></i></span>
 <span class="embleme"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="Ecleptic Coach" width="148" height="148"></span>
 <span class="ordinateur">Trascina qui il tuo file</span>
 <span class="telephone">Scegli il tuo file</span>
@@ -81,7 +82,6 @@
 <input id="fichier-csv" type="file" multiple accept=".csv,text/csv" aria-label="Scegli i tuoi file CSV">
 </label>
 <div class="marques-csv"><span>Da</span><div><img src="/assets/coachs/marques/trainerize.png" width="26" height="26" alt="Trainerize"><img src="/assets/coachs/marques/truecoach.png" width="26" height="26" alt="TrueCoach"><img src="/assets/coachs/marques/everfit.png" width="26" height="26" alt="Everfit"><img src="/assets/coachs/marques/hexfit.png" width="26" height="26" alt="Hexfit"><img src="/assets/coachs/marques/ekklo.png" width="26" height="26" alt="Ekklo"><img src="/assets/coachs/marques/ptdistinction.png" width="26" height="26" alt="PT Distinction"><img src="/assets/coachs/marques/gymkee.png" width="26" height="26" alt="Gymkee"><img src="/assets/coachs/marques/fitdistance.png" width="26" height="26" alt="Fit’Distance"><img src="/assets/coachs/marques/azeoo.png" width="26" height="26" alt="AZEOO"><img src="/assets/coachs/marques/kahunas.png" width="26" height="26" alt="Kahunas"><img src="/assets/coachs/marques/hubfit.png" width="26" height="26" alt="HubFit"><img src="/assets/coachs/marques/virtuagym.png" width="26" height="26" alt="Virtuagym"><img src="/assets/coachs/marques/mypthub.png" width="26" height="26" alt="My PT Hub"><img src="/assets/coachs/marques/fitlog.png" width="26" height="26" alt="Fitlog"></div></div>
-<p class="note-csv">Il file rimane sul tuo dispositivo fino alla tua conferma. Rimuovi le note e i dati sanitari.</p>
 </div>
 <noscript>Attiva JavaScript per verificare il file nel browser.</noscript>
 <section id="lecture-csv" aria-labelledby="titre-csv" hidden>
@@ -91,9 +91,10 @@
 </div>
 <ul id="fichiers-csv"></ul>
 <p id="manuel-csv" hidden>Salva i contatti selezionati e scegli questo file nella console durante la registrazione.</p>
-<div class="center"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="mailto:contact@ecleptic.app?subject=%5BIT%5D%20Area%20coach%3A%20avvisami%20all%27apertura&amp;body=Buongiorno%2C%0A%0Alavoro%20come%20coach%20e%20vorrei%20sapere%20quando%20apre%20l%27area%20coach.%0A%0AGrazie">Avvisami</a></div>
-<p class="note-csv">I file rimangono sul tuo dispositivo fino alla tua conferma. Rimuovi le note e i dati sanitari.</p>
 </section>
+<div class="center"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="mailto:contact@ecleptic.app?subject=%5BIT%5D%20Area%20coach%3A%20avvisami%20all%27apertura&amp;body=Buongiorno%2C%0A%0Alavoro%20come%20coach%20e%20vorrei%20sapere%20quando%20apre%20l%27area%20coach.%0A%0AGrazie">Avvisami</a></div>
+<p class="note-csv avant-csv">Il file rimane sul tuo dispositivo fino alla tua conferma. Rimuovi le note e i dati sanitari.</p>
+<p class="note-csv apres-csv">I file rimangono sul tuo dispositivo fino alla tua conferma. Rimuovi le note e i dati sanitari.</p>
 <p id="suivi-csv" role="status"></p>
 <template id="programmes-csv"><span data-champ="programme">Programma</span><span data-champ="objectif">Obiettivo</span><span data-champ="semaine">Settimana</span><span data-champ="jour">Giorno</span><span data-champ="seance">Allenamento</span><span data-champ="sport">Sport</span><span data-champ="exercice">Esercizio</span><span data-champ="series">Serie</span><span data-champ="repetitions">Ripetizioni</span><span data-champ="charge">Carico</span><span data-champ="duree">Durata</span><span data-champ="repos">Recupero</span><span data-champ="tempo">Tempo</span><span data-champ="consignes">Istruzioni</span></template>
 <template id="profil-csv"><span data-champ="prenom">Nome</span><span data-champ="nom">Cognome</span><span data-champ="affichage">Nome visualizzato</span><span data-champ="titre">Titolo professionale</span><span data-champ="bio">Bio</span><span data-champ="presentation">Presentazione</span><span data-champ="methode">Metodo</span><span data-champ="public">Destinatari</span><span data-champ="specialites">Specializzazioni</span><span data-champ="langues">Lingue</span><span data-champ="ville">Città</span><span data-champ="code">Codice postale</span><span data-champ="site">Sito web</span><span data-champ="instagram">Instagram</span><span data-champ="youtube">YouTube</span><span data-champ="tiktok">TikTok</span></template>
