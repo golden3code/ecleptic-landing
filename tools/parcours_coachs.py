@@ -287,6 +287,13 @@ INTRO_IMPORT_ATTENTE = "Prépare tes contacts ou demande à être prévenu à l�
 
 
 def changement():
+    # Même dessin et même couleur que sur la page « Nos fonctions ».
+    from fonctions_coachs import ORBITES, icone
+    tons = {slug: ton for slug, ton, *_ in ORBITES}
+
+    def rubrique(slug, titre):
+        return f'<dt class="{tons[slug]}">{icone(slug)}{titre}</dt>'
+
     desc = "Exporte tes données en CSV. Prépare tes contacts à importer et crée des fiches pour tes programmes et ton profil."
     programmes = champs_fiche("programmes", (
         ("programme", "Programme"), ("objectif", "Objectif"), ("semaine", "Semaine"), ("jour", "Jour"),
@@ -336,11 +343,11 @@ def changement():
 <details class="suite-import">
 <summary>Dans ta nouvelle console</summary>
 <dl>
-<div><dt>Tes contacts</dt><dd>Confirme que tu peux les ajouter à tes prospects. Tu choisis qui inviter.</dd></div>
-<div><dt>Vérifications</dt><dd>Ecleptic vérifie les places disponibles, les doublons et les désinscriptions.</dd></div>
-<div><dt>Programmes et profil</dt><dd>Recopie-les dans ta console à partir des fiches enregistrées.</dd></div>
-<div><dt>Paiements et historiques</dt><dd>Ils restent sur ton ancien logiciel.</dd></div>
-<div><dt>Essai en France</dt><dd>5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</dd></div>
+<div>{rubrique("equipe", "Tes contacts")}<dd>Confirme que tu peux les ajouter à tes prospects. Tu choisis qui inviter.</dd></div>
+<div>{rubrique("bilans", "Vérifications")}<dd>Ecleptic vérifie les places disponibles, les doublons et les désinscriptions.</dd></div>
+<div>{rubrique("programmes", "Programmes et profil")}<dd>Recopie-les dans ta console à partir des fiches enregistrées.</dd></div>
+<div>{rubrique("paiements", "Paiements et historiques")}<dd>Ils restent sur ton ancien logiciel.</dd></div>
+<div>{rubrique("agenda", "Essai en France")}<dd>5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</dd></div>
 </dl>
 </details></section>"""
     return C.CHANGER, "Changer de console avec un fichier CSV", desc, corps

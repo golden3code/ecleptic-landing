@@ -125,12 +125,33 @@
 }
 .suite-import[open] summary::after { background-size:100% 1.5px,0 0; transform:none }
 .suite-import summary:hover { color:var(--gold) }
-.suite-import dl { margin:0; border-bottom:1px solid var(--line) }
+.suite-import dl { --retrait:36px; margin:0; border-bottom:1px solid var(--line) }
 .suite-import dl div {
   display:grid; grid-template-columns:30% 1fr; gap:4%; align-items:baseline;
   padding:21px 0; border-top:1px solid var(--line); line-height:1.5;
 }
-.suite-import dt { color:var(--ink); font-size:1.18em; letter-spacing:-.015em }
+.suite-import dt {
+  position:relative; padding-left:var(--retrait); color:var(--ink);
+  font-size:1.18em; letter-spacing:-.015em; overflow-wrap:anywhere;
+}
+.suite-import .picto-fonction {
+  position:absolute; left:-5px; top:calc(.75em - 17px);
+  width:34px; height:34px; color:var(--face); pointer-events:none;
+}
+.suite-import .picto-fonction use { opacity:0 }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .suite-import .picto-fonction { transition:transform .35s cubic-bezier(.15,.83,.3,1) }
+  .suite-import dl div:hover .picto-fonction { transform:translateY(-7%) scale(1.24) }
+  .suite-import dl div:hover .picto-fonction use {
+    stroke:white; animation:reflet-import .72s ease-out;
+    mask:radial-gradient(ellipse 10% 63%,#000 12%,#0009 48%,transparent) 100% 50% / 300% 100% no-repeat;
+  }
+  @keyframes reflet-import {
+    0% { opacity:0; mask-position:100% 50% }
+    20%,75% { opacity:1 }
+    100% { opacity:0; mask-position:0 50% }
+  }
+}
 .suite-import dd { margin:0; text-wrap:pretty }
 @media (max-width:1120px) {
   .transfert { width:calc(100% - 96px) }
@@ -162,5 +183,6 @@
   #manuel-csv { font-size:15px; margin-top:17px }
   .suite-import { font-size:15px }
   .suite-import summary { line-height:1.25; padding-block:20px }
-  .suite-import dl div { grid-template-columns:1fr; gap:5px; padding-block:17px }
+  .suite-import dd { margin-left:var(--retrait) }
+  .suite-import dl div { grid-template-columns:minmax(0,1fr); gap:5px; padding-block:17px }
 }
