@@ -145,7 +145,7 @@ def libelle_fonction(slug, label):
     return "Ton site web" if slug == "page-publique" else label
 
 
-def nav(path, *, guide=False):
+def nav(path, *, guide=False, lang="fr"):
     # Réutiliser les dessins et les couleurs des pages de destination.
     import comparateur_coachs
     import fonctions_coachs
@@ -213,10 +213,13 @@ def nav(path, *, guide=False):
         ("#gestion", "Gestion", "Réservations et paiements", "paiements", tons["paiements"]),
         ("#offre", "Offre", "Essai et fonctions incluses", "chrono", "ivory")),
         local=path.startswith(COMPARATIF))
+    offre_fr = path == PRICING and lang == "fr"
+    pictos["questions"] = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M9.5 9.5a2.5 2.5 0 1 1 4 2L12 13v.75M12 17h.01"
     prix = raccourcis(PRICING, "Offre", "Ouvrir le menu Offre", (
-        ("", "Voir les formules", "De Starter à Studio", "fonctions", "honey"),
+        ("#offre" if offre_fr else "", "Voir les formules", "De Starter à Studio", "fonctions", "honey"),
+        ("#questions", "Questions fréquentes", "Essai, frais et engagement", "questions", "copper") if offre_fr else
         ("#estimation", "Estimer mon budget", "Ton coût mensuel", "calcul", "copper"),
-        ("#inclus", "Ce qui est inclus", "Fonctions et limites", "ok", "ivory")))
+        ("#inclus", "Ce qui est inclus", "Fonctions et limites", "ok", "ivory")), local=offre_fr)
     return f"""<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="bandeau"><div class="top">{brand()}
 <button type="button" class="toggle" aria-expanded="false" aria-controls="menu">Menu <span aria-hidden="true">☰</span></button>
@@ -306,15 +309,14 @@ def debut_offre(founders):
     radios = "".join(f"""<label class="palier">
 <input type="radio" name="paliers" value="{i}" aria-label="{tranche} élèves"{' checked' if i == 0 else ''}>
 <span>{tranche}</span></label>""" for i, tranche in enumerate(tranches))
-    titre = '<span data-founder>45&nbsp;jours<br><em>offerts.</em></span>' if founders else ""
+    titre = '<span data-founder><span class="ligne-offre">45&nbsp;jours</span><br><em class="ligne-offre">offerts.</em></span>' if founders else ""
     avant = '<s data-ancien data-founder><span data-barre></span>&nbsp;€</s>' if founders else ""
-    blocage = '<p class="blocage" data-founder>Prix bloqué tant que tu restes abonné.</p>' if founders else ""
-    bonus = '<span data-founder> <em>+</em> 30 jours si tu t’abonnes</span>' if founders else ""
+    blocage = '<p class="duree" data-founder>Prix bloqué tant que tu restes abonné.</p>' if founders else ""
     mention = """<span data-founder>Barré&nbsp;: le prix public. Offre réservée aux coachs établis en France, jusqu'au 31&nbsp;janvier&nbsp;2027. <a href="/cgv-coachs.html#4-bis-offre-fondateurs">CGV coachs, article 4 bis</a>. </span>""" if founders else ""
     return f"""<section id="offre">
 <img src="{asset(PRICING, 'offre/photo-barre.webp')}" alt="Gros plan sur les mains d’un athlète qui saisit une barre de soulevé de terre" fetchpriority="high">
 <div class="accroche"><p>En ce moment</p>
-<h1>{titre}<span>15&nbsp;jours<br><em>d’essai.</em></span></h1></div>
+<h1>{titre}<span><span class="ligne-offre">15&nbsp;jours</span><br><em class="ligne-offre">d’essai.</em></span></h1></div>
 <section class="formule" aria-labelledby="question">
 <h2 id="question">Combien d’élèves&nbsp;?</h2>
 <div class="grille-tarifs">{prices(founders)}</div>
@@ -326,12 +328,11 @@ def debut_offre(founders):
 <div class="prix"><strong><span data-prix></span><span class="euro">€</span></strong>
 <div class="mensuel">{avant}<span>TTC / mois</span></div></div>
 </div></div>
-{blocage}
 <div class="actions-accueil demarrage"><div>
 <a data-essai="haut" href="{TRIAL}">Démarrer gratuitement</a>
 <a href="{DEMO}">Je veux une démo&nbsp;!</a>
 </div></div>
-<p class="duree">15 jours sans carte{bonus}</p>
+{blocage}
 <p class="mentions">{mention}TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
 </section></section>"""
 
@@ -345,9 +346,129 @@ def debut_tarifs_international(founders):
 {CONDITIONS if founders else ""}{cta("haut", hint=False)}{GUARANTEES}</section>"""
 
 
+def offre_francaise(founders, inclus):
+    """Le récapitulatif conserve aussi l’ancienne ancre des liens de budget."""
+    seance = (("SkiErg", "500 m"), ("Sled Push", "25 m"), ("Sled Pull", "25 m"),
+              ("Burpee Broad Jumps", "40 m"), ("Rameur", "500 m"), ("Farmers Carry", "100 m"))
+    exercices = "".join(
+        f'<div><i style="--exercice:{i}"></i><span>{nom}</span><small>{distance}</small></div>'
+        for i, (nom, distance) in enumerate(seance))
+    reponses = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>"
+                         for q, a in (TRIAL_FAQ, APP_FAQ, FEES_FAQ, CANCEL_FAQ, TEAM_FAQ))
+    bonus = '<span data-founder>, puis 30 jours offerts si tu t’abonnes pendant l’essai</span>' if founders else ""
+    fondateurs = f"""<section class="wrap section split story fondateurs" data-founder>
+<div class="copy"><p class="label">Offre Fondateurs</p>
+<h2>Investis dans ton coaching.<br>Garde ton tarif Fondateur.</h2>
+<p>15 jours d’essai, puis 30 jours offerts. Ton prix reste bloqué tant que tu gardes ton abonnement sur le même palier.</p>
+{CONDITIONS}
+<p class="note">Un parrainage donne droit à un mois offert en plus. La remise s’applique au premier paiement du filleul, selon
+<a href="/cgv-coachs.html#9-quater-parrainage-et-remise-zenith">l'article 9 quater</a>.</p></div>
+<div class="visuel-cadenas" aria-hidden="true"><div class="props lock">
+<div class="slab"><div class="shackle"></div><div class="bolt">
+  <svg viewBox="0 0 44 48">
+    <path d="M40 5.2 36 12Q33 10 29 10Q21 10 19 16H34L32 22H18V26H31L29 32H19Q21 38 29 38Q33 38 37 35L41 42Q36 46 28 46Q13 46 9 32H3V26H8V22H3V16H9Q13 2 28 2Q35 2 40 5.2Z"/>
+  </svg>
+</div></div>
+</div></div></section>""" if founders else ""
+    return f"""{debut_offre(founders)}
+<section id="inclus" class="ruban-offre" aria-labelledby="titre-inclus">
+  <div class="panneau-offre">
+    <div class="duo-offre" data-cote="coach">
+      <div class="texte-offre">
+        <p class="label">Dans chaque formule</p>
+        <h2 id="titre-inclus">Toutes tes fonctions.<br><em>Dès le premier élève.</em></h2>
+        <div class="points-de-vue" role="group" aria-label="Voir la séance" hidden>
+          <button type="button" aria-pressed="true" data-vue="coach">Côté coach</button>
+          <button type="button" aria-pressed="false" data-vue="eleve">Côté élève</button>
+        </div>
+        <div class="explication" aria-live="polite">
+          <p>Tu prépares une séance Hyrox dans ta console. Ton élève la reçoit dans son appli gratuite et tu suis ses progrès.</p>
+          <p hidden>Dans l’appli, ton élève suit les exercices un par un. Il choisit les données qu’il partage avec toi.</p>
+        </div>
+      </div>
+      <div class="exemple-offre">
+        <div class="materiel">
+          <div class="console-offre">
+            <div class="barre-console" aria-hidden="true"><img src="{LOGO}" alt=""> ECLEPTIC <span>COACH</span><i></i><i></i><i></i></div>
+            <div class="programme-offre" aria-hidden="true">
+              <strong>Hyrox Sim</strong>
+              <small>8 stations · 54 min</small>
+              <div class="exercices">{exercices}</div>
+            </div>
+            <button type="button" data-vue="coach" aria-pressed="true" aria-label="Afficher l’écran du coach au premier plan" hidden></button>
+          </div>
+          <div class="mobile-offre">
+            <div class="ecran-offre" aria-hidden="true">
+              <div class="photo-course"><span></span><strong>Hyrox Sim</strong><small>8 stations · 54 min</small></div>
+              <div class="exercices">{exercices}</div>
+              <span class="lancer">Démarrer la séance</span>
+            </div>
+            <button type="button" data-vue="eleve" aria-pressed="false" aria-label="Afficher le téléphone de l’élève au premier plan" hidden></button>
+          </div>
+          <div class="confirmation-offre" aria-hidden="true"><img src="{LOGO}" alt="">
+            <div><small>Ecleptic</small><span>Séance envoyée</span></div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tout-inclus">
+<ul class="inventaire">{"".join(f"<li>{nom}</li>" for nom in inclus)}</ul>
+<a class="link" href="{HOME}fonctionnalites/">Voir les fonctions →</a>
+<p class="note">Le connecteur est inclus dès l’essai. Tu utilises ton propre compte. Les accès/ plafonds varient selon le forfait. Google réserve l’ajout personnalisé à Gemini aux États-Unis. <a href="{HOME}ia/">Voir les conditions →</a></p>
+    </div>
+  </div>
+</section>
+{fondateurs}
+<section class="choix-final" id="formule" aria-labelledby="titre-formule">
+  <div class="duo-offre" id="estimation">
+    <div class="visuel-formule" hidden>
+      <div class="carte-formule">
+        <svg class="gravure" aria-hidden="true" viewBox="0 0 600 372" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="metal" x1="0%" y1="0%" x2="95%" y2="100%">
+              <stop stop-color="#ffe2b7"/><stop offset=".34" stop-color="#e4a06a"/>
+              <stop offset=".59" stop-color="#ba693d"/><stop offset=".83" stop-color="#f0b37b"/>
+              <stop offset="1" stop-color="#ffce91"/>
+            </linearGradient>
+            <filter id="grain-cuivre"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
+          </defs>
+          <g class="relief" transform="translate(48 0)"></g>
+          <rect width="100%" height="100%" filter="url(#grain-cuivre)" opacity=".16" style="mix-blend-mode:soft-light"/>
+        </svg>
+        <div class="marque-carte"><img src="{LOGO}" alt="">Ecleptic <b>Coach</b></div>
+        <div class="denomination"><strong data-formule></strong><span data-effectif></span></div>
+      </div>
+    </div>
+    <div class="texte-final">
+      <h2 id="titre-formule">À toi de jouer.</h2>
+      <p class="prix-final" hidden><span data-montant></span>&nbsp;€ <span>TTC / mois</span></p>
+      <p class="rappel">15 jours sans carte bancaire{bonus}.</p>
+      <div class="actions-accueil demarrage"><div>
+<a data-essai="bas" href="{TRIAL}">Démarrer gratuitement</a>
+      </div></div>
+      <a class="modifier" href="#offre">Modifier ma formule</a>
+    </div>
+  </div>
+</section>
+<section class="wrap questions-offre" id="questions" aria-labelledby="titre-questions">
+  <div>
+    <h2 id="titre-questions">Questions <br>fréquentes</h2>
+    <a class="comparaison" href="{COMPARATIF}#prix">Comparer les tarifs <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="reponses">
+{reponses}
+  </div>
+</section>"""
+
+
 def pricing(founders, lang="fr"):
     from outils_coachs import estimation
-    debut = debut_offre(founders) if lang == "fr" else debut_tarifs_international(founders)
+    included = [n for _, n, _, _ in FEATURES] + ["Connecteur Claude, ChatGPT ou Gemini", "Sport Map",
+                "Agendas Google et Outlook, Zapier", "L'appli de tes élèves, gratuite"]
+    if lang == "fr":
+        return offre_francaise(founders, included)
+    debut = debut_tarifs_international(founders)
     offer = f"""<section class="wrap section split story fondateurs" data-founder>
 <div class="copy"><p class="label">Offre Fondateurs</p>
 <h2>Prix bloqué.<br>45 jours offerts.</h2>
@@ -356,8 +477,6 @@ def pricing(founders, lang="fr"):
 <p class="note">Un parrainage donne droit à un mois offert en plus. La remise s’applique au premier paiement du filleul, selon
 <a href="/cgv-coachs.html#9-quater-parrainage-et-remise-zenith">l'article 9 quater</a>.</p></div>
 {padlock()}</section>""" if founders else ""
-    included = [n for _, n, _, _ in FEATURES] + ["Connecteur Claude, ChatGPT ou Gemini", "Sport Map",
-                "Agendas Google et Outlook, Zapier", "L'appli de tes élèves, gratuite"]
     return f"""{debut}
 {estimation(founders)}
 <section id="inclus" class="wrap section"><p class="label">Dans chaque palier</p>

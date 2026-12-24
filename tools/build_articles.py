@@ -2075,7 +2075,7 @@ def acces_coach(contenu, lang):
 
 
 def coach_nav(path, lang, alts, guide=False):
-    header = acces_coach(anglais.traduire(C.nav(path, guide=guide), lang), lang)
+    header = acces_coach(anglais.traduire(C.nav(path, guide=guide, lang=lang), lang), lang)
     chemins = dict(alts)
     replis = {}
     if guide:
