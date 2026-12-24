@@ -42,7 +42,7 @@
 <link rel="stylesheet" href="/assets/coachs/site.css?v=15e82ff0">
 <link rel="stylesheet" href="/assets/coachs/bandeau.css?v=ffb36f47">
 <script src="/assets/coachs/bandeau.js?v=36153e50" defer></script>
-<link rel="stylesheet" href="/assets/coachs/import.css?v=74dd3bd4"><script defer src="/assets/coachs/import.js?v=53b67546"></script>
+<link rel="stylesheet" href="/assets/coachs/import.css?v=5f777839"><script defer src="/assets/coachs/import.js?v=ca505aea"></script>
 
 <script src="/assets/coachs/site.js?v=429c44c1" defer></script>
 
@@ -67,91 +67,36 @@
 <main id="contenu"><section class="wrap passage transfert">
 <nav aria-label="Percorso di navigazione"><a href="/it/ecleptic-coach/">Personal trainer</a> / Cambia piattaforma</nav>
 <div class="arrivee center">
-<div class="embleme"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="Ecleptic Coach" width="264" height="264"></div>
 <h1>Sceglieresti ancora<br><em>lo stesso software?</em></h1>
 <p>Esporta i tuoi dati in CSV dal software precedente.</p>
-<div class="choix-import">
-<a class="btn filled" href="#depot">Scegli i dati ↓</a>
-<div class="bande-marques">
-<div class="defilement" aria-hidden="true"><div><img src="/assets/coachs/marques/ekklo.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/trainerize.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/everfit.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/ptdistinction.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/gymkee.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/hexfit.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/fitdistance.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/azeoo.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/kahunas.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/hubfit.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/virtuagym.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/mypthub.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/truecoach.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/fitlog.png" width="48" height="48" alt=""></div><div><img src="/assets/coachs/marques/ekklo.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/trainerize.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/everfit.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/ptdistinction.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/gymkee.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/hexfit.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/fitdistance.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/azeoo.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/kahunas.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/hubfit.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/virtuagym.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/mypthub.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/truecoach.png" width="48" height="48" alt=""><img src="/assets/coachs/marques/fitlog.png" width="48" height="48" alt=""></div></div>
-</div></div></div>
-<div id="depot"><h2 id="titre-depot">Cosa vuoi recuperare?</h2>
-<div id="choix-csv" role="group" aria-labelledby="titre-depot" hidden>
-<button type="button" aria-pressed="true" aria-controls="contacts-csv">Contatti</button>
-<button type="button" aria-pressed="false" aria-controls="programmes-csv">Programmi</button>
-<button type="button" aria-pressed="false" aria-controls="profil-csv">Profilo coach</button>
 </div>
-<div id="contacts-csv">
-<div id="local-csv" hidden>
-<p class="consigne-csv">Conserva solo nomi, email e numeri di telefono. Rimuovi note e dati sanitari.</p>
+<div id="depot">
+<div id="accueil-csv" hidden>
 <label class="zone-csv" id="zone-csv">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Trascina o scegli un file CSV <input type="file" id="fichier-csv" accept=".csv,text/csv">
-<span>Max 2 MB · 500 contatti</span></label>
-<div class="actions-csv exemples-csv">
-<button type="button" class="essayer" id="exemple-csv">Prova un esempio</button>
-<a href="/assets/coachs/exemple-contacts.csv" download>Scarica l’esempio ↓</a></div>
-<p role="status" id="etat-csv"></p>
-<div id="lecture-csv" class="lecture-csv" hidden>
-<label><input type="checkbox" id="entetes-csv"> La prima riga contiene i nomi delle colonne</label>
-<div id="colonnes-csv" class="colonnes-csv"></div>
-<h3 id="bilan-csv" aria-live="polite"></h3>
-<p id="ecarts-csv"></p>
-<div id="apercu-csv"></div>
-<details id="exceptions-csv"><summary>Righe da verificare</summary><ul></ul></details>
-<div id="sauvegarde-csv" hidden>
-<p>Salva i contatti selezionati e scegli questo file nella console durante la registrazione.</p>
-<button type="button" class="btn" id="exporter-csv">Salva contatti (.csv)</button>
+<span class="embleme"><img src="/assets/coachs/logo-ecleptic-transparent.png" alt="Ecleptic Coach" width="148" height="148"></span>
+<span class="ordinateur">Trascina qui il tuo file</span>
+<span class="telephone">Scegli il tuo file</span>
+<span class="formats ordinateur">o <span class="accent">scegli i tuoi file</span> · Più CSV alla volta · 2 MB e 500 righe per file</span>
+<span class="formats telephone">Più file CSV alla volta<br>2 MB e 500 righe per file</span>
+<input id="fichier-csv" type="file" multiple accept=".csv,text/csv" aria-label="Scegli i tuoi file CSV">
+</label>
+<div class="marques-csv"><span>Da</span><div><img src="/assets/coachs/marques/trainerize.png" width="26" height="26" alt="Trainerize"><img src="/assets/coachs/marques/truecoach.png" width="26" height="26" alt="TrueCoach"><img src="/assets/coachs/marques/everfit.png" width="26" height="26" alt="Everfit"><img src="/assets/coachs/marques/hexfit.png" width="26" height="26" alt="Hexfit"><img src="/assets/coachs/marques/ekklo.png" width="26" height="26" alt="Ekklo"><img src="/assets/coachs/marques/ptdistinction.png" width="26" height="26" alt="PT Distinction"><img src="/assets/coachs/marques/gymkee.png" width="26" height="26" alt="Gymkee"><img src="/assets/coachs/marques/fitdistance.png" width="26" height="26" alt="Fit’Distance"><img src="/assets/coachs/marques/azeoo.png" width="26" height="26" alt="AZEOO"><img src="/assets/coachs/marques/kahunas.png" width="26" height="26" alt="Kahunas"><img src="/assets/coachs/marques/hubfit.png" width="26" height="26" alt="HubFit"><img src="/assets/coachs/marques/virtuagym.png" width="26" height="26" alt="Virtuagym"><img src="/assets/coachs/marques/mypthub.png" width="26" height="26" alt="My PT Hub"><img src="/assets/coachs/marques/fitlog.png" width="26" height="26" alt="Fitlog"></div></div>
+<p class="note-csv">Il file rimane sul tuo dispositivo fino alla tua conferma. Rimuovi le note e i dati sanitari.</p>
 </div>
-<button type="button" class="link effacer" id="effacer-csv">Cancella anteprima</button>
-</div></div></div>
-<div id="programmes-csv" class="fiche-csv" hidden>
-<p class="consigne-csv">Una riga per esercizio o sessione, senza nomi dei clienti né dati sanitari.</p>
-<label class="zone-csv">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Trascina o scegli un file CSV <input type="file" accept=".csv,text/csv">
-<span>Max 2 MB · 500 righe + intestazioni</span></label>
-<div class="actions-csv exemples-csv">
-<button type="button" class="essayer">Prova un esempio</button>
-<a download>Scarica l’esempio ↓</a></div>
-<p role="status"></p>
-<div class="lecture-csv" hidden>
-<p class="indication" hidden>Associa almeno una colonna a Programma, Allenamento o Esercizio.</p>
-<details><summary>Controlla le colonne</summary><div class="colonnes-csv"><label>Programma<select data-champ="programme"></select></label><label>Obiettivo<select data-champ="objectif"></select></label><label>Settimana<select data-champ="semaine"></select></label><label>Giorno<select data-champ="jour"></select></label><label>Allenamento<select data-champ="seance"></select></label><label>Sport<select data-champ="sport"></select></label><label>Esercizio<select data-champ="exercice"></select></label><label>Serie<select data-champ="series"></select></label><label>Ripetizioni<select data-champ="repetitions"></select></label><label>Carico<select data-champ="charge"></select></label><label>Durata<select data-champ="duree"></select></label><label>Recupero<select data-champ="repos"></select></label><label>Tempo<select data-champ="tempo"></select></label><label>Istruzioni<select data-champ="consignes"></select></label></div></details>
-<p class="bilan" aria-live="polite">Righe incluse <strong></strong></p>
-<p class="ecarts" hidden>Righe da verificare <span></span></p>
-<div class="resultat" hidden>
-<label>Testo da copiare nella console<textarea readonly rows="8" spellcheck="false"></textarea></label>
-<button type="button" class="btn enregistrer">Salva scheda (.txt)</button>
-</div>
-<button type="button" class="link effacer">Cancella anteprima</button>
-</div></div>
-<div id="profil-csv" class="fiche-csv" hidden>
-<p class="consigne-csv">Usa il tuo profilo professionale, senza credenziali di accesso né documenti.</p>
-<label class="zone-csv">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Trascina o scegli un file CSV <input type="file" accept=".csv,text/csv">
-<span>Max 2 MB · 1 riga + intestazioni</span></label>
-<div class="actions-csv exemples-csv">
-<button type="button" class="essayer">Prova un esempio</button>
-<a download>Scarica l’esempio ↓</a></div>
-<p role="status"></p><p class="erreur-profil" role="alert" hidden>Conserva solo le intestazioni e la riga del tuo profilo.</p>
-<div class="lecture-csv" hidden>
-<p class="indication" hidden>Associa almeno una colonna a un campo del profilo.</p>
-<details><summary>Controlla le colonne</summary><div class="colonnes-csv"><label>Nome<select data-champ="prenom"></select></label><label>Cognome<select data-champ="nom"></select></label><label>Nome visualizzato<select data-champ="affichage"></select></label><label>Titolo professionale<select data-champ="titre"></select></label><label>Bio<select data-champ="bio"></select></label><label>Presentazione<select data-champ="presentation"></select></label><label>Metodo<select data-champ="methode"></select></label><label>Destinatari<select data-champ="public"></select></label><label>Specializzazioni<select data-champ="specialites"></select></label><label>Lingue<select data-champ="langues"></select></label><label>Città<select data-champ="ville"></select></label><label>Codice postale<select data-champ="code"></select></label><label>Sito web<select data-champ="site"></select></label><label>Instagram<select data-champ="instagram"></select></label><label>YouTube<select data-champ="youtube"></select></label><label>TikTok<select data-champ="tiktok"></select></label></div></details>
-<p class="bilan" aria-live="polite">Righe incluse <strong></strong></p>
-<p class="ecarts" hidden>Righe da verificare <span></span></p>
-<div class="resultat" hidden>
-<label>Testo da copiare nella console<textarea readonly rows="8" spellcheck="false"></textarea></label>
-<button type="button" class="btn enregistrer">Salva scheda (.txt)</button>
-</div>
-<button type="button" class="link effacer">Cancella anteprima</button>
-</div></div>
 <noscript>Attiva JavaScript per verificare il file nel browser.</noscript>
-<p class="note">I file restano sul tuo dispositivo. Non viene inviato nulla in automatico.</p>
-<div class="actions-csv suite-csv"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="mailto:contact@ecleptic.app?subject=%5BIT%5D%20Area%20coach%3A%20avvisami%20all%27apertura&amp;body=Buongiorno%2C%0A%0Alavoro%20come%20coach%20e%20vorrei%20sapere%20quando%20apre%20l%27area%20coach.%0A%0AGrazie">Avvisami</a>
-<a href="/it/ecleptic-coach/demo/">Prenota una demo di 25 min →</a></div>
-<div id="reprise-csv" hidden>
-<label><input type="checkbox" id="accord-csv"> Confermo di avere il permesso di trasferire i dati di contatto selezionati al mio account Ecleptic.</label>
-<button type="button" class="btn" id="transmettre-csv" disabled>Invia i contatti per la verifica</button></div>
+<section id="lecture-csv" aria-labelledby="titre-csv" hidden>
+<div class="entete-csv">
+<h2 id="titre-csv" tabindex="-1"></h2>
+<button type="button" id="changer-csv" aria-label="Cambia file"><span class="ordinateur">Cambia file</span><span class="telephone">Cambia</span></button>
+</div>
+<ul id="fichiers-csv"></ul>
+<p id="manuel-csv" hidden>Salva i contatti selezionati e scegli questo file nella console durante la registrazione.</p>
+<div class="center"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="mailto:contact@ecleptic.app?subject=%5BIT%5D%20Area%20coach%3A%20avvisami%20all%27apertura&amp;body=Buongiorno%2C%0A%0Alavoro%20come%20coach%20e%20vorrei%20sapere%20quando%20apre%20l%27area%20coach.%0A%0AGrazie">Avvisami</a></div>
+<p class="note-csv">I file rimangono sul tuo dispositivo fino alla tua conferma. Rimuovi le note e i dati sanitari.</p>
+</section>
 <p id="suivi-csv" role="status"></p>
+<template id="programmes-csv"><span data-champ="programme">Programma</span><span data-champ="objectif">Obiettivo</span><span data-champ="semaine">Settimana</span><span data-champ="jour">Giorno</span><span data-champ="seance">Allenamento</span><span data-champ="sport">Sport</span><span data-champ="exercice">Esercizio</span><span data-champ="series">Serie</span><span data-champ="repetitions">Ripetizioni</span><span data-champ="charge">Carico</span><span data-champ="duree">Durata</span><span data-champ="repos">Recupero</span><span data-champ="tempo">Tempo</span><span data-champ="consignes">Istruzioni</span></template>
+<template id="profil-csv"><span data-champ="prenom">Nome</span><span data-champ="nom">Cognome</span><span data-champ="affichage">Nome visualizzato</span><span data-champ="titre">Titolo professionale</span><span data-champ="bio">Bio</span><span data-champ="presentation">Presentazione</span><span data-champ="methode">Metodo</span><span data-champ="public">Destinatari</span><span data-champ="specialites">Specializzazioni</span><span data-champ="langues">Lingue</span><span data-champ="ville">Città</span><span data-champ="code">Codice postale</span><span data-champ="site">Sito web</span><span data-champ="instagram">Instagram</span><span data-champ="youtube">YouTube</span><span data-champ="tiktok">TikTok</span></template>
 <details class="suite-import">
 <summary>Nella nuova console</summary>
 <p>Conferma di poter registrare i contatti come potenziali clienti, poi scegli chi invitare. Copia i programmi e il profilo dalle schede salvate.</p>
