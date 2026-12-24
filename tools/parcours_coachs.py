@@ -276,118 +276,71 @@ def ressources():
         yield C.HOME + (slug + "/" if slug else ""), title, ""
 
 
-def depot_csv(cle, aide):
-    """Un même dépôt pour les trois choix, avec un fichier et un aperçu par catégorie."""
-    limites = {
-        "contacts": "2 Mo max. · 500 contacts",
-        "programmes": "2 Mo max. · 500 lignes + en-têtes",
-        "profil": "2 Mo max. · 1 ligne + en-têtes",
-    }
-    contacts = cle == "contacts"
-    modele = ' href="/assets/coachs/exemple-contacts.csv"' if contacts else ""
-
-    def identifiant(nom):
-        return f' id="{nom}-csv"' if contacts else ""
-
-    return f"""<p class="consigne-csv">{aide}</p>
-<label class="zone-csv"{identifiant("zone")}>
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-Dépose ou choisis un fichier CSV
-<input type="file"{identifiant("fichier")} accept=".csv,text/csv">
-<span>{limites[cle]}</span></label>
-<div class="actions-csv exemples-csv">
-<button type="button" class="essayer"{identifiant("exemple")}>Essayer un exemple</button>
-<a{modele} download>Télécharger l’exemple ↓</a></div>"""
+def champs_fiche(cle, champs):
+    """Libellés traduits par le même générateur que le reste de la page."""
+    libelles = "".join(f'<span data-champ="{champ}">{nom}</span>' for champ, nom in champs)
+    return f'<template id="{cle}-csv">{libelles}</template>'
 
 
-def fiche_csv(cle, aide, champs):
-    """Les champs choisis servent à une fiche de travail locale, jamais à l’import des contacts."""
-    profil = cle == "profil"
-    indication = ("Associe au moins une colonne à un champ de ton profil." if profil else
-                  "Associe au moins une colonne à Programme, Séance ou Exercice.")
-    erreur = ('<p class="erreur-profil" role="alert" hidden>Garde uniquement les en-têtes et la ligne de ton profil.</p>'
-              if profil else "")
-    libelles = "".join(f'<label>{nom}<select data-champ="{champ}"></select></label>'
-                       for champ, nom in champs)
-    return f"""<div id="{cle}-csv" class="fiche-csv" hidden>
-{depot_csv(cle, aide)}
-<p role="status"></p>{erreur}
-<div class="lecture-csv" hidden>
-<p class="indication" hidden>{indication}</p>
-<details><summary>Vérifier les colonnes</summary><div class="colonnes-csv">{libelles}</div></details>
-<p class="bilan" aria-live="polite">Lignes retenues <strong></strong></p>
-<p class="ecarts" hidden>Lignes à vérifier <span></span></p>
-<div class="resultat" hidden>
-<label>Texte à reprendre dans ta console<textarea readonly rows="8" spellcheck="false"></textarea></label>
-<button type="button" class="btn enregistrer">Enregistrer la fiche (.txt)</button>
-</div>
-<button type="button" class="link effacer">Effacer cet aperçu</button>
-</div></div>"""
+INTRO_IMPORT = "Prépare tes contacts ou commence sans fichier."
+INTRO_IMPORT_ATTENTE = "Prépare tes contacts ou demande à être prévenu à l’ouverture d’Ecleptic."
 
 
 def changement():
-    from comparateur_coachs import MARQUES, logo
-    marques = "".join(logo(marque) for marque in MARQUES)
     desc = "Exporte tes données en CSV. Prépare tes contacts à importer et crée des fiches pour tes programmes et ton profil."
-    contacts = depot_csv("contacts", "Noms, e-mails et téléphones uniquement. Retire les notes et les données de santé.")
-    programmes = fiche_csv("programmes", "Une ligne par exercice ou séance, sans nom d’élève ni donnée de santé.", (
+    programmes = champs_fiche("programmes", (
         ("programme", "Programme"), ("objectif", "Objectif"), ("semaine", "Semaine"), ("jour", "Jour"),
         ("seance", "Séance"), ("sport", "Sport"), ("exercice", "Exercice"), ("series", "Séries"),
         ("repetitions", "Répétitions"), ("charge", "Charge"), ("duree", "Durée"), ("repos", "Repos"),
         ("tempo", "Tempo"), ("consignes", "Consignes")))
-    profil = fiche_csv("profil", "Garde ton profil professionnel, sans identifiants de connexion ni justificatifs.", (
+    profil = champs_fiche("profil", (
         ("prenom", "Prénom"), ("nom", "Nom"), ("affichage", "Nom affiché"), ("titre", "Titre professionnel"),
         ("bio", "Bio"), ("presentation", "Présentation"), ("methode", "Méthode"), ("public", "Public accompagné"),
         ("specialites", "Spécialités"), ("langues", "Langues"), ("ville", "Ville"), ("code", "Code postal"),
         ("site", "Site web"), ("instagram", "Instagram"), ("youtube", "YouTube"), ("tiktok", "TikTok")))
-    corps = f"""<section class="wrap passage transfert">
-<nav aria-label="Fil d’Ariane"><a href="{C.HOME}">Coachs</a> / Changer de console</nav>
-<div class="arrivee center">
-<div class="embleme"><img src="{C.LOGO}" alt="Ecleptic Coach" width="264" height="264"></div>
-<h1>Tu choisirais encore<br><em>le même logiciel ?</em></h1>
-<p>Exporte tes données en CSV depuis ton ancien logiciel.</p>
-<div class="choix-import">
-<a class="btn filled" href="#depot">Choisir mes données ↓</a>
-<div class="bande-marques">
-<div class="defilement" aria-hidden="true"><div>{marques}</div><div>{marques}</div></div>
-</div></div></div>
-<div id="depot"><h2 id="titre-depot">Que veux-tu récupérer ?</h2>
-<div id="choix-csv" role="group" aria-labelledby="titre-depot" hidden>
-<button type="button" aria-pressed="true" aria-controls="contacts-csv">Contacts</button>
-<button type="button" aria-pressed="false" aria-controls="programmes-csv">Programmes</button>
-<button type="button" aria-pressed="false" aria-controls="profil-csv">Profil du coach</button>
+    corps = f"""<section class="wrap transfert">
+<div id="depot">
+<div class="arrivee">
+<h1>Ta nouvelle <em>console<span>.</span></em></h1>
+<p>{INTRO_IMPORT}</p>
+<a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a>
 </div>
-<div id="contacts-csv">
-<div id="local-csv" hidden>
-{contacts}
-<p role="status" id="etat-csv"></p>
-<div id="lecture-csv" class="lecture-csv" hidden>
-<label><input type="checkbox" id="entetes-csv"> La première ligne contient les noms des colonnes</label>
-<div id="colonnes-csv" class="colonnes-csv"></div>
-<h3 id="bilan-csv" aria-live="polite"></h3>
-<p id="ecarts-csv"></p>
-<div id="apercu-csv"></div>
-<details id="exceptions-csv"><summary>Lignes à vérifier</summary><ul></ul></details>
-<div id="sauvegarde-csv" hidden>
-<p>Enregistre les contacts retenus puis sélectionne ce fichier dans la console à l’inscription.</p>
-<button type="button" class="btn" id="exporter-csv">Enregistrer les contacts (.csv)</button>
+<div id="accueil-csv" hidden>
+<label class="zone-csv" id="zone-csv">
+<span class="lueur-csv" aria-hidden="true"><i></i></span>
+<span class="embleme"><img src="{C.LOGO}" alt="Ecleptic Coach" width="148" height="148"></span>
+<span class="ordinateur">Dépose ton export ici</span>
+<span class="telephone">Choisis ton export</span>
+<span class="choisir ordinateur">ou <span class="accent">choisis tes fichiers</span></span>
+<span class="formats ordinateur">CSV · Plusieurs fichiers · 2 Mo et 500 lignes par fichier</span>
+<span class="formats telephone">CSV, plusieurs fichiers d’un coup<br>2 Mo et 500 lignes par fichier</span>
+<input id="fichier-csv" type="file" multiple accept=".csv,text/csv" aria-label="Choisir tes fichiers CSV">
+</label>
 </div>
-<button type="button" class="link effacer" id="effacer-csv">Effacer cet aperçu</button>
-</div></div></div>
+<noscript>Active JavaScript pour vérifier le fichier dans ton navigateur.</noscript>
+<section id="lecture-csv" aria-labelledby="titre-csv" hidden>
+<div class="entete-csv">
+<h2 id="titre-csv" tabindex="-1"></h2>
+<button type="button" id="changer-csv" aria-label="Changer de fichiers"><span class="ordinateur">Changer de fichiers</span><span class="telephone">Changer</span></button>
+</div>
+<ul id="fichiers-csv"></ul>
+<p id="manuel-csv" hidden>Enregistre les contacts retenus puis sélectionne ce fichier dans la console à l’inscription.</p>
+</section>
+<div class="note-csv">
+<p>Tes fichiers restent sur ton appareil.</p>
+<p id="suivi-csv" role="status"></p>
+</div>
+</div>
 {programmes}
 {profil}
-<noscript>Active JavaScript pour vérifier le fichier dans ton navigateur.</noscript>
-<p class="note">Tes fichiers restent sur ton appareil. Rien n’est envoyé automatiquement.</p>
-<div class="actions-csv suite-csv"><a class="btn filled" id="compte-csv" data-essai="import" target="_blank" rel="noopener noreferrer" href="{C.TRIAL}">Créer ma console ↗</a>
-<a href="{C.DEMO}">Réserver une démo de 25 min →</a></div>
-<div id="reprise-csv" hidden>
-<label><input type="checkbox" id="accord-csv"> Je confirme que je peux transmettre les coordonnées sélectionnées à mon compte Ecleptic.</label>
-<button type="button" class="btn" id="transmettre-csv" disabled>Transmettre les contacts pour vérification</button></div>
-<p id="suivi-csv" role="status"></p>
 <details class="suite-import">
 <summary>Dans ta nouvelle console</summary>
-<p>Confirme que tu peux enregistrer tes contacts comme prospects, puis choisis qui inviter. Recopie tes programmes et ton profil à partir des fiches enregistrées.</p>
-<p>Si les 42 contacts sont acceptés, tu obtiens 42 prospects. En France, l’essai permet de suivre 5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</p>
-<p>La console vérifie les places disponibles, les doublons et les désinscriptions. Les paiements et les historiques restent sur ton ancien logiciel.</p>
-</details></div></section>"""
+<dl>
+<div><dt>Tes contacts</dt><dd>Confirme que tu peux les ajouter à tes prospects. Tu choisis qui inviter.</dd></div>
+<div><dt>Vérifications</dt><dd>Ecleptic vérifie les places disponibles, les doublons et les désinscriptions.</dd></div>
+<div><dt>Programmes et profil</dt><dd>Recopie-les dans ta console à partir des fiches enregistrées.</dd></div>
+<div><dt>Paiements et historiques</dt><dd>Ils restent sur ton ancien logiciel.</dd></div>
+<div><dt>Essai en France</dt><dd>5 élèves actifs, puis 10 après vérification de ta carte professionnelle.</dd></div>
+</dl>
+</details></section>"""
     return C.CHANGER, "Changer de console avec un fichier CSV", desc, corps

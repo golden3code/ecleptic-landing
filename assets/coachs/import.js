@@ -6,11 +6,15 @@ const colonnesContact = {
   email: 'email|mail|e mail|adresse e mail|adresse mail|courriel|email address|e mail address|emailadres|e mailadres|correio eletronico|correo|correo electronico|e mail adresse|indirizzo email|client email',
   phone: 'tel|telephone|portable|numero de telephone|phone|phone number|mobile|cell|telefoon|telefoonnummer|telefon|handy|movil|telefono|telefone|telemovel|cellulare|celular|client phone'
 };
-function deviner(ligne) {
-  const mots = ligne.map(c => c.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim());
+function normaliser(mot) {
+  return mot.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function deviner(ligne, doutes = new Set()) {
+  const mots = ligne.map(normaliser);
   const choix = {};
   for (const [nom, alias] of Object.entries(colonnesContact)) {
     const correspondances = mots.map((v,i) => alias.split('|').includes(v) ? i : -1).filter(i => i !== -1);
+    if (correspondances.length > 1) doutes.add(nom);
     choix[nom] = correspondances.length === 1 ? correspondances[0] : -1;
   }
   if (choix.first_name !== -1 || choix.last_name !== -1) choix.full = -1;
@@ -47,8 +51,8 @@ function lireTableau(source) {
   if (ouvert || !lignes.length || lignes.every(l => l.length < 2)) throw Error('format');
   return lignes;
 }
-function verifierContacts(lignes, choix, entete) {
-  const acceptes = [], ecarts = [], adresses = new Set(), numeros = new Set();
+function verifierContacts(lignes, choix, entete, adresses = new Set(), numeros = new Set()) {
+  const acceptes = [], ecarts = [];
   const debut = Number(entete);
   if (lignes.length - debut > 500) throw Error('taille');
   for (let i=debut; i<lignes.length; i++) {
@@ -79,8 +83,47 @@ function verifierContacts(lignes, choix, entete) {
 // Une fenêtre ouverte par le coach, une origine fixe et un canal à usage unique.
 function canalDeReprise(e, fenetre) {
   if (!fenetre || fenetre.closed || e.source !== fenetre || e.origin !== 'https://coach.ecleptic.health' ||
-      e.data?.type !== 'ecleptic:compte-valide:v1' || e.ports?.length !== 1) return null;
+      e.data?.type !== 'ecleptic:clients-confirmes:v2' || e.ports?.length !== 1) return null;
   return e.ports[0];
+}
+
+// Un compte valide seul ne déclenche jamais le passage. La console demande les
+// contacts après l’accord du coach, dans la fenêtre ouverte pour ce dépôt.
+function attendreAccord(fenetre, contacts, transmis, indisponible) {
+  const expiration = Date.now() + 300000;
+  const delai = setTimeout(expirer, 300000);
+  function annuler() {
+    clearTimeout(delai);
+    window.removeEventListener('message', recevoir);
+    window.removeEventListener('pagehide', annuler);
+    fenetre = null;
+  }
+  function expirer() {
+    annuler();
+    indisponible();
+  }
+  function recevoir(e) {
+    const port = canalDeReprise(e, fenetre);
+    if (!port) return;
+    if (Date.now() >= expiration || !contacts.length || contacts.length > 500) {
+      port.close();
+      expirer();
+      return;
+    }
+    annuler();
+    try {
+      port.postMessage({type:'ecleptic:apercu:v2', contacts});
+    } catch {
+      indisponible();
+      return;
+    } finally {
+      port.close();
+    }
+    transmis();
+  }
+  window.addEventListener('message', recevoir);
+  window.addEventListener('pagehide', annuler);
+  return annuler;
 }
 
 // Ce fichier ne contient que les quatre champs reconnus par l’import de la console.
@@ -108,18 +151,6 @@ async function lireFichier(fichier) {
   catch { return new TextDecoder('windows-1252').decode(octets); }
 }
 
-function lierDepot(zone, fichier, lire, refuser) {
-  fichier.onchange = () => { if (fichier.files[0]) lire(fichier.files[0]); };
-  zone.ondragover = e => { e.preventDefault(); zone.classList.add('survol'); };
-  zone.ondragleave = () => zone.classList.remove('survol');
-  zone.ondrop = e => {
-    e.preventDefault();
-    zone.classList.remove('survol');
-    if (e.dataTransfer.files.length === 1) lire(e.dataTransfer.files[0]);
-    else refuser();
-  };
-}
-
 // Une fiche de travail reste distincte du fichier des prospects. Les colonnes non
 // reconnues ou ambiguës restent de côté tant que le coach ne les a pas associées.
 const aliasFiches = {
@@ -137,8 +168,8 @@ const aliasFiches = {
   repos:'rest|rest time|rest seconds|rest s|repos s|recuperation|pause|descanso|recupero|rust',
   consignes:'instructions|cues|instrucciones|anweisungen|istruzioni|instructies|instrucoes',
   prenom:colonnesContact.first_name, nom:colonnesContact.last_name,
-  affichage:colonnesContact.full+'|display name|nom public|coach name|business name|nom commercial',
-  titre:'title|headline|job title|profession|titre',
+  affichage:colonnesContact.full+'|display name|nom affiche|nom public|coach name|business name|nom commercial',
+  titre:'title|headline|job title|profession|titre|titre professionnel',
   bio:'biographie|biography|short bio|biografia|biografie',
   presentation:'about|about me|a propos|a propos de moi|description|introduction',
   methode:'method|approach|coaching method|metodo',
@@ -151,15 +182,17 @@ const aliasFiches = {
   instagram:'instagram url', youtube:'youtube url', tiktok:'tiktok url'
 };
 
-function associerFiche(entetes, libelles) {
-  const normaliser = mot => mot.normalize('NFD').toLowerCase().replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function associerFiche(entetes, libelles, doutes = new Set()) {
   const titres = entetes.map(normaliser);
   const choix = {};
   const prises = new Set();
   for (const [cle, nom] of Object.entries(libelles)) {
     const mots = [cle, normaliser(nom), ...(aliasFiches[cle] || '').split('|')];
     const index = titres.findIndex(mot => mots.includes(mot));
-    if (index >= 0 && !prises.has(index) && !titres.some((mot,i) => i !== index && mots.includes(mot))) {
+    if (index < 0) continue;
+    if (prises.has(index) || titres.some((mot,i) => i !== index && mots.includes(mot))) {
+      doutes.add(cle);
+    } else {
       choix[cle] = index;
       prises.add(index);
     }
@@ -167,11 +200,28 @@ function associerFiche(entetes, libelles) {
   return choix;
 }
 
+// Le nom seul est commun aux clients et au profil. Ni le nom du fichier
+// ni le contenu des cellules ne servent à décider à la place du coach.
+function reconnaitre(entetes, libelles) {
+  const doutes = new Set();
+  const contacts = deviner(entetes, doutes);
+  const programme = associerFiche(entetes, libelles.programmes, doutes);
+  const profil = associerFiche(entetes, libelles.profil, doutes);
+  const types = [];
+  if (['email','phone'].some(cle => contacts[cle] >= 0 || doutes.has(cle))) types.push('contacts');
+  if (['programme','seance','exercice'].some(cle => cle in programme || doutes.has(cle))) types.push('programmes');
+  if (Object.keys(libelles.profil).some(cle => !['prenom','nom','affichage','ville','code'].includes(cle) &&
+      (cle in profil || doutes.has(cle))) ||
+      (profil.affichage >= 0 && contacts.full < 0)) types.push('profil');
+  return types.length === 1 ? types[0] : null;
+}
+
 function preparerFiche(table, libelles, choix, profil) {
   if (table.length < 2) throw Error('aucune');
   if (profil && table.length !== 2) throw Error('profil');
   const champs = Object.keys(libelles).filter(cle => choix[cle] >= 0);
-  const fiches = [], ecarts = [];
+  const fiches = [], ecarts = [], programmes = new Set();
+  let tousNommes = true;
   for (let i=1; i<table.length; i++) {
     const ligne = table[i];
     const remplis = champs.filter(cle => ligne[choix[cle]]);
@@ -180,81 +230,12 @@ function preparerFiche(table, libelles, choix, profil) {
       ecarts.push(i+1);
       continue;
     }
+    if (ligne[choix.programme]) programmes.add(ligne[choix.programme]);
+    else tousNommes = false;
     fiches.push(remplis.map(cle => libelles[cle]+' · '+ligne[choix[cle]]).join('\n'));
   }
-  return {texte:fiches.join('\n\n'), nombre:fiches.length, ecarts};
-}
-
-function initialiserFiche(bloc, t) {
-  const profil = bloc.id === 'profil-csv';
-  const element = s => bloc.querySelector(s);
-  const fichier = element('input'), etat = element('[role=status]'), lecture = element('.lecture-csv');
-  const resultat = element('.resultat'), texte = element('textarea'), details = element('details');
-  const champs = [...bloc.querySelectorAll('select[data-champ]')];
-  const libelles = Object.fromEntries(champs.map(c => [c.dataset.champ, c.parentElement.firstChild.textContent.trim()]));
-  const exemple = profil
-    ? {affichage:'Studio '+t.demo, titre:'Coach', ville:'Paris', site:'https://example.test'}
-    : {programme:t.demo, semaine:'1', jour:'1', seance:'A', exercice:'Squat', series:'3', repetitions:'8', repos:'90 s'};
-  const modele = Object.values(libelles).join(';')+'\n'+Object.keys(libelles).map(cle => exemple[cle] || '').join(';');
-  const lien = element('a[download]');
-  lien.download = t.exemple+'-'+bloc.id+'.csv';
-  lien.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+modele);
-  let table = [], version = 0;
-  function vider() {
-    version++;
-    table = [];
-    fichier.value = texte.value = etat.textContent = '';
-    for (const champ of champs) champ.replaceChildren();
-    resultat.hidden = lecture.hidden = true;
-    details.open = false;
-    element('.erreur-profil')?.setAttribute('hidden','');
-  }
-  function actualiser() {
-    const choix = Object.fromEntries(champs.map(c => [c.dataset.champ, Number(c.value)]));
-    const bilan = preparerFiche(table, libelles, choix, profil);
-    element('.bilan strong').textContent = bilan.nombre+' / '+(table.length-1);
-    element('.ecarts').hidden = !bilan.ecarts.length;
-    element('.ecarts span').textContent = bilan.ecarts.join(', ');
-    texte.value = bilan.texte;
-    resultat.hidden = !bilan.nombre;
-    element('.indication').hidden = !!bilan.nombre;
-    if (!bilan.nombre) details.open = true;
-  }
-  async function charger(f) {
-    vider();
-    const enCours = version;
-    try {
-      const contenu = f ? await lireFichier(f) : modele;
-      if (enCours !== version) return;
-      table = lireTableau(contenu);
-      const choix = associerFiche(table[0], libelles);
-      for (const champ of champs) {
-        champ.add(new Option(t.ignorer, '-1'));
-        table[0].forEach((nom,i) => champ.add(new Option((i+1)+' · '+nom.slice(0,45), String(i))));
-        champ.value = String(choix[champ.dataset.champ] ?? -1);
-      }
-      actualiser();
-      if (!f) etat.textContent = t.fictif;
-      lecture.hidden = false;
-    } catch (e) {
-      if (enCours !== version) return;
-      vider();
-      if (e.message === 'profil') element('.erreur-profil').hidden = false;
-      else if (e.message === 'aucune') etat.textContent = t.aucune;
-      else etat.textContent = e.message === 'taille' ? t.limite : t.erreurs.format;
-    }
-  }
-  for (const champ of champs) champ.onchange = () => {
-    for (const autre of champs) if (autre !== champ && autre.value === champ.value) autre.value = '-1';
-    actualiser();
-  };
-  element('.essayer').onclick = () => charger(null);
-  element('.effacer').onclick = () => { vider(); fichier.focus(); };
-  element('.enregistrer').onclick = () => {
-    if (texte.value) enregistrerFichier('ecleptic-'+(profil ? 'profil' : 'programmes')+'.txt', texte.value);
-  };
-  lierDepot(element('.zone-csv'), fichier, charger, () => { vider(); etat.textContent = t.unFichier; });
-  window.addEventListener('pagehide', vider);
+  return {texte:fiches.join('\n\n'), nombre:fiches.length, ecarts,
+    programmes: tousNommes ? programmes.size : null};
 }
 
 const textesImport = {
@@ -273,18 +254,30 @@ const textesImport = {
       sansMail: 'Retenu sans e-mail'
     },
     aucune: 'Aucune ligne de données.',
-    reconnus: 'Contacts reconnus',
-    ecartes: 'Écartés',
-    sansAdresse: 'Retenus sans e-mail',
+    exporter: 'Enregistrer les contacts (.csv)',
+    entetes: 'La première ligne contient les noms des colonnes',
+    colonnes: 'Vérifier les colonnes',
+    profilUnique: 'Garde uniquement les en-têtes et la ligne de ton profil.',
+    reconnu: 'Reconnu dans ton fichier',
+    reconnus: 'Reconnu dans tes # fichiers',
+    court: 'Reconnu · ',
+    fichier: 'fichier',
+    fichiers: 'fichiers',
+    type: 'Que contient ce fichier ?',
+    contact: 'contact',
+    contacts: 'contacts',
+    programme: 'programme',
+    programmes: 'programmes',
+    profil: 'Ton profil',
+    fiche: 'fiche à reprendre',
+    enregistrer: 'Enregistrer la fiche',
+    verifier: 'ligne à vérifier',
+    verifierPlus: 'lignes à vérifier',
+    avecContacts: 'Créer ma console avec mes contacts ↗',
     ligne: 'Ligne',
     ignorer: 'Ignorer',
-    fictif: 'Exemple fictif.',
-    verifier: 'Vérifie les colonnes. Aperçu des quatre premiers contacts retenus.',
-    unFichier: 'Choisis un seul fichier.',
-    revenir: 'Après inscription, reviens ici pour confirmer.',
     autoriser: 'Autorise l’ouverture de la console ou dépose le fichier dans la console.',
-    reception: 'Vérifie la réception dans la console avant de valider l’import.',
-    exemple: 'Exemple', demo: 'Démo'
+    reception: 'Vérifie la réception dans la console avant de valider l’import.'
   },
   en: {
     limite: 'Up to 500 rows and 2 MB.',
@@ -301,18 +294,30 @@ const textesImport = {
       sansMail: 'Included without email'
     },
     aucune: 'No data rows.',
-    reconnus: 'Contacts recognized',
-    ecartes: 'Excluded',
-    sansAdresse: 'Included without email',
+    exporter: 'Save contacts (.csv)',
+    entetes: 'The first row contains column headings',
+    colonnes: 'Check columns',
+    profilUnique: 'Keep only the header row and your own profile row.',
+    reconnu: 'Recognized in your file',
+    reconnus: 'Recognized in your # files',
+    court: 'Recognized · ',
+    fichier: 'file',
+    fichiers: 'files',
+    type: 'What’s in this file?',
+    contact: 'contact',
+    contacts: 'contacts',
+    programme: 'program',
+    programmes: 'programs',
+    profil: 'Your profile',
+    fiche: 'copy from notes',
+    enregistrer: 'Save notes',
+    verifier: 'row to review',
+    verifierPlus: 'rows to review',
+    avecContacts: 'Create my account with my contacts ↗',
     ligne: 'Row',
     ignorer: 'Skip',
-    fictif: 'Fictional example.',
-    verifier: 'Check the columns. Preview of the first four matching contacts.',
-    unFichier: 'Choose one file.',
-    revenir: 'Return here after signing up to confirm.',
     autoriser: 'Allow the console window or select the file in the console.',
-    reception: 'Check receipt in the console before approving the import.',
-    exemple: 'Example', demo: 'Demo'
+    reception: 'Check receipt in the console before approving the import.'
   },
   es: {
     limite: 'Hasta 500 filas y 2 MB.',
@@ -329,18 +334,30 @@ const textesImport = {
       sansMail: 'Incluido sin correo electrónico'
     },
     aucune: 'No hay filas de datos.',
-    reconnus: 'Contactos reconocidos',
-    ecartes: 'Excluidos',
-    sansAdresse: 'Incluidos sin correo electrónico',
+    exporter: 'Guardar contactos (.csv)',
+    entetes: 'La primera fila contiene los nombres de las columnas',
+    colonnes: 'Revisar las columnas',
+    profilUnique: 'Conserva solo los encabezados y la fila de tu perfil.',
+    reconnu: 'Reconocido en tu archivo',
+    reconnus: 'Reconocido en tus # archivos',
+    court: 'Reconocido · ',
+    fichier: 'archivo',
+    fichiers: 'archivos',
+    type: '¿Qué contiene este archivo?',
+    contact: 'contacto',
+    contacts: 'contactos',
+    programme: 'programa',
+    programmes: 'programas',
+    profil: 'Tu perfil',
+    fiche: 'ficha para copiar',
+    enregistrer: 'Guardar ficha',
+    verifier: 'fila por revisar',
+    verifierPlus: 'filas por revisar',
+    avecContacts: 'Crear mi cuenta con mis contactos ↗',
     ligne: 'Fila',
     ignorer: 'Ignorar',
-    fictif: 'Ejemplo ficticio.',
-    verifier: 'Revisa las columnas. Vista previa de los cuatro primeros contactos aceptados.',
-    unFichier: 'Elige un solo archivo.',
-    revenir: 'Vuelve aquí tras registrarte para confirmar.',
     autoriser: 'Permite que se abra el panel o elige el archivo en el panel.',
-    reception: 'Verifica la recepción en el panel antes de confirmar la importación.',
-    exemple: 'Ejemplo', demo: 'Demo'
+    reception: 'Verifica la recepción en el panel antes de confirmar la importación.'
   },
   de: {
     limite: 'Maximal 500 Zeilen und 2 MB.',
@@ -357,18 +374,30 @@ const textesImport = {
       sansMail: 'Ohne E-Mail-Adresse übernommen'
     },
     aucune: 'Keine Datenzeilen vorhanden.',
-    reconnus: 'Erkannte Kontakte',
-    ecartes: 'Ausgeschlossen',
-    sansAdresse: 'Ohne E-Mail-Adresse übernommen',
+    exporter: 'Kontakte speichern (.csv)',
+    entetes: 'Die erste Zeile enthält die Spaltennamen',
+    colonnes: 'Spalten prüfen',
+    profilUnique: 'Behalte nur die Kopfzeile und die Zeile mit deinem Profil.',
+    reconnu: 'In deiner Datei erkannt',
+    reconnus: 'In deinen # Dateien erkannt',
+    court: 'Erkannt · ',
+    fichier: 'Datei',
+    fichiers: 'Dateien',
+    type: 'Was enthält diese Datei?',
+    contact: 'Kontakt',
+    contacts: 'Kontakte',
+    programme: 'Programm',
+    programmes: 'Programme',
+    profil: 'Dein Profil',
+    fiche: 'manuell zu übertragen',
+    enregistrer: 'Notizen speichern',
+    verifier: 'Zeile prüfen',
+    verifierPlus: 'Zeilen prüfen',
+    avecContacts: 'Konto mit meinen Kontakten erstellen ↗',
     ligne: 'Zeile',
     ignorer: 'Überspringen',
-    fictif: 'Fiktives Beispiel.',
-    verifier: 'Prüfe die Spalten. Die Vorschau zeigt die ersten vier akzeptierten Kontakte.',
-    unFichier: 'Wähle nur eine Datei aus.',
-    revenir: 'Kehre nach der Registrierung hierher zurück, um zu bestätigen.',
     autoriser: 'Erlaube das Öffnen des Dashboards oder wähle die Datei dort aus.',
-    reception: 'Prüfe vor der Importfreigabe im Dashboard, ob die Kontakte angekommen sind.',
-    exemple: 'Beispiel', demo: 'Demo'
+    reception: 'Prüfe vor der Importfreigabe im Dashboard, ob die Kontakte angekommen sind.'
   },
   it: {
     limite: 'Massimo 500 righe e 2 MB.',
@@ -385,18 +414,30 @@ const textesImport = {
       sansMail: 'Incluso senza email'
     },
     aucune: 'Nessuna riga di dati.',
-    reconnus: 'Contatti riconosciuti',
-    ecartes: 'Esclusi',
-    sansAdresse: 'Inclusi senza email',
+    exporter: 'Salva contatti (.csv)',
+    entetes: 'La prima riga contiene i nomi delle colonne',
+    colonnes: 'Controlla le colonne',
+    profilUnique: 'Conserva solo le intestazioni e la riga del tuo profilo.',
+    reconnu: 'Rilevato nel tuo file',
+    reconnus: 'Rilevato nei tuoi # file',
+    court: 'Rilevato · ',
+    fichier: 'file',
+    fichiers: 'file',
+    type: 'Cosa contiene il file?',
+    contact: 'contatto',
+    contacts: 'contatti',
+    programme: 'programma',
+    programmes: 'programmi',
+    profil: 'Il tuo profilo',
+    fiche: 'scheda da ricopiare',
+    enregistrer: 'Salva la scheda',
+    verifier: 'riga da verificare',
+    verifierPlus: 'righe da verificare',
+    avecContacts: 'Crea il mio account con i miei contatti ↗',
     ligne: 'Riga',
     ignorer: 'Ignora',
-    fictif: 'Esempio fittizio.',
-    verifier: 'Verifica le colonne. Anteprima dei primi quattro contatti accettati.',
-    unFichier: 'Scegli un solo file.',
-    revenir: 'Dopo la registrazione, torna qui per confermare.',
     autoriser: 'Consenti l’apertura della console o seleziona il file nella console.',
-    reception: 'Controlla nella console che i contatti siano arrivati prima di confermare l’importazione.',
-    exemple: 'Esempio', demo: 'Demo'
+    reception: 'Controlla nella console che i contatti siano arrivati prima di confermare l’importazione.'
   },
   nl: {
     limite: 'Maximaal 500 rijen en 2 MB.',
@@ -413,18 +454,30 @@ const textesImport = {
       sansMail: 'Opgenomen zonder e-mailadres'
     },
     aucune: 'Geen gegevensrijen.',
-    reconnus: 'Herkende contacten',
-    ecartes: 'Uitgesloten',
-    sansAdresse: 'Opgenomen zonder e-mailadres',
+    exporter: 'Contacten opslaan (.csv)',
+    entetes: 'De eerste rij bevat de kolomnamen',
+    colonnes: 'Kolommen controleren',
+    profilUnique: 'Bewaar alleen de kopregel en je eigen profielrij.',
+    reconnu: 'Herkend in je bestand',
+    reconnus: 'Herkend in je # bestanden',
+    court: 'Herkend · ',
+    fichier: 'bestand',
+    fichiers: 'bestanden',
+    type: 'Wat staat er in dit bestand?',
+    contact: 'contact',
+    contacts: 'contacten',
+    programme: 'programma',
+    programmes: 'programma’s',
+    profil: 'Je profiel',
+    fiche: 'handmatig overnemen',
+    enregistrer: 'Notities opslaan',
+    verifier: 'rij te controleren',
+    verifierPlus: 'rijen te controleren',
+    avecContacts: 'Account maken met mijn contacten ↗',
     ligne: 'Rij',
     ignorer: 'Overslaan',
-    fictif: 'Fictief voorbeeld.',
-    verifier: 'Controleer de kolommen. Je ziet de eerste vier geaccepteerde contacten.',
-    unFichier: 'Kies één bestand.',
-    revenir: 'Kom na je registratie hier terug om te bevestigen.',
     autoriser: 'Sta toe dat het dashboard wordt geopend of kies het bestand in het dashboard.',
-    reception: 'Controleer in het dashboard of de contacten zijn ontvangen voordat je de import goedkeurt.',
-    exemple: 'Voorbeeld', demo: 'Demo'
+    reception: 'Controleer in het dashboard of de contacten zijn ontvangen voordat je de import goedkeurt.'
   },
   pt: {
     limite: 'Até 500 linhas e 2 MB.',
@@ -441,221 +494,385 @@ const textesImport = {
       sansMail: 'Incluído sem e-mail'
     },
     aucune: 'Nenhuma linha de dados.',
-    reconnus: 'Contatos reconhecidos',
-    ecartes: 'Excluídos',
-    sansAdresse: 'Incluídos sem e-mail',
+    exporter: 'Salvar contatos (.csv)',
+    entetes: 'A primeira linha contém os nomes das colunas',
+    colonnes: 'Conferir colunas',
+    profilUnique: 'Mantenha apenas os cabeçalhos e a linha do seu perfil.',
+    reconnu: 'Reconhecido no seu arquivo',
+    reconnus: 'Reconhecido nos seus # arquivos',
+    court: 'Reconhecido · ',
+    fichier: 'arquivo',
+    fichiers: 'arquivos',
+    type: 'O que há neste arquivo?',
+    contact: 'contato',
+    contacts: 'contatos',
+    programme: 'programa',
+    programmes: 'programas',
+    profil: 'Seu perfil',
+    fiche: 'ficha para copiar',
+    enregistrer: 'Salvar ficha',
+    verifier: 'linha para revisar',
+    verifierPlus: 'linhas para revisar',
+    avecContacts: 'Criar minha conta com meus contatos ↗',
     ligne: 'Linha',
     ignorer: 'Ignorar',
-    fictif: 'Exemplo fictício.',
-    verifier: 'Confira as colunas. Prévia dos quatro primeiros contatos aceitos.',
-    unFichier: 'Escolha apenas um arquivo.',
-    revenir: 'Depois de se cadastrar, volte aqui para confirmar.',
     autoriser: 'Permita a abertura do painel ou selecione o arquivo no painel.',
-    reception: 'Confira se os contatos chegaram ao painel antes de confirmar a importação.',
-    exemple: 'Exemplo', demo: 'Demo'
+    reception: 'Confira se os contatos chegaram ao painel antes de confirmar a importação.'
   }
 };
 
-function animerMarques() {
-  const entete = document.querySelector('.transfert .arrivee');
-  if (!entete) return;
-  let visible = true;
-  function ajuster() {
-    entete.classList.toggle('en-mouvement', visible && !document.hidden);
-  }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([zone]) => {
-      visible = zone.isIntersecting;
-      ajuster();
-    }).observe(entete);
-  }
-  document.addEventListener('visibilitychange', ajuster);
-  ajuster();
+function associer(f, libelles) {
+  f.doutes = new Set();
+  f.choix = f.type === 'contacts'
+    ? deviner(f.entete ? f.table[0] : [], f.doutes)
+    : associerFiche(f.table[0], libelles[f.type], f.doutes);
 }
 
-function initialiserImport() {
-  animerMarques();
-  const langue = document.documentElement.lang.split('-')[0];
-  const t = textesImport[langue] || textesImport.fr;
-  const {noms, erreurs} = t;
-  const q = id => document.getElementById(id+'-csv');
-  let lignes = [], choix = {}, exemple = false, version = 0, contacts = [];
-  let fenetre = null, port = null, delai;
-  const entetes = q('entetes'), zone = q('zone'), colonnes = q('colonnes'), fichier = q('fichier');
-  const onglets = [...q('choix').querySelectorAll('button')];
-  for (const bloc of document.querySelectorAll('.fiche-csv')) initialiserFiche(bloc, t);
-  for (const onglet of onglets) onglet.onclick = () => {
-    invalider();
-    for (const bouton of onglets) {
-      bouton.setAttribute('aria-pressed', String(bouton === onglet));
-      document.getElementById(bouton.getAttribute('aria-controls')).hidden = bouton !== onglet;
-    }
-  };
-  q('choix').hidden = false;
-  function invalider() {
-    clearTimeout(delai);
-    port?.close();
-    port = fenetre = null;
-    q('accord').checked = false;
-    q('transmettre').disabled = true;
-    q('reprise').hidden = true;
-    q('suivi').textContent = '';
+async function analyserFichier(fichier, libelles) {
+  const nom = fichier.name;
+  try {
+    const table = lireTableau(await lireFichier(fichier));
+    const type = reconnaitre(table[0], libelles);
+    const f = {nom, table, type, indecis: !type, entete: true};
+    if (type) associer(f, libelles);
+    return f;
+  } catch (e) {
+    return {nom, erreur: e.message === 'taille' ? 'taille' : 'format'};
   }
-  function vider() {
-    version++;
-    invalider();
-    contacts = [];
-    lignes = [];
-    choix = {};
-    exemple = false;
-    fichier.value = '';
-    q('sauvegarde').hidden = true;
-    q('lecture').hidden = true;
-    for (const id of ['etat','bilan','ecarts','apercu','colonnes']) q(id).replaceChildren();
-    q('exceptions').querySelector('ul').replaceChildren();
-    q('exceptions').open = false;
-  }
-  function afficher() {
-    invalider();
-    contacts = [];
-    q('sauvegarde').hidden = true;
-    const liste = q('exceptions').querySelector('ul');
-    liste.replaceChildren();
-    q('apercu').replaceChildren();
-    q('exceptions').hidden = true;
-    q('ecarts').textContent = '';
-    const nombre = lignes.length - Number(entetes.checked);
-    if (!nombre || nombre > 500) {
-      q('bilan').textContent = nombre ? erreurs.taille : t.aucune;
-      return;
+}
+
+// Refaire le dédoublonnage dans l’ordre du dépôt après chaque correction.
+// Une erreur dans une fiche ne doit pas bloquer les autres fichiers.
+function calculerBilans(fichiers, libelles) {
+  const adresses = new Set(), numeros = new Set();
+  return fichiers.map(f => {
+    if (!f.type) return {erreur: f.erreur};
+    if (f.table.length === Number(f.entete)) return {erreur:'aucune'};
+    if (f.type === 'profil' && f.table.length !== 2) return {erreur:'profil'};
+    if (f.type !== 'contacts') {
+      return preparerFiche(f.table, libelles[f.type], f.choix, f.type === 'profil');
     }
-    const {acceptes,ecarts} = verifierContacts(lignes,choix,entetes.checked);
-    contacts = acceptes;
-    q('sauvegarde').hidden = exemple || !contacts.length;
-    q('bilan').textContent = t.reconnus+' · '+contacts.length+'\u00a0/\u00a0'+nombre;
-    const sansMail = contacts.filter(c => !c.email).length;
-    q('ecarts').textContent = t.ecartes+' · '+(nombre-contacts.length)+' — '+t.sansAdresse+' · '+sansMail;
-    for (const ligne of contacts.slice(0,4)) {
-      const bloc = document.createElement('div');
-      for (const valeur of [[ligne.first_name,ligne.last_name].join(' '),ligne.email,ligne.phone]) {
-        const champ = document.createElement('span');
-        champ.textContent = valeur || '';
-        bloc.append(champ);
-      }
-      q('apercu').append(bloc);
-    }
-    q('exceptions').hidden = !ecarts.length;
-    for (const [n,code] of ecarts) {
-      const li = document.createElement('li');
-      li.textContent = t.ligne+' '+n+' · '+erreurs[code];
-      liste.append(li);
-    }
-  }
-  function associer() {
+    if (f.table.length - Number(f.entete) > 500) return {erreur:'taille'};
+    return verifierContacts(f.table, f.choix, f.entete, adresses, numeros);
+  });
+}
+
+function element(balise, classe, texte) {
+  const noeud = document.createElement(balise);
+  if (classe) noeud.className = classe;
+  if (texte !== undefined) noeud.textContent = texte;
+  return noeud;
+}
+
+function corrections(f, libelles, t, actualiser) {
+  const bloc = element('div','correction');
+  const colonnes = element('div','colonnes-csv');
+  function remplir() {
     colonnes.replaceChildren();
-    const largeur = Math.max(...lignes.map(l => l.length));
-    choix = deviner(entetes.checked ? lignes[0] : []);
-    const selects = {};
-    for (const [cle,texte] of Object.entries(noms)) {
-      const label = document.createElement('label');
-      label.textContent = texte;
-      const select = document.createElement('select');
-      selects[cle] = select;
-      select.add(new Option(t.ignorer,'-1'));
+    const largeur = Math.max(...f.table.map(l => l.length));
+    const champs = {};
+    for (const [cle, texte] of Object.entries(libelles[f.type])) {
+      const label = element('label','',texte);
+      const select = element('select');
+      champs[cle] = select;
+      select.add(new Option(t.ignorer, '-1'));
       for (let i=0; i<largeur; i++) {
-        const cellule = (lignes[0][i] || '').slice(0,45);
-        select.add(new Option((i+1)+' · '+cellule, String(i)));
+        const titre = (f.table[0][i] || '').slice(0,45);
+        select.add(new Option((i+1)+' · '+titre, String(i)));
       }
-      select.value = String(choix[cle]);
+      select.value = String(f.choix[cle] ?? -1);
       select.onchange = () => {
         const col = Number(select.value);
-        for (const autre of Object.keys(choix)) {
-          if (col >= 0 && autre !== cle && (choix[autre] === col ||
+        for (const autre of Object.keys(champs)) {
+          if (col >= 0 && autre !== cle && (f.choix[autre] === col ||
             (cle === 'full' && ['first_name','last_name'].includes(autre)) ||
             (autre === 'full' && ['first_name','last_name'].includes(cle)))) {
-            choix[autre] = -1;
-            selects[autre].value = '-1';
+            f.choix[autre] = -1;
+            champs[autre].value = '-1';
           }
         }
-        choix[cle] = col;
-        afficher();
+        f.choix[cle] = col;
+        f.doutes.delete(cle);
+        actualiser();
       };
       label.append(select);
       colonnes.append(label);
     }
-    afficher();
   }
-  function ouvrir(texte, fictif) {
-    lignes = lireTableau(texte);
-    exemple = fictif;
-    entetes.checked = Object.values(deviner(lignes[0])).some(i => i>=0);
-    q('etat').textContent = (fictif ? t.fictif+' ' : '')+t.verifier;
-    q('lecture').hidden = false;
-    associer();
+  if (f.type === 'contacts') {
+    const label = element('label');
+    const caseEntete = element('input');
+    caseEntete.type = 'checkbox';
+    caseEntete.checked = f.entete;
+    caseEntete.onchange = () => {
+      f.entete = caseEntete.checked;
+      associer(f, libelles);
+      remplir();
+      actualiser();
+    };
+    label.append(caseEntete, ' '+t.entetes);
+    bloc.append(label);
   }
-  async function lire(f) {
-    if (!f) return;
-    vider();
-    const enCours = version;
-    try {
-      const texte = await lireFichier(f);
-      if (version !== enCours) return;
-      ouvrir(texte,false);
-    } catch (e) {
-      if (version === enCours) { vider(); q('etat').textContent = erreurs[e.message] || erreurs.format; }
+  remplir();
+  bloc.append(colonnes, element('ul'));
+  return bloc;
+}
+
+function animerDepot(zone) {
+  const lueur = zone.querySelector('.lueur-csv i');
+  const reduire = matchMedia('(prefers-reduced-motion: reduce)');
+  let image = 0, x, y;
+  function placer() {
+    image = 0;
+    const cadre = zone.getBoundingClientRect();
+    lueur.style.transform = 'translate(-50%,-50%) translate('+(x-cadre.left)+'px,'+(y-cadre.top)+'px)';
+  }
+  function suivre(e) {
+    if (e.pointerType === 'touch') return;
+    zone.classList.add('pointee');
+    if (reduire.matches) return;
+    x = e.clientX;
+    y = e.clientY;
+    if (!image) image = requestAnimationFrame(placer);
+  }
+  function effacer() {
+    cancelAnimationFrame(image);
+    image = 0;
+    zone.classList.remove('pointee');
+  }
+  zone.addEventListener('pointerenter', suivre);
+  zone.addEventListener('pointermove', suivre);
+  zone.addEventListener('pointerleave', effacer);
+  zone.addEventListener('pointercancel', effacer);
+  zone.addEventListener('dragover', e => { e.preventDefault(); suivre(e); });
+  zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) effacer(); });
+  zone.addEventListener('drop', effacer);
+  window.addEventListener('blur', effacer);
+  window.addEventListener('scroll', effacer, {passive:true});
+  return effacer;
+}
+
+function initialiserImport() {
+  const t = textesImport[document.documentElement.lang.split('-')[0]] || textesImport.fr;
+  const q = id => document.getElementById(id+'-csv');
+  const libelles = {contacts:t.noms};
+  for (const type of ['programmes','profil']) {
+    const champs = q(type).content.querySelectorAll('[data-champ]');
+    libelles[type] = Object.fromEntries([...champs].map(c => [c.dataset.champ, c.textContent]));
+  }
+  const accueil = q('accueil'), zone = q('zone'), fichier = q('fichier'), lecture = q('lecture');
+  const effacerSurvol = animerDepot(zone);
+  const compte = q('compte'), inscription = compte.textContent, suivi = q('suivi');
+  const liste = q('fichiers'), titre = q('titre');
+  const erreurs = {...t.erreurs, taille:t.limite, profil:t.profilUnique, aucune:t.aucune};
+  let version = 0, fichiers = [], contacts = [], annuler = null, manuel = false;
+
+  // Reste éteint jusqu’au raccordement de la console. Le lien du générateur
+  // reste « Me prévenir » dans les langues où l’inscription n’est pas ouverte.
+  const repriseActive = false;
+  function passagePossible() {
+    return repriseActive && !manuel && window.self === window.top && location.origin === 'https://ecleptic.health' &&
+      compte.href === 'https://coach.ecleptic.health/connexion?inscription=1' &&
+      contacts.length > 0 && contacts.length <= 500;
+  }
+  function invalider() {
+    annuler?.();
+    annuler = null;
+    suivi.textContent = '';
+  }
+  function vider() {
+    version++;
+    invalider();
+    fichiers = [];
+    contacts = [];
+    manuel = false;
+    fichier.value = '';
+    liste.replaceChildren();
+    titre.replaceChildren();
+    compte.textContent = inscription;
+    lecture.hidden = true;
+    accueil.hidden = false;
+  }
+
+  function creerLigne(f, index) {
+    const ligne = element('li','fichier-csv');
+    const nature = element('div','nature'), etat = element('div','etat'), sortie = element('div','sortie');
+    const nom = element('small','',f.nom);
+    const enregistrer = element('button');
+    enregistrer.type = 'button';
+    sortie.append(nom, enregistrer);
+    ligne.append(nature, etat, sortie);
+    liste.append(ligne);
+    if (f.indecis || f.erreur) {
+      ligne.classList.add('indecis');
+      nature.textContent = f.nom;
+      nom.hidden = true;
+    }
+    if (f.indecis) {
+      const select = element('select');
+      select.setAttribute('aria-label', t.type+' '+f.nom);
+      select.add(new Option(t.type,''));
+      for (const type of Object.keys(libelles)) select.add(new Option(t[type],type));
+      select.onchange = () => {
+        f.type = select.value;
+        f.entete = f.type !== 'contacts' || f.table.length > 1;
+        if (f.type) associer(f, libelles);
+        f.vue.bloc?.remove();
+        f.vue.bloc = null;
+        verifier.removeAttribute('aria-controls');
+        actualiser();
+      };
+      nature.append(select);
+    }
+    const verifier = element('button','verifier');
+    verifier.type = 'button';
+    verifier.setAttribute('aria-expanded','false');
+    verifier.onclick = () => {
+      const vue = f.vue;
+      if (!vue.bloc) {
+        vue.bloc = corrections(f, libelles, t, actualiser);
+        vue.bloc.id = 'corrections-csv-'+index;
+        verifier.setAttribute('aria-controls',vue.bloc.id);
+        ligne.append(vue.bloc);
+      } else {
+        vue.bloc.hidden = !vue.bloc.hidden;
+      }
+      afficherLigne(f, vue.bilan, passagePossible());
+      if (verifier.isConnected) verifier.focus({preventScroll:true});
+      else titre.focus({preventScroll:true});
+    };
+    f.vue = {ligne, nature, etat, sortie, enregistrer, verifier};
+  }
+
+  function afficherLigne(f, bilan, passage) {
+    f.vue.bilan = bilan;
+    const {nature, etat, enregistrer, verifier, bloc, ligne} = f.vue;
+    const ouvert = bloc && !bloc.hidden;
+    enregistrer.hidden = true;
+    enregistrer.onclick = null;
+    etat.replaceChildren();
+    if (!f.type || bilan.erreur) {
+      if (!f.indecis && f.type) nature.textContent = t[f.type];
+      if (bilan.erreur) etat.textContent = erreurs[bilan.erreur];
+      if (bloc) {
+        bloc.querySelector('ul').replaceChildren();
+        verifier.textContent = t.colonnes;
+        verifier.setAttribute('aria-label', t.colonnes+' · '+f.nom);
+        verifier.setAttribute('aria-expanded', String(ouvert));
+        etat.append(' · ',verifier);
+      }
+      return;
+    }
+    const estContact = f.type === 'contacts';
+    const nombre = estContact ? bilan.acceptes.length : bilan.programmes;
+    const type = nombre === 1 ? (estContact ? 'contact' : 'programme') : f.type;
+    const libelle = t[type];
+    if (!f.indecis) {
+      nature.replaceChildren();
+      if (nombre != null) nature.append(element('strong','',nombre),' ');
+      nature.append(libelle);
+    } else if (nombre != null) {
+      etat.append(nombre+' '+libelle);
+    }
+    if (estContact && nombre && !passage) {
+      enregistrer.textContent = t.exporter;
+      enregistrer.hidden = false;
+      enregistrer.onclick = () => enregistrerFichier('ecleptic-contacts.csv', csvContacts(bilan.acceptes));
+    }
+    if (!estContact && bilan.texte) {
+      if (etat.childNodes.length) etat.append(' · ');
+      etat.append(t.fiche);
+      enregistrer.textContent = t.enregistrer;
+      enregistrer.hidden = false;
+      enregistrer.onclick = () => enregistrerFichier('ecleptic-'+f.type+'.txt', bilan.texte);
+    }
+    if (!enregistrer.hidden) enregistrer.setAttribute('aria-label', enregistrer.textContent+' · '+f.nom);
+    const aVerifier = f.doutes.size ? f.table.length - Number(f.entete) : bilan.ecarts.length;
+    if (aVerifier || ouvert) {
+      if (etat.childNodes.length) etat.append(' · ');
+      verifier.textContent = aVerifier ? aVerifier+'\u00a0'+(aVerifier===1 ? t.verifier : t.verifierPlus) : t.colonnes;
+      verifier.setAttribute('aria-label', verifier.textContent+' · '+f.nom);
+      verifier.setAttribute('aria-expanded', String(!!ouvert));
+      etat.append(verifier);
+    }
+    if (ouvert) {
+      const listeErreurs = bloc.querySelector('ul');
+      listeErreurs.replaceChildren();
+      for (const ecart of bilan.ecarts) {
+        const [n, code] = estContact ? ecart : [ecart];
+        listeErreurs.append(element('li','',t.ligne+' '+n+(code ? ' · '+erreurs[code] : '')));
+      }
     }
   }
-  // Le téléchargement et la démo utilisent le même exemple local, sans données du fichier choisi.
-  const lignesFictives = Array.from({length:42}, (_,i) => {
-    const n = String(i+1).padStart(2,'0');
-    return [t.exemple+' '+n, t.demo, 'contact'+n+'@example.test'].join(';');
-  });
-  const exempleCSV = [[noms.first_name,noms.last_name,noms.email].join(';'), ...lignesFictives].join('\n')+'\n';
-  const lienExemple = q('local').querySelector('a[download]');
-  if (lienExemple && t !== textesImport.fr) {
-    lienExemple.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+exempleCSV);
-    lienExemple.download = t.exemple.toLowerCase()+'.csv';
-  }
-  q('exemple').onclick = () => {
-    vider();
-    ouvrir(exempleCSV,true);
-  };
-  q('effacer').onclick = () => { vider(); fichier.focus(); };
-  entetes.onchange = associer;
-  lierDepot(zone, fichier, lire, () => { vider(); q('etat').textContent = t.unFichier; });
-  q('exporter').onclick = () => {
-    if (!exemple && contacts.length) enregistrerFichier('ecleptic-contacts.csv', csvContacts(contacts));
-  };
 
-  // Le dépôt manuel dans la console reste disponible avant le raccordement ou si le navigateur isole les onglets.
-  const repriseActive = false;
-  q('compte').addEventListener('click', e => {
-    if (!repriseActive || q('contacts').hidden || exemple || !contacts.length || window.self !== window.top) return;
-    const cible = new URL(e.currentTarget.href);
-    if (cible.origin !== 'https://coach.ecleptic.health' || cible.pathname !== '/connexion') return;
+  function actualiser() {
+    invalider();
+    const bilans = calculerBilans(fichiers, libelles);
+    contacts = bilans.flatMap(bilan => bilan.acceptes || []);
+    const passage = passagePossible();
+    compte.textContent = passage ? t.avecContacts : inscription;
+    q('manuel').hidden = passage || !contacts.length;
+    const n = fichiers.length;
+    const total = n+' '+(n === 1 ? t.fichier : t.fichiers);
+    const reconnus = fichiers.every((f,i) => f.type && !bilans[i].erreur);
+    titre.replaceChildren(
+      element('span','ordinateur',reconnus ? (n === 1 ? t.reconnu : t.reconnus.replace('#',n)) : total),
+      element('span','telephone',(reconnus ? t.court : '')+total)
+    );
+    const occurrences = new Map();
+    for (const f of fichiers) occurrences.set(f.type, (occurrences.get(f.type) || 0) + 1);
+    fichiers.forEach((f,i) => {
+      f.vue.ligne.classList.toggle('multiple', occurrences.get(f.type) > 1 || !!bilans[i].erreur);
+      afficherLigne(f,bilans[i],passage);
+    });
+  }
+
+  async function charger(selection) {
+    if (!selection.length) return;
+    const lot = Array.from(selection);
+    vider();
+    const enCours = version;
+    const analyses = [];
+    for (const source of lot) {
+      analyses.push(await analyserFichier(source, libelles));
+      if (enCours !== version) return;
+    }
+    fichiers = analyses;
+    fichiers.forEach(creerLigne);
+    actualiser();
+    effacerSurvol();
+    accueil.hidden = true;
+    lecture.hidden = false;
+    titre.focus({preventScroll:true});
+  }
+  fichier.onchange = () => charger(fichier.files);
+  zone.ondrop = e => {
+    e.preventDefault();
+    charger(e.dataTransfer.files);
+  };
+  q('changer').onclick = () => { vider(); fichier.focus(); };
+  compte.addEventListener('click', e => {
+    if (!passagePossible()) return;
     e.preventDefault();
     invalider();
-    fenetre = window.open(cible.href,'_blank');
-    q('suivi').textContent = fenetre ? t.revenir : t.autoriser;
+    const fenetre = window.open(compte.href,'_blank');
+    const secours = () => {
+      manuel = true;
+      actualiser();
+      suivi.textContent = t.autoriser;
+    };
+    if (!fenetre || fenetre.closed) return secours();
+    annuler = attendreAccord(fenetre, contacts, () => {
+      vider();
+      suivi.textContent = t.reception;
+    }, secours);
   });
-  window.addEventListener('message', e => {
-    const canal = canalDeReprise(e,fenetre);
-    if (!canal || port || !contacts.length || exemple) return;
-    port = canal;
-    q('reprise').hidden = false;
-    delai = setTimeout(invalider, 5*60*1000);
-  });
-  q('accord').onchange = () => { q('transmettre').disabled = !port || !q('accord').checked; };
-  q('transmettre').onclick = () => {
-    if (!port || !fenetre || fenetre.closed || !q('accord').checked || exemple || !contacts.length) return;
-    port.postMessage({type:'ecleptic:apercu:v1', contacts});
-    vider();
-    q('suivi').textContent = t.reception;
-  };
-  window.addEventListener('pagehide',vider);
-  q('local').hidden = false;
+  window.addEventListener('pagehide', vider);
+  accueil.hidden = false;
 }
+
 if (typeof document !== 'undefined') initialiserImport();
 if (typeof module !== 'undefined') module.exports = {
-  lireTableau, deviner, verifierContacts, canalDeReprise, csvContacts, associerFiche, preparerFiche, lireFichier
+  lireTableau, deviner, verifierContacts, canalDeReprise, csvContacts, associerFiche, preparerFiche, lireFichier,
+  reconnaitre, attendreAccord, analyserFichier, calculerBilans
 };
