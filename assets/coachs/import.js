@@ -655,36 +655,42 @@ function animerDepot(zone) {
 function animerMarques(liste) {
   const reduire = matchMedia('(prefers-reduced-motion: reduce)');
   const logos = Array.from(liste.children);
-  const tirer = elements => elements[Math.floor(Math.random()*elements.length)];
-  // Chaque marque garde sa colonne. Une seule marque par tiers de la ligne.
-  const groupes = [0,1,2].map(i => {
-    const marques = logos.slice(Math.round(i*logos.length/3), Math.round((i+1)*logos.length/3));
-    const actuelle = tirer(marques);
-    actuelle.classList.add('affichee');
-    return {marques, actuelle, reserve:[]};
-  });
+  const affichees = [];
+  let parite = Math.floor(Math.random()*2), reserve = [];
+  function afficherSuivante() {
+    // Tirer sans remise dans les colonnes paires puis impaires, ou l’inverse.
+    // Au changement de série, éviter les voisines des trois logos encore visibles.
+    if (!reserve.length) {
+      reserve = logos.map((_, i) => i).filter(i => i % 2 === parite);
+      parite = 1 - parite;
+    }
+    const libres = reserve.filter(i => affichees.every(j => Math.abs(i-j) > 1));
+    const choix = libres.length ? libres : reserve;
+    const prochaine = choix[Math.floor(Math.random()*choix.length)];
+    reserve.splice(reserve.indexOf(prochaine), 1);
+    affichees.push(prochaine);
+    logos[prochaine].classList.add('affichee');
+    return logos[prochaine];
+  }
+  for (let i = 0; i < 4; i++) afficherSuivante();
   if (!liste.animate) return;
-  let visible = true, minuterie, fondu, dernier;
+  let visible = true, minuterie, fondu;
   function programmer() {
     clearTimeout(minuterie);
     fondu?.cancel();
     if (visible && !document.hidden && !reduire.matches) {
-      minuterie = setTimeout(remplacer, 1200 + Math.random()*1000);
+      minuterie = setTimeout(remplacer, fondu ? 130 : 620);
     }
   }
   function remplacer() {
-    const groupe = tirer(groupes.filter(g => g !== dernier));
-    if (!groupe.reserve.length) groupe.reserve = groupe.marques.filter(m => m !== groupe.actuelle);
-    const suivante = tirer(groupe.reserve);
-    fondu = groupe.actuelle.animate({opacity:[1,0]}, {duration:420, easing:'ease-in', fill:'forwards'});
+    const actuelle = logos[affichees[0]];
+    fondu = actuelle.animate({opacity:[1,0]}, {duration:240, easing:'ease-in', fill:'forwards'});
     fondu.onfinish = () => {
-      groupe.actuelle.classList.remove('affichee');
+      actuelle.classList.remove('affichee');
+      affichees.shift();
       fondu.cancel();
-      groupe.actuelle = suivante;
-      groupe.reserve = groupe.reserve.filter(m => m !== suivante);
-      dernier = groupe;
-      suivante.classList.add('affichee');
-      fondu = suivante.animate({opacity:[0,1]}, {duration:520, easing:'ease-out'});
+      const suivante = afficherSuivante();
+      fondu = suivante.animate({opacity:[0,1]}, {duration:320, easing:'ease-out'});
       fondu.onfinish = programmer;
     };
   }
