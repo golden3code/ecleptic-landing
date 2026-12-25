@@ -1282,6 +1282,96 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Charge d'entraînement : c'est quoi et comment la mesurer ?
+
+URL : https://ecleptic.health/articles/charge-d-entrainement-c-est-quoi.html
+Thème : Charge · Auteur : Auguste Phily-Priou · Publié le 2026-12-25
+
+Charge d'entraînement : c'est volume × intensité. Charge externe ou interne, méthode durée × effort perçu, suivi à la semaine : comment la mesurer simplement.
+
+La réponse courte : la **charge d'entraînement**, c'est la dose de travail que tu imposes à ton corps, en gros **le volume multiplié par l'intensité**. La façon la plus simple de la mesurer, sans matériel : **durée de la séance en minutes × effort perçu noté sur 10**. Additionne tes séances de la semaine, et tu sais enfin si tu en fais plus, moins ou autant qu'avant.
+
+Pourquoi s'embêter à la chiffrer ? Parce que ton corps ne compte ni tes kilomètres ni tes séries : il encaisse une *dose*. Deux séances d'une heure n'ont rien à voir si l'une est un footing tranquille et l'autre un fractionné à bloc. Et c'est l'équilibre entre cette dose et ta récupération qui décide si tu progresses, si tu stagnes ou si tu te blesses.
+
+## Charge externe ou charge interne : quelle différence ?
+
+- **La charge externe :** ce que tu as fait, mesurable de l'extérieur. Kilomètres, durée, allure, watts, dénivelé — ou, en musculation, séries × répétitions × kilos.
+
+- **La charge interne :** ce que ça t'a coûté. Ta fréquence cardiaque, ton essoufflement, ton effort perçu : la réponse de ton organisme.
+
+La distinction est capitale, car la même charge externe ne produit pas toujours la même charge interne. Tes 10 km habituels, à la même allure, te coûtent bien plus après une nuit de 5 heures, par 30 degrés ou en pleine semaine de rush. Le stress de la vie [puise dans le même budget de récupération](https://ecleptic.health/articles/stress-recuperation-sport.html) que tes séances. C'est la charge interne qui dit ce que ton corps a réellement encaissé, et c'est elle qui déclenche les adaptations, rappelaient en 2019 les chercheurs qui ont formalisé cette distinction dès 2003 : c'est elle qu'on cherche à suivre en priorité.
+
+## Comment calculer sa charge d'entraînement simplement ?
+
+La méthode la plus utilisée, du sport professionnel aux amateurs, a été proposée en 2001 par l'équipe du physiologiste américain Carl Foster. Elle tient en une multiplication : **durée en minutes × effort perçu de la séance**, de 1 à 10. On parle de « RPE de séance », et le résultat s'exprime en unités arbitraires (UA). Une revue de 2017 a recensé 36 études qui confirment sa validité et sa fiabilité, chez l'enfant comme chez l'adulte, du loisir au haut niveau.
+
+- **Repère :** note ton effort environ 30 minutes après la séance, en jugeant la séance entière, pas seulement le dernier sprint. C'est le délai prévu à l'origine ; une synthèse de 2021 montre d'ailleurs que la note reste stable d'une minute à 14 jours après.
+
+- **Repère :** si tu hésites sur la note, les équivalences sont détaillées dans [l'échelle d'effort perçu](https://ecleptic.health/articles/rpe-echelle-effort-percu.html).
+
+- **Repère :** la méthode marche pour tous les sports, ce qui permet d'additionner course, vélo et musculation dans un même total.
+
+Exemple sur une semaine : footing de 45 minutes à 3 (135 UA), musculation de 60 minutes à 7 (420 UA), fractionné de 50 minutes à 8 (400 UA), sortie longue de 90 minutes à 5 (450 UA). Total : **1 405 UA**. Ce chiffre ne vaut rien dans l'absolu ; il sert uniquement à te comparer à toi-même.
+
+Ta montre calcule peut-être déjà un score de charge à partir de ta fréquence cardiaque. Même logique : temps passé × intensité cardiaque. C'est pertinent en endurance, beaucoup moins en musculation, où le cœur reflète mal l'effort fourni. La méthode durée × effort perçu, elle, fonctionne partout.
+
+## Comment suivre sa charge d'entraînement sur la semaine ?
+
+Le bon pas de temps, c'est la semaine. Une séance isolée ne dit pas grand-chose : c'est l'accumulation qui fatigue, et c'est elle qui fait progresser. Trois choses à regarder :
+
+- **Le total :** stable, en hausse douce ou en hausse brutale par rapport aux semaines précédentes ?
+
+- **Les pics :** une semaine qui dépasse nettement ta moyenne récente est le scénario classique des blessures. Selon le consensus du Comité international olympique (2016), une charge mal gérée, hausses rapides comprises, est un facteur de risque majeur de blessure. Le ratio charge aiguë / chronique sert précisément à repérer ces pics.
+
+- **La répartition :** une semaine où tous les jours se ressemblent, toujours moyennement durs, fatigue plus qu'elle n'en a l'air. Dès 1998, Carl Foster observait chez 25 athlètes qu'une bonne part des petites maladies survenaient quand leur charge, multipliée par sa monotonie, dépassait un seuil propre à chacun. Alterner vrais jours durs et vrais jours faciles aide ton corps à encaisser.
+
+Pour progresser, la charge doit monter avec le temps — c'est le principe de la [surcharge progressive](https://ecleptic.health/articles/surcharge-progressive-comment-progresser.html) —, mais par petites marches, entrecoupées de semaines plus légères.
+
+## Comment savoir si sa charge d'entraînement est trop élevée ?
+
+Le chiffre seul ne te le dira pas : 2 000 UA peuvent être une semaine tranquille pour un marathonien et un mur pour quelqu'un qui reprend. Ce qui compte, c'est ta réponse. Les signaux d'une charge qui dépasse ta récupération :
+
+- Des **séances habituelles qui paraissent plus dures**, à allure ou à charge égale.
+
+- Une **fréquence cardiaque de repos qui grimpe** plusieurs matins de suite, et un sommeil qui se dégrade.
+
+- Des **douleurs localisées qui reviennent** à chaque séance, sur un tendon ou un os.
+
+Quand ces signaux s'allument, baisse la charge quelques jours, dors davantage et reprends plus progressivement. Une douleur osseuse précise qui s'aggrave à l'effort, un gonflement ou une boiterie, en revanche, ne se gèrent pas seul : consulte un médecin.
+
+## Ce qu'il faut retenir
+
+- La charge d'entraînement, c'est volume × intensité : la dose réelle que ton corps doit encaisser.
+
+- La charge externe dit ce que tu as fait, la charge interne ce que ça t'a coûté : suis surtout la seconde.
+
+- Méthode simple : minutes × effort perçu sur 10, additionnées sur la semaine et comparées à tes semaines précédentes.
+
+## Questions fréquentes
+
+### Qu'est-ce que la charge d'entraînement en sport ?
+
+C'est la dose de travail imposée au corps, qui combine le volume (durée, distance, séries) et l'intensité (allure, charge, effort). On distingue la charge externe, ce que tu as fait, et la charge interne, ce que ça t'a coûté physiologiquement.
+
+### Quelle est la différence entre volume et intensité d'entraînement ?
+
+Le volume mesure la quantité de travail : minutes, kilomètres, séries. L'intensité mesure sa difficulté : allure, pourcentage de ta charge maximale, effort perçu. La charge d'entraînement combine les deux, car une heure facile et une heure à bloc ne pèsent pas du tout pareil.
+
+### La charge d'entraînement calculée par une montre est-elle fiable ?
+
+En endurance, c'est un bon repère, car elle s'appuie sur ta fréquence cardiaque pendant l'effort. En musculation ou sur des efforts très courts, le cœur reflète mal l'effort fourni, et la méthode durée × effort perçu est plus juste. Dans tous les cas, compare-toi à toi-même, jamais aux chiffres d'un autre.
+
+## Sources
+
+- Foster C, Florhaug JA, Franklin J, et al. A new approach to monitoring exercise training. *J Strength Cond Res*. 2001. — https://doi.org/10.1519/00124278-200102000-00019
+- Foster C, Boullosa D, McGuigan M, et al. 25 years of session rating of perceived exertion: historical perspective and development. *Int J Sports Physiol Perform*. 2021. — https://doi.org/10.1123/ijspp.2020-0599
+- Haddad M, Stylianides G, Djaoui L, et al. Session-RPE method for training load monitoring: validity, ecological usefulness, and influencing factors. *Front Neurosci*. 2017. — https://doi.org/10.3389/fnins.2017.00612
+- Impellizzeri FM, Marcora SM, Coutts AJ. Internal and external training load: 15 years on. *Int J Sports Physiol Perform*. 2019. — https://doi.org/10.1123/ijspp.2018-0935
+- Soligard T, Schwellnus M, Alonso JM, et al. How much is too much? (Part 1) International Olympic Committee consensus statement on load in sport and risk of injury. *Br J Sports Med*. 2016. — https://doi.org/10.1136/bjsports-2016-096581
+- Foster C. Monitoring training in athletes with reference to overtraining syndrome. *Med Sci Sports Exerc*. 1998. — https://doi.org/10.1097/00005768-199807000-00023
+
+---
+
 # Fréquence cardiaque au repos élevée : les causes les plus fréquentes
 
 URL : https://ecleptic.health/articles/frequence-cardiaque-repos-elevee.html
@@ -2138,7 +2228,7 @@ Le signal le plus précieux naît de leur **désaccord** : une allure habituelle
 
 - **Garde les séances faciles vraiment faciles :** selon une synthèse de 2010 du physiologiste Stephen Seiler, les athlètes d'endurance de haut niveau font environ 80 % de leurs séances à basse intensité (3-4), les 20 % restantes étant dominées par du travail intense (7 et au-delà). Le piège classique, c'est de tout faire à 5-6 : trop dur pour récupérer, pas assez pour progresser.
 
-- **Note le RPE de chaque séance** environ 30 minutes après, pour la séance entière. Multiplié par la durée, il donne ta charge d'entraînement, à suivre de semaine en semaine.
+- **Note le RPE de chaque séance** environ 30 minutes après, pour la séance entière. Multiplié par la durée, il donne ta [charge d'entraînement](https://ecleptic.health/articles/charge-d-entrainement-c-est-quoi.html), à suivre de semaine en semaine.
 
 ## Ce qu'il faut retenir
 

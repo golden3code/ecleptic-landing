@@ -35,7 +35,7 @@
   <url><loc>https://ecleptic.health/coachs/outils/tarif-horaire/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/outils/seuils-tva-urssaf/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/changer-de-console/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/coachs/comparatifs/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/comparatifs/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/comparatifs/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/comparatifs/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/comparatifs/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -82,7 +82,7 @@
   <url><loc>https://ecleptic.health/en/coaches/tools/hourly-rate/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/tools/french-vat-and-contributions/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/switch-platforms/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/en/coaches/compare/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/en/coaches/compare/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/compare/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/compare/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/en/coaches/compare/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -129,7 +129,7 @@
   <url><loc>https://ecleptic.health/es/ecleptic-coach/herramientas/tarifa-por-hora/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/es/ecleptic-coach/herramientas/iva-francia/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/es/ecleptic-coach/cambiar-de-plataforma/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/es/ecleptic-coach/comparativa/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -176,7 +176,7 @@
   <url><loc>https://ecleptic.health/de/ecleptic-coach/rechner/stundensatz/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/de/ecleptic-coach/rechner/umsatzsteuer-frankreich/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/de/ecleptic-coach/anbieterwechsel/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/de/ecleptic-coach/vergleich/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -223,7 +223,7 @@
   <url><loc>https://ecleptic.health/it/ecleptic-coach/strumenti/tariffa-oraria/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/it/ecleptic-coach/strumenti/iva-francia/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/it/ecleptic-coach/cambiare-piattaforma/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/it/ecleptic-coach/confronto/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -270,7 +270,7 @@
   <url><loc>https://ecleptic.health/nl/ecleptic-coach/rekentools/uurtarief/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/nl/ecleptic-coach/rekentools/btw-frankrijk/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/nl/ecleptic-coach/overstappen/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/nl/ecleptic-coach/vergelijken/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -317,7 +317,7 @@
   <url><loc>https://ecleptic.health/pt/ecleptic-coach/ferramentas/valor-hora/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/pt/ecleptic-coach/ferramentas/iva-franca/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/pt/ecleptic-coach/mudar-de-plataforma/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/ekklo/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/trainerize/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://ecleptic.health/pt/ecleptic-coach/comparativo/everfit/</loc><lastmod>2026-12-23</lastmod></url>
@@ -387,6 +387,7 @@
   <url><loc>https://ecleptic.health/articles/musculation-maison-sans-materiel.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/articles/jeune-intermittent-et-sport.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/articles/foam-roller-comment-l-utiliser.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/articles/charge-d-entrainement-c-est-quoi.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ecleptic.health/articles/rpe-echelle-effort-percu.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/articles/comment-se-lever-tot.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/articles/depression-saisonniere-luminotherapie.html</loc><lastmod>2026-12-09</lastmod></url>
@@ -411,12 +412,14 @@
   <url><loc>https://ecleptic.health/articles/sport/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/articles/recuperation/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/articles/alimentation/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://ecleptic.health/articles/charge/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/articles/charge/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ecleptic.health/articles/regularite/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/articles/humeur/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/articles/contexte/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://ecleptic.health/articles/energie/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://ecleptic.health/coachs/guides/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/guides/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/alternative-trainerize-francais.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://ecleptic.health/coachs/hexfit-everfit-my-pt-hub-avis.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/application-suivi-client-coach.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/meilleures-applications-coach-sportif.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://ecleptic.health/coachs/application-coach-sportif-gratuite-ou-payante.html</loc><lastmod>2026-12-23</lastmod></url>
@@ -551,6 +554,7 @@
   <url><loc>https://ecleptic.health/en/journal/home-workout-no-equipment.html</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/intermittent-fasting-and-exercise.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/how-to-use-a-foam-roller.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://ecleptic.health/en/journal/what-is-training-load.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/rpe-rate-of-perceived-exertion.html</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/how-to-wake-up-early.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/seasonal-depression-light-therapy.html</loc><lastmod>2026-12-09</lastmod></url>
@@ -575,7 +579,7 @@
   <url><loc>https://ecleptic.health/en/journal/training/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/recovery/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/nutrition/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://ecleptic.health/en/journal/training-load/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://ecleptic.health/en/journal/training-load/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/consistency/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/mood/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://ecleptic.health/en/journal/context/</loc><lastmod>2026-12-17</lastmod></url>

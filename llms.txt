@@ -85,6 +85,7 @@
 ### Charge
 
 - [Thème Charge](https://ecleptic.health/articles/charge/): Surentraînement, surcharge progressive, repos entre les séries, RPE, semaine de décharge : doser ta charge d'entraînement pour progresser sans te blesser.
+- [Charge d'entraînement : c'est quoi et comment la mesurer ?](https://ecleptic.health/articles/charge-d-entrainement-c-est-quoi.html): Charge d'entraînement : c'est volume × intensité. Charge externe ou interne, méthode durée × effort perçu, suivi à la semaine : comment la mesurer simplement.
 - [RPE : utiliser l'échelle d'effort perçu pour doser tes séances](https://ecleptic.health/articles/rpe-echelle-effort-percu.html): RPE, l'échelle d'effort perçu de 1 à 10 : les équivalences avec le souffle et la parole, le RIR en musculation, et comment doser tes séances au quotidien.
 - [Combien de temps de repos entre les séries ?](https://ecleptic.health/articles/temps-de-repos-entre-les-series.html): Force et muscle : 2 à 3 minutes. Isolation : 1 à 2. Endurance : 30 à 60 s. Pourquoi le repos trop court fait chuter tes gains, et la règle simple.
 - [Surcharge progressive : la vraie clé pour progresser](https://ecleptic.health/articles/surcharge-progressive-comment-progresser.html): Augmenter graduellement la charge, les reps ou les séries : le principe nº1 du progrès. La double progression, le journal, l'équilibre avec la récup.
@@ -170,6 +171,8 @@
 - [Tarifs](https://ecleptic.health/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves.
 - [Comparateur de consoles coach](https://ecleptic.health/coachs/comparatifs/) — 14 logiciels de coaching sportif, 22 critères et tarifs selon l’effectif.
 - [Tous les guides](https://ecleptic.health/coachs/guides/): guides sourcés pour les coachs sportifs indépendants.
+- [Alternative à Trainerize en français : les options](https://ecleptic.health/coachs/alternative-trainerize-francais.html): Alternative à Trainerize en français : AZEOO, Ekklo, Gymkee ou Hexfit. Prix à 20 clients, reprise des données et précautions avant de résilier.
+- [Hexfit, Everfit, My PT Hub : avis et différences](https://ecleptic.health/coachs/hexfit-everfit-my-pt-hub-avis.html): Hexfit, Everfit, My PT Hub : avis relevés sur les stores, prix, français et contrat. Les différences entre ces outils, et pour quel coach chacun convient.
 - [Application de suivi : ce que ton client utilise vraiment](https://ecleptic.health/coachs/application-suivi-client-coach.html): Application de suivi pour coach sportif : ce que ton client utilise vraiment, ce que montre la recherche sur l'auto-suivi et comment tester sur tes clients.
 - [Meilleures applications pour coach sportif : le comparatif](https://ecleptic.health/coachs/meilleures-applications-coach-sportif.html): Meilleures applications pour coach sportif : six outils comparés sur les mêmes critères, prix à 20 clients, essai, et pour quel coach chacun convient.
 - [Application pour coach sportif : gratuite ou payante ?](https://ecleptic.health/coachs/application-coach-sportif-gratuite-ou-payante.html): Application pour coach sportif gratuite ou payante ? Les limites réelles des offres gratuites, ce qu'elles retirent et le moment où payer devient logique.
@@ -431,6 +434,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Training load
 
+- [Training load: what is it and how do you measure it?](https://ecleptic.health/en/journal/what-is-training-load.html): Training load is volume × intensity. External vs internal load, the minutes × perceived effort method and weekly tracking: how to measure it simply.
 - [RPE scale: how to use perceived exertion in your workouts](https://ecleptic.health/en/journal/rpe-rate-of-perceived-exertion.html): The RPE scale rates effort from 1 to 10: how it maps to breathing and talking, reps in reserve (RIR) for lifting, and how to use it to dose your workouts.
 - [How long should you rest between sets?](https://ecleptic.health/en/journal/rest-time-between-sets.html): Strength and muscle: 2 to 3 minutes. Isolation: 1 to 2. Endurance: 30 to 60 s. Why resting too little cuts into your gains, and the one simple rule to follow.
 - [Progressive overload: the real key to making progress](https://ecleptic.health/en/journal/progressive-overload.html): Gradually add weight, reps or sets: the #1 principle of progress. How double progression works, why you need a training log, and how to balance recovery.
