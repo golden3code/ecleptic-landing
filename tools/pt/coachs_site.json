@@ -243,7 +243,7 @@
   "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.": "Além das taxas da Stripe, há uma taxa de serviço de 1% sobre sessões, pacotes, assinaturas, aulas e faturas pagos por meio da Ecleptic.",
   "Y a-t-il un engagement ?": "Há período de fidelidade?",
   "Non. Ton abonnement se renouvelle chaque mois. Tu peux résilier à tout moment et garder ton accès jusqu’à la fin de la période payée.": "Não. Sua assinatura é renovada a cada mês. Você pode cancelar quando quiser e mantém o acesso até o fim do período pago.",
-  "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.": "Não. Se você cancelar, a assinatura termina no fim do período pago.",
+  "Au mois, aucun : tu résilies quand tu veux et ton abonnement prend fin à la fin du mois payé. À l’année, tu paies 12 mois d’avance ; si tu résilies, il prend fin à la fin de l’année payée.": "Mensal: nenhum. Você cancela quando quiser e a assinatura termina no fim do mês pago. Anual: você paga 12 meses adiantados; se cancelar, ela termina no fim do ano pago.",
   "Séances": "Treinos",
   "Agenda": "Agenda",
   "Factures": "Faturas",

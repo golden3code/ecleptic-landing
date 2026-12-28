@@ -243,7 +243,7 @@
   "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.": "Für Einheiten, Pakete, Abos, Kurse und Rechnungen, die über Ecleptic bezahlt werden, fällt zusätzlich zu den Stripe-Gebühren eine Servicegebühr von 1 % an.",
   "Y a-t-il un engagement ?": "Gibt es eine Mindestlaufzeit?",
   "Non. Ton abonnement se renouvelle chaque mois. Tu peux résilier à tout moment et garder ton accès jusqu’à la fin de la période payée.": "Nein. Dein Abo verlängert sich monatlich. Du kannst jederzeit kündigen und behältst den Zugang bis zum Ende des bezahlten Zeitraums.",
-  "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.": "Nein. Nach der Kündigung endet dein Abo mit dem bezahlten Zeitraum.",
+  "Au mois, aucun : tu résilies quand tu veux et ton abonnement prend fin à la fin du mois payé. À l’année, tu paies 12 mois d’avance ; si tu résilies, il prend fin à la fin de l’année payée.": "Monatlich: keine. Du kündigst, wann du willst, und dein Abo endet mit dem bezahlten Monat. Jährlich: Du zahlst 12 Monate im Voraus; nach einer Kündigung endet es mit dem bezahlten Jahr.",
   "Séances": "Einheiten",
   "Agenda": "Kalender",
   "Factures": "Rechnungen",

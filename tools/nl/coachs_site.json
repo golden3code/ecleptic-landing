@@ -243,7 +243,7 @@
   "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.": "Voor sessies, pakketten, abonnementen, lessen en facturen die via Ecleptic worden betaald, geldt 1% servicekosten boven op de kosten van Stripe.",
   "Y a-t-il un engagement ?": "Is er een minimale looptijd?",
   "Non. Ton abonnement se renouvelle chaque mois. Tu peux résilier à tout moment et garder ton accès jusqu’à la fin de la période payée.": "Nee. Je abonnement wordt elke maand verlengd. Je kunt op elk moment opzeggen en houdt toegang tot het einde van de betaalde periode.",
-  "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.": "Nee. Na opzegging stopt je abonnement aan het einde van de betaalde periode.",
+  "Au mois, aucun : tu résilies quand tu veux et ton abonnement prend fin à la fin du mois payé. À l’année, tu paies 12 mois d’avance ; si tu résilies, il prend fin à la fin de l’année payée.": "Per maand: geen. Je zegt op wanneer je wilt en je abonnement stopt aan het einde van de betaalde maand. Per jaar: je betaalt 12 maanden vooruit; na opzegging stopt het aan het einde van het betaalde jaar.",
   "Séances": "Trainingen",
   "Agenda": "Agenda",
   "Factures": "Facturen",

@@ -42,7 +42,7 @@ TEAM_FAQ = ("Puis-je partager un abonnement Studio ?",
 APP_FAQ = ("Mes élèves doivent-ils payer ?",
            "Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment.")
 CANCEL_FAQ = ("Y a-t-il un engagement ?",
-              "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.")
+              "Au mois, aucun : tu résilies quand tu veux et ton abonnement prend fin à la fin du mois payé. À l’année, tu paies 12 mois d’avance ; si tu résilies, il prend fin à la fin de l’année payée.")
 # Les montants suivent ANNUELS (Starter) ; les catalogues des autres langues reprennent cette phrase.
 ANNUAL_FAQ = ("Puis-je payer à l’année ?",
               "Oui. Tu paies 12 mois en une fois : 299,88 € pour Starter, soit 24,99 € par mois. "

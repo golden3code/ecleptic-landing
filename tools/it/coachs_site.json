@@ -243,7 +243,7 @@
   "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Cela concerne les séances, packs, abonnements, cours et factures réglées en ligne.": "Per sessioni, pacchetti, abbonamenti, corsi e fatture pagati tramite Ecleptic si applica una commissione di servizio dell’1 % oltre alle commissioni di Stripe.",
   "Y a-t-il un engagement ?": "C’è una durata minima?",
   "Non. Ton abonnement se renouvelle chaque mois. Tu peux résilier à tout moment et garder ton accès jusqu’à la fin de la période payée.": "No. L’abbonamento si rinnova ogni mese. Puoi disdire quando vuoi e mantieni l’accesso fino alla fine del periodo pagato.",
-  "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.": "No. Se disdici, l’abbonamento termina alla fine del periodo pagato.",
+  "Au mois, aucun : tu résilies quand tu veux et ton abonnement prend fin à la fin du mois payé. À l’année, tu paies 12 mois d’avance ; si tu résilies, il prend fin à la fin de l’année payée.": "Mensile: nessuno. Disdici quando vuoi e l’abbonamento termina alla fine del mese pagato. Annuale: paghi 12 mesi in anticipo; se disdici, termina alla fine dell’anno pagato.",
   "Séances": "Sessioni",
   "Agenda": "Agenda",
   "Factures": "Fatture",
