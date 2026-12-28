@@ -19,6 +19,9 @@ END = date(2027, 1, 31)
 # Nom, plafond, prix fondateur et prix public mensuels en centimes.
 PLANS = (("Starter", 10, 2499, 2999), ("Solo", 20, 3299, 3999),
          ("Pro", 40, 3999, 4799), ("Studio", None, 4499, 5399))
+# Prix à l’année des mêmes paliers, en centimes, facturés une fois par an : 12 fois le prix fondateur,
+# le même pour tous les coachs, pendant et après l’offre Fondateurs (décision du 28/12/2026).
+ANNUELS = (29988, 39588, 47988, 53988)
 FEATURES = (
     ("programmes", "Programmes", "Construis une semaine de séances et adapte-la à chaque élève.", "M7 7v10M4 10v4M17 7v10M20 10v4M7 12h10"),
     ("nutrition", "Nutrition", "Prépare un plan alimentaire à partir de tes recettes.", "M7.5 3.5v17M5 3.5v4a2.5 2.5 0 0 0 5 0v-4M17.5 20.5v-7H15q0-7 2.5-10z"),
@@ -40,7 +43,11 @@ APP_FAQ = ("Mes élèves doivent-ils payer ?",
            "Non. L’appli est gratuite pour eux. Ils choisissent les informations qu’ils partagent avec toi et peuvent retirer leur accord à tout moment.")
 CANCEL_FAQ = ("Y a-t-il un engagement ?",
               "Non. Si tu résilies, ton abonnement prend fin à la fin de la période payée.")
-FAQ_PRICING = (TRIAL_FAQ, CANCEL_FAQ, APP_FAQ, TEAM_FAQ, FEES_FAQ)
+# Les montants suivent ANNUELS (Starter) ; les catalogues des autres langues reprennent cette phrase.
+ANNUAL_FAQ = ("Puis-je payer à l’année ?",
+              "Oui. Tu paies 12 mois en une fois : 299,88 € pour Starter, soit 24,99 € par mois. "
+              "Ton prix reste bloqué tant que tu gardes le même palier.")
+FAQ_PRICING = (TRIAL_FAQ, ANNUAL_FAQ, CANCEL_FAQ, APP_FAQ, TEAM_FAQ, FEES_FAQ)
 FAQ_HOME = (
     (TRIAL_FAQ[0], "Dès l’envoi de ton dossier, tu as 15 jours pour tester Ecleptic sans carte bancaire. Tu peux suivre jusqu’à 5 élèves, puis 10 après validation de ta carte professionnelle."),
     (APP_FAQ[0], "Non. Tes élèves reçoivent tes séances et remplissent leurs bilans gratuitement dans l’appli Ecleptic. Chacun choisit ce qu’il partage avec toi et peut retirer son accord à tout moment."),
@@ -69,6 +76,25 @@ def redirect(lang, target, site, csp):
 def money(cents, lang="fr"):
     value = f"{cents // 100}.{cents % 100:02d}"
     return value.replace(".", ",") if lang == "fr" else value
+
+
+def euros(cents, lang="fr"):
+    """Un montant dans une phrase, écrit comme dans le reste de chaque langue du site."""
+    if lang == "en":
+        return "€" + money(cents, "en")
+    if lang in ("nl", "pt"):
+        return "€ " + money(cents)
+    return money(cents) + ("&nbsp;€" if lang == "fr" else " €")
+
+
+def phrase(texte, lang="fr", **montants):
+    """Phrase qui contient des prix : traduite d’abord par le catalogue de la langue, montants ensuite."""
+    if lang == "fr":
+        texte = texte.replace(" :", "&nbsp;:")
+    else:
+        import anglais_coachs
+        texte = anglais_coachs.libelle(texte, lang)
+    return texte.format(**{nom: euros(cents, lang) for nom, cents in montants.items()})
 
 
 def schema(site, path, title, faq, founders):
@@ -297,6 +323,35 @@ def prices(founders):
     return '<ul class="plans">' + "".join(cards) + '</ul>'
 
 
+def prices_annuels(founders, lang="fr"):
+    """À l’année : le douzième en grand, le prix public au mois barré pour tous, le total de l’année dessous.
+    La ligne « Au mois » sert sans script ; site.js la masque quand le choix apparaît."""
+    cards = []
+    for (name, cap, promo, public), total in zip(PLANS, ANNUELS):
+        mois, reste = divmod(total, 12)
+        assert not reste, (name, "prix annuel non divisible par 12")
+        limit = f"{cap} élèves" if cap else '<span role="img" aria-label="Élèves sans plafond">∞</span>'
+        au_mois = phrase("Au mois : {prix}", lang, prix=public)
+        if founders:
+            # Comme sur les comparatifs : site.js retire la première, la seconde reparaît.
+            offre = phrase("Au mois : {prix}, ou {fondateur} avec l’offre Fondateurs", lang, prix=public, fondateur=promo)
+            au_mois = f"<span data-founder>{offre}</span><span>{au_mois}</span>"
+        cards.append(f"""<li data-par-an="{money(total)}"><h3 class="label">{name}</h3><s>{money(public)} €</s>
+<strong>{money(mois)}<sup>€</sup></strong>
+<small>TTC par mois</small><p class="facture">{phrase("Facturé {total} une fois par an", lang, total=total)}</p>
+<p class="au-mois" data-sans-script>{au_mois}</p><div>{limit}</div></li>""")
+    return '<ul class="plans">' + "".join(cards) + '</ul>'
+
+
+def periodes():
+    """Le choix du rythme de paiement, à traits fins. site.js le montre et recoche l’année à chaque arrivée."""
+    choix = "".join(f"""<label class="periode">
+<input type="radio" name="periode" value="{valeur}"{' checked' if valeur == 'annee' else ''}>
+<span>{nom}</span></label>""" for valeur, nom in (("annee", "À l’année"), ("mois", "Au mois")))
+    return f"""<div class="periodes" role="radiogroup" aria-label="Facturation" hidden>
+{choix}<div class="curseur" aria-hidden="true"></div></div>"""
+
+
 GUARANTEES = """<ul class="guarantees"><li>15 jours d'essai, sans carte bancaire</li>
 <li>Sans engagement</li><li>Toutes les fonctions dans chaque palier</li></ul>"""
 CONDITIONS = """<p class="note" data-founder>Offre réservée aux coachs établis en France. Envoie ton dossier au plus tard le 31 janvier 2027
@@ -304,46 +359,57 @@ et abonne-toi sur le site avant la fin de ton essai. <a href="/cgv-coachs.html#4
 
 
 def debut_offre(founders):
-    """La grille reste lisible sans script et suit la bascule des tarifs de site.js."""
+    """Sans script, la grille montre l’année. Le choix « À l’année / Au mois » part de l’année à chaque
+    arrivée ; « Au mois » garde l’offre telle qu’avant, Fondateurs compris, et suit la bascule de site.js."""
     tranches = ("1 à 10", "10 à 20", "20 à 40", "40 et +")
     radios = "".join(f"""<label class="palier">
 <input type="radio" name="paliers" value="{i}" aria-label="{tranche} élèves"{' checked' if i == 0 else ''}>
 <span>{tranche}</span></label>""" for i, tranche in enumerate(tranches))
     titre = '<span data-founder><span class="ligne-offre">45&nbsp;jours</span><br><em class="ligne-offre">offerts.</em></span>' if founders else ""
     avant = '<s data-ancien data-founder><span data-barre></span>&nbsp;€</s>' if founders else ""
-    blocage = '<p class="duree" data-founder>Prix bloqué tant que tu restes abonné.</p>' if founders else ""
+    blocage = '<p class="duree" data-periode="mois" data-founder hidden>Prix bloqué tant que tu restes abonné.</p>' if founders else ""
     mention = """<span data-founder>Barré&nbsp;: le prix public. Offre réservée aux coachs établis en France, jusqu'au 31&nbsp;janvier&nbsp;2027. <a href="/cgv-coachs.html#4-bis-offre-fondateurs">CGV coachs, article 4 bis</a>. </span>""" if founders else ""
     return f"""<section id="offre">
 <img src="{asset(PRICING, 'offre/photo-barre.webp')}" alt="Gros plan sur les mains d’un athlète qui saisit une barre de soulevé de terre" fetchpriority="high">
 <div class="accroche"><p>En ce moment</p>
 <h1>{titre}<span><span class="ligne-offre">15&nbsp;jours</span><br><em class="ligne-offre">d’essai.</em></span></h1></div>
 <section class="formule" aria-labelledby="question">
+{periodes()}
 <h2 id="question">Combien d’élèves&nbsp;?</h2>
-<div class="grille-tarifs">{prices(founders)}</div>
+<div class="grille-tarifs"><div data-periode="annee">{prices_annuels(founders)}</div>
+<div data-periode="mois" hidden>{prices(founders)}</div></div>
 <div class="selecteur" hidden>
 <div role="radiogroup" aria-labelledby="question"><div class="paliers">
 {radios}<div class="trait" aria-hidden="true"></div></div></div>
 <div aria-live="polite" aria-atomic="true">
 <p class="nom"><span data-nom></span></p>
 <div class="prix"><strong><span data-prix></span><span class="euro">€</span></strong>
-<div class="mensuel">{avant}<span>TTC / mois</span></div></div>
+<div class="mensuel" data-periode="annee"><s><span class="lecteur">au lieu de </span><span data-public></span>&nbsp;€</s><span>TTC / mois</span><span class="facture"><span class="point" aria-hidden="true">&nbsp;·&nbsp;</span>facturé <span data-total></span>&nbsp;€ une fois par an</span></div>
+<div class="mensuel" data-periode="mois" hidden>{avant}<span>TTC / mois</span></div></div>
 </div></div>
 <div class="actions-accueil demarrage"><div>
 <a data-essai="haut" href="{TRIAL}">Démarrer gratuitement</a>
 <a href="{DEMO}">Je veux une démo&nbsp;!</a>
 </div></div>
+<p class="duree" data-periode="annee">Prix bloqué tant que tu gardes ce palier.</p>
 {blocage}
-<p class="mentions">{mention}TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
+<p class="mentions" data-periode="annee">À l’année&nbsp;: un seul paiement pour 12&nbsp;mois, renouvelé chaque année, résiliable pour la fin de la période payée. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
+<p class="mentions" data-periode="mois" hidden>{mention}TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
 </section></section>"""
 
 
-def debut_tarifs_international(founders):
+def debut_tarifs_international(founders, lang="en"):
+    """Même choix que la page française, sur deux grilles écrites : l’année d’abord, le mois tel qu’avant."""
     note = """<span data-founder>Prix fondateur jusqu’au 31 janvier 2027. Le prix public est barré.<br></span>""" if founders else ""
     return f"""<section class="wrap intro center"><p class="label">Offre</p>
 <h1>Un choix qui s'adapte<br>à ton nombre d'élèves.</h1>
 <p class="lead">Toutes les fonctions dans chaque palier.<br>Choisis selon le nombre d'élèves que tu suis.</p>
-{prices(founders)}<p class="note">{note} Prix TTC. TVA non applicable, art. 293 B du CGI.</p>
-{CONDITIONS if founders else ""}{cta("haut", hint=False)}{GUARANTEES}</section>"""
+{periodes()}
+<div data-periode="annee">{prices_annuels(founders, lang)}<p class="note">Prix bloqué tant que tu gardes ce palier.<br>
+À l’année : un seul paiement pour 12 mois, renouvelé chaque année, résiliable pour la fin de la période payée.<br>
+Prix TTC. TVA non applicable, art. 293 B du CGI.</p></div>
+<div data-periode="mois" hidden>{prices(founders)}<p class="note">{note} Prix TTC. TVA non applicable, art. 293 B du CGI.</p>
+{CONDITIONS if founders else ""}</div>{cta("haut", hint=False)}{GUARANTEES}</section>"""
 
 
 def offre_francaise(founders, inclus):
@@ -354,7 +420,7 @@ def offre_francaise(founders, inclus):
         f'<div><i style="--exercice:{i}"></i><span>{nom}</span><small>{distance}</small></div>'
         for i, (nom, distance) in enumerate(seance))
     reponses = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>"
-                         for q, a in (TRIAL_FAQ, APP_FAQ, FEES_FAQ, CANCEL_FAQ, TEAM_FAQ))
+                         for q, a in (TRIAL_FAQ, ANNUAL_FAQ, APP_FAQ, FEES_FAQ, CANCEL_FAQ, TEAM_FAQ))
     bonus = '<span data-founder>, puis 30 jours offerts si tu t’abonnes pendant l’essai</span>' if founders else ""
     fondateurs = f"""<section class="wrap section split story fondateurs" data-founder>
 <div class="copy"><p class="label">Offre Fondateurs</p>
@@ -442,7 +508,7 @@ def offre_francaise(founders, inclus):
     </div>
     <div class="texte-final">
       <h2 id="titre-formule">À toi de jouer.</h2>
-      <p class="prix-final" hidden><span data-montant></span>&nbsp;€ <span>TTC / mois</span></p>
+      <p class="prix-final" hidden><span data-montant></span>&nbsp;€ <span>TTC / mois</span><span class="total-final" data-periode="annee">Facturé <span data-total></span>&nbsp;€ une fois par an</span></p>
       <p class="rappel">15 jours sans carte bancaire{bonus}.</p>
       <div class="actions-accueil demarrage"><div>
 <a data-essai="bas" href="{TRIAL}">Démarrer gratuitement</a>
@@ -468,7 +534,7 @@ def pricing(founders, lang="fr"):
                 "Agendas Google et Outlook, Zapier", "L'appli de tes élèves, gratuite"]
     if lang == "fr":
         return offre_francaise(founders, included)
-    debut = debut_tarifs_international(founders)
+    debut = debut_tarifs_international(founders, lang)
     offer = f"""<section class="wrap section split story fondateurs" data-founder>
 <div class="copy"><p class="label">Offre Fondateurs</p>
 <h2>Prix bloqué.<br>45 jours offerts.</h2>

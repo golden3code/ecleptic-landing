@@ -1110,5 +1110,14 @@
   "Calculé par Ecleptic, même sans montre.": "Calculated by Ecleptic, even without a watch.",
   "Sport Map. Recherche par proximité.": "Sport Map. Find nearby coaches.",
   "Gemini réserve l’ajout d’applications personnalisées aux États-Unis.": "Adding custom apps to Gemini is only available in the US.",
-  "Conditions de Google ↗": "Google requirements ↗"
+  "Conditions de Google ↗": "Google requirements ↗",
+  "À l’année": "Yearly",
+  "Au mois": "Monthly",
+  "Facturé {total} une fois par an": "Billed {total} once a year",
+  "Au mois : {prix}": "Monthly: {prix}",
+  "Au mois : {prix}, ou {fondateur} avec l’offre Fondateurs": "Monthly: {prix}, or {fondateur} for Founders in France",
+  "Prix bloqué tant que tu gardes ce palier.": "Your rate stays locked while you keep this tier.",
+  "À l’année : un seul paiement pour 12 mois, renouvelé chaque année, résiliable pour la fin de la période payée.": "Yearly: one payment for 12 months, renewed every year. If you cancel, it ends after the paid period.",
+  "Puis-je payer à l’année ?": "Can I pay yearly?",
+  "Oui. Tu paies 12 mois en une fois : 299,88 € pour Starter, soit 24,99 € par mois. Ton prix reste bloqué tant que tu gardes le même palier.": "Yes. You pay for 12 months in one go: €299.88 for Starter in France, which works out at €24.99 a month. Your rate stays locked as long as you keep the same tier."
 }

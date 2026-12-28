@@ -360,6 +360,32 @@ body:has(.agrandissement[open]) { overflow:hidden }
 .plans li>div { margin-top:38px; width:100%; padding-top:26px; border-top:1px solid var(--line); font-size:24px; font-weight:300; line-height:30px }
 .plans li>div::before { content:""; display:block; margin:-31px auto 21px; width:9px; height:9px; border-radius:50%; background:currentColor }
 .plans span { font-size:42px; vertical-align:middle }
+/* À l’année : le total de l’année, puis le prix au mois pour la lecture sans script. */
+.plans .facture { margin-top:8px; font-size:13px; line-height:1.45; color:var(--text) }
+.plans .au-mois { margin-top:4px; font-size:12px; line-height:1.45; color:var(--muted) }
+.plans .au-mois span { font-size:inherit; vertical-align:baseline }
+.plans .au-mois [data-founder]+span { display:none }
+[data-periode][hidden],[data-sans-script][hidden] { display:none !important }
+/* Choix « À l’année / Au mois » : deux positions à traits fins, comme les paliers. */
+.periodes:not([hidden]) {
+  position:relative; display:grid; grid-template-columns:1fr 1fr; width:min(100%,300px);
+  margin:44px auto 0; border-bottom:1px solid var(--line);
+}
+.periode { position:relative; display:flex; align-items:center; justify-content:center; min-height:44px; cursor:pointer }
+.periode input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer }
+.periode span {
+  font-size:11px; font-weight:400; letter-spacing:.22em; text-transform:uppercase; white-space:nowrap;
+  color:var(--muted); border-radius:2px;
+}
+.periode:hover span,.periode input:checked+span { color:var(--ink) }
+.periode input:focus-visible+span { outline:2px solid var(--gold); outline-offset:6px }
+.curseur { position:absolute; left:0; bottom:-1px; width:50%; height:2px; background:var(--gold) }
+.periodes[data-choix="mois"] .curseur { transform:translateX(100%) }
+.periodes:not([hidden]) ~ [data-periode]>.plans { margin-top:48px }
+@media (prefers-reduced-motion:no-preference) {
+  .periode span { transition:color .2s }
+  .curseur { transition:transform .47s cubic-bezier(.21,.85,.25,1.095) }
+}
 .guarantees { margin-top:54px; flex-wrap:wrap; letter-spacing:.16em; gap:15px 32px; color:var(--text) }
 .guarantees li::before { content:"✓"; color:var(--gold); padding-right:10px }
 .included { display:grid; grid-template-columns:repeat(3,1fr); column-gap:48px }
@@ -442,6 +468,9 @@ html:not(.js) .chips { display:none }
   .plans small { grid-column:2; grid-row:3; text-align:right; font-size:10px; letter-spacing:.1em }
   .plans li>div { grid-column:1; grid-row:2; font-size:17px }
   .plans li>div::before { display:none }
+  .plans .facture,.plans .au-mois { grid-column:1/-1; text-align:right }
+  .periodes:not([hidden]) { margin-top:32px }
+  .periodes:not([hidden]) ~ [data-periode]>.plans { margin-top:28px }
   .rows li { gap:8px; padding-block:19px }
 
   .rows p { font-size:15px }

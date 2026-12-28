@@ -150,6 +150,32 @@
     });
   }
 
+  // Tarifs : « À l'année » est coché à chaque arrivée, retour arrière compris.
+  // « Au mois » ne se retient pas : ni stockage, ni cookie, ni adresse.
+  const periodes = document.querySelector(".periodes");
+  if (periodes) {
+    const radios = periodes.querySelectorAll("input");
+    const montrer = () => {
+      const periode = periodes.querySelector("input:checked").value;
+      periodes.dataset.choix = periode;
+      document.querySelectorAll("[data-periode]").forEach(bloc => {
+        bloc.hidden = bloc.dataset.periode !== periode;
+      });
+    };
+    const arriver = () => {
+      radios[0].checked = true;
+      montrer();
+    };
+    radios.forEach(radio => radio.addEventListener("change", montrer));
+    // Le choix remplace la mention du prix au mois écrite pour la lecture sans script.
+    document.querySelectorAll("[data-sans-script]").forEach(ligne => { ligne.hidden = true; });
+    periodes.hidden = false;
+    arriver();
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) arriver();
+    });
+  }
+
   const lang = document.documentElement.lang.slice(0, 2);
   // Entre minuit à Paris et la génération quotidienne, ne plus proposer l'offre expirée.
   const preview = location.hostname === "127.0.0.1" && new URLSearchParams(location.search).get("jour");
@@ -159,6 +185,8 @@
     document.querySelectorAll("[data-founder]").forEach(node => node.remove());
     const prices = hero?.dataset.prixPublics?.split(" ") || [];
     document.querySelectorAll(".plans li").forEach(plan => {
+      // À l'année, le prix barré reste le prix public au mois : seule la grille au mois change.
+      if (plan.closest('[data-periode="annee"]')) return;
       const old = plan.querySelector("s");
       const price = old.textContent.split(" ")[0];
       prices.push(price.replace(",", "."));

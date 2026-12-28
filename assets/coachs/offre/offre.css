@@ -89,6 +89,22 @@
 }
 #offre .mensuel>span { font-size:17px; word-spacing:.08em }
 #offre .duree { color:var(--text); line-height:1.5 }
+/* À l’année : le total suit « TTC / mois » s’il tient sur la ligne, sinon il passe dessous. */
+#offre .prix { container-type:inline-size }
+#offre .mensuel[data-periode="annee"] { flex-wrap:wrap; gap:0 }
+#offre .mensuel[data-periode="annee"] s { margin-right:18px }
+#offre .mensuel .facture { flex-basis:100% }
+#offre .mensuel .facture::first-letter { text-transform:uppercase }
+#offre .point { display:none }
+@container (min-width:520px) {
+  #offre .mensuel .facture { flex-basis:auto }
+  #offre .mensuel .facture::first-letter { text-transform:none }
+  #offre .point { display:inline }
+}
+#offre .lecteur { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+/* Le choix du rythme de paiement reprend le dessin des paliers, en plus discret. */
+#offre .formule .periodes:not([hidden]) { width:min(100%,260px); margin:0 0 calc(6px + .8 * var(--espace)) }
+#offre .periode span { font-family:var(--jakarta); font-weight:500; letter-spacing:.24em }
 
 #offre .demarrage { margin-top:calc(2 * var(--espace)); width:100% }
 #offre .demarrage>div { display:flex; align-items:center; justify-content:space-between; gap:12px }
@@ -149,6 +165,7 @@
   #offre .euro { font-size:calc(1em * 40 / 70) }
   #offre .mensuel { gap:14px }
   #offre .mensuel s { font-size:18px }
+  #offre .mensuel[data-periode="annee"] s { margin-right:14px }
   #offre .mensuel>span, #offre .duree { font-size:14px }
 
   #offre .demarrage { margin-top:calc(6px + .7 * var(--espace)) }
@@ -440,7 +457,8 @@
 .choix-final .duo-offre { grid-template-columns:minmax(0,1.04fr) minmax(0,1fr); gap:8% }
 .texte-final h2 { color:var(--cuivre); font-size:clamp(38px,4.6vw,67px) }
 .prix-final { font-weight:300; font-size:clamp(28px,2.4vw,36px); letter-spacing:-.03em; margin:24px 0 6px }
-.prix-final span:last-child { font-size:16px; letter-spacing:0; color:#f3dec9 }
+.prix-final>span:not([data-montant]) { font-size:16px; letter-spacing:0; color:#f3dec9 }
+.total-final { display:block; margin-top:4px }
 .rappel { margin-top:4px; max-width:39ch; color:#f4e3d3; font-weight:300; font-size:clamp(16px,1.34vw,19px); line-height:1.5; text-wrap:pretty }
 .texte-final .actions-accueil { margin-top:30px }
 .texte-final .demarrage a[data-essai] { width:min(100%,388px); min-height:clamp(60px,5.3vw,74px); font-size:clamp(19px,1.85vw,24px) }

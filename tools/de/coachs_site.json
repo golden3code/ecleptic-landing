@@ -1166,5 +1166,14 @@
   "Calculé par Ecleptic, même sans montre.": "Von Ecleptic berechnet, auch ohne Uhr.",
   "Sport Map. Recherche par proximité.": "Sport Map. Suche in der Nähe.",
   "Gemini réserve l’ajout d’applications personnalisées aux États-Unis.": "Eigene Apps lassen sich nur in den USA mit Gemini verbinden.",
-  "Conditions de Google ↗": "Voraussetzungen bei Google ↗"
+  "Conditions de Google ↗": "Voraussetzungen bei Google ↗",
+  "À l’année": "Jährlich",
+  "Au mois": "Monatlich",
+  "Facturé {total} une fois par an": "Jährlich abgerechnet: {total}",
+  "Au mois : {prix}": "Monatlich: {prix}",
+  "Au mois : {prix}, ou {fondateur} avec l’offre Fondateurs": "Monatlich: {prix}, mit dem Gründerangebot in Frankreich {fondateur}",
+  "Prix bloqué tant que tu gardes ce palier.": "Dein Preis bleibt gesichert, solange du diesen Tarif behältst.",
+  "À l’année : un seul paiement pour 12 mois, renouvelé chaque année, résiliable pour la fin de la période payée.": "Jährlich: eine Zahlung für 12 Monate, jedes Jahr verlängert. Nach einer Kündigung endet das Abo mit dem bezahlten Zeitraum.",
+  "Puis-je payer à l’année ?": "Kann ich jährlich zahlen?",
+  "Oui. Tu paies 12 mois en une fois : 299,88 € pour Starter, soit 24,99 € par mois. Ton prix reste bloqué tant que tu gardes le même palier.": "Ja. Du zahlst 12 Monate auf einmal: 299,88 € für Starter in Frankreich, also 24,99 € pro Monat. Dein Preis bleibt gesichert, solange du im selben Tarif bleibst."
 }
