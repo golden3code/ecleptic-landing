@@ -3388,7 +3388,7 @@ def llms_txt():
         out += ["- [%s](%s%s): %s" % (c["fr"]["title"], SITE, compare_path(c, "fr"), c["fr"]["description"]) for c in COMPARE]
     out.append("\n## Pour les coachs sportifs\n")
     out.append("- [Ecleptic Coach](%s/coachs/): logiciel pour coachs sportifs, essai de 15 jours sans carte en France." % SITE)
-    out.append("- [Tarifs](%s/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves." % SITE)
+    out.append("- [Tarifs](%s/coachs/tarifs/): quatre paliers TTC selon le nombre d'élèves, à l'année (prix bloqué tant que le coach garde son palier) ou au mois." % SITE)
     out.append("- [Comparateur de consoles coach](%s%s) — 14 logiciels de coaching sportif, 22 critères et tarifs selon l’effectif." % (SITE, C.COMPARATIF))
     if COACHS:
         out.append("- [Tous les guides](%s/coachs/guides/): guides sourcés pour les coachs sportifs indépendants." % SITE)

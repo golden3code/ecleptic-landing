@@ -169,7 +169,7 @@
 ## Pour les coachs sportifs
 
 - [Ecleptic Coach](https://ecleptic.health/coachs/): logiciel pour coachs sportifs, essai de 15 jours sans carte en France.
-- [Tarifs](https://ecleptic.health/coachs/tarifs/): quatre paliers mensuels TTC selon le nombre d'élèves.
+- [Tarifs](https://ecleptic.health/coachs/tarifs/): quatre paliers TTC selon le nombre d'élèves, à l'année (prix bloqué tant que le coach garde son palier) ou au mois.
 - [Comparateur de consoles coach](https://ecleptic.health/coachs/comparatifs/) — 14 logiciels de coaching sportif, 22 critères et tarifs selon l’effectif.
 - [Tous les guides](https://ecleptic.health/coachs/guides/): guides sourcés pour les coachs sportifs indépendants.
 - [Changer de logiciel de coaching sans perdre ses clients](https://ecleptic.health/coachs/changer-logiciel-coaching.html): Changer de logiciel de coaching sans perdre ses clients : préavis, export des données, paiements en cours et bascule par petits groupes, étape par étape.

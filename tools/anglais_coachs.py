@@ -145,6 +145,8 @@ def structure(graph, site, lang="en"):
             obj["url"] = site + chemin(C.HOME, lang)
             for offer in obj["offers"]:
                 offer["name"] = offer["name"].replace("Fondateur", "Founder" if lang == "en" else libelle("Fondateur", lang))
+                for periode in ("À l’année", "Au mois"):
+                    offer["name"] = offer["name"].replace(periode, libelle(periode, lang))
                 offer["url"] = site + chemin(C.PRICING, lang)
                 offer["eligibleRegion"] = "FR"
         if obj["@type"] == "CollectionPage" and obj["url"] == site + C.COMPARATIF:

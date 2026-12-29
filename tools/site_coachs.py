@@ -55,7 +55,7 @@ FAQ_HOME = (
     ("Que puis-je reprendre de mon ancien logiciel ?", "Tes contacts. Avant même de t’inscrire, tu peux repérer les doublons dans ton fichier CSV. Importe ensuite tes contacts comme prospects et choisis qui inviter. Les programmes, paiements et historiques ne sont pas transférés."),
     (TEAM_FAQ[0], "Studio couvre un seul coach, sans plafond d’élèves dans les limites d’un usage raisonnable. Pour travailler à plusieurs, chaque coach peut garder son abonnement ou bénéficier d’un siège de l’offre Équipe."),
     (FEES_FAQ[0], "Sur chaque paiement encaissé via Ecleptic, tu paies 1 % de frais de service en plus des frais Stripe. Si tu rembourses un élève, Ecleptic te restitue la part correspondante de ses frais de service."),
-    (CANCEL_FAQ[0], "Non. Ton abonnement se renouvelle chaque mois. Tu peux résilier à tout moment et garder ton accès jusqu’à la fin de la période payée."),
+    CANCEL_FAQ,
 )
 
 
@@ -114,12 +114,20 @@ def schema(site, path, title, faq, founders):
         items.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
             for q, a in faq]})
-        offers = []
+        def periode(cents, unite):
+            # Prix d’un abonnement : pour un mois (MON) ou pour une année (ANN), codes UN/CEFACT.
+            return {"@type": "UnitPriceSpecification", "price": money(cents, "en"), "priceCurrency": "EUR",
+                    "referenceQuantity": {"@type": "QuantitativeValue", "value": 1, "unitCode": unite}}
+        # L’année d’abord, comme sur la page des tarifs ; même prix pour tous, pendant et après l’offre Fondateurs.
+        offers = [{"@type": "Offer", "name": name + " · À l’année", "url": site + PRICING, "priceCurrency": "EUR",
+                   "price": money(total, "en"), "priceSpecification": periode(total, "ANN")}
+                  for (name, *_), total in zip(PLANS, ANNUELS)]
         for name, _, promo, public in PLANS:
-            offer = {"@type": "Offer", "name": name, "url": site + PRICING,
-                     "priceCurrency": "EUR", "price": money(promo if founders else public, "en")}
+            prix = promo if founders else public
+            offer = {"@type": "Offer", "name": name + " · Au mois", "url": site + PRICING,
+                     "priceCurrency": "EUR", "price": money(prix, "en"), "priceSpecification": periode(prix, "MON")}
             if founders:
-                offer.update(priceValidUntil=END.isoformat(), eligibleRegion="FR", name=name + " Fondateur")
+                offer.update(priceValidUntil=END.isoformat(), eligibleRegion="FR", name=name + " Fondateur · Au mois")
             offers.append(offer)
         items.append({"@context": "https://schema.org", "@type": "SoftwareApplication",
                       "name": "Ecleptic Coach", "applicationCategory": "BusinessApplication",
