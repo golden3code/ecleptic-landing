@@ -105,6 +105,7 @@
 ### Humeur
 
 - [Thème Humeur](https://ecleptic.health/articles/humeur/): Stress, anxiété, cortisol, cohérence cardiaque, irritabilité : ce que le mental fait à ta récupération, et les leviers simples qui aident vraiment au quotidien.
+- [Burn-out : les signes avant-coureurs à surveiller](https://ecleptic.health/articles/burn-out-signes-avant-coureurs.html): Burn-out : les signes avant-coureurs à surveiller, de l'épuisement au cynisme en passant par le sommeil dégradé, et pourquoi consulter tôt change tout.
 - [Déprime hivernale : la luminothérapie, ça marche ?](https://ecleptic.health/articles/depression-saisonniere-luminotherapie.html): Déprime hivernale : la luminothérapie marche-t-elle ? Horloge biologique, lampe à 10 000 lux le matin, lumière naturelle, précautions : ce que dit la science.
 - [Cortisol : comment faire baisser le stress chronique ?](https://ecleptic.health/articles/cortisol-comment-le-faire-baisser.html): Le cortisol n'est pas l'ennemi : le vrai problème est son élévation chronique. Sommeil, sport à dose juste, respiration — les leviers réels et les arnaques.
 - [Cohérence cardiaque : la respiration qui calme le stress](https://ecleptic.health/articles/coherence-cardiaque-respiration.html): Respirer à six cycles par minute pendant cinq minutes calme le système nerveux et fait monter ta HRV. Le schéma 5-5, pourquoi ça marche et quand l'utiliser.
@@ -457,6 +458,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Mood
 
+- [Burnout: the early warning signs to watch for](https://ecleptic.health/en/journal/burnout-warning-signs.html): The early warning signs of burnout to watch for, from exhaustion and cynicism to disrupted sleep, and why getting help early makes all the difference.
 - [Winter blues: does light therapy really work?](https://ecleptic.health/en/journal/seasonal-depression-light-therapy.html): Does light therapy work for winter blues and seasonal depression? Body clock, a 10,000 lux lamp in the morning, daylight, precautions: what science says.
 - [Cortisol: how to lower it and ease chronic stress](https://ecleptic.health/en/journal/how-to-lower-cortisol.html): Cortisol isn't the enemy: the real problem is chronic elevation. Sleep, the right dose of exercise, slow breathing — the levers that work, and the scams.
 - [Resonance breathing: a breathing exercise that calms stress](https://ecleptic.health/en/journal/resonance-breathing-for-stress.html): Breathing at six breaths per minute for five minutes calms your nervous system and raises your HRV. The 5-5 pattern, why it works and when to use it.
