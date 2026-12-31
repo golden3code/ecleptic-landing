@@ -125,6 +125,7 @@
 ### Énergie
 
 - [Thème Énergie](https://ecleptic.health/articles/energie/): Fatigue constante, coup de barre après manger, sieste, carence en fer, glycémie : comprendre d'où vient ta fatigue et retrouver une énergie stable toute la journée.
+- [Vitamine D et fatigue : faut-il se supplémenter ?](https://ecleptic.health/articles/vitamine-d-fatigue.html): Vitamine D et fatigue : la carence est fréquente en hiver, mais ses symptômes sont flous. Pourquoi doser avant de se supplémenter, et sur avis médical.
 - [Comment avoir plus d'énergie le matin ?](https://ecleptic.health/articles/comment-avoir-plus-d-energie-le-matin.html): Comment avoir plus d'énergie le matin : lever fixe, lumière du jour, verre d'eau, café décalé, mouvement et petit-déjeuner protéiné. La routine qui marche.
 - [Carence en fer : le premier suspect de la fatigue](https://ecleptic.health/articles/carence-en-fer-fatigue.html): Cause nutritionnelle nº1 de fatigue, surtout chez les femmes et les coureurs. Pourquoi doser la ferritine et ne jamais te supplémenter seul en fer.
 - [Coup de barre après manger : pourquoi, et comment l'éviter ?](https://ecleptic.health/articles/coup-de-barre-apres-manger.html): Le creux de début d'après-midi est d'abord circadien, il existe même sans déjeuner, puis un repas lourd et sucré l'aggrave. Comment vraiment l'éviter.
@@ -476,6 +477,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Energy
 
+- [Vitamin D and fatigue: should you take a supplement?](https://ecleptic.health/en/journal/vitamin-d-and-fatigue.html): Vitamin D and fatigue: deficiency is common in winter, but its symptoms are vague. Why you test before you supplement, and only with your doctor's advice.
 - [How to have more energy in the morning](https://ecleptic.health/en/journal/how-to-have-more-energy-in-the-morning.html): How to have more energy in the morning: a fixed wake time, daylight, a glass of water, delayed coffee, movement and a protein breakfast. The routine that works.
 - [Iron deficiency: the first suspect behind your fatigue](https://ecleptic.health/en/journal/iron-deficiency-fatigue.html): The No. 1 nutritional cause of fatigue, especially in women and runners. Why you should test your ferritin, and never take iron supplements on your own.
 - [Tired after eating: why it happens, and how to avoid it](https://ecleptic.health/en/journal/tired-after-eating.html): The early-afternoon slump is circadian first (it happens even without lunch), and a heavy, sugary meal makes it worse. How to actually avoid it.

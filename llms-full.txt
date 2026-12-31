@@ -1282,6 +1282,94 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Vitamine D et fatigue : faut-il se supplémenter ?
+
+URL : https://ecleptic.health/articles/vitamine-d-fatigue.html
+Thème : Énergie · Auteur : Auguste Phily-Priou · Publié le 2026-12-31
+
+Vitamine D et fatigue : la carence est fréquente en hiver, mais ses symptômes sont flous. Pourquoi doser avant de se supplémenter, et sur avis médical.
+
+La réponse courte : **pas à l'aveugle**. Le manque de vitamine D est très fréquent en fin d'hiver sous nos latitudes, et une vraie carence peut participer à la fatigue et aux douleurs musculaires. Mais ces symptômes sont **non spécifiques** : ils ont bien d'autres causes possibles. La bonne démarche est d'en parler à ton médecin, qui jugera si un **dosage sanguin** est utile ; la **supplémentation**, elle, se décide avec lui, jamais au hasard.
+
+Prendre des gouttes « au cas où » parce qu'on est fatigué en février est tentant. C'est pourtant la mauvaise porte d'entrée : plus n'est pas mieux, et l'excès existe.
+
+## À quoi sert la vitamine D ?
+
+Malgré son nom, elle fonctionne presque comme une hormone : ton corps la fabrique lui-même, à partir de la peau exposée au soleil. Ses rôles les mieux établis :
+
+- **Les os :** elle permet d'absorber le calcium et le phosphore de l'alimentation, indispensables à la solidité du squelette.
+
+- **Les muscles :** elle participe à leur bon fonctionnement, et une carence marquée peut se traduire par une faiblesse et des douleurs.
+
+- **L'immunité :** elle intervient dans le système immunitaire, même si l'intérêt d'en prendre sans carence reste débattu.
+
+## Pourquoi en manque-t-on en hiver ?
+
+Parce que l'essentiel de ta vitamine D vient du soleil, plus précisément des UVB. Or de l'automne à la fin de l'hiver, en France et plus au nord, le soleil est trop bas pour que la peau en fabrique vraiment. Une étude de référence l'a mesuré : à Boston, à peu près à la latitude de Marseille, la peau ne produit plus rien de novembre à février ; à Edmonton, plus au nord que Lille, d'octobre à mars. Tu vis sur tes réserves de l'été, qui s'épuisent au fil des mois. Et la vitre ne t'aide pas : le verre arrête les UVB, donc le soleil derrière une fenêtre ne produit rien.
+
+À l'échelle européenne, une analyse standardisée de 2016 portant sur près de 56 000 personnes trouve 13 % de taux très bas (sous 30 nmol/l, le seuil de la carence) sur l'année, près de 18 % en hiver, et 40 % de taux sous 50 nmol/l. Certains profils sont plus exposés : **peau foncée**, **personnes âgées**, travail en intérieur, vêtements très couvrants, **surpoids**, grossesse. Cumuler plusieurs de ces facteurs rend l'insuffisance très probable en fin d'hiver.
+
+## Quels symptômes d'une carence en vitamine D ?
+
+C'est là que ça se complique : le plus souvent, **aucun**. Une insuffisance modérée passe en général inaperçue. Quand la carence est marquée, elle peut donner :
+
+- **Une fatigue diffuse :** sans cause évidente, qui ne cède pas au repos.
+
+- **Une faiblesse musculaire :** par exemple du mal à monter les escaliers ou à te relever d'une chaise.
+
+- **Des douleurs :** osseuses ou musculaires, mal localisées.
+
+Aucun de ces signes n'est propre à la vitamine D. En hiver, fatigue et douleurs s'expliquent aussi par des nuits trop courtes, moins de lumière, moins d'activité ou une autre carence : le fer, en particulier, est un suspect tout aussi fréquent, surtout chez les femmes et les coureurs ([voir la carence en fer](https://ecleptic.health/articles/carence-en-fer-fatigue.html)). D'où l'intérêt de ne pas t'auto-diagnostiquer.
+
+## Faut-il faire un dosage avant de se supplémenter ?
+
+La règle est simple : **c'est le médecin qui décide**. Le dosage sanguin de la vitamine D n'est pas systématique, et la Haute Autorité de santé ne lui reconnaît pas d'utilité en routine : ton médecin juge s'il est utile selon ton profil et tes symptômes, et c'est lui qui fixe, s'il le faut, la forme, la dose et la durée de la supplémentation.
+
+Pourquoi tant de prudence pour une « simple vitamine » ? Parce qu'elle se stocke dans le corps : en excès, elle fait monter le calcium dans le sang, avec des conséquences réelles sur les reins et le cœur. Les intoxications viennent de compléments mal utilisés, jamais du soleil : selon l'EFSA, seuls les utilisateurs réguliers de compléments fortement dosés risquent de dépasser la limite de sécurité, et au soleil la peau plafonne d'elle-même sa production. Quant à l'énergie, un essai suisse contre placebo a bien vu la fatigue reculer après correction d'une carence, mais chez des adultes carencés : rien ne permet d'étendre ce bénéfice à ceux qui ne le sont pas.
+
+## Soleil et alimentation : que peux-tu faire toi-même ?
+
+- **Le soleil de la belle saison :** des expositions courtes et régulières, bras et visage découverts, reconstituent tes réserves. Jamais jusqu'au coup de soleil, qui n'apporte rien de plus et abîme la peau.
+
+- **Les poissons gras :** sardine, maquereau, hareng et saumon sont les meilleures sources alimentaires, avec le jaune d'œuf. Le repère classique, du poisson deux fois par semaine dont un poisson gras, aide, même si l'assiette seule couvre rarement les besoins en hiver.
+
+- **La lumière du matin :** elle règle ton horloge et c'est la base pour [avoir plus d'énergie le matin](https://ecleptic.health/articles/comment-avoir-plus-d-energie-le-matin.html), mais en hiver elle ne fabrique pas de vitamine D. Même chose pour la [luminothérapie](https://ecleptic.health/articles/depression-saisonniere-luminotherapie.html) : ses lampes filtrent les UV, elle agit sur l'humeur, pas sur tes réserves.
+
+Et si ta fatigue persiste plusieurs semaines, ne cherche pas le coupable dans une seule vitamine : fais le tour des [causes d'une fatigue constante](https://ecleptic.health/articles/toujours-fatigue-causes.html) et consulte.
+
+## Ce qu'il faut retenir
+
+- L'insuffisance en vitamine D est fréquente en fin d'hiver sous nos latitudes, car la peau n'en fabrique presque plus.
+
+- Ses symptômes (fatigue, faiblesse, douleurs) sont flous et partagés avec bien d'autres causes : pas d'auto-diagnostic.
+
+- Dosage et supplémentation se décident avec le médecin ; au quotidien, soleil de la belle saison et poissons gras.
+
+## Questions fréquentes
+
+### Le manque de vitamine D peut-il fatiguer ?
+
+Une carence marquée peut participer à la fatigue, avec faiblesse et douleurs musculaires. Mais ces signes sont non spécifiques et une insuffisance modérée passe souvent inaperçue : seul un bilan, décidé avec ton médecin, permet de trancher.
+
+### Peut-on prendre de la vitamine D sans ordonnance ?
+
+C'est déconseillé sans avis médical. La vitamine D se stocke dans le corps, et un excès, presque toujours dû à des compléments, peut faire monter le calcium dans le sang. Le médecin juge si un dosage est utile et fixe, le cas échéant, la dose et la durée.
+
+### Quels aliments sont riches en vitamine D ?
+
+Surtout les poissons gras comme la sardine, le maquereau, le hareng ou le saumon, ainsi que le jaune d'œuf et certains produits enrichis. L'alimentation couvre rarement à elle seule les besoins en hiver : la principale source reste la peau exposée au soleil à la belle saison.
+
+## Sources
+
+- Cashman KD, Dowling KG, Škrabáková Z, et al. Vitamin D deficiency in Europe: pandemic? *Am J Clin Nutr*. 2016. — https://doi.org/10.3945/ajcn.115.120873
+- Webb AR, Kline L, Holick MF. Influence of season and latitude on the cutaneous synthesis of vitamin D3: exposure to winter sunlight in Boston and Edmonton will not promote vitamin D3 synthesis in human skin. *J Clin Endocrinol Metab*. 1988. — https://doi.org/10.1210/jcem-67-2-373
+- Holick MF, MacLaughlin JA, Doppelt SH. Regulation of cutaneous previtamin D3 photosynthesis in man: skin pigment is not an essential regulator. *Science*. 1981. — https://doi.org/10.1126/science.6256855
+- Haute Autorité de santé. Utilité clinique du dosage de la vitamine D. Rapport d'évaluation. 2013. — https://www.has-sante.fr/jcms/c_1356838/fr/utilite-clinique-du-dosage-de-la-vitamine-d-rapport-d-evaluation
+- Nowak A, Boesch L, Andres E, et al. Effect of vitamin D3 on self-perceived fatigue: a double-blind randomized placebo-controlled trial. *Medicine (Baltimore)*. 2016. — https://doi.org/10.1097/MD.0000000000005353
+- EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA). Scientific opinion on the tolerable upper intake level for vitamin D, including the derivation of a conversion factor for calcidiol monohydrate. *EFSA J*. 2023. — https://doi.org/10.2903/j.efsa.2023.8145
+
+---
+
 # Burn-out : les signes avant-coureurs à surveiller
 
 URL : https://ecleptic.health/articles/burn-out-signes-avant-coureurs.html
@@ -2205,7 +2293,7 @@ Le principe : recréer la lumière intense d'un matin d'été. Des cellules spé
 
 Côté efficacité, une méta-analyse de 2020 (19 essais randomisés) confirme qu'elle fait mieux qu'une lumière placebo, avec un effet de taille petite à moyenne et des essais souvent modestes. Dans l'essai canadien CAN-SAD (2006, 96 patients), 30 minutes à 10 000 lux chaque matin ont fait aussi bien qu'un antidépresseur au bout de 8 semaines (67 % de patients répondeurs dans les deux groupes), avec une amélioration plus nette dès la première semaine.
 
-Précision utile : les lampes filtrent les UV, elles ne font donc pas fabriquer de vitamine D. C'est un sujet distinct, à voir du côté de la vitamine D et la fatigue.
+Précision utile : les lampes filtrent les UV, elles ne font donc pas fabriquer de vitamine D. C'est un sujet distinct, à voir du côté de la [vitamine D et la fatigue](https://ecleptic.health/articles/vitamine-d-fatigue.html).
 
 ## Comment faire une séance de luminothérapie ?
 
