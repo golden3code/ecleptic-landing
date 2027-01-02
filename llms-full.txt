@@ -1282,6 +1282,96 @@ Ecleptic est un outil de bien-être, pas un dispositif médical : il ne pose auc
 
 ---
 
+# Mélatonine : est-ce vraiment efficace pour dormir ?
+
+URL : https://ecleptic.health/articles/melatonine-efficace-pour-dormir.html
+Thème : Sommeil · Auteur : Auguste Phily-Priou · Publié le 2027-01-02
+
+La mélatonine est-elle efficace pour dormir ? Signal de nuit plus que somnifère, elle aide surtout en cas de décalage horaire. Effets, limites et précautions.
+
+La réponse courte : **oui, mais pas comme tu le crois**. La mélatonine n'est pas un somnifère : c'est l'hormone qui annonce la nuit à ton organisme. Sous forme de complément, elle aide surtout quand ton horloge est décalée — **décalage horaire**, endormissement naturellement très tardif — et bien moins face à une insomnie classique, où son effet moyen reste modeste.
+
+Avant d'en acheter, rappelle-toi que ton corps en fabrique déjà. Le premier levier, gratuit, consiste à ne plus freiner ta propre production.
+
+## La mélatonine, c'est quoi exactement ?
+
+C'est une hormone sécrétée par une petite glande du cerveau, la glande pinéale, **quand la lumière baisse**. Sa production démarre en soirée, environ deux heures avant ton endormissement habituel, culmine au milieu de la nuit et s'effondre au matin. Son message tient en une phrase : « il fait nuit, prépare-toi à dormir ».
+
+Elle ne t'assomme pas. Elle **donne l'heure** à ton horloge interne, qui déclenche ensuite toute la cascade du sommeil : baisse de la température, ralentissement, somnolence. Un chef d'orchestre, pas un interrupteur.
+
+## La mélatonine fait-elle vraiment dormir ?
+
+Pour la plupart des gens qui dorment mal, l'effet est **réel mais faible** : une méta-analyse de 2013 (19 études, 1 683 participants) mesure en moyenne un endormissement plus rapide de 7 minutes et 8 minutes de sommeil en plus. C'est pourquoi l'American Academy of Sleep Medicine suggère de ne pas l'utiliser contre l'insomnie chronique de l'adulte (2017). Si ton problème vient du stress, de la caféine, d'une chambre surchauffée ou des écrans jusqu'à minuit, la mélatonine ne corrigera rien. Il faut traiter la cause, et les [techniques pour s'endormir rapidement](https://ecleptic.health/articles/s-endormir-rapidement.html) font bien mieux.
+
+Là où elle brille, c'est quand ton problème est un problème d'**horaire**, pas de sommeil.
+
+## Dans quels cas la mélatonine est-elle utile ?
+
+- **Le décalage horaire :** c'est l'usage le mieux documenté. Dans une revue Cochrane (2002), 9 essais sur 10 montrent qu'elle réduit le jet lag après un vol d'au moins cinq fuseaux horaires, surtout vers l'est. Elle aide l'horloge à se recaler plus vite, en complément de la lumière, qui reste le [levier nº1 contre le jet lag](https://ecleptic.health/articles/decalage-horaire-que-faire.html).
+
+- **L'endormissement très tardif :** certaines personnes ont une horloge décalée et ne trouvent pas le sommeil avant 2 ou 3 heures du matin, malgré tous leurs efforts. Un médecin peut alors proposer la mélatonine pour avancer leur rythme.
+
+- **Le travail de nuit :** les résultats sont plus mitigés ; l'obscurité le jour et la régularité priment.
+
+Dans tous les cas, le **moment de la prise compte plus que la quantité**. Mal placée, la mélatonine peut même décaler ton horloge dans le mauvais sens : prise trop tôt dans la journée, note la même revue, elle retarde l'adaptation à l'heure locale. C'est pour ça que le bon usage se définit avec un médecin ou un pharmacien, pas à l'instinct.
+
+## Quels sont les effets secondaires de la mélatonine ?
+
+Vendue librement comme complément alimentaire, la mélatonine a l'air anodine. Elle ne l'est pas tout à fait :
+
+- **Des effets indésirables** sont possibles : l'Anses, l'agence sanitaire française, en a recensé 90 cas en 2018, avec maux de tête, vertiges, somnolence, cauchemars, irritabilité ou nausées. Prudence au volant si tu te sens groggy.
+
+- **Des publics à protéger :** l'Anses déconseille ces compléments aux femmes enceintes ou allaitantes, aux enfants et adolescents, aux personnes atteintes de maladies inflammatoires ou auto-immunes, et à toute personne dont l'activité exige une vigilance soutenue. En cas d'épilepsie, d'asthme, de troubles de l'humeur ou de traitement en cours, demande d'abord l'avis d'un médecin.
+
+- **Des interactions** avec certains médicaments, notamment ceux qui agissent sur la coagulation ou sur le système nerveux.
+
+- **Une qualité inégale :** une analyse de 2017 portant sur une trentaine de compléments a mesuré des teneurs allant de 83 % de moins à 478 % de plus que l'étiquette.
+
+La règle est simple : pas d'automédication au long cours. Ton pharmacien ou ton médecin tiendra compte de ta situation et de tes traitements. Et si tes difficultés de sommeil durent depuis des semaines, c'est une consultation qu'il te faut, pas un flacon.
+
+## Comment augmenter sa mélatonine naturellement ?
+
+- **Lumière vive le matin :** sortir dans la première heure après le lever cale ton horloge, donc l'heure à laquelle la mélatonine monte le soir.
+
+- **Lumière douce le soir :** la lumière freine sa sécrétion. Dans une étude de 2011 sur 116 volontaires, un simple éclairage de pièce avant le coucher retardait sa montée chez 99 % d'entre eux et raccourcissait sa sécrétion d'environ 90 minutes. Tamise la pièce et baisse les écrans la dernière heure : [l'intensité compte plus que la seule lumière bleue](https://ecleptic.health/articles/lumiere-bleue-ecrans-avant-de-dormir.html).
+
+- **Le noir complet la nuit :** rideaux occultants ou masque de sommeil.
+
+- **Des horaires réguliers :** ton horloge anticipe ce qui se répète, et la mélatonine arrive alors pile au bon moment. C'est tout l'intérêt de [se coucher à la même heure](https://ecleptic.health/articles/se-coucher-meme-heure-regularite.html).
+
+## Ce qu'il faut retenir
+
+- La mélatonine est un signal d'horloge, pas un somnifère : son effet sur l'insomnie classique est faible.
+
+- Elle sert surtout en cas de décalage horaire ou d'endormissement très tardif, et le moment de la prise compte plus que la quantité.
+
+- Pas d'automédication au long cours : avis d'un médecin ou d'un pharmacien, et d'abord lumière le matin, pénombre le soir.
+
+## Questions fréquentes
+
+### La mélatonine est-elle dangereuse ?
+
+Elle est généralement bien tolérée à court terme, mais elle n'est pas anodine : somnolence le lendemain, maux de tête ou vertiges sont possibles, et elle peut interagir avec certains médicaments. Elle est déconseillée notamment aux femmes enceintes ou allaitantes et aux enfants : demande conseil à un pharmacien ou à un médecin.
+
+### La mélatonine rend-elle dépendant ?
+
+En l'état des connaissances, elle n'entraîne pas la dépendance des somnifères classiques. Mais elle ne traite pas la cause d'un mauvais sommeil et les données sur un usage prolongé restent limitées : mieux vaut en parler à un professionnel de santé que d'en prendre chaque soir par habitude.
+
+### Quelle différence entre mélatonine et somnifère ?
+
+Un somnifère agit directement sur le cerveau pour provoquer le sommeil ; la mélatonine transmet un signal d'horloge qui indique que c'est la nuit. C'est pour ça qu'elle aide peu dans l'insomnie classique, et davantage quand l'horloge est décalée. Dans les deux cas, l'avis d'un médecin ou d'un pharmacien s'impose.
+
+## Sources
+
+- Ferracioli-Oda E, Qawasmi A, Bloch MH. Meta-analysis: melatonin for the treatment of primary sleep disorders. *PLoS One*. 2013. — https://doi.org/10.1371/journal.pone.0063773
+- Sateia MJ, Buysse DJ, Krystal AD, Neubauer DN, Heald JL. Clinical Practice Guideline for the Pharmacologic Treatment of Chronic Insomnia in Adults: An American Academy of Sleep Medicine Clinical Practice Guideline. *J Clin Sleep Med*. 2017. — https://doi.org/10.5664/jcsm.6470
+- Herxheimer A, Petrie KJ. Melatonin for the prevention and treatment of jet lag. *Cochrane Database Syst Rev*. 2002. — https://doi.org/10.1002/14651858.CD001520
+- Anses. L'Anses recommande à certaines populations d'éviter la consommation de compléments alimentaires contenant de la mélatonine. 2018. — https://www.anses.fr/fr/content/lanses-recommande-certaines-populations-deviter-la-consommation-de-complements-alimentaires
+- Erland LA, Saxena PK. Melatonin Natural Health Products and Supplements: Presence of Serotonin and Significant Variability of Melatonin Content. *J Clin Sleep Med*. 2017. — https://doi.org/10.5664/jcsm.6462
+- Gooley JJ, Chamberlain K, Smith KA, et al. Exposure to room light before bedtime suppresses melatonin onset and shortens melatonin duration in humans. *J Clin Endocrinol Metab*. 2011. — https://doi.org/10.1210/jc.2010-2098
+
+---
+
 # Vitamine D et fatigue : faut-il se supplémenter ?
 
 URL : https://ecleptic.health/articles/vitamine-d-fatigue.html
@@ -2145,7 +2235,7 @@ Et si ton esprit tourne en boucle, note sur papier ce qui te préoccupe et ce qu
 
 ## Faut-il prendre un somnifère pour s'endormir ?
 
-Pas pour t'endormir plus vite au quotidien. Les somnifères sont des médicaments prescrits par un médecin, en principe **sur une courte durée**, quatre semaines au plus en règle générale selon la recommandation européenne de 2023 : ils exposent à l'accoutumance, à la dépendance et à une somnolence le lendemain, et ils ne traitent pas la cause. La mélatonine, elle, n'est pas un somnifère mais un signal d'horloge, utile dans des cas précis : on fait le point sur son efficacité réelle.
+Pas pour t'endormir plus vite au quotidien. Les somnifères sont des médicaments prescrits par un médecin, en principe **sur une courte durée**, quatre semaines au plus en règle générale selon la recommandation européenne de 2023 : ils exposent à l'accoutumance, à la dépendance et à une somnolence le lendemain, et ils ne traitent pas la cause. La mélatonine, elle, n'est pas un somnifère mais un signal d'horloge, utile dans des cas précis : [on fait le point sur son efficacité réelle](https://ecleptic.health/articles/melatonine-efficace-pour-dormir.html).
 
 Si tu mets régulièrement plus d'une demi-heure à t'endormir, plusieurs soirs par semaine depuis des semaines, et que tes journées en pâtissent, parles-en à un médecin. Même chose si tu ronfles fort ou te réveilles épuisé malgré des nuits complètes : une insomnie ou un trouble du sommeil se prennent en charge.
 

@@ -31,6 +31,7 @@
 ### Sommeil
 
 - [Thème Sommeil](https://ecleptic.health/articles/sommeil/): Durée idéale, sommeil profond, café, écrans, réveils nocturnes : des articles courts et sourcés pour comprendre ton sommeil et mieux dormir dès ce soir.
+- [Mélatonine : est-ce vraiment efficace pour dormir ?](https://ecleptic.health/articles/melatonine-efficace-pour-dormir.html): La mélatonine est-elle efficace pour dormir ? Signal de nuit plus que somnifère, elle aide surtout en cas de décalage horaire. Effets, limites et précautions.
 - [Comment s'endormir rapidement : les techniques qui marchent](https://ecleptic.health/articles/s-endormir-rapidement.html): Comment s'endormir rapidement : respiration lente, règle des 20 minutes, chambre fraîche, écrans coupés. Les techniques qui marchent vraiment, sans somnifère.
 - [Se réveiller à 3h du matin : causes et solutions](https://ecleptic.health/articles/se-reveiller-la-nuit-3h-du-matin.html): Se réveiller la nuit est normal ; ne pas se rendormir, non. Alcool, stress, chaleur, anxiété du sommeil : les vraies causes du réveil de 3 h, et quoi faire.
 - [Écrans avant de dormir : la lumière bleue est-elle vraiment un problème ?](https://ecleptic.health/articles/lumiere-bleue-ecrans-avant-de-dormir.html): La lumière vive du soir retarde bien l'endormissement — mais la stimulation mentale des écrans compte autant. Ce qui marche vraiment, sans les gadgets.
@@ -392,6 +393,7 @@ The whole site is also available in English (visitors outside French-speaking co
 
 ### Sleep
 
+- [Melatonin: does it really work for sleep?](https://ecleptic.health/en/journal/does-melatonin-work-for-sleep.html): Does melatonin really work for sleep? More a nighttime signal than a sleeping pill, it helps most with jet lag. Its effects, limits and precautions.
 - [How to fall asleep fast: the techniques that work](https://ecleptic.health/en/journal/how-to-fall-asleep-fast.html): How to fall asleep fast: slow breathing, the 20-minute rule, a cool bedroom, screens off. The techniques that really work, no sleeping pills needed.
 - [Waking up at 3 a.m.: causes and how to get back to sleep](https://ecleptic.health/en/journal/waking-up-at-3am.html): Waking up at night is normal; not getting back to sleep isn't. Alcohol, stress, heat, sleep anxiety: the real causes of 3 a.m. wake-ups, and what to do.
 - [Screens before bed: is blue light really bad for sleep?](https://ecleptic.health/en/journal/blue-light-screens-before-bed.html): Bright evening light does delay sleep, but the mental stimulation of screens matters just as much. What actually works for better nights, without gadgets.
